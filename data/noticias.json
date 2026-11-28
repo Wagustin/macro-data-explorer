@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-11-28T17:31:37.945Z",
+  "actualizado": "2026-11-28T20:31:34.551Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,7 +24,7 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 80
+      "items": 76
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
@@ -39,12 +39,12 @@
     "la_republica": {
       "nombre": "La República Economía",
       "ok": true,
-      "items": 15
+      "items": 12
     },
     "infobae": {
       "nombre": "Infobae Perú",
       "ok": true,
-      "items": 22
+      "items": 20
     },
     "semana_economica": {
       "nombre": "Semana Económica",
@@ -54,7 +54,7 @@
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 15
+      "items": 16
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -64,12 +64,30 @@
   },
   "noticias": [
     {
-      "id": "gestion-bca486ee5b",
-      "titulo": "Dólar cierra la semana a la baja: ¿en cuánto terminó el tipo de cambio este viernes?",
-      "url": "https://gestion.pe/economia/mercados/tipo-de-cambio-dolar-hoy-en-peru-cuanto-esta-el-precio-del-dolar-este-viernes-27-de-noviembre-dolares-a-soles-compra-y-venta-bcrp-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-11-28T17:20:16.000Z",
-      "categoria": "Dólar y BCRP",
+      "id": "andina-d8d866a1e6",
+      "titulo": "Melvin Escudero: Perú tiene oportunidades de inversión en todos los sectores y regiones",
+      "url": "https://andina.pe/agencia/noticia-melvin-escudero-peru-tiene-oportunidades-inversion-todos-los-sectores-y-regiones-1101810.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-11-28T20:00:01.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "mef-e5e48a4ce2",
+      "titulo": "MEF: Autorizan créditos suplementarios y transferencias por más de S/1 154 millones para atender la emergencia del FEN y la seguridad ciudad",
+      "url": "https://www.gob.pe/institucion/mef/noticias/1482274-mef-autorizan-creditos-suplementarios-y-transferencias-por-mas-de-s-1-154-millones-para-atender-la-emergencia-del-fen-y-la-seguridad-ciudad",
+      "fuente": "Ministerio de Economía y Finanzas",
+      "fecha_iso": "2026-11-28T20:00:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "rpp-ff6f85d5b4",
+      "titulo": "Keiko Fujimori anunció que solicitará destinar donaciones de Gobierno chino para El Niño a la compra de maquinaria",
+      "url": "https://rpp.pe/politica/gobierno/keiko-fujimori-anuncio-que-solicitara-destinar-donaciones-de-gobierno-chino-para-el-nino-a-la-compra-de-maquinaria-noticia-1720304",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-11-28T19:55:41.000Z",
+      "categoria": "Mundo",
       "semaforo": "AMARILLO"
     },
     {
@@ -77,7 +95,70 @@
       "titulo": "Precio del dólar en Perú hoy, sábado 28 de noviembre: cuál es el tipo de cambio del día",
       "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-2026-a-cuanto-esta-el-dolar-este-sabado-28-de-noviembre-tasa-cotizacion-compra-y-venta-segun-bcrp-dolares-a-soles-sbs-ocona-lbposting-noticia/",
       "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-11-28T17:15:11.000Z",
+      "fecha_iso": "2026-11-28T19:49:12.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-3d0e156116",
+      "titulo": "El gasto en compras del Black Friday en EE.UU. aumenta impulsado por la demanda de electrónica",
+      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/el-gasto-en-compras-del-black-friday-en-eeuu-aumenta-impulsado-por-la-demanda-de-electronica/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-11-28T19:40:32.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-9f5dbd0bbb",
+      "titulo": "Minería, agroexportación y turismo: Perú empieza a quedarse sin trabajadores y profesionales para crecer",
+      "url": "https://larepublica.pe/economia/2026/11/20/mineria-agroexportacion-y-turismo-peru-empieza-a-quedarse-sin-trabajadores-y-profesionales-para-crecer-hnews-318200",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-11-28T19:05:48.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-c7db1ca38e",
+      "titulo": "IPAE: empresarios deben involucrarse más en el desarrollo para exigir resultados al Estado",
+      "url": "https://andina.pe/agencia/noticia-ipae-empresarios-deben-involucrarse-mas-el-desarrollo-para-exigir-resultados-al-estado-1101809.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-11-28T19:00:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "la_republica-f0924f8eca",
+      "titulo": "Expresidente de IPAE: Cusco pasó de crecer 10% anual a solo 3% por trabas a la inversión",
+      "url": "https://larepublica.pe/economia/2026/11/28/expresidente-de-ipae-cusco-paso-de-crecer-10-anual-a-solo-3-por-trabas-a-la-inversion-hnews-1658076",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-11-28T18:23:09.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-a74c5f8c0d",
+      "titulo": "CADE 2026: empresarios pidieron estabilidad y trabajo conjunto para impulsar las regiones",
+      "url": "https://andina.pe/agencia/noticia-cade-2026-empresarios-pidieron-estabilidad-y-trabajo-conjunto-para-impulsar-las-regiones-1101805.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-11-28T18:00:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "gestion-b0b530a712",
+      "titulo": "Licencia por maternidad podría superar los 400 días: los riesgos de la propuesta",
+      "url": "https://gestion.pe/economia/management-empleo/licencia-por-maternidad-podria-superar-los-400-dias-los-riesgos-de-una-propuesta-del-congreso-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-11-28T17:48:52.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-bca486ee5b",
+      "titulo": "Dólar cierra la semana a la baja: ¿en cuánto terminó el tipo de cambio este viernes?",
+      "url": "https://gestion.pe/economia/mercados/tipo-de-cambio-dolar-hoy-en-peru-cuanto-esta-el-precio-del-dolar-este-viernes-27-de-noviembre-dolares-a-soles-compra-y-venta-bcrp-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-11-28T17:20:16.000Z",
       "categoria": "Dólar y BCRP",
       "semaforo": "AMARILLO"
     },
@@ -226,15 +307,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "rpp-5e5c4174a0",
-      "titulo": "Alfredo Celis, candidato al decanato del Colegio Médico: sus propuestas con miras a las elecciones de este domingo",
-      "url": "https://rpp.pe/videos/ampliacion-de-noticias/alfredo-celis-candidato-al-decanato-del-colegio-medico-sus-propuestas-con-miras-a-las-elecciones-de-este-domingo-noticia-1720264",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-11-28T14:11:54.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "infobae-eb34ef1826",
       "titulo": "Diciembre: la oportunidad de las empresas para reconocer a sus trabajadores",
       "url": "https://www.infobae.com/peru/2026/11/28/diciembre-la-oportunidad-de-las-empresas-para-reconocer-a-sus-trabajadores/",
@@ -325,21 +397,21 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-c69291dab0",
-      "titulo": "Perú aún es una “estrella”: cuáles podrían ser sus siguientes pasos, según Banco Mundial",
-      "url": "https://gestion.pe/economia/peru-aun-es-una-estrella-en-la-region-cuales-son-los-siguientes-pasos-segun-banco-mundial-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-11-28T13:00:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-64a8f15f65",
       "titulo": "Los 3 pedidos de los empresarios al Gobierno de Fujimori para su primer año de gestión",
       "url": "https://gestion.pe/economia/cade-2026-empresarios-piden-estos-tres-resultados-al-gobierno-de-keiko-fujimori-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2026-11-28T13:00:00.000Z",
       "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-c69291dab0",
+      "titulo": "Perú aún es una “estrella”: cuáles podrían ser sus siguientes pasos, según Banco Mundial",
+      "url": "https://gestion.pe/economia/peru-aun-es-una-estrella-en-la-region-cuales-son-los-siguientes-pasos-segun-banco-mundial-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-11-28T13:00:00.000Z",
+      "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
     {
@@ -466,15 +538,6 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-11-28T10:38:00.000Z",
       "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-b0b530a712",
-      "titulo": "Licencia por maternidad podría superar los 400 días: los riesgos de la propuesta",
-      "url": "https://gestion.pe/economia/management-empleo/licencia-por-maternidad-podria-superar-los-400-dias-los-riesgos-de-una-propuesta-del-congreso-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-11-28T10:10:00.000Z",
-      "categoria": "Otros",
       "semaforo": "AMARILLO"
     },
     {
@@ -757,15 +820,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "infobae-847ba2e5c3",
-      "titulo": "Keiko Fujimori ofrece a Bolivia apertura a los inversionistas: “Bajo las mismas condiciones que los peruanos”",
-      "url": "https://www.infobae.com/peru/2026/11/27/keiko-fujimori-ofrece-a-bolivia-apertura-a-los-inversionistas-bajo-las-mismas-condiciones-que-los-peruanos/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-11-27T22:37:18.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "andina-930059f259",
       "titulo": "Dólar cae por tercer día consecutivo y cierra la semana en S/ 3.455",
       "url": "https://andina.pe/agencia/noticia-dolar-cae-tercer-dia-consecutivo-y-cierra-semana-s-3455-1101726.aspx",
@@ -952,42 +1006,6 @@
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-11-27T19:44:32.000Z",
       "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-6f27424aeb",
-      "titulo": "Gobierno tiene identificados 53 terrenos del Estado para megaproyectos de vivienda",
-      "url": "https://andina.pe/agencia/noticia-gobierno-tiene-identificados-53-terrenos-del-estado-para-megaproyectos-vivienda-1101713.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-11-27T19:36:54.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "gestion-a3f5a63fec",
-      "titulo": "Rodrigo Paz propone que Perú y Bolivia utilicen sus puertos y plantea dos corredores bioceánicos",
-      "url": "https://gestion.pe/economia/bolivia-busca-usar-puertos-peruanos-para-sus-exportaciones-la-agenda-del-gabinete-binacional-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-11-27T19:16:03.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-e6ca4c1688",
-      "titulo": "Final de la Copa Libertadores: pedidos por delivery crecerían cerca del 15% este sábado en Perú",
-      "url": "https://elcomercio.pe/economia/peru/final-de-la-copa-libertadores-pedidos-por-delivery-crecerian-cerca-del-15-este-sabado-en-peru-l-ultimas-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-11-27T19:04:04.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-ce097d8987",
-      "titulo": "CCL propondrá al Congreso una ley que limite el gasto corriente de los gobiernos regionales",
-      "url": "https://gestion.pe/economia/raul-barrios-en-cade-206-ccl-propondra-al-congreso-una-ley-que-limite-el-gasto-corriente-de-los-gobiernos-regionales-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-11-27T18:10:00.000Z",
-      "categoria": "Otros",
       "semaforo": "AMARILLO"
     }
   ]
