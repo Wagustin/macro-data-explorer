@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-11-29T07:25:29.071Z",
+  "actualizado": "2026-11-29T10:31:29.645Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,12 +24,12 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 64
+      "items": 67
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 29
+      "items": 30
     },
     "rpp": {
       "nombre": "RPP Noticias",
@@ -39,7 +39,7 @@
     "la_republica": {
       "nombre": "La República Economía",
       "ok": true,
-      "items": 14
+      "items": 15
     },
     "infobae": {
       "nombre": "Infobae Perú",
@@ -48,13 +48,13 @@
     },
     "semana_economica": {
       "nombre": "Semana Económica",
-      "ok": true,
-      "items": 15
+      "ok": false,
+      "items": 0
     },
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 13
+      "items": 14
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -64,21 +64,84 @@
   },
   "noticias": [
     {
-      "id": "gestion-9703fb6196",
-      "titulo": "Diferencial de tasas entre Fed y BCRP se acortaría en un contexto de El Niño “doble”",
-      "url": "https://gestion.pe/economia/el-nino-y-tasas-de-interes-diferencial-de-tasas-entre-fed-y-bcrp-se-acortaria-en-un-contexto-de-fenomeno-doble-noticia/",
+      "id": "gestion-f4172a47f8",
+      "titulo": "Piura: más de 1 millón de personas en riesgo por inundaciones, mientras lluvias no dan tregua",
+      "url": "https://gestion.pe/economia/piura-mas-de-1-millon-de-personas-en-riesgo-por-inundaciones-mientras-lluvias-no-dan-tregua-noticia/",
       "fuente": "Gestión",
-      "fecha_iso": "2026-11-29T04:59:17.000Z",
-      "categoria": "Dólar y BCRP",
+      "fecha_iso": "2026-11-29T10:12:00.000Z",
+      "categoria": "Otros",
       "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-7bad8fd58d",
+      "titulo": "Cooperativas buscan ganar espacio en el mercado financiero: ¿qué frena su crecimiento?",
+      "url": "https://gestion.pe/economia/empresas/cooperativas-buscan-ganar-espacio-en-el-mercado-financiero-que-frena-su-crecimiento-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-11-29T10:10:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-8dcaa78be1",
+      "titulo": "Contratos por campaña navideña: ¿cuánto destina una empresa para tener más personal?",
+      "url": "https://gestion.pe/economia/empresas/contratos-por-campana-navidena-cuanto-debe-presupuestar-una-empresa-para-esta-temporada-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-11-29T10:02:00.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-080baf111f",
+      "titulo": "PwC: Perú está en mira de inversionistas internacionales y regiones ofrecen oportunidades",
+      "url": "https://andina.pe/agencia/noticia-pwc-peru-esta-mira-inversionistas-internacionales-y-regiones-ofrecen-oportunidades-1101819.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-11-29T10:00:00.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "VERDE"
     },
     {
       "id": "gestion-c1218824ec",
       "titulo": "Gobierno alista un nuevo crédito suplementario: lo que incorporará según el MEF",
       "url": "https://gestion.pe/economia/gobierno-de-peru-alista-un-nuevo-credito-suplementario-lo-que-incorporara-segun-el-mef-noticia/",
       "fuente": "Gestión",
-      "fecha_iso": "2026-11-29T04:58:17.000Z",
+      "fecha_iso": "2026-11-29T09:58:00.000Z",
       "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-1011ba2856",
+      "titulo": "Precio del dólar hoy en Perú, domingo 29 de noviembre: revisa el tipo de cambio en bancos y casas de cambio",
+      "url": "https://larepublica.pe/economia/precio-del-dolar/2026/11/29/precio-del-dolar-hoy-en-peru-domingo-29-de-noviembre-revisa-el-tipo-de-cambio-en-bancos-y-casas-de-cambio-1248800",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-11-29T09:30:00.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-2bfb5d4190",
+      "titulo": "Precio del dólar en Perú hoy, domingo 29 de noviembre: cuál es el tipo de cambio del día",
+      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-hoy-domingo-29-de-noviembre-a-cuanto-esta-el-dolar-y-tipo-de-cambio-tasa-cotizacion-compra-y-venta-segun-bcrp-dolares-a-soles-sbs-ocona-lbposting-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-11-29T08:38:41.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-9040eba306",
+      "titulo": "¿Por qué hay dudas sobre la IA en los mercados?Esto ve un gigante de la gestión de fondos",
+      "url": "https://www.bloomberglinea.com/mercados/por-que-hay-dudas-sobre-la-ia-en-los-mercadosesto-ve-un-gigante-de-la-gestion-de-fondos/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-11-29T08:00:01.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-9703fb6196",
+      "titulo": "Diferencial de tasas entre Fed y BCRP se acortaría en un contexto de El Niño “doble”",
+      "url": "https://gestion.pe/economia/el-nino-y-tasas-de-interes-diferencial-de-tasas-entre-fed-y-bcrp-se-acortaria-en-un-contexto-de-fenomeno-doble-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-11-29T04:59:17.000Z",
+      "categoria": "Dólar y BCRP",
       "semaforo": "AMARILLO"
     },
     {
@@ -568,21 +631,21 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-64a8f15f65",
-      "titulo": "Los 3 pedidos de los empresarios al Gobierno de Fujimori para su primer año de gestión",
-      "url": "https://gestion.pe/economia/cade-2026-empresarios-piden-estos-tres-resultados-al-gobierno-de-keiko-fujimori-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-11-28T13:00:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-c69291dab0",
       "titulo": "Perú aún es una “estrella”: cuáles podrían ser sus siguientes pasos, según Banco Mundial",
       "url": "https://gestion.pe/economia/peru-aun-es-una-estrella-en-la-region-cuales-son-los-siguientes-pasos-segun-banco-mundial-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2026-11-28T13:00:00.000Z",
       "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-64a8f15f65",
+      "titulo": "Los 3 pedidos de los empresarios al Gobierno de Fujimori para su primer año de gestión",
+      "url": "https://gestion.pe/economia/cade-2026-empresarios-piden-estos-tres-resultados-al-gobierno-de-keiko-fujimori-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-11-28T13:00:00.000Z",
+      "categoria": "Otros",
       "semaforo": "AMARILLO"
     },
     {
@@ -694,15 +757,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "semana_economica-b79a496528",
-      "titulo": "Sedapal: Fernando Laca renuncia a la presidencia del directorio a menos de tres meses de asumir el cargo",
-      "url": "https://www.semanaeconomica.com/legal-politica/sector-publico/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-11-28T04:11:07.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-90c16fa55f",
       "titulo": "El efecto papa León XIV: el turismo religioso como oportunidad de negocio en el Perú",
       "url": "https://gestion.pe/economia/empresas/el-efecto-de-la-visita-del-papa-leon-xiv-a-peru-el-turismo-religioso-como-oportunidad-de-negocio-en-el-pais-noticia/",
@@ -757,15 +811,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "semana_economica-8c78e18a06",
-      "titulo": "Andino Inversiones Global acuerda la compra de Quimgra y alista su ingreso al negocio portuario en España",
-      "url": "https://www.semanaeconomica.com/sectores-empresas/transporte/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-11-28T00:31:20.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "la_republica-4f3a632c42",
       "titulo": "AFP: SBS convoca a licitación para elegir qué entidad recibirá a los nuevos afiliados desde junio de 2027",
       "url": "https://larepublica.pe/economia/2026/11/27/afp-sbs-convoca-a-licitacion-para-elegir-que-entidad-recibira-a-los-nuevos-afiliados-desde-junio-de-2027-hnews-1972701",
@@ -790,15 +835,6 @@
       "fuente": "Bloomberg Línea",
       "fecha_iso": "2026-11-27T23:44:52.000Z",
       "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "semana_economica-ff78b208b5",
-      "titulo": "El Niño: inundaciones por lluvias intensas golpean a miles de familias en Piura y Tumbes",
-      "url": "https://www.semanaeconomica.com/sectores-empresas/infraestructura/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-11-27T23:44:12.000Z",
-      "categoria": "Otros",
       "semaforo": "AMARILLO"
     },
     {
@@ -892,15 +928,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "semana_economica-fb05b8abb5",
-      "titulo": "Osinergmin flexibilizó reglas de transporte y almacenamiento de combustibles por El Niño",
-      "url": "https://www.semanaeconomica.com/que-esta-pasando/articulos/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-11-27T22:50:24.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "andina-930059f259",
       "titulo": "Dólar cae por tercer día consecutivo y cierra la semana en S/ 3.455",
       "url": "https://andina.pe/agencia/noticia-dolar-cae-tercer-dia-consecutivo-y-cierra-semana-s-3455-1101726.aspx",
@@ -955,15 +982,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "andina-6f222d47ce",
-      "titulo": "¡Atención pensionista de la ONP! Conoce los pagos que recibirás en diciembre 2026",
-      "url": "https://andina.pe/agencia/noticia-atencion-pensionista-de-onp-conoce-los-pagos-recibiras-diciembre-2026-1101408.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-11-27T21:50:27.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
       "id": "la_republica-4e532b14c7",
       "titulo": "El 65% de trabajadores en Perú reportó burnout en el último año y el 62% piensa renunciar",
       "url": "https://larepublica.pe/economia/2026/11/27/el-65-de-trabajadores-en-peru-sufrio-burnout-en-el-ultimo-ano-y-el-62-piensa-renunciar-hnews-2362581",
@@ -1006,33 +1024,6 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-11-27T20:40:10.000Z",
       "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-e52220b594",
-      "titulo": "Teletrabajo: ¿te pueden despedir si cambias de lugar para laborar sin avisar a tu empleador?",
-      "url": "https://gestion.pe/economia/management-empleo/teletrabajo-te-pueden-despedir-si-cambias-de-lugar-para-laborar-sin-avisar-a-tu-empleador-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-11-27T20:38:14.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "la_republica-84bf6804ba",
-      "titulo": "Construcción perdería impulso hacia el cierre del 2026 por El Niño y mayores costos",
-      "url": "https://larepublica.pe/economia/2026/11/27/construccion-perderia-impulso-hacia-el-cierre-del-2026-por-el-nino-y-mayores-costos-hnews-1061937",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-11-27T20:30:51.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-d15be289ae",
-      "titulo": "Osinergmin flexibiliza transporte de combustibles debido a El Niño",
-      "url": "https://gestion.pe/economia/osinergmin-flexibiliza-transporte-de-combustibles-debido-a-el-nino-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-11-27T20:28:59.000Z",
-      "categoria": "Energía",
       "semaforo": "AMARILLO"
     }
   ]
