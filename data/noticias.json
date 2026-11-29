@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-11-29T05:31:29.096Z",
+  "actualizado": "2026-11-29T07:25:29.071Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,7 +24,7 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 66
+      "items": 64
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
@@ -44,12 +44,12 @@
     "infobae": {
       "nombre": "Infobae Perú",
       "ok": true,
-      "items": 13
+      "items": 12
     },
     "semana_economica": {
       "nombre": "Semana Económica",
-      "ok": false,
-      "items": 0
+      "ok": true,
+      "items": 15
     },
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
@@ -595,15 +595,6 @@
       "semaforo": "VERDE"
     },
     {
-      "id": "infobae-b8e60b045b",
-      "titulo": "Gobierno ya tiene claro los 53 terrenos que posee para realizar megaproyectos de vivienda",
-      "url": "https://www.infobae.com/peru/2026/11/28/gobierno-ya-tiene-claro-los-53-terrenos-que-posee-para-realizar-megaproyectos-de-vivienda/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-11-28T12:23:44.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-e352a9a94f",
       "titulo": "Indeco by Nexans define su plan de inversión al 2030: nuevas máquinas y más exportaciones",
       "url": "https://gestion.pe/economia/empresas/indeco-crece-a-doble-digito-planes-al-2030-y-el-rol-de-peru-en-la-ruta-de-nexans-a-eeuu-noticia/",
@@ -703,6 +694,15 @@
       "semaforo": "AMARILLO"
     },
     {
+      "id": "semana_economica-b79a496528",
+      "titulo": "Sedapal: Fernando Laca renuncia a la presidencia del directorio a menos de tres meses de asumir el cargo",
+      "url": "https://www.semanaeconomica.com/legal-politica/sector-publico/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-11-28T04:11:07.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "gestion-90c16fa55f",
       "titulo": "El efecto papa León XIV: el turismo religioso como oportunidad de negocio en el Perú",
       "url": "https://gestion.pe/economia/empresas/el-efecto-de-la-visita-del-papa-leon-xiv-a-peru-el-turismo-religioso-como-oportunidad-de-negocio-en-el-pais-noticia/",
@@ -757,6 +757,15 @@
       "semaforo": "AMARILLO"
     },
     {
+      "id": "semana_economica-8c78e18a06",
+      "titulo": "Andino Inversiones Global acuerda la compra de Quimgra y alista su ingreso al negocio portuario en España",
+      "url": "https://www.semanaeconomica.com/sectores-empresas/transporte/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-11-28T00:31:20.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "la_republica-4f3a632c42",
       "titulo": "AFP: SBS convoca a licitación para elegir qué entidad recibirá a los nuevos afiliados desde junio de 2027",
       "url": "https://larepublica.pe/economia/2026/11/27/afp-sbs-convoca-a-licitacion-para-elegir-que-entidad-recibira-a-los-nuevos-afiliados-desde-junio-de-2027-hnews-1972701",
@@ -781,6 +790,15 @@
       "fuente": "Bloomberg Línea",
       "fecha_iso": "2026-11-27T23:44:52.000Z",
       "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "semana_economica-ff78b208b5",
+      "titulo": "El Niño: inundaciones por lluvias intensas golpean a miles de familias en Piura y Tumbes",
+      "url": "https://www.semanaeconomica.com/sectores-empresas/infraestructura/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-11-27T23:44:12.000Z",
+      "categoria": "Otros",
       "semaforo": "AMARILLO"
     },
     {
@@ -871,6 +889,15 @@
       "fuente": "Bloomberg Línea",
       "fecha_iso": "2026-11-27T22:56:00.000Z",
       "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "semana_economica-fb05b8abb5",
+      "titulo": "Osinergmin flexibilizó reglas de transporte y almacenamiento de combustibles por El Niño",
+      "url": "https://www.semanaeconomica.com/que-esta-pasando/articulos/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-11-27T22:50:24.000Z",
+      "categoria": "Energía",
       "semaforo": "AMARILLO"
     },
     {
@@ -1006,33 +1033,6 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-11-27T20:28:59.000Z",
       "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-6bfe920649",
-      "titulo": "Precio del dólar en Perú: compra y venta del viernes 27 de noviembre",
-      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-2026-a-cuanto-esta-el-dolar-este-viernes-27-de-noviembre-tipo-de-cambio-segun-el-bcrp-tasa-cotizacion-compra-y-venta-segun-bcrp-dolares-a-soles-sbs-ocona-lbposting-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-11-27T20:15:30.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "la_republica-888adedda9",
-      "titulo": "Precio del dólar hoy en Perú, viernes 27 de noviembre: revisa el tipo de cambio en bancos y casas de cambio",
-      "url": "https://larepublica.pe/economia/precio-del-dolar/2026/11/27/precio-del-dolar-hoy-en-peru-viernes-27-de-noviembre-revisa-el-tipo-de-cambio-en-bancos-y-casas-de-cambio-1577862",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-11-27T20:04:02.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-1f5d338799",
-      "titulo": "El dólar cierra la semana en S/3,45 y suma tres jornadas consecutivas de pérdidas",
-      "url": "https://elcomercio.pe/economia/peru/el-dolar-cierra-la-semana-en-s345-y-suma-tres-jornadas-consecutivas-de-perdidas-l-cotizacion-del-dolar-l-dolar-l-ultimas-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-11-27T19:59:52.000Z",
-      "categoria": "Dólar y BCRP",
       "semaforo": "AMARILLO"
     }
   ]
