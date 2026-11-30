@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-11-30T08:21:17.954Z",
+  "actualizado": "2026-11-30T11:31:38.177Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,17 +24,17 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 38
+      "items": 41
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 16
+      "items": 17
     },
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 5
+      "items": 7
     },
     "la_republica": {
       "nombre": "La República Economía",
@@ -48,8 +48,8 @@
     },
     "semana_economica": {
       "nombre": "Semana Económica",
-      "ok": false,
-      "items": 0
+      "ok": true,
+      "items": 15
     },
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
@@ -63,6 +63,177 @@
     }
   },
   "noticias": [
+    {
+      "id": "andina-e7b353d26a",
+      "titulo": "Cerveza: peruanos buscan nuevas variedades y opciones de consumo moderado",
+      "url": "https://andina.pe/agencia/noticia-cerveza-peruanos-buscan-nuevas-variedades-y-opciones-consumo-moderado-1101874.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-11-30T11:15:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "rpp-40ef7568c7",
+      "titulo": "Precio del dólar Perú y tipo de cambio hoy 30 de noviembre del 2026",
+      "url": "https://rpp.pe/economia/economia/precio-del-dolar-peru-y-tipo-de-cambio-hoy-30-de-noviembre-del-2026-noticia-1720459",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-11-30T11:05:39.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-54e0ecdb16",
+      "titulo": "Coworking en Lima: más sedes, alta ocupación y nuevas apuestas para el 2027, ¿la demanda cambia de tamaño?",
+      "url": "https://elcomercio.pe/economia/dia-1/coworking-en-lima-mas-sedes-alta-ocupacion-y-nuevas-apuestas-para-el-2027-la-demanda-cambia-de-tamano-inmobiliaria-oficinas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-11-30T11:01:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-d0192675e7",
+      "titulo": "Precio del dólar en Perú: cotización en compra y venta del lunes 30 noviembre",
+      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-2026-a-cuanto-esta-el-dolar-este-lunes-30-de-noviembre-tipo-de-cambio-segun-el-bcrp-tasa-cotizacion-compra-y-venta-segun-bcrp-dolares-a-soles-sbs-ocona-lbposting-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-11-30T11:00:01.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-b0dc83a4b8",
+      "titulo": "Argentina: dólar blue hoy a cuánto cotiza este lunes 30 de noviembre",
+      "url": "https://rpp.pe/mundo/argentina/argentina-dolar-blue-hoy-a-cuanto-cotiza-este-lunes-30-de-noviembre-noticia-1720458",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-11-30T10:59:39.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-defafde7c2",
+      "titulo": "Precio del dólar hoy en Perú, lunes 30 de noviembre: revisa el tipo de cambio en bancos y casas de cambio",
+      "url": "https://larepublica.pe/economia/precio-del-dolar/2026/11/30/precio-del-dolar-hoy-en-peru-lunes-30-de-noviembre-revisa-el-tipo-de-cambio-en-bancos-y-casas-de-cambio-1839267",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-11-30T10:44:24.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-160d5c2eaa",
+      "titulo": "Minerales críticos sin explotar al 2050: Perú dejaría de recaudar S/ 21,000 millones al año",
+      "url": "https://gestion.pe/economia/minerales-criticos-sin-explotar-al-2050-peru-podria-perder-s21000-millones-al-ano-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-11-30T10:32:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-bee59afc04",
+      "titulo": "El Niño “hundirá” la pesca, pero dato clave en diciembre permitirá diseñar estrategia 2027",
+      "url": "https://gestion.pe/economia/el-nino-hundira-la-pesca-pero-dato-clave-en-diciembre-permitira-a-produce-disenar-una-estrategia-para-el-2027-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-11-30T10:31:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-dc63b0cfbd",
+      "titulo": "Mercados e indicadores – Hoy lunes 30 de noviembre",
+      "url": "https://gestion.pe/economia/mercados/mercados-e-indicadores-lunes-30-de-noviembre-2026-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-11-30T10:30:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-d6554b19d3",
+      "titulo": "Chilena de energía renovable evalúa su ingreso al Perú en 2027 con proyectos de más de US$100 millones",
+      "url": "https://gestion.pe/economia/empresas/empresa-chilena-atlas-renewable-energy-evalua-su-ingreso-al-peru-en-2027-con-proyectos-de-hasta-us300-millones-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-11-30T10:30:00.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-4f70d4aa2d",
+      "titulo": "ISM: Altas temperaturas impulsan consumo de agua y bebidas no alcohólicas en el Perú",
+      "url": "https://andina.pe/agencia/noticia-ism-altas-temperaturas-impulsan-consumo-agua-y-bebidas-no-alcoholicas-el-peru-1101878.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-11-30T10:15:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "bloomberg_linea-9ba2992159",
+      "titulo": "Subida del dólar en Colombia es más una oportunidad para vender que para comprar, dice Credicorp",
+      "url": "https://www.bloomberglinea.com/latinoamerica/colombia/subida-del-dolar-en-colombia-es-mas-una-oportunidad-para-vender-que-para-comprar/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-11-30T10:00:04.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-f4172a47f8",
+      "titulo": "Piura: más de 1 millón de personas en riesgo por inundaciones, mientras lluvias no dan tregua",
+      "url": "https://gestion.pe/economia/piura-mas-de-1-millon-de-personas-en-riesgo-por-inundaciones-mientras-lluvias-no-dan-tregua-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-11-30T10:00:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-5e1a17e551",
+      "titulo": "Amazon desafía a Microsoft con nuevas aplicaciones de documentos y hojas de cálculo con IA",
+      "url": "https://www.bloomberglinea.com/tecnologia/innovacion/amazon-desafia-a-microsoft-con-nuevas-aplicaciones-de-documentos-y-hojas-de-calculo-con-ia/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-11-30T09:54:57.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-ac326c0534",
+      "titulo": "¿Trámites engorrosos? ¡La digitalización alivia la gestión administrativa de las mypes!",
+      "url": "https://andina.pe/agencia/noticia-tramites-engorrosos-digitalizacion-alivia-gestion-administrativa-las-mypes-1101917.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-11-30T09:00:01.000Z",
+      "categoria": "Otros",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "andina-ef2f8d76d2",
+      "titulo": "Alafarpe: Inversión en salud y prevención es clave para impulsar el desarrollo regional",
+      "url": "https://andina.pe/agencia/noticia-alafarpe-inversion-salud-y-prevencion-es-clave-para-impulsar-desarrollo-regional-1101884.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-11-30T09:00:01.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "bloomberg_linea-650ccdf53d",
+      "titulo": "Inversiones en Argentina: qué CEDEARs permiten aprovechar la demanda energética de la IA",
+      "url": "https://www.bloomberglinea.com/latinoamerica/argentina/inversiones-en-argentina-que-cedears-permiten-aprovechar-la-demanda-energetica-de-la-ia/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-11-30T09:00:01.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-923470a4a6",
+      "titulo": "Inland Energy, de Luz del Sur, alista inversión de casi US$ 600 millones en Cusco",
+      "url": "https://gestion.pe/economia/empresas/inland-energy-de-luz-del-sur-ampliara-parques-eolicos-y-solares-en-2027-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-11-30T09:00:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-7de65be7c6",
+      "titulo": "Cobre rebota tras tocar mínimo de 11 meses y recupera más de 5% en dos sesiones",
+      "url": "https://www.bloomberglinea.com/mercados/cobre-rebota-tras-tocar-minimo-de-11-meses-y-recupera-mas-de-5-en-dos-sesiones/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-11-30T08:16:23.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
     {
       "id": "gestion-2df7915786",
       "titulo": "Grupo Espinoza destinará US$ 16 millones a su negocio automotor: ¿qué pasará con sus grifos?",
@@ -253,15 +424,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-f4172a47f8",
-      "titulo": "Piura: más de 1 millón de personas en riesgo por inundaciones, mientras lluvias no dan tregua",
-      "url": "https://gestion.pe/economia/piura-mas-de-1-millon-de-personas-en-riesgo-por-inundaciones-mientras-lluvias-no-dan-tregua-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-11-30T02:30:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "infobae-6eca950795",
       "titulo": "¿En qué deberían gastar primero los peruanos? Exministro de Economía advierte que la inflación seguirá presionando los hogares",
       "url": "https://www.infobae.com/peru/2026/11/30/en-que-deberian-gastar-primero-los-peruanos-exministro-de-economia-advierte-que-la-inflacion-seguira-presionando-los-hogares/",
@@ -271,12 +433,12 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "el_comercio-d0192675e7",
-      "titulo": "Precio del dólar en Perú: consulta la cotización en compra y venta del lunes 30 noviembre",
-      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-2026-a-cuanto-esta-el-dolar-este-lunes-30-de-noviembre-tipo-de-cambio-segun-el-bcrp-tasa-cotizacion-compra-y-venta-segun-bcrp-dolares-a-soles-sbs-ocona-lbposting-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-11-30T01:58:55.000Z",
-      "categoria": "Dólar y BCRP",
+      "id": "semana_economica-fb05b8abb5",
+      "titulo": "Gobierno autorizó créditos suplementarios y transferencias por S/1,154 millones para afrontar El Niño",
+      "url": "https://www.semanaeconomica.com/que-esta-pasando/articulos/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-11-30T02:02:02.000Z",
+      "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
     {
@@ -334,15 +496,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "bloomberg_linea-a59b574634",
-      "titulo": "Conservador Partido Popular gana las elecciones en España y se dispone a gobernar junto con Vox",
-      "url": "https://www.bloomberglinea.com/mundo/conservador-partido-popular-gana-las-elecciones-en-espana-y-se-dispone-a-gobernar-junto-con-vox/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-11-29T23:52:35.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "bloomberg_linea-9040eba306",
       "titulo": "¿Por qué hay dudas sobre la IA en los mercados? Esto ve un gigante de la gestión de fondos",
       "url": "https://www.bloomberglinea.com/mercados/por-que-hay-dudas-sobre-la-ia-en-los-mercadosesto-ve-un-gigante-de-la-gestion-de-fondos/",
@@ -359,15 +512,6 @@
       "fecha_iso": "2026-11-29T23:00:00.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "gestion-923470a4a6",
-      "titulo": "Inland Energy, de Luz del Sur, alista inversión de casi US$ 600 millones en Cusco",
-      "url": "https://gestion.pe/economia/empresas/inland-energy-de-luz-del-sur-ampliara-parques-eolicos-y-solares-en-2027-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-11-29T22:45:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
     },
     {
       "id": "infobae-d43a9c9b29",
@@ -523,6 +667,15 @@
       "semaforo": "VERDE"
     },
     {
+      "id": "semana_economica-8cd2608b0d",
+      "titulo": "Casas de apuestas: trazabilidad elevará exigencias de protección de datos",
+      "url": "https://www.semanaeconomica.com/legal-politica/marco-legal/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-11-29T16:21:49.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "infobae-05188e5ab2",
       "titulo": "Ministro de Vivienda recomienda a afectados por las lluvias que “suban sus pertenencias de valor al segundo piso” para enfrentar el “Mega Niño”",
       "url": "https://www.infobae.com/peru/2026/11/29/ministro-de-vivienda-recomienda-suban-sus-pertenencias-de-valor-al-segundo-piso-para-enfrentar-el-mega-nino/",
@@ -631,12 +784,12 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "bloomberg_linea-3e6e255187",
-      "titulo": "Ecuador va a las urnas: por qué importan las elecciones seccionales y qué está en juego este domingo",
-      "url": "https://www.bloomberglinea.com/latinoamerica/ecuador/ecuador-va-a-las-urnas-por-que-importan-las-elecciones-seccionales-y-que-esta-en-juego-este-domingo/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-11-29T11:00:11.000Z",
-      "categoria": "Mundo",
+      "id": "semana_economica-5b4bf45b74",
+      "titulo": "Leyes de Presupuesto y Endeudamiento: los frentes de riesgo que se colaron en los documentos aprobados por el Congreso",
+      "url": "https://www.semanaeconomica.com/economia-finanzas/politica-fiscal/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-11-29T11:26:32.000Z",
+      "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
     {
@@ -646,6 +799,33 @@
       "fuente": "Bloomberg Línea",
       "fecha_iso": "2026-11-29T11:00:11.000Z",
       "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-3e6e255187",
+      "titulo": "Ecuador va a las urnas: por qué importan las elecciones seccionales y qué está en juego este domingo",
+      "url": "https://www.bloomberglinea.com/latinoamerica/ecuador/ecuador-va-a-las-urnas-por-que-importan-las-elecciones-seccionales-y-que-esta-en-juego-este-domingo/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-11-29T11:00:11.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "semana_economica-6971fb2cef",
+      "titulo": "IGV a restaurantes y hoteles: la movida oficialista que busca perennizar el beneficio del 8%",
+      "url": "https://www.semanaeconomica.com/sectores-empresas/servicios/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-11-29T10:28:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "semana_economica-5bf32fa68d",
+      "titulo": "Cementos de Pacasmayo: qué sucederá con su acción tras finalizar la OPA",
+      "url": "https://www.semanaeconomica.com/economia-finanzas/mercado-de-valores/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-11-29T10:21:16.000Z",
+      "categoria": "Bolsa y empresas",
       "semaforo": "AMARILLO"
     },
     {
@@ -664,6 +844,69 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-11-29T09:58:00.000Z",
       "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "semana_economica-f23d155063",
+      "titulo": "Factoring: las cifras récord de un negocio que ya mueve casi 5% del PBI en facturas",
+      "url": "https://www.semanaeconomica.com/economia-finanzas/banca/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-11-29T09:52:34.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "semana_economica-d08f2c9881",
+      "titulo": "Turismo: el repunte desigual que mostraría el sector tras El Niño",
+      "url": "https://www.semanaeconomica.com/sectores-empresas/turismo/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-11-29T09:50:54.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "semana_economica-ac167b5d7f",
+      "titulo": "Centros de reproducción: cambios en la natalidad están propulsando inversiones",
+      "url": "https://www.semanaeconomica.com/sectores-empresas/salud/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-11-29T09:50:13.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "semana_economica-1d8323c5a0",
+      "titulo": "Panetón como snack: la nueva apuesta por desestacionalizar al producto",
+      "url": "https://www.semanaeconomica.com/sectores-empresas/consumo-masivo/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-11-29T09:49:44.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "semana_economica-d9500b94d9",
+      "titulo": "El nuevo líder de Pacífico Seguros y Salud y otras movidas empresariales",
+      "url": "https://www.semanaeconomica.com/management/talento-y-cultura/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-11-29T09:48:30.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "semana_economica-7b42671bb5",
+      "titulo": "Natura: “La sostenibilidad se integra al presupuesto del negocio”",
+      "url": "https://www.semanaeconomica.com/management/estrategia/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-11-29T09:48:02.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "semana_economica-610f76778f",
+      "titulo": "Tecnología: el dilema entre eficiencia y dependencia que hoy asalta a las empresas locales",
+      "url": "https://www.semanaeconomica.com/management/tecnologia/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-11-29T09:47:36.000Z",
+      "categoria": "Bolsa y empresas",
       "semaforo": "AMARILLO"
     },
     {
@@ -736,231 +979,6 @@
       "fuente": "La República Economía",
       "fecha_iso": "2026-11-28T22:48:07.000Z",
       "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-fe5077eae8",
-      "titulo": "Consumo: el precio y la confianza pesan en la decisión de compra del peruano",
-      "url": "https://andina.pe/agencia/noticia-consumo-precio-y-confianza-pesan-la-decision-compra-del-peruano-1101806.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-11-28T22:00:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "andina-59c06f1580",
-      "titulo": "MEF autoriza créditos suplementarios y transferencias por más de S/ 1,154 millones",
-      "url": "https://andina.pe/agencia/noticia-mef-autoriza-creditos-suplementarios-y-transferencias-mas-s-1154-millones-1101830.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-11-28T21:20:56.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "gestion-4ce3a452a3",
-      "titulo": "TLC entre Perú y Guatemala: ¿qué acuerdos alcanzaron en su primera reunión?",
-      "url": "https://gestion.pe/economia/tlc-entre-peru-y-guatemala-que-acuerdos-alcanzaron-en-su-primera-reunion-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-11-28T20:35:07.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-d8d866a1e6",
-      "titulo": "Melvin Escudero: Perú tiene oportunidades de inversión en todos los sectores y regiones",
-      "url": "https://andina.pe/agencia/noticia-melvin-escudero-peru-tiene-oportunidades-inversion-todos-los-sectores-y-regiones-1101810.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-11-28T20:00:01.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-e5e48a4ce2",
-      "titulo": "MEF: Autorizan créditos suplementarios y transferencias por más de S/1 154 millones para atender la emergencia del FEN y la seguridad ciudad",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1482274-mef-autorizan-creditos-suplementarios-y-transferencias-por-mas-de-s-1-154-millones-para-atender-la-emergencia-del-fen-y-la-seguridad-ciudad",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-11-28T20:00:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "bloomberg_linea-3d0e156116",
-      "titulo": "El gasto en compras del Black Friday en EE.UU. aumenta impulsado por la demanda de electrónica",
-      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/el-gasto-en-compras-del-black-friday-en-eeuu-aumenta-impulsado-por-la-demanda-de-electronica/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-11-28T19:40:32.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "la_republica-9f5dbd0bbb",
-      "titulo": "Minería, agroexportación y turismo: Perú empieza a quedarse sin trabajadores y profesionales para crecer",
-      "url": "https://larepublica.pe/economia/2026/11/20/mineria-agroexportacion-y-turismo-peru-empieza-a-quedarse-sin-trabajadores-y-profesionales-para-crecer-hnews-318200",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-11-28T19:05:48.000Z",
-      "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-c7db1ca38e",
-      "titulo": "IPAE: empresarios deben involucrarse más en el desarrollo para exigir resultados al Estado",
-      "url": "https://andina.pe/agencia/noticia-ipae-empresarios-deben-involucrarse-mas-el-desarrollo-para-exigir-resultados-al-estado-1101809.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-11-28T19:00:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "la_republica-f0924f8eca",
-      "titulo": "Expresidente de IPAE: Cusco pasó de crecer 10% anual a solo 3% por trabas a la inversión",
-      "url": "https://larepublica.pe/economia/2026/11/28/expresidente-de-ipae-cusco-paso-de-crecer-10-anual-a-solo-3-por-trabas-a-la-inversion-hnews-1658076",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-11-28T18:23:09.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-a74c5f8c0d",
-      "titulo": "CADE 2026: empresarios pidieron estabilidad y trabajo conjunto para impulsar las regiones",
-      "url": "https://andina.pe/agencia/noticia-cade-2026-empresarios-pidieron-estabilidad-y-trabajo-conjunto-para-impulsar-las-regiones-1101805.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-11-28T18:00:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "gestion-bca486ee5b",
-      "titulo": "Dólar cierra la semana a la baja: ¿en cuánto terminó el tipo de cambio este viernes?",
-      "url": "https://gestion.pe/economia/mercados/tipo-de-cambio-dolar-hoy-en-peru-cuanto-esta-el-precio-del-dolar-este-viernes-27-de-noviembre-dolares-a-soles-compra-y-venta-bcrp-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-11-28T17:20:16.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-ae6f54c722",
-      "titulo": "MEF autoriza crédito suplementario de S/ 24,6 millones para financiar 11 proyectos locales",
-      "url": "https://elcomercio.pe/economia/peru/gobiernos-locales-recibiran-s246-millones-para-financiar-11-proyectos-de-infraestructura-y-desarrollo-agropecuario-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-11-28T16:43:59.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-d15accac7c",
-      "titulo": "Fenómeno El Niño: ¿qué hay detrás del alza del cacao, el café y el azúcar y a quién afecta?",
-      "url": "https://elcomercio.pe/ecdata/canasta-basica-precios-del-cacao-cafe-y-azucar-en-alza-los-factores-detras-de-la-subida-quien-gana-y-quien-pierde-bcr-keiko-fujimori-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-11-28T16:12:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-dfae54e1fa",
-      "titulo": "Observatorio de precios de alimentos: consulta cuánto cuesta hoy la canasta básica en Lima",
-      "url": "https://elcomercio.pe/ecdata/mercado-mayorista-canasta-basica-observatorio-de-precios-de-alimentos-mef-midagri-keiko-fujimori-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-11-28T16:10:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-45def4230f",
-      "titulo": "Indecopi inspecciona puntos de venta de cerveza tras denuncia de Heineken contra Backus: ¿qué está bajo evaluación?",
-      "url": "https://elcomercio.pe/economia/peru/indecopi-inspecciona-puntos-de-venta-de-cerveza-tras-denuncia-de-heineken-contra-backus-que-esta-bajo-evaluacion-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-11-28T15:42:47.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-fb2b55b6a5",
-      "titulo": "Mercados e indicadores – viernes 27 de noviembre",
-      "url": "https://gestion.pe/economia/mercados/mercados-e-indicadores-viernes-27-de-noviembre-2026-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-11-28T15:00:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-20d34da83d",
-      "titulo": "Plus Ultra propone su cierre y despido de sus trabajadores: las razones",
-      "url": "https://gestion.pe/economia/empresas/plus-ultra-propone-su-cierre-y-despido-de-sus-trabajadores-las-razones-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-11-28T14:00:52.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-9ed221ba3e",
-      "titulo": "Andino Global ingresa al negocio portuario en España con la compra de Quimgra",
-      "url": "https://elcomercio.pe/economia/peru/andino-global-ingresa-al-negocio-portuario-en-espana-con-la-compra-de-quimgra-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-11-28T13:47:53.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-6cba870390",
-      "titulo": "Seis aeropuertos recibirán hasta US$4,6 millones en obras preventivas ante el Fenómeno El Niño",
-      "url": "https://elcomercio.pe/economia/peru/seis-aeropuertos-del-norte-y-oriente-recibiran-hasta-us46-millones-en-obras-preventivas-ante-el-fenomeno-el-nino-fen-mtc-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-11-28T13:38:21.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-14b668cf4d",
-      "titulo": "Española de energía impulsa tres proyectos solares propios en Perú y busca contratos para 2027",
-      "url": "https://gestion.pe/economia/empresas/espanola-de-energia-elecnor-que-ya-trabaja-con-statkraft-y-celeo-impulsa-tres-proyectos-solares-propios-en-peru-y-busca-contratos-para-2027-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-11-28T13:33:46.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-c4c89ba987",
-      "titulo": "Grupo Andino avanza en su expansión en España con adquisición de empresa logística y portuaria",
-      "url": "https://gestion.pe/economia/empresas/grupo-andino-acuerda-adquirir-empresa-logistica-y-portuaria-en-espana-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-11-28T13:13:21.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-c69291dab0",
-      "titulo": "Perú aún es una “estrella”: cuáles podrían ser sus siguientes pasos, según Banco Mundial",
-      "url": "https://gestion.pe/economia/peru-aun-es-una-estrella-en-la-region-cuales-son-los-siguientes-pasos-segun-banco-mundial-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-11-28T13:00:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-e352a9a94f",
-      "titulo": "Indeco by Nexans define su plan de inversión al 2030: nuevas máquinas y más exportaciones",
-      "url": "https://gestion.pe/economia/empresas/indeco-crece-a-doble-digito-planes-al-2030-y-el-rol-de-peru-en-la-ruta-de-nexans-a-eeuu-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-11-28T12:00:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-9d01325601",
-      "titulo": "A qué hora acaba la ley seca en Quito, Guayaquil, Cuenca y otras ciudades de Ecuador por elecciones",
-      "url": "https://www.bloomberglinea.com/latinoamerica/ecuador/a-que-hora-acaba-la-ley-seca-en-quito-guayaquil-cuenca-y-otras-ciudades-de-ecuador-por-elecciones/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-11-28T11:00:09.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-0b3ac98b09",
-      "titulo": "JetSmart alista nuevas rutas en Perú y prevé crecer en 2027 pese a la TUUA",
-      "url": "https://gestion.pe/economia/empresas/jetsmart-alista-nuevas-rutas-y-mas-asientos-para-el-2027-que-traba-aun-frena-su-avance-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-11-28T11:00:00.000Z",
-      "categoria": "Otros",
       "semaforo": "AMARILLO"
     }
   ]
