@@ -1,0 +1,127 @@
+{
+  "version": "Nota semanal del dolar v1",
+  "semana": "2026-11-27",
+  "titulo": "El dolar esta semana: del 23 nov al 27 nov de 2026",
+  "generado": "2026-11-30T22:04:07.034Z",
+  "fuente_cierres": {
+    "codigo": "PD04640PD",
+    "unidad": "S/ por US$",
+    "fuente": "Banco Central de Reserva del Perú (BCRP), estadísticas diarias"
+  },
+  "fuente_contexto": {
+    "fuente": "Banco Central de Reserva del Perú (BCRP), estadísticas macroeconómicas y monetarias",
+    "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/",
+    "licencia": "Información pública del BCRP, citando la fuente"
+  },
+  "mercado": {
+    "inicio": {
+      "fecha": "2026-11-23",
+      "cierre": 3.455
+    },
+    "fin": {
+      "fecha": "2026-11-27",
+      "cierre": 3.465
+    },
+    "variacion_sol": 0.009999999999999787,
+    "variacion_pct": 0.289435600578865,
+    "maximo": {
+      "fecha": "2026-11-25",
+      "cierre": 3.496
+    },
+    "minimo": {
+      "fecha": "2026-11-23",
+      "cierre": 3.455
+    },
+    "cierres": [
+      [
+        "2026-11-23",
+        3.455
+      ],
+      [
+        "2026-11-24",
+        3.479
+      ],
+      [
+        "2026-11-25",
+        3.496
+      ],
+      [
+        "2026-11-26",
+        3.484
+      ],
+      [
+        "2026-11-27",
+        3.465
+      ]
+    ]
+  },
+  "bcrp": {
+    "intervencion": {
+      "codigo": "PD04658MD",
+      "unidad": "Millones US$",
+      "total": 10.118329,
+      "dias": 5,
+      "dias_operacion": 3,
+      "ultimo": {
+        "fecha": "2026-11-27",
+        "valor": 0
+      },
+      "maximo": {
+        "fecha": "2026-11-23",
+        "valor": 4.577112
+      }
+    },
+    "swaps_netos": {
+      "codigo": "PD04660MD",
+      "unidad": "Millones US$",
+      "total": 0,
+      "dias": 5,
+      "dias_operacion": 0,
+      "ultimo": {
+        "fecha": "2026-11-27",
+        "valor": 0
+      },
+      "maximo": {
+        "fecha": "2026-11-23",
+        "valor": 0
+      }
+    }
+  },
+  "rango_publicado": {
+    "p10": 3.4159,
+    "p25": 3.4391,
+    "p50": 3.465,
+    "p75": 3.4846,
+    "p90": 3.5058,
+    "fecha_objetivo": "2026-12-07",
+    "horizonte_dias_habiles": 6,
+    "ancho_banda_pct": 2.59,
+    "cobertura_80_fuera_muestra": 84.71,
+    "cortes_evaluados": 1968,
+    "referencia_cierre": "2026-11-27",
+    "publicado": "2026-11-30T22:03:48.754Z"
+  },
+  "comparacion_semana_anterior": {
+    "rango": {
+      "p10": 3.412,
+      "p25": 3.431,
+      "p50": 3.453,
+      "p75": 3.4689,
+      "p90": 3.4861,
+      "fecha_objetivo": "2026-11-30",
+      "horizonte_dias_habiles": 6,
+      "ancho_banda_pct": 2.15,
+      "cobertura_80_fuera_muestra": 85.17,
+      "cortes_evaluados": 1963,
+      "referencia_cierre": "2026-11-20",
+      "publicado": "2026-11-23T22:03:54.090Z"
+    },
+    "cierre_real": 3.465,
+    "fecha_cierre": "2026-11-27",
+    "cubre": true,
+    "dentro": true,
+    "distancia": 0.02110000000000012,
+    "borde": "superior"
+  },
+  "p50_criterio": "Paseo aleatorio (ultimo cierre) respaldado por backtest"
+}
