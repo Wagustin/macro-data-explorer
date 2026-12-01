@@ -13,7 +13,7 @@ import {
   tcpAbierto, esErrorAuth, detectarVigiaRoto, esErrorCodigo, argumentosReparar, diagnosticoSmoke,
   adquirirLock, liberarLock, cargarMemoria, guardarMemoria,
   aceptarCodigoNemotron, fuenteCambio, motivoFuente, formatearDuracion, resolverAbiertos, registrarAbiertos,
-  claveSeguimiento, permisoBloquea,
+  claveSeguimiento, permisoBloquea, accionistasViejos,
 } from "../scripts/vigia.mjs";
 import { checkAccionistasSmv } from "../scripts/watchdog.js";
 
@@ -1005,4 +1005,16 @@ test("smv-accionistas.json viejo (> 5 días): watchdog lo marca y vigia.mjs solo
   assert.deepEqual(acc.map((a) => a.tipo), ["AVISAR"]);
   const diag = await diagnosticoSmoke([fallo(3, "2026-11-20T14:30:00Z"), fallo(2, "2026-11-20T14:00:00Z")], async () => ({ logTail: log }));
   assert.deepEqual(diag, { fallosSeguidos: 0, todosRed: false });
+});
+
+test("resumen diario añade línea de aviso cuando smv-accionistas.json supera 5 días", () => {
+  const fresco = accionistasViejos({ actualizado: "2026-11-16T00:00:00Z" }, ahora);
+  assert.equal(fresco, null);
+  assert.equal(textoResumen({ ...TODO_BIEN, accionistas: fresco }).includes("Accionistas SMV"), false);
+
+  const viejo = accionistasViejos({ actualizado: "2026-11-14T12:00:00Z" }, ahora);
+  assert.deepEqual(viejo, { dias: 6, fecha: "2026-11-14" });
+  const resumen = textoResumen({ ...TODO_BIEN, accionistas: viejo });
+  assert.equal(resumen.split("\n")[0], "PerData · 2026-11-20: OK");
+  assert.match(resumen, /^AVISO Accionistas SMV: datos del 2026-11-14 \(hace 6 días\)\.$/m);
 });

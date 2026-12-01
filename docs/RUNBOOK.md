@@ -47,7 +47,7 @@ Límites: como mucho 2 RELANZAR por workflow y día; 1 DESPLEGAR y 1 VOLVER_ATRA
 - `d1Sync` (`sync_meta` en D1, 30 h) → `d1-backfill.yml`.
 - `backup` (campos `fecha`, `bytes`, `edadHoras`) → copia diaria del Worker; `backup.yml` es manual y el vigía no lo relanza.
 
-`scripts/watchdog.js`, que ejecuta `watchdog.yml`, lee `/api/status`, comprueba las páginas y abre una incidencia de GitHub o envía correo con Resend.
+`scripts/watchdog.js`, que ejecuta `watchdog.yml`, lee `/api/status`, comprueba las páginas y abre una incidencia de GitHub o envía correo con Resend. En el chequeo `Accionistas (SMV)` (`data/smv-accionistas.json`, `scripts/fetch-smv-open.js`), si el fichero supera 5 días, consulta `URL_SMV`: si la fuente externa no responde o devuelve HTTP no 2xx (p. ej. 404), lo marca como `AVISO` con la fecha de los datos sin abrir ni mantener incidencia de GitHub (y el resumen diario de las 08:00 de `scripts/vigia.mjs` añade una línea de aviso); solo falla si la fuente responde 2xx y el fichero sigue viejo. Comprobar a mano: `curl -sI https://mvnet.smv.gob.pe/SMV.OData.Api/api/registro/AccionistaSMVEmisor | head -n 1`.
 
 **Despliegue**: `deploy.yml` ejecuta `npx wrangler deploy` y luego `node scripts/smoke.js --base https://perdata.site`. `rollback.yml` (manual, o disparado por el vigía con `-f motivo=<código>`) ejecuta `npx wrangler rollback --yes`, espera 20 s y pasa el mismo smoke. Comparte el grupo de concurrencia `deploy`.
 

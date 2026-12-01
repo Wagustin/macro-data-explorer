@@ -8,7 +8,7 @@ import { parseSmvShareholders } from "../api/_lib/empresas-match.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "data", "smv-accionistas.json");
-const URL_SMV = "https://mvnet.smv.gob.pe/SMV.OData.Api/api/registro/AccionistaSMVEmisor";
+export const URL_SMV = "https://mvnet.smv.gob.pe/SMV.OData.Api/api/registro/AccionistaSMVEmisor";
 const DATASET = "https://www.datosabiertos.gob.pe/dataset/listado-de-accionistas-mayores-al-4-vigentes-comunicados-la-superintendencia-del-mercado-de";
 const LICENSE = "https://opendefinition.org/licenses/odc-by/";
 const MIN_EMISORES = 150;

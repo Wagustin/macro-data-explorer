@@ -20,6 +20,8 @@ const execFileAsync = promisify(execFile);
 const REPO = "Wagustin/macro-data-explorer";
 const BASE = "https://perdata.site";
 const HECHOS_URL = `https://raw.githubusercontent.com/${REPO}/main/data/smv-hechos.json`;
+const ACCIONISTAS_URL = `https://raw.githubusercontent.com/${REPO}/main/data/smv-accionistas.json`;
+const ACCIONISTAS_UMBRAL_DIAS = 5;
 const ESTADO = path.join(os.homedir(), ".local", "state");
 const MEMORIA_FILE = path.join(ESTADO, "perdata-vigia.json");
 const MEMORIA_SECO_FILE = path.join(ESTADO, "perdata-vigia.seco.json");
@@ -806,12 +808,21 @@ export function estadoPagos(billing, checkout) {
   return { estado: "discrepancia", detalle: `paymentsEnabled false, pero checkout responde ${checkout.status}${checkout.code ? ` ${checkout.code}` : ""}` };
 }
 
+// Devuelve { dias, fecha } si data/smv-accionistas.json supera los 5 días; null si está al día o sin dato.
+export function accionistasViejos(accionistas, ahora = new Date()) {
+  const t = Date.parse(accionistas?.actualizado);
+  if (Number.isNaN(t)) return null;
+  const dias = (new Date(ahora) - t) / (24 * H);
+  if (dias <= ACCIONISTAS_UMBRAL_DIAS) return null;
+  return { dias: Math.round(dias), fecha: String(accionistas.actualizado).slice(0, 10) };
+}
+
 // Resumen diario de las 08:00 (Telegram; también en modo seco, marcado «[modo prueba]», y con --resumen-ahora).
 // Cinco puntos, cada uno «OK» o con su problema, más una línea final de casa, acciones y silencio.
 // La cabecera cuenta los asuntos: cada punto con problema y cada aviso acumulado en silencio.
 export function textoResumen({
   fecha, modo = "real", actividad = null, boletin = "sin dato", web = null, pagos = null,
-  paginas = null, casa = null, historial = [], silencio = [], ahora = new Date(),
+  paginas = null, casa = null, historial = [], silencio = [], accionistas = null, ahora = new Date(),
 }) {
   const seco = modo === "seco";
   const hoyUtc = new Date(ahora).toISOString().slice(0, 10);
@@ -909,6 +920,10 @@ export function textoResumen({
     `Servidor de casa: ${casaTexto}. ${seco ? "Acciones que HABRÍA hecho (memoria simulada, 24 h)" : "Acciones del vigía (24 h)"}: ${acciones}. `
     + `Avisos acumulados en silencio: ${enSilencio.join("; ") || "ninguno"}.`,
   );
+  const accViejos = accionistas?.actualizado ? accionistasViejos(accionistas, ahora) : accionistas;
+  if (accViejos) {
+    lineas.push(`AVISO Accionistas SMV: datos del ${accViejos.fecha} (hace ${accViejos.dias} días).`);
+  }
 
   const veredicto = asuntos.length ? `${asuntos.length} ${asuntos.length === 1 ? "asunto" : "asuntos"}` : "OK";
   return [`${seco ? "[modo prueba] " : ""}PerData · ${fecha}: ${veredicto}`, ...lineas].join("\n").slice(0, TG_MAX);
@@ -1563,7 +1578,7 @@ export async function pasada(ahora, { seco, cfg, memoriaFile, soloResumen = fals
   const conTelegram = Boolean(cfg.telegramToken && cfg.telegramChat);
   const hacerResumen = soloResumen || (conTelegram && debeEnviarResumen(memoriaPrevia, ahora));
 
-  const [runsRaw, workflows, status, billing, paginas, commits, hechos, casa, checkout] = await Promise.all([
+  const [runsRaw, workflows, status, billing, paginas, commits, hechos, casa, checkout, accionistas] = await Promise.all([
     intentar("runs", async () => JSON.parse(await G(["run", "list", "-R", REPO, "-L", "200", "--branch", "main", "--json", CAMPOS_RUNS]))),
     intentar("workflows", async () => JSON.parse(await G(["workflow", "list", "-R", REPO, "-a", "--json", "id,name,path"]))),
     intentar("api/status", () => fetchJson(`${BASE}/api/status`, io.fetch)),
@@ -1573,6 +1588,7 @@ export async function pasada(ahora, { seco, cfg, memoriaFile, soloResumen = fals
     intentar("hechos de la SMV", () => fetchJson(`${HECHOS_URL}?t=${Date.now()}`, io.fetch)),
     comprobarCasa({ tailscale: io.tailscale, tcp: io.tcp }),
     hacerResumen ? intentar("checkout", () => comprobarCheckout(io.fetch)) : null,
+    hacerResumen ? intentar("accionistas de la SMV", () => fetchJson(`${ACCIONISTAS_URL}?t=${Date.now()}`, io.fetch)) : null,
   ]);
 
   const rutaPorId = new Map((workflows || []).map((w) => [w.id, nombreArchivo(w.path)]));
@@ -1589,6 +1605,7 @@ export async function pasada(ahora, { seco, cfg, memoriaFile, soloResumen = fals
       web: resumenWeb(status, hechos, ahora),
       pagos: estadoPagos(billing, checkout),
       paginas, casa,
+      accionistas: accionistasViejos(accionistas, ahora),
       historial: memoria.historial || [], silencio: memoria.silencio || [],
     });
   };
