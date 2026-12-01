@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-01T04:31:29.716Z",
+  "actualizado": "2026-12-01T07:31:58.968Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -8,13 +8,13 @@
     },
     "mef": {
       "nombre": "Ministerio de Economía y Finanzas",
-      "ok": true,
-      "items": 25
+      "ok": false,
+      "items": 0
     },
     "inei": {
       "nombre": "Instituto Nacional de Estadística e Informática",
-      "ok": true,
-      "items": 25
+      "ok": false,
+      "items": 0
     },
     "bcrp": {
       "nombre": "Banco Central de Reserva del Perú",
@@ -29,12 +29,12 @@
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 38
+      "items": 39
     },
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 19
+      "items": 18
     },
     "la_republica": {
       "nombre": "La República Economía",
@@ -54,7 +54,7 @@
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 17
+      "items": 18
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -63,6 +63,105 @@
     }
   },
   "noticias": [
+    {
+      "id": "bloomberg_linea-ee9bbe2b3a",
+      "titulo": "Apple acusa a OpenAI de sustraer 481 secretos comerciales mediante la contratación de exempleados",
+      "url": "https://www.bloomberglinea.com/negocios/apple-acusa-a-openai-de-sustraer-481-secretos-comerciales-mediante-la-contratacion-de-exempleados/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-01T07:15:16.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-055506df47",
+      "titulo": "Fenómeno El Niño: más de 120 alimentos subieron de precio entre octubre y noviembre, ¿qué productos encabezan la lista?",
+      "url": "https://elcomercio.pe/ecdata/canasta-basica-alza-de-precio-de-alimentos-haba-verde-lechuga-americana-y-zanahoria-fueron-sufrieron-las-mayores-subidas-observatorio-keiko-fujimori-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-01T06:58:01.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-d15accac7c",
+      "titulo": "Fenómeno El Niño: ¿qué hay detrás del alza del cacao, el café y el azúcar y a quién afecta?",
+      "url": "https://elcomercio.pe/ecdata/canasta-basica-precios-del-cacao-cafe-y-azucar-en-alza-los-factores-detras-de-la-subida-quien-gana-y-quien-pierde-bcr-keiko-fujimori-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-01T06:57:31.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-dfae54e1fa",
+      "titulo": "Observatorio de precios de alimentos: consulta cuánto cuesta hoy la canasta básica en Lima",
+      "url": "https://elcomercio.pe/ecdata/mercado-mayorista-canasta-basica-observatorio-de-precios-de-alimentos-mef-midagri-keiko-fujimori-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-01T06:54:22.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-a93d461f26",
+      "titulo": "Ley MAPE: Congreso replantea proyecto del Gobierno para extender Reinfo hasta 2028",
+      "url": "https://gestion.pe/economia/ley-mape-congreso-replantea-proyecto-del-gobierno-para-extender-reinfo-hasta-2028-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-01T06:00:00.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-d5a2afd58c",
+      "titulo": "Samsung Heavy busca construir el primer gran centro de datos flotante del mundo en EE.UU.",
+      "url": "https://www.bloomberglinea.com/negocios/samsung-heavy-busca-construir-el-primer-gran-centro-de-datos-flotante-del-mundo-en-eeuu/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-01T05:15:56.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-bf45f3f1ca",
+      "titulo": "Declaran de interés el desarrollo del Nuevo Terminal Portuario de Chimbote",
+      "url": "https://andina.pe/agencia/noticia-declaran-interes-desarrollo-del-nuevo-terminal-portuario-chimbote-1102083.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-01T05:13:47.000Z",
+      "categoria": "Otros",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "andina-b59d681b81",
+      "titulo": "Norma técnica peruana describe características de sistemas de advertencia de tormentas",
+      "url": "https://andina.pe/agencia/noticia-norma-tecnica-peruana-describe-caracteristicas-sistemas-advertencia-tormentas-1102082.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-01T05:01:10.000Z",
+      "categoria": "Otros",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "bloomberg_linea-129f1a174b",
+      "titulo": "Jensen Huang comparecerá ante el Congreso de EE.UU. sin el escrutinio del Comité de Inteligencia",
+      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/jensen-huang-comparecera-ante-el-congreso-de-eeuu-sin-el-escrutinio-del-comite-de-inteligencia/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-01T04:52:25.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-12c04dceb6",
+      "titulo": "Precio del dólar en Perú: consulta la cotización en compra y venta del martes 1 de diciembre",
+      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-2026-a-cuanto-esta-el-dolar-este-martes-1-de-diciembre-tipo-de-cambio-segun-el-bcrp-tasa-cotizacion-compra-y-venta-segun-bcrp-dolares-a-soles-sbs-ocona-lbposting-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-01T04:32:22.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-d3b471647d",
+      "titulo": "Tumi Robotics proyecta triplicar sus ingresos en 2026 y crecer en Perú, Chile y España",
+      "url": "https://gestion.pe/economia/empresas/tumi-robotics-espera-triplicar-sus-ingresos-y-apunta-a-nuevos-mercados-mineros-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-01T04:30:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
     {
       "id": "gestion-c981dd2389",
       "titulo": "Pacífico Salud mueve sus fichas: ¿qué inversiones prepara para su red Sanna y San Felipe?",
@@ -152,15 +251,6 @@
       "fecha_iso": "2026-12-01T03:08:21.000Z",
       "categoria": "Otros",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "gestion-a93d461f26",
-      "titulo": "Ley MAPE: Congreso replantea proyecto del Gobierno para extender Reinfo hasta 2028",
-      "url": "https://gestion.pe/economia/ley-mape-congreso-replantea-proyecto-del-gobierno-para-extender-reinfo-hasta-2028-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-01T03:07:34.000Z",
-      "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
     },
     {
       "id": "gestion-fb0e25813e",
@@ -631,15 +721,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "el_comercio-d15accac7c",
-      "titulo": "Fenómeno El Niño: ¿qué hay detrás del alza del cacao, el café y el azúcar y a quién afecta?",
-      "url": "https://elcomercio.pe/ecdata/canasta-basica-precios-del-cacao-cafe-y-azucar-en-alza-los-factores-detras-de-la-subida-quien-gana-y-quien-pierde-bcr-keiko-fujimori-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-11-30T20:59:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "infobae-d8a8aaed74",
       "titulo": "Loreto: condenan a exfuncionario electoral que pidió S/40 mil para alterar resultados de elecciones municipales",
       "url": "https://www.infobae.com/peru/2026/11/30/loreto-condenan-a-exfuncionario-electoral-que-pidio-s40-mil-para-alterar-resultados-de-elecciones-municipales/",
@@ -656,15 +737,6 @@
       "fecha_iso": "2026-11-30T20:56:30.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "el_comercio-055506df47",
-      "titulo": "Fenómeno El Niño: más de 120 alimentos subieron de precio entre octubre y noviembre, ¿qué productos encabezan la lista?",
-      "url": "https://elcomercio.pe/ecdata/canasta-basica-alza-de-precio-de-alimentos-haba-verde-lechuga-americana-y-zanahoria-fueron-sufrieron-las-mayores-subidas-observatorio-keiko-fujimori-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-11-30T20:54:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
     },
     {
       "id": "andina-0708116046",
@@ -712,21 +784,21 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "rpp-fbf9a251a7",
-      "titulo": "Pekín y Pyongyang confirman la próxima visita de Kim Jong-un a China",
-      "url": "https://rpp.pe/mundo/actualidad/pekin-y-pyongyang-confirman-la-proxima-visita-de-kim-jong-un-a-china-noticia-1720553",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-11-30T20:29:34.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "infobae-941b9ac174",
       "titulo": "Precio del dólar subió hoy en Perú: Así cerró el tipo de cambio del 30 de noviembre",
       "url": "https://www.infobae.com/peru/2026/11/30/dolar-hoy-en-peru-cotizacion-de-apertura-del-30-de-noviembre/",
       "fuente": "Infobae Perú",
       "fecha_iso": "2026-11-30T20:29:15.000Z",
       "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-f185daf3be",
+      "titulo": "¿Más agotados? 6 de cada 10 talentos dicen que sufren de Burnout",
+      "url": "https://elcomercio.pe/economia/peru/mas-agotado-6-de-cada-10-talentos-dicen-que-sufren-de-burnout-l-trabajadores-peruanos-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-11-30T20:16:44.000Z",
+      "categoria": "Otros",
       "semaforo": "AMARILLO"
     },
     {
@@ -745,15 +817,6 @@
       "fuente": "Infobae Perú",
       "fecha_iso": "2026-11-30T20:05:52.000Z",
       "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-dfae54e1fa",
-      "titulo": "Observatorio de precios de alimentos: consulta cuánto cuesta hoy la canasta básica en Lima",
-      "url": "https://elcomercio.pe/ecdata/mercado-mayorista-canasta-basica-observatorio-de-precios-de-alimentos-mef-midagri-keiko-fujimori-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-11-30T19:58:00.000Z",
-      "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
     {
@@ -934,42 +997,6 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-11-30T17:06:39.000Z",
       "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "la_republica-cb9926b784",
-      "titulo": "Inversión minera en Perú supera los US$5.500 millones, pero exploración crece menos que otros rubros",
-      "url": "https://larepublica.pe/economia/2026/11/30/inversion-minera-en-peru-supera-los-us5500-millones-pero-exploracion-crece-menos-que-otros-rubros-1076280",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-11-30T17:03:22.000Z",
-      "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-21743ecea7",
-      "titulo": "SBS endurece control a bancos: ocultar ataques cibernéticos que afecten a clientes será infracción grave",
-      "url": "https://rpp.pe/economia/economia/sbs-endurece-control-a-bancos-ocultar-ataques-ciberneticos-que-afecten-a-clientes-sera-infraccion-grave-noticia-1720503",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-11-30T17:00:02.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-bf204c1cfb",
-      "titulo": "Produce activa plan de apoyo económico para mitigar efectos negativos del fenónemo El Niño",
-      "url": "https://andina.pe/agencia/noticia-produce-activa-plan-apoyo-economico-para-mitigar-efectos-negativos-del-fenonemo-nino-1101928.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-11-30T17:00:01.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "infobae-1a98b4a9ed",
-      "titulo": "Embajador de Estados Unidos anuncia la llegada de expertos al Perú para apoyar en la lucha contra el dengue",
-      "url": "https://www.infobae.com/peru/2026/11/30/embajador-de-estados-unidos-anuncia-la-llegada-de-expertos-al-peru-para-apoyar-en-la-lucha-contra-el-dengue/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-11-30T16:42:43.000Z",
-      "categoria": "Mundo",
       "semaforo": "AMARILLO"
     }
   ]
