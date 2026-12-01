@@ -1,371 +1,371 @@
 {
-  "actualizado": "2026-11-30T11:28:13.863Z",
+  "actualizado": "2026-12-01T00:04:56.889Z",
   "timesfm": {
     "ok": true,
     "error": null
   },
   "model": "perdata-engine-v6",
   "filas": 7584,
-  "validas": 7403,
-  "descartadas": 181,
-  "pct_descartadas": 2.39,
+  "validas": 7448,
+  "descartadas": 136,
+  "pct_descartadas": 1.79,
   "sospechosas": 0,
   "simbolos_sin_datos": 0,
   "simbolos_totales": 158,
-  "tiempo_ms": 40,
+  "tiempo_ms": 36,
   "cobertura_ok": true,
   "frescura_ok": true,
   "exito": true,
   "detalles_descartadas": [
     {
+      "index": 538,
+      "symbol": "AENZAC1.LM",
+      "horizon": 11,
+      "reason": "absurd_width",
+      "width": 127.14666666666668
+    },
+    {
+      "index": 539,
+      "symbol": "AENZAC1.LM",
+      "horizon": 12,
+      "reason": "absurd_width",
+      "width": 80.53787878787878
+    },
+    {
+      "index": 540,
+      "symbol": "AENZAC1.LM",
+      "horizon": 13,
+      "reason": "absurd_width",
+      "width": 91.74782608695652
+    },
+    {
+      "index": 541,
+      "symbol": "AENZAC1.LM",
+      "horizon": 14,
+      "reason": "absurd_width",
+      "width": 64.2439024390244
+    },
+    {
+      "index": 542,
+      "symbol": "AENZAC1.LM",
+      "horizon": 15,
+      "reason": "absurd_width",
+      "width": 62.21111111111111
+    },
+    {
+      "index": 543,
+      "symbol": "AENZAC1.LM",
+      "horizon": 16,
+      "reason": "absurd_width",
+      "width": 47.35744680851064
+    },
+    {
+      "index": 547,
+      "symbol": "AENZAC1.LM",
+      "horizon": 20,
+      "reason": "absurd_width",
+      "width": 58.382075471698116
+    },
+    {
+      "index": 548,
+      "symbol": "AENZAC1.LM",
+      "horizon": 21,
+      "reason": "absurd_width",
+      "width": 92.42857142857144
+    },
+    {
       "index": 549,
       "symbol": "AENZAC1.LM",
       "horizon": 22,
       "reason": "absurd_width",
-      "width": 47.098814229249015
+      "width": 176.25714285714287
+    },
+    {
+      "index": 550,
+      "symbol": "AENZAC1.LM",
+      "horizon": 23,
+      "reason": "absurd_width",
+      "width": 72.47701149425288
     },
     {
       "index": 551,
       "symbol": "AENZAC1.LM",
       "horizon": 24,
       "reason": "absurd_width",
-      "width": 62.05797101449275
+      "width": 210.6451612903226
     },
     {
       "index": 552,
       "symbol": "AENZAC1.LM",
       "horizon": 25,
       "reason": "absurd_width",
-      "width": 67.71428571428572
+      "width": 912.0666666666667
     },
     {
-      "index": 553,
+      "index": 565,
       "symbol": "AENZAC1.LM",
-      "horizon": 26,
+      "horizon": 38,
       "reason": "absurd_width",
-      "width": 276.9056603773585
-    },
-    {
-      "index": 554,
-      "symbol": "AENZAC1.LM",
-      "horizon": 27,
-      "reason": "absurd_width",
-      "width": 74.235
-    },
-    {
-      "index": 555,
-      "symbol": "AENZAC1.LM",
-      "horizon": 28,
-      "reason": "absurd_width",
-      "width": 83.25806451612904
-    },
-    {
-      "index": 556,
-      "symbol": "AENZAC1.LM",
-      "horizon": 29,
-      "reason": "absurd_width",
-      "width": 247.11764705882354
-    },
-    {
-      "index": 557,
-      "symbol": "AENZAC1.LM",
-      "horizon": 30,
-      "reason": "absurd_width",
-      "width": 690.8518518518518
-    },
-    {
-      "index": 558,
-      "symbol": "AENZAC1.LM",
-      "horizon": 31,
-      "reason": "absurd_width",
-      "width": 3222.0000000000005
-    },
-    {
-      "index": 568,
-      "symbol": "AENZAC1.LM",
-      "horizon": 41,
-      "reason": "absurd_width",
-      "width": 895.4687499999999
-    },
-    {
-      "index": 569,
-      "symbol": "AENZAC1.LM",
-      "horizon": 42,
-      "reason": "absurd_width",
-      "width": 1420.142857142857
-    },
-    {
-      "index": 570,
-      "symbol": "AENZAC1.LM",
-      "horizon": 43,
-      "reason": "absurd_width",
-      "width": 3137.4
-    },
-    {
-      "index": 571,
-      "symbol": "AENZAC1.LM",
-      "horizon": 44,
-      "reason": "absurd_width",
-      "width": 3825.25
-    },
-    {
-      "index": 572,
-      "symbol": "AENZAC1.LM",
-      "horizon": 45,
-      "reason": "absurd_width",
-      "width": 10186.666666666668
-    },
-    {
-      "index": 573,
-      "symbol": "AENZAC1.LM",
-      "horizon": 46,
-      "reason": "absurd_width",
-      "width": 406.20779220779224
-    },
-    {
-      "index": 574,
-      "symbol": "AENZAC1.LM",
-      "horizon": 47,
-      "reason": "absurd_width",
-      "width": 465.98571428571427
-    },
-    {
-      "index": 575,
-      "symbol": "AENZAC1.LM",
-      "horizon": 48,
-      "reason": "absurd_width",
-      "width": 1413.92
-    },
-    {
-      "index": 607,
-      "symbol": "ATACOBC1.LM",
-      "horizon": 32,
-      "reason": "absurd_width",
-      "width": 42.736000000000004
-    },
-    {
-      "index": 608,
-      "symbol": "ATACOBC1.LM",
-      "horizon": 33,
-      "reason": "absurd_width",
-      "width": 41.730478589420656
-    },
-    {
-      "index": 609,
-      "symbol": "ATACOBC1.LM",
-      "horizon": 34,
-      "reason": "absurd_width",
-      "width": 57.84158415841584
-    },
-    {
-      "index": 610,
-      "symbol": "ATACOBC1.LM",
-      "horizon": 35,
-      "reason": "absurd_width",
-      "width": 57.37942122186495
-    },
-    {
-      "index": 611,
-      "symbol": "ATACOBC1.LM",
-      "horizon": 36,
-      "reason": "absurd_width",
-      "width": 61.05666666666667
+      "width": 43.90075187969924
     },
     {
       "index": 612,
       "symbol": "ATACOBC1.LM",
       "horizon": 37,
       "reason": "absurd_width",
-      "width": 70.04428044280444
+      "width": 49.98671096345515
     },
     {
       "index": 613,
       "symbol": "ATACOBC1.LM",
       "horizon": 38,
       "reason": "absurd_width",
-      "width": 76.10661764705883
+      "width": 47.31563421828909
     },
     {
       "index": 614,
       "symbol": "ATACOBC1.LM",
       "horizon": 39,
       "reason": "absurd_width",
-      "width": 84.37848605577689
+      "width": 52.71153846153847
     },
     {
       "index": 615,
       "symbol": "ATACOBC1.LM",
       "horizon": 40,
       "reason": "absurd_width",
-      "width": 66.74382716049384
+      "width": 47.90624999999999
     },
     {
       "index": 616,
       "symbol": "ATACOBC1.LM",
       "horizon": 41,
       "reason": "absurd_width",
-      "width": 66.00583090379008
+      "width": 52.03768115942028
     },
     {
       "index": 617,
       "symbol": "ATACOBC1.LM",
       "horizon": 42,
       "reason": "absurd_width",
-      "width": 65.12841530054645
+      "width": 50.81471389645776
     },
     {
       "index": 618,
       "symbol": "ATACOBC1.LM",
       "horizon": 43,
       "reason": "absurd_width",
-      "width": 68.02445652173913
+      "width": 50.935233160621756
     },
     {
       "index": 619,
       "symbol": "ATACOBC1.LM",
       "horizon": 44,
       "reason": "absurd_width",
-      "width": 72.66
+      "width": 55.50000000000001
     },
     {
       "index": 620,
       "symbol": "ATACOBC1.LM",
       "horizon": 45,
       "reason": "absurd_width",
-      "width": 97.6045627376426
+      "width": 69.54295532646047
     },
     {
       "index": 621,
       "symbol": "ATACOBC1.LM",
       "horizon": 46,
       "reason": "absurd_width",
-      "width": 79.86526946107784
+      "width": 57.252077562326875
     },
     {
       "index": 622,
       "symbol": "ATACOBC1.LM",
       "horizon": 47,
       "reason": "absurd_width",
-      "width": 111.45418326693226
+      "width": 91.59504132231406
     },
     {
       "index": 623,
       "symbol": "ATACOBC1.LM",
       "horizon": 48,
       "reason": "absurd_width",
-      "width": 106.62408759124087
-    },
-    {
-      "index": 815,
-      "symbol": "CASAGRC1.LM",
-      "horizon": 48,
-      "reason": "absurd_width",
-      "width": 40.84507042253521
-    },
-    {
-      "index": 1860,
-      "symbol": "BPICHPC1.LM",
-      "horizon": 37,
-      "reason": "absurd_width",
-      "width": 43.40131578947368
-    },
-    {
-      "index": 1861,
-      "symbol": "BPICHPC1.LM",
-      "horizon": 38,
-      "reason": "absurd_width",
-      "width": 46.761904761904766
-    },
-    {
-      "index": 1862,
-      "symbol": "BPICHPC1.LM",
-      "horizon": 39,
-      "reason": "absurd_width",
-      "width": 54.51162790697675
-    },
-    {
-      "index": 1863,
-      "symbol": "BPICHPC1.LM",
-      "horizon": 40,
-      "reason": "absurd_width",
-      "width": 51.45652173913043
-    },
-    {
-      "index": 1864,
-      "symbol": "BPICHPC1.LM",
-      "horizon": 41,
-      "reason": "absurd_width",
-      "width": 51.02777777777778
-    },
-    {
-      "index": 1865,
-      "symbol": "BPICHPC1.LM",
-      "horizon": 42,
-      "reason": "absurd_width",
-      "width": 74.19607843137254
-    },
-    {
-      "index": 1866,
-      "symbol": "BPICHPC1.LM",
-      "horizon": 43,
-      "reason": "absurd_width",
-      "width": 109.26388888888889
-    },
-    {
-      "index": 1867,
-      "symbol": "BPICHPC1.LM",
-      "horizon": 44,
-      "reason": "absurd_width",
-      "width": 90.816091954023
-    },
-    {
-      "index": 1868,
-      "symbol": "BPICHPC1.LM",
-      "horizon": 45,
-      "reason": "absurd_width",
-      "width": 117.44927536231884
-    },
-    {
-      "index": 1869,
-      "symbol": "BPICHPC1.LM",
-      "horizon": 46,
-      "reason": "absurd_width",
-      "width": 98.89411764705882
-    },
-    {
-      "index": 1870,
-      "symbol": "BPICHPC1.LM",
-      "horizon": 47,
-      "reason": "absurd_width",
-      "width": 111.84210526315789
-    },
-    {
-      "index": 1871,
-      "symbol": "BPICHPC1.LM",
-      "horizon": 48,
-      "reason": "absurd_width",
-      "width": 131.71212121212122
-    },
-    {
-      "index": 2240,
-      "symbol": "MOROCOC1.LM",
-      "horizon": 33,
-      "reason": "absurd_width",
-      "width": 47.04391217564871
-    },
-    {
-      "index": 2241,
-      "symbol": "MOROCOC1.LM",
-      "horizon": 34,
-      "reason": "absurd_width",
-      "width": 47.94083969465649
+      "width": 86.77692307692308
     },
     {
       "index": 2242,
       "symbol": "MOROCOC1.LM",
       "horizon": 35,
       "reason": "absurd_width",
-      "width": 68.3497340425532
+      "width": 48.73465859982714
+    },
+    {
+      "index": 2243,
+      "symbol": "MOROCOC1.LM",
+      "horizon": 36,
+      "reason": "absurd_width",
+      "width": 55.83414161008729
+    },
+    {
+      "index": 2244,
+      "symbol": "MOROCOC1.LM",
+      "horizon": 37,
+      "reason": "absurd_width",
+      "width": 87.65665236051503
+    },
+    {
+      "index": 2245,
+      "symbol": "MOROCOC1.LM",
+      "horizon": 38,
+      "reason": "absurd_width",
+      "width": 100.5296
+    },
+    {
+      "index": 2246,
+      "symbol": "MOROCOC1.LM",
+      "horizon": 39,
+      "reason": "absurd_width",
+      "width": 98.66871165644173
+    },
+    {
+      "index": 2247,
+      "symbol": "MOROCOC1.LM",
+      "horizon": 40,
+      "reason": "absurd_width",
+      "width": 116.16258741258741
+    },
+    {
+      "index": 2248,
+      "symbol": "MOROCOC1.LM",
+      "horizon": 41,
+      "reason": "absurd_width",
+      "width": 156.0929203539823
+    },
+    {
+      "index": 2249,
+      "symbol": "MOROCOC1.LM",
+      "horizon": 42,
+      "reason": "absurd_width",
+      "width": 223.9811320754717
+    },
+    {
+      "index": 2250,
+      "symbol": "MOROCOC1.LM",
+      "horizon": 43,
+      "reason": "absurd_width",
+      "width": 286.0196850393701
+    },
+    {
+      "index": 2251,
+      "symbol": "MOROCOC1.LM",
+      "horizon": 44,
+      "reason": "absurd_width",
+      "width": 353.9519230769231
+    },
+    {
+      "index": 2252,
+      "symbol": "MOROCOC1.LM",
+      "horizon": 45,
+      "reason": "absurd_width",
+      "width": 346.8325581395349
+    },
+    {
+      "index": 2253,
+      "symbol": "MOROCOC1.LM",
+      "horizon": 46,
+      "reason": "absurd_width",
+      "width": 259.81333333333333
+    },
+    {
+      "index": 2254,
+      "symbol": "MOROCOC1.LM",
+      "horizon": 47,
+      "reason": "absurd_width",
+      "width": 628.6771653543308
+    },
+    {
+      "index": 2255,
+      "symbol": "MOROCOC1.LM",
+      "horizon": 48,
+      "reason": "absurd_width",
+      "width": 1117.5633802816901
+    },
+    {
+      "index": 2268,
+      "symbol": "MOROCOI1.LM",
+      "horizon": 13,
+      "reason": "absurd_width",
+      "width": 47.126168224299064
+    },
+    {
+      "index": 2269,
+      "symbol": "MOROCOI1.LM",
+      "horizon": 14,
+      "reason": "absurd_width",
+      "width": 48.68119266055046
+    },
+    {
+      "index": 2270,
+      "symbol": "MOROCOI1.LM",
+      "horizon": 15,
+      "reason": "absurd_width",
+      "width": 57.62565445026178
+    },
+    {
+      "index": 2271,
+      "symbol": "MOROCOI1.LM",
+      "horizon": 16,
+      "reason": "absurd_width",
+      "width": 70.7181818181818
+    },
+    {
+      "index": 2272,
+      "symbol": "MOROCOI1.LM",
+      "horizon": 17,
+      "reason": "absurd_width",
+      "width": 71.19090909090909
+    },
+    {
+      "index": 2273,
+      "symbol": "MOROCOI1.LM",
+      "horizon": 18,
+      "reason": "absurd_width",
+      "width": 111.28125000000001
+    },
+    {
+      "index": 2274,
+      "symbol": "MOROCOI1.LM",
+      "horizon": 19,
+      "reason": "absurd_width",
+      "width": 221.15126050420164
+    },
+    {
+      "index": 2275,
+      "symbol": "MOROCOI1.LM",
+      "horizon": 20,
+      "reason": "absurd_width",
+      "width": 9419
+    },
+    {
+      "index": 2276,
+      "symbol": "MOROCOI1.LM",
+      "horizon": 21,
+      "reason": "absurd_width",
+      "width": 298.60215053763443
+    },
+    {
+      "index": 2277,
+      "symbol": "MOROCOI1.LM",
+      "horizon": 22,
+      "reason": "absurd_width",
+      "width": 763.2368421052632
+    },
+    {
+      "index": 2278,
+      "symbol": "MOROCOI1.LM",
+      "horizon": 23,
+      "reason": "absurd_width",
+      "width": 2761
     }
   ],
   "detalles_sospechosas": [],
