@@ -137,6 +137,8 @@ test("validateRow detecta filas sospechosas sin descartarlas si cumplen (a)-(c)"
   assert.equal(res.suspicious, true);
 });
 
+const NOW = Date.parse("2026-11-27T12:00:00Z");
+
 test("validateForecasts aprueba un lote completo válido", () => {
   const rows = [];
   const history = {
@@ -144,7 +146,7 @@ test("validateForecasts aprueba un lote completo válido", () => {
     "HG=F": Array.from({ length: 30 }, (_, i) => ({ date: `2024-${String((i % 12) + 1).padStart(2, "0")}-01`, close: 4.2 })),
   };
   // Marcar última fecha fresca (hace 5 días)
-  const recentDate = new Date(Date.now() - 5 * 864e5).toISOString().slice(0, 10);
+  const recentDate = new Date(NOW - 5 * 864e5).toISOString().slice(0, 10);
   history["PEN=X"][29].date = recentDate;
   history["HG=F"][29].date = recentDate;
 
@@ -154,7 +156,7 @@ test("validateForecasts aprueba un lote completo válido", () => {
     }
   }
 
-  const { validRows, report, exito } = validateForecasts({ rows, history, previousCount: 96 });
+  const { validRows, report, exito } = validateForecasts({ rows, history, previousCount: 96, now: NOW });
   assert.equal(exito, true);
   assert.equal(validRows.length, 96);
   assert.equal(report.descartadas, 0);
@@ -164,8 +166,9 @@ test("validateForecasts aprueba un lote completo válido", () => {
 
 test("validateForecasts falla cuando más del 5% de filas son defectuosas", () => {
   const rows = [];
+  const recentDate = new Date(NOW).toISOString().slice(0, 10);
   const history = {
-    "PEN=X": Array.from({ length: 30 }, () => ({ date: new Date().toISOString().slice(0, 10), close: 100 })),
+    "PEN=X": Array.from({ length: 30 }, () => ({ date: recentDate, close: 100 })),
   };
 
   // 100 filas: 6 defectuosas (6%), 94 válidas
@@ -176,7 +179,7 @@ test("validateForecasts falla cuando más del 5% de filas son defectuosas", () =
     rows.push(makeRow("PEN=X", (i % 48) + 1, 100, { p50: NaN }));
   }
 
-  const { report, exito } = validateForecasts({ rows, history, previousCount: 100 });
+  const { report, exito } = validateForecasts({ rows, history, previousCount: 100, now: NOW });
   assert.equal(exito, false);
   assert.equal(report.descartadas, 6);
   assert.equal(report.pct_descartadas, 6);
@@ -184,7 +187,7 @@ test("validateForecasts falla cuando más del 5% de filas son defectuosas", () =
 
 test("validateForecasts excluye filas defectuosas si son <= 5% conservando las válidas", () => {
   const rows = [];
-  const recentDate = new Date().toISOString().slice(0, 10);
+  const recentDate = new Date(NOW).toISOString().slice(0, 10);
   const history = {
     "PEN=X": Array.from({ length: 30 }, () => ({ date: recentDate, close: 100 })),
   };
@@ -197,7 +200,7 @@ test("validateForecasts excluye filas defectuosas si son <= 5% conservando las v
     rows.push(makeRow("PEN=X", (i % 48) + 1, 100, { p10: NaN }));
   }
 
-  const { validRows, report, exito } = validateForecasts({ rows, history, previousCount: 100 });
+  const { validRows, report, exito } = validateForecasts({ rows, history, previousCount: 100, now: NOW });
   assert.equal(exito, true);
   assert.equal(report.descartadas, 2);
   assert.equal(report.pct_descartadas, 2);
@@ -206,7 +209,7 @@ test("validateForecasts excluye filas defectuosas si son <= 5% conservando las v
 
 test("validateForecasts falla por baja cobertura (<90% del día anterior)", () => {
   const rows = [];
-  const recentDate = new Date().toISOString().slice(0, 10);
+  const recentDate = new Date(NOW).toISOString().slice(0, 10);
   const history = {
     "PEN=X": Array.from({ length: 30 }, () => ({ date: recentDate, close: 100 })),
   };
@@ -216,13 +219,13 @@ test("validateForecasts falla por baja cobertura (<90% del día anterior)", () =
     rows.push(makeRow("PEN=X", (i % 48) + 1, 100));
   }
 
-  const { report, exito } = validateForecasts({ rows, history, previousCount: 100 });
+  const { report, exito } = validateForecasts({ rows, history, previousCount: 100, now: NOW });
   assert.equal(exito, false);
   assert.equal(report.cobertura_ok, false);
 });
 
 test("validateForecasts falla si un símbolo con historia suficiente pierde todos sus plazos", () => {
-  const recentDate = new Date().toISOString().slice(0, 10);
+  const recentDate = new Date(NOW).toISOString().slice(0, 10);
   const history = {
     "PEN=X": Array.from({ length: 30 }, () => ({ date: recentDate, close: 100 })),
     "BAP.LM": Array.from({ length: 30 }, () => ({ date: recentDate, close: 150 })),
@@ -234,14 +237,14 @@ test("validateForecasts falla si un símbolo con historia suficiente pierde todo
     rows.push(makeRow("PEN=X", h, 100));
   }
 
-  const { report, exito } = validateForecasts({ rows, history, previousCount: 48 });
+  const { report, exito } = validateForecasts({ rows, history, previousCount: 48, now: NOW });
   assert.equal(exito, false);
   assert.equal(report.cobertura_ok, false);
   assert.ok(report.simbolos_faltantes.includes("BAP.LM"));
 });
 
 test("validateForecasts falla por frescura si el último cierre supera los 45 días", () => {
-  const oldDate = new Date(Date.now() - 50 * 864e5).toISOString().slice(0, 10);
+  const oldDate = new Date(NOW - 50 * 864e5).toISOString().slice(0, 10);
   const history = {
     "BAP.LM": Array.from({ length: 30 }, () => ({ date: oldDate, close: 100 })),
   };
@@ -251,39 +254,39 @@ test("validateForecasts falla por frescura si el último cierre supera los 45 d�
     rows.push(makeRow("BAP.LM", h, 100));
   }
 
-  const { report, exito } = validateForecasts({ rows, history, previousCount: 48 });
+  const { report, exito } = validateForecasts({ rows, history, previousCount: 48, now: NOW });
   assert.equal(exito, false);
   assert.equal(report.frescura_ok, false);
   assert.equal(report.simbolos_viejos.length, 1);
 });
 
 test("validateForecasts ignora el conteo previo si pertenece a otro motor", () => {
-  const recentDate = new Date().toISOString().slice(0, 10);
+  const recentDate = new Date(NOW).toISOString().slice(0, 10);
   const history = { "PEN=X": Array.from({ length: 30 }, () => ({ date: recentDate, close: 100 })) };
   const rows = Array.from({ length: 48 }, (_, i) => makeRow("PEN=X", i + 1));
 
-  const { report, exito } = validateForecasts({ rows, history, previousCount: 2928, previousModel: "perdata-engine-v3" });
+  const { report, exito } = validateForecasts({ rows, history, previousCount: 2928, previousModel: "perdata-engine-v3", now: NOW });
   assert.equal(exito, true);
   assert.equal(report.cobertura_ok, true);
 });
 
 test("validateForecasts acepta histórico mensual del Banco Mundial con 60 días", () => {
-  const date = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10);
+  const date = new Date(NOW - 60 * 864e5).toISOString().slice(0, 10);
   const history = { "NG=F": Array.from({ length: 30 }, () => ({ date, close: 100 })) };
   const rows = Array.from({ length: 48 }, (_, i) => makeRow("NG=F", i + 1));
 
-  const { report, exito } = validateForecasts({ rows, history });
+  const { report, exito } = validateForecasts({ rows, history, now: NOW });
   assert.equal(exito, true);
   assert.equal(report.frescura_ok, true);
   assert.deepEqual(report.simbolos_viejos, []);
 });
 
 test("validateForecasts falla si un símbolo con historia suficiente solo tiene filas inválidas", () => {
-  const recentDate = new Date().toISOString().slice(0, 10);
+  const recentDate = new Date(NOW).toISOString().slice(0, 10);
   const history = { "BAP.LM": Array.from({ length: 30 }, () => ({ date: recentDate, close: 100 })) };
   const rows = Array.from({ length: 48 }, (_, i) => makeRow("BAP.LM", i + 1, 100, { p50: NaN }));
 
-  const { report, exito } = validateForecasts({ rows, history });
+  const { report, exito } = validateForecasts({ rows, history, now: NOW });
   assert.equal(exito, false);
   assert.equal(report.cobertura_ok, false);
   assert.ok(report.simbolos_faltantes.includes("BAP.LM"));

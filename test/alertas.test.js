@@ -10,6 +10,16 @@ import { runAlertas } from "../scripts/alertas.js";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const NOW = new Date("2026-11-27T20:00:00Z");
 
+const FIXED_DATASETS = {
+  bcrp: {
+    actualizado: "2026-11-27T18:00:00Z",
+    series: {
+      PEN: { serie: [["2026-11-25", 3.44], ["2026-11-26", 3.45]] },
+      COBRE: { serie: [["2026-11-25", 9150], ["2026-11-26", 9200]] }
+    }
+  }
+};
+
 const ENV = {
   SUPABASE_URL: "https://sb.example",
   SUPABASE_SERVICE_KEY: "sb-secret",
@@ -138,7 +148,7 @@ test("alertas envía usando precios oficiales versionados (PEN=X) sin history-12
   });
   try {
     const { result, output } = await captureLogs(() =>
-      runAlertas({ dry: false, env: ENV, now: NOW })
+      runAlertas({ dry: false, env: ENV, now: NOW, datasets: FIXED_DATASETS })
     );
     assert.equal(result.exitCode, 0);
     assert.equal(result.sent, 1);
@@ -159,7 +169,7 @@ test("alertas envía usando cierres de cotizaciones_smv para acciones .LM", asyn
   });
   try {
     const { result, output } = await captureLogs(() =>
-      runAlertas({ dry: false, env: ENV, now: NOW })
+      runAlertas({ dry: false, env: ENV, now: NOW, datasets: FIXED_DATASETS })
     );
     assert.equal(result.exitCode, 0);
     assert.equal(result.sent, 1);
@@ -181,7 +191,7 @@ test("alertas en modo --dry imprime cuántos avisos habría sin enviar ni regist
   });
   try {
     const { result, output } = await captureLogs(() =>
-      runAlertas({ dry: true, env: ENV, now: NOW })
+      runAlertas({ dry: true, env: ENV, now: NOW, datasets: FIXED_DATASETS })
     );
     assert.equal(result.exitCode, 0);
     assert.equal(result.sent, 1);
@@ -204,7 +214,7 @@ test("si faltan precios o son viejos, sale con código != 0, no dice '0 avisos' 
   });
   try {
     const { result, output } = await captureLogs(() =>
-      runAlertas({ dry: false, env: ENV, now: NOW })
+      runAlertas({ dry: false, env: ENV, now: NOW, datasets: FIXED_DATASETS })
     );
     assert.notEqual(result.exitCode, 0);
     assert.equal(mockOldLm.sentEmails.length, 0);
@@ -220,7 +230,7 @@ test("si faltan precios o son viejos, sale con código != 0, no dice '0 avisos' 
   });
   try {
     const { result, output } = await captureLogs(() =>
-      runAlertas({ dry: false, env: ENV, now: NOW })
+      runAlertas({ dry: false, env: ENV, now: NOW, datasets: FIXED_DATASETS })
     );
     assert.notEqual(result.exitCode, 0);
     assert.equal(mockMissing.sentEmails.length, 0);
@@ -233,7 +243,7 @@ test("si faltan precios o son viejos, sale con código != 0, no dice '0 avisos' 
   const mockStaleBase = makeFetchMock({ seguimiento: [] });
   try {
     const { result, output } = await captureLogs(() =>
-      runAlertas({ dry: false, env: ENV, now: new Date("2027-01-15T20:00:00Z") })
+      runAlertas({ dry: false, env: ENV, now: new Date("2027-01-15T20:00:00Z"), datasets: FIXED_DATASETS })
     );
     assert.notEqual(result.exitCode, 0);
     assert.equal(mockStaleBase.sentEmails.length, 0);
@@ -262,7 +272,7 @@ test("problemas de precio en símbolos sueltos registran console.warn y salen 0;
   console.warn = (...a) => warns.push(a.join(" "));
   console.error = (...a) => errors.push(a.join(" "));
   try {
-    const resOk = await runAlertas({ dry: false, env: ENV, now: NOW });
+    const resOk = await runAlertas({ dry: false, env: ENV, now: NOW, datasets: FIXED_DATASETS });
     assert.equal(resOk.exitCode, 0);
     assert.equal(resOk.sent, 1);
     assert.equal(errors.length, 0);
@@ -274,7 +284,8 @@ test("problemas de precio en símbolos sueltos registran console.warn y salen 0;
     const resAllFail = await runAlertas({
       dry: false,
       env: { ...ENV, RESEND_API_KEY: "" },
-      now: NOW
+      now: NOW,
+      datasets: FIXED_DATASETS
     });
     assert.equal(resAllFail.exitCode, 1);
     assert.equal(resAllFail.sent, 0);

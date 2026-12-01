@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import diarioHandler, { formatPreguntaObjetivo, formatFechaObjetivo } from "../api/diario.js";
+
+const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 function createMockReqRes({ url = "/api/diario?symbol=PEN", method = "GET", headers = {} } = {}) {
   const req = {
@@ -57,23 +62,29 @@ function createMockReqRes({ url = "/api/diario?symbol=PEN", method = "GET", head
   return { req, res };
 }
 
-test("GET /api/diario?symbol=PEN devuelve datos vigentes para el dólar", async () => {
-  const { req, res } = createMockReqRes({ url: "/api/diario?symbol=PEN" });
-  await diarioHandler(req, res);
+test("GET /api/diario?symbol=PEN devuelve datos vigentes para el dólar", async (t) => {
+  const daily = JSON.parse(fs.readFileSync(path.join(rootDir, "data", "daily-forecasts.json"), "utf8"));
+  t.mock.timers.enable({ apis: ["Date"], now: new Date(`${daily.referencia_lima.hoy}T15:00:00Z`) });
+  try {
+    const { req, res } = createMockReqRes({ url: "/api/diario?symbol=PEN" });
+    await diarioHandler(req, res);
 
-  assert.equal(res.statusCode, 200);
-  assert.ok(res.body, "Debe tener un cuerpo de respuesta");
-  assert.equal(res.body.vigente, true);
-  assert.equal(res.body.symbol, "PEN");
-  assert.ok(typeof res.body.ultimo_cierre === "number");
-  assert.ok(res.body.manana, "Debe incluir bloque manana");
-  assert.ok(res.body.manana.p10 > 0);
-  assert.ok(res.body.manana.p50 > 0);
-  assert.ok(res.body.manana.p90 > 0);
-  assert.ok(res.body.semana, "Debe incluir bloque semana");
-  assert.ok(res.body.semana.p10 > 0);
-  assert.ok(res.body.semana.p90 > 0);
-  assert.ok(res.body.pregunta, "Debe incluir pregunta sincronizada");
+    assert.equal(res.statusCode, 200);
+    assert.ok(res.body, "Debe tener un cuerpo de respuesta");
+    assert.equal(res.body.vigente, true);
+    assert.equal(res.body.symbol, "PEN");
+    assert.ok(typeof res.body.ultimo_cierre === "number");
+    assert.ok(res.body.manana, "Debe incluir bloque manana");
+    assert.ok(res.body.manana.p10 > 0);
+    assert.ok(res.body.manana.p50 > 0);
+    assert.ok(res.body.manana.p90 > 0);
+    assert.ok(res.body.semana, "Debe incluir bloque semana");
+    assert.ok(res.body.semana.p10 > 0);
+    assert.ok(res.body.semana.p90 > 0);
+    assert.ok(res.body.pregunta, "Debe incluir pregunta sincronizada");
+  } finally {
+    t.mock.timers.reset();
+  }
 });
 
 test("formatPreguntaObjetivo genera preguntas según cercanía temporal", () => {
