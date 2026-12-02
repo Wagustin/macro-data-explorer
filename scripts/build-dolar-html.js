@@ -510,8 +510,9 @@ let htmlGenerado = `<!DOCTYPE html>
   <link rel="canonical" href="https://perdata.site/dolar">
   <title>Tipo de cambio hoy en Perú: S/ ${num(ultimoCierre, 3)} y rango del próximo cierre · PerData</title>
   <meta name="description" content="Precio del dólar hoy en Perú: ${etiquetaCierreCorta} de S/ ${num(ultimoCierre, 3)} (${fechaLarga(fechaUltimoCierre)}). Para el ${diaSemana(manana.fecha_objetivo)}, entre S/ ${num(mananaP10, 3)} y S/ ${num(mananaP90, 3)} (8 de cada 10 veces).">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg?v=2">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
 
   <!-- Tipografias auto-alojadas: Source Serif 4, Libre Franklin, IBM Plex Mono -->
   <link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
@@ -871,8 +872,8 @@ htmlGenerado = htmlGenerado
 // Los bloques JSON-LD se insertan despues del pipeline de acentos para que ningun dato
 // dentro de ellos (URLs del BCRP, textos ya con acentos) se altere
 htmlGenerado = htmlGenerado.replace(
-  '  <link rel="icon" href="/favicon.ico" sizes="any">',
-  `${faqLdScript}\n${datasetLdScript}\n  <link rel="icon" href="/favicon.ico" sizes="any">`
+  '  <link rel="icon" href="/favicon.ico?v=2" sizes="any">',
+  `${faqLdScript}\n${datasetLdScript}\n  <link rel="icon" href="/favicon.ico?v=2" sizes="any">`
 );
 
 fs.writeFileSync(outputPath, htmlGenerado);

@@ -315,8 +315,9 @@ ${conAnuncios ? '  <meta name="pd-ads" content="1">\n' : ''}  <meta name="pd-geo
   <link rel="canonical" href="${canonica}">
   <title>${escapeHtml(titulo)} · PerData</title>
   <meta name="description" content="${escapeHtml(descripcion)}">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg?v=2">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
 
   <!-- Tipografias auto-alojadas: Source Serif 4, Libre Franklin, IBM Plex Mono -->
   <link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
