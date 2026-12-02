@@ -47,6 +47,7 @@ import {
   ordenarDestinatarios,
   leerYaEnviados,
   enviarLotes,
+  esHoraDeEnviar,
 } from "./lib/boletin-envio.js";
 
 const MONTHS_ES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
@@ -1327,6 +1328,10 @@ async function seguimientoDe(email) {
 if (!DRY && !PREVIEW) {
   if (!process.env.RESEND_API_KEY) throw new Error("Falta RESEND_API_KEY");
   const force = process.env.FORCE === "true";
+  if (!force && !esHoraDeEnviar()) {
+    console.log("Aún no es hora de enviar (antes de las 05:45 en Lima); no se envía");
+    process.exit(0);
+  }
   const LAST = new URL("../data/boletin-last.json", import.meta.url);
   if (!force && fs.existsSync(LAST)) {
     const last = JSON.parse(fs.readFileSync(LAST, "utf8"));
