@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-02T04:01:31.579Z",
+  "actualizado": "2026-12-02T07:01:34.803Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,17 +24,17 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 78
+      "items": 75
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 66
+      "items": 67
     },
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 13
+      "items": 15
     },
     "la_republica": {
       "nombre": "La República Economía",
@@ -44,7 +44,7 @@
     "infobae": {
       "nombre": "Infobae Perú",
       "ok": true,
-      "items": 17
+      "items": 15
     },
     "semana_economica": {
       "nombre": "Semana Económica",
@@ -54,7 +54,7 @@
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 11
+      "items": 13
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -63,6 +63,69 @@
     }
   },
   "noticias": [
+    {
+      "id": "gestion-cc4ccbccab",
+      "titulo": "Todo sobre la “grati” de diciembre: ¿cómo impacta el alza del sueldo mínimo en su cálculo?",
+      "url": "https://gestion.pe/economia/management-empleo/gratificacion-de-diciembre-2026-como-impactara-el-aumento-del-sueldo-minimo-en-su-calculo-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-02T05:25:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-a8ba724537",
+      "titulo": "PBI per cápita de Perú: ¿cuán lejos está de tres economías clave: EE.UU., España y Chile?",
+      "url": "https://gestion.pe/economia/pbi-per-capita-de-peru-cuan-lejos-esta-de-tres-economias-clave-eeuu-espana-y-chile-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-02T05:15:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-7654c73df6",
+      "titulo": "Gobierno oficializa la creación del Observatorio Turístico Nacional",
+      "url": "https://andina.pe/agencia/noticia-gobierno-oficializa-creacion-del-observatorio-turistico-nacional-1102230.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-02T05:06:47.000Z",
+      "categoria": "Otros",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "el_comercio-e41a538151",
+      "titulo": "Precio del dólar en Perú hoy, miércoles 2 de diciembre: cuál es el tipo cambio del día",
+      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-hoy-miercoles-2-de-diciembre-a-cuanto-esta-el-dolar-y-tipo-de-cambio-tasa-cotizacion-compra-y-venta-segun-bcrp-dolares-a-soles-sbs-ocona-lbposting-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-02T04:55:09.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-0ad130b5be",
+      "titulo": "Se reactivan lluvias en Piura: vecinos reportan tormentas eléctricas, cortes de luz y temor a nuevas inundaciones",
+      "url": "https://rpp.pe/peru/piura/lluvias-en-piura-senamhi-alerta-descargas-electricas-y-vecinos-reportan-precipitaciones-noticia-1720837",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-02T04:47:24.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-e8c9948078",
+      "titulo": "Jensen Huang admite ante el Congreso que chips de Nvidia fueron desviados a China",
+      "url": "https://www.bloomberglinea.com/negocios/jensen-huang-admite-ante-el-congreso-que-chips-de-nvidia-fueron-desviados-a-china/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-02T04:33:01.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-89ecfaa1ea",
+      "titulo": "SpaceX de Musk queda fuera del desarrollo de software para el ‘Golden Dome’ de Trump: ¿por qué la descartaron?",
+      "url": "https://www.bloomberglinea.com/negocios/spacex-de-musk-queda-fuera-del-desarrollo-de-software-para-el-golden-dome-de-trump-por-que-la-descartaron/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-02T03:58:48.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
     {
       "id": "andina-781dd8403e",
       "titulo": "CIES 2026: litio impulsa oportunidades de industrialización en Perú",
@@ -133,15 +196,6 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-12-02T03:15:17.000Z",
       "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-a8ba724537",
-      "titulo": "PBI per cápita de Perú: ¿cuán lejos está de tres economías clave: EE.UU., España y Chile?",
-      "url": "https://gestion.pe/economia/pbi-per-capita-de-peru-cuan-lejos-esta-de-tres-economias-clave-eeuu-espana-y-chile-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-02T03:09:25.000Z",
-      "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
     {
@@ -449,15 +503,6 @@
       "fecha_iso": "2026-12-01T23:27:20.000Z",
       "categoria": "Otros",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "gestion-cc4ccbccab",
-      "titulo": "Todo sobre la “grati” de diciembre: ¿cómo impacta el alza del sueldo mínimo en su cálculo?",
-      "url": "https://gestion.pe/economia/management-empleo/gratificacion-de-diciembre-2026-como-impactara-el-aumento-del-sueldo-minimo-en-su-calculo-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-01T23:25:36.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
     },
     {
       "id": "el_comercio-37953b822e",
@@ -820,15 +865,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "infobae-f84cb75f78",
-      "titulo": "Adulto mayor estuvo a punto de morir tras ser arrastrado por una quebrada en Tumbes cuando intentaba comprar alimentos",
-      "url": "https://www.infobae.com/peru/2026/12/01/adulto-mayor-estuvo-a-punto-de-morir-tras-ser-arrastrado-por-una-quebrada-en-tumbes-cuando-intentaba-comprar-alimentos/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-01T20:17:01.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "el_comercio-1f03aca5d7",
       "titulo": "Mercados atentos al informe de empleo de EE.UU. y a la audiencia de Jensen Huang",
       "url": "https://elcomercio.pe/economia/peru/mercados-atentos-al-informe-de-empleo-de-eeuu-y-a-la-audiencia-de-jensen-huang-l-ultimas-noticia/",
@@ -971,42 +1007,6 @@
       "fecha_iso": "2026-12-01T18:05:11.000Z",
       "categoria": "Minería y metales",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "bloomberg_linea-09f9f57738",
-      "titulo": "La actividad manufacturera de EE.UU. sigue fuerte y alcanza uno de sus niveles más altos desde 2022",
-      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/la-actividad-manufacturera-de-eeuu-sigue-fuerte-y-alcanza-uno-de-sus-niveles-mas-altos-desde-2022/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-01T18:02:56.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "la_republica-688a432783",
-      "titulo": "Precio del dólar hoy en Perú, martes 1 de diciembre: revisa el tipo de cambio en bancos y casas de cambio",
-      "url": "https://larepublica.pe/economia/precio-del-dolar/2026/12/01/precio-del-dolar-hoy-en-peru-martes-1-de-diciembre-revisa-el-tipo-de-cambio-en-bancos-y-casas-de-cambio-1724280",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-12-01T17:59:18.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-7d8ce5481e",
-      "titulo": "INEI: subsector electricidad creció 6.7% en octubre de este año en el Perú",
-      "url": "https://andina.pe/agencia/noticia-inei-subsector-electricidad-crecio-67-octubre-este-ano-el-peru-1102123.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-01T17:42:03.000Z",
-      "categoria": "Energía",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "gestion-d51fea1825",
-      "titulo": "Mercados e indicadores – Hoy martes 1 de diciembre",
-      "url": "https://gestion.pe/economia/mercados/mercados-e-indicadores-martes-1-de-diciembre-2026-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-01T17:39:52.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
     }
   ]
 }
