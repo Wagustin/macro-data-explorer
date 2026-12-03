@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-03T03:01:31.101Z",
+  "actualizado": "2026-12-03T06:01:32.877Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,17 +24,17 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 78
+      "items": 74
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 69
+      "items": 70
     },
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 11
+      "items": 13
     },
     "la_republica": {
       "nombre": "La República Economía",
@@ -54,7 +54,7 @@
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 12
+      "items": 14
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -64,31 +64,139 @@
   },
   "noticias": [
     {
-      "id": "gestion-57d055c10f",
-      "titulo": "Ley MAPE: Congreso aprueba prórroga del Reinfo hasta el 31 de diciembre del 2027",
-      "url": "https://gestion.pe/economia/ley-mape-congreso-aprueba-prorroga-del-reinfo-hasta-el-31-de-diciembre-del-2027-noticia/",
+      "id": "gestion-9cc5874908",
+      "titulo": "Comisión de Trabajo del Congreso aprueba ampliar licencia por paternidad",
+      "url": "https://gestion.pe/economia/comision-de-trabajo-del-congreso-aprueba-proyecto-que-amplia-licencia-por-paternidad-noticia/",
       "fuente": "Gestión",
-      "fecha_iso": "2026-12-03T02:54:14.000Z",
+      "fecha_iso": "2026-12-03T05:39:53.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-cb2e6d08c0",
+      "titulo": "China amplía hasta 2028 la exención de visa para peruanos: los detalles",
+      "url": "https://gestion.pe/economia/china-amplia-hasta-2028-la-exencion-de-visa-para-peruanos-los-detalles-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-03T05:15:00.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-7b7f67adba",
+      "titulo": "CIES 2026: inclusión financiera en Perú ha avanzado pero se requiere seguir expandiéndola",
+      "url": "https://andina.pe/agencia/noticia-cies-2026-inclusion-financiera-peru-ha-avanzado-pero-se-requiere-seguir-expandiendola-1102376.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-03T04:54:30.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "rpp-ea76818fef",
+      "titulo": "Gutiérrez Ticse: El TC aún puede resolver sobre la alcaldía de Lima tras la acreditación del JNE",
+      "url": "https://rpp.pe/politica/judiciales/tc-evalua-demanda-por-caso-rafael-lopez-aliaga-y-mas-de-100-alcaldias-noticia-1721007",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-03T04:49:54.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-6c2b441e57",
+      "titulo": "Ruth Luque sobre el Reinfo: \"Tengo varias preocupaciones sobre el dictamen aprobado\" [VIDEO]",
+      "url": "https://rpp.pe/politica/congreso/ruth-luque-critica-dictamen-que-amplia-el-reinfo-y-afirma-tener-varias-preocupaciones-sobre-lo-aprobado-noticia-1721004",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-03T04:36:09.000Z",
       "categoria": "Minería y metales",
       "semaforo": "AMARILLO"
     },
     {
-      "id": "andina-481cbd2675",
-      "titulo": "Industria naval en Perú creció casi 778% en 2025 y puede ser motor de manufactura del país",
-      "url": "https://andina.pe/agencia/noticia-industria-naval-peru-crecio-casi-778-2025-y-puede-ser-motor-manufactura-del-pais-1102365.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-03T02:50:39.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
+      "id": "bloomberg_linea-4631e6463f",
+      "titulo": "Senadores de EE.UU. presionan a JPMorgan y Citi por gestión de fondos petroleros de Venezuela",
+      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/senadores-de-eeuu-presionan-a-jpmorgan-y-citi-por-gestion-de-fondos-petroleros-de-venezuela/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-03T04:20:24.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
     },
     {
       "id": "gestion-6bf7c2407d",
       "titulo": "TASA y Minsur tendrán nuevos CEO: Gonzalo Cáceres y Gonzalo De Romaña asumirán en 2027",
       "url": "https://gestion.pe/economia/empresas/grupo-breca-cambia-las-gerencias-generales-de-tasa-y-minsur-desde-febrero-de-2027-noticia/",
       "fuente": "Gestión",
-      "fecha_iso": "2026-12-03T02:47:24.000Z",
+      "fecha_iso": "2026-12-03T04:00:00.000Z",
       "categoria": "Minería y metales",
       "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-7cfc56f4d6",
+      "titulo": "TC completó los siete votos sobre la Ley de Amnistía y publicará sentencia antes de fin de año",
+      "url": "https://rpp.pe/politica/judiciales/ley-de-amnistia-tc-completo-votos-y-publicara-fallo-este-mes-noticia-1721009",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-03T03:58:45.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-3b19f99bf0",
+      "titulo": "Amazon lanza chip de IA que compite con Cerebras y busca desafiar a Nvidia",
+      "url": "https://www.bloomberglinea.com/negocios/amazon-lanza-chip-de-ia-que-compite-con-cerebras-y-busca-desafiar-a-nvidia/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-03T03:34:15.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-99d84e8751",
+      "titulo": "Precios al alza: inflación alcanzó su nivel más alto en tres años, ¿qué esperar en diciembre?",
+      "url": "https://gestion.pe/economia/precios-al-alza-inflacion-alcanzo-su-nivel-mas-alto-en-tres-anos-que-esperar-al-cierre-del-2026-y-en-el-verano-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-03T03:15:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-352ff9ad86",
+      "titulo": "Nuevo centro comercial abre en San Miguel: dirección del también proyecto inmobiliario conformado por cuatro torres interconectadas",
+      "url": "https://www.infobae.com/peru/2026/12/03/nuevo-centro-comercial-abre-en-san-miguel-direccion-del-tambien-proyecto-inmobiliario-conformado-por-cuatro-torres-interconectadas/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-03T03:10:13.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-03e8435ef7",
+      "titulo": "Precio del dólar en Perú del jueves 3 de diciembre: ¿cuál es el tipo de cambio?",
+      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-hoy-jueves-3-de-diciembre-a-cuanto-esta-el-dolar-y-tipo-de-cambio-tasa-cotizacion-compra-y-venta-segun-bcrp-dolares-a-soles-sbs-ocona-lbposting-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-03T03:06:48.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-57d055c10f",
+      "titulo": "Ley MAPE: Congreso aprueba prórroga del Reinfo hasta el 31 de diciembre del 2027",
+      "url": "https://gestion.pe/economia/ley-mape-congreso-aprueba-prorroga-del-reinfo-hasta-el-31-de-diciembre-del-2027-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-03T03:01:27.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-61462479ac",
+      "titulo": "El Niño: Gobierno dispone medidas laborales para proteger el empleo, ¿cuáles son?",
+      "url": "https://gestion.pe/economia/management-empleo/fenomeno-el-nino-gobierno-dispone-medidas-laborales-para-proteger-el-empleo-cuales-son-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-03T03:00:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-0e54fb621b",
+      "titulo": "La industria naval en el Perú creció casi 778% y puede ser motor de manufactura del país",
+      "url": "https://andina.pe/agencia/noticia-la-industria-naval-el-peru-crecio-casi-778-y-puede-ser-motor-manufactura-del-pais-1102365.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-03T02:50:39.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
     },
     {
       "id": "infobae-bd13a76168",
@@ -105,15 +213,6 @@
       "url": "https://www.infobae.com/peru/2026/12/03/segunda-vuelta-regional-gobierno-dicta-medidas-laborales-para-asegurar-el-voto-en-estas-15-provincias/",
       "fuente": "Infobae Perú",
       "fecha_iso": "2026-12-03T02:45:04.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-61462479ac",
-      "titulo": "El Niño: Gobierno dispone medidas laborales para proteger el empleo, ¿cuáles son?",
-      "url": "https://gestion.pe/economia/management-empleo/fenomeno-el-nino-gobierno-dispone-medidas-laborales-para-proteger-el-empleo-cuales-son-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-03T02:45:00.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
@@ -177,15 +276,6 @@
       "url": "https://elcomercio.pe/economia/quien-fue-warren-buffett-el-multimillonario-guru-de-inversiones-su-legado-exito-y-todo-sobre-el-oraculo-de-omaha-noticia/",
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-03T02:05:03.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-9cc5874908",
-      "titulo": "Comisión de Trabajo del Congreso aprueba ampliar licencia por paternidad",
-      "url": "https://gestion.pe/economia/comision-de-trabajo-del-congreso-aprueba-proyecto-que-amplia-licencia-por-paternidad-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-03T02:04:21.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
@@ -586,15 +676,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-99d84e8751",
-      "titulo": "Precios al alza: inflación alcanzó su nivel más alto en tres años, ¿qué esperar en diciembre?",
-      "url": "https://gestion.pe/economia/precios-al-alza-inflacion-alcanzo-su-nivel-mas-alto-en-tres-anos-que-esperar-al-cierre-del-2026-y-en-el-verano-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-02T22:03:26.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "el_comercio-e6346e1f0e",
       "titulo": "Prorrogan hasta el 2029 la exoneración del Impuesto a la Renta para fundaciones y asociaciones sin fines de lucro",
       "url": "https://elcomercio.pe/economia/prorrogan-hasta-el-2029-la-exoneracion-del-impuesto-a-la-renta-para-fundaciones-y-asociaciones-sin-fines-de-lucro-noticia/",
@@ -856,15 +937,6 @@
       "semaforo": "VERDE"
     },
     {
-      "id": "infobae-ca569d277e",
-      "titulo": "Cortes de luz en Lima este jueves 3 de diciembre: Lista de distritos y zonas que no tendrán electricidad",
-      "url": "https://www.infobae.com/peru/2026/12/02/cortes-de-luz-en-lima-este-jueves-3-de-diciembre-lista-de-distritos-y-zonas-que-no-tendran-electricidad/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-02T18:26:26.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "el_comercio-f4b25729a7",
       "titulo": "Administración de Donald Trump plantea que el gobierno adquiera participación accionaria en Nvidia, según Semafor",
       "url": "https://elcomercio.pe/economia/administracion-de-donald-trump-plantea-que-el-gobierno-adquiera-participacion-accionaria-en-nvidia-segun-semafor-l-ultimas-noticia/",
@@ -928,15 +1000,6 @@
       "semaforo": "VERDE"
     },
     {
-      "id": "rpp-d6df91e253",
-      "titulo": "Luz del Sur reportó 38 interrupciones eléctricas en el 2026 por cables de telecomunicaciones mal instalados",
-      "url": "https://rpp.pe/videos/actualidad/se-registro-38-interrupciones-electricas-por-cables-mal-instalados-en-el-2026-y-advierte-riesgos-por-fen-noticia-1720919",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-02T17:22:08.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "el_comercio-fcb8b26489",
       "titulo": "Indecopi ordena a Banco Ripley devuelva a consumidoras dinero por operaciones no reconocidas",
       "url": "https://elcomercio.pe/economia/peru/indecopi-ordena-a-banco-ripley-devuelva-a-consumidoras-dinero-por-operaciones-no-reconocidas-l-ultimas-noticia/",
@@ -989,69 +1052,6 @@
       "fecha_iso": "2026-12-02T16:35:51.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "bloomberg_linea-ec12da6827",
-      "titulo": "Jensen Huang aparece por sorpresa en la feria GTC de Nvidia un día después de ser interrogado por legisladores",
-      "url": "https://www.bloomberglinea.com/negocios/jensen-huang-aparece-por-sorpresa-en-la-feria-gtc-de-nvidia-un-dia-despues-de-ser-interrogado-por-legisladores/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-02T16:28:34.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-6f222d47ce",
-      "titulo": "¡Atención pensionista de la ONP! Conoce los pagos que recibirás en diciembre 2026",
-      "url": "https://andina.pe/agencia/noticia-atencion-pensionista-de-onp-conoce-los-pagos-recibiras-diciembre-2026-1101408.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-02T16:21:43.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "el_comercio-029830b8d9",
-      "titulo": "Wall Street abre mixto con ventas en el sector de la IA tras declaración de Jensen Huang",
-      "url": "https://elcomercio.pe/economia/peru/wall-street-abre-mixto-con-ventas-en-el-sector-de-la-ia-tras-declaracion-de-jensen-huang-l-mercados-l-wall-street-l-ultimas-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-02T16:04:08.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-ca34680681",
-      "titulo": "Sector externo sigue favorable para Perú por términos de intercambio con récord históricos",
-      "url": "https://andina.pe/agencia/noticia-sector-externo-sigue-favorable-para-peru-terminos-intercambio-record-historicos-1102264.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-02T16:03:38.000Z",
-      "categoria": "Otros",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "andina-733a32502b",
-      "titulo": "Promperú proyecta US$ 17.5 millones en potencial de negocios por turismo de reuniones",
-      "url": "https://andina.pe/agencia/noticia-promperu-proyecta-175-millones-potencial-negocios-turismo-reuniones-1102248.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-02T15:29:01.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "la_republica-062581f396",
-      "titulo": "Reinfo: ni el dictamen del Congreso ni el proyecto del Ejecutivo resuelven el problema de fondo, cuestiona exviceministro",
-      "url": "https://larepublica.pe/economia/2026/12/02/reinfo-ni-el-dictamen-del-congreso-ni-el-proyecto-del-ejecutivo-resuelven-el-problema-de-fondo-cuestiona-exviceministro-hnews-176636",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-12-02T15:27:23.000Z",
-      "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-f4bbdac155",
-      "titulo": "Proinversión: reorganización de Petro-Perú continuará hasta 2027 sin recursos adicionales",
-      "url": "https://elcomercio.pe/economia/peru/proinversion-reorganizacion-de-petro-peru-continuara-hasta-2027-sin-recursos-adicionales-l-ultimas-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-02T15:11:46.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
     }
   ]
 }
