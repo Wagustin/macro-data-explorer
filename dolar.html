@@ -152,7 +152,7 @@
     <section class="grid grid-cols-1 lg:grid-cols-3 gap-x-10 gap-y-8 mt-10" aria-label="Rangos probables">
       
       <article class="pd-range-card">
-        <p class="micro-label text-ink-soft" id="pdEtiquetaCierre" data-objetivo="2026-12-03">Próximo cierre</p>
+        <p class="micro-label text-ink-soft" id="pdEtiquetaCierre" data-objetivo="2026-12-03">Pronóstico del próximo cierre</p>
         <p class="pd-range-target">jueves · 3 de diciembre de 2026</p>
         <p class="pd-range-p50">S/ 3.4770</p>
         <p class="pd-range-caption">Mediana del pronóstico (P50)</p>
@@ -169,7 +169,7 @@
       </article>
       
       <article class="pd-range-card">
-        <p class="micro-label text-ink-soft">Próxima semana</p>
+        <p class="micro-label text-ink-soft">Pronóstico de la próxima semana</p>
         <p class="pd-range-target">viernes · 11 de diciembre de 2026</p>
         <p class="pd-range-p50">S/ 3.4770</p>
         <p class="pd-range-caption">Mediana del pronóstico (P50)</p>
@@ -188,15 +188,15 @@
       <article class="pd-range-card">
         <p class="micro-label text-ink-soft">Próximo mes</p>
         <p class="pd-range-target">motor mensual precalculado · 1 de enero de 2027</p>
-        <p class="pd-range-p50">S/ 3.4760</p>
+        <p class="pd-range-p50">S/ 3.4770</p>
         <p class="pd-range-caption">Mediana del pronóstico (P50)</p>
         <dl class="pd-range-grid">
-          <div><dt>P10</dt><dd>S/ 3.3945</dd></div>
-          <div><dt>P25</dt><dd>S/ 3.4344</dd></div>
-          <div><dt>P75</dt><dd>S/ 3.5177</dd></div>
-          <div><dt>P90</dt><dd>S/ 3.5648</dd></div>
+          <div><dt>P10</dt><dd>S/ 3.3952</dd></div>
+          <div><dt>P25</dt><dd>S/ 3.4353</dd></div>
+          <div><dt>P75</dt><dd>S/ 3.5189</dd></div>
+          <div><dt>P90</dt><dd>S/ 3.5660</dd></div>
         </dl>
-        <p class="pd-range-meta">Ancho de banda P10-P90: 4.90%</p>
+        <p class="pd-range-meta">Ancho de banda P10-P90: 4.91%</p>
         <p class="pd-range-meta">Cobertura empírica fuera de muestra: 80.00% sobre 827 cortes</p>
         <p class="pd-range-meta">Cobertura de calibración del motor mensual</p>
         
@@ -632,14 +632,14 @@
       }
     })();
 
-    // The first card says «Cierre de hoy» or «Mañana» only when that is true for the reader's day in Lima; otherwise it stays «Próximo cierre»
+    // The first card names today or tomorrow only when that is true for the reader's day in Lima; otherwise it stays «Pronóstico del próximo cierre»
     (function() {
       const el = document.getElementById('pdEtiquetaCierre');
       if (!el) return;
       const lima = (ms) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima' }).format(new Date(ms));
       const objetivo = el.getAttribute('data-objetivo');
-      if (objetivo === lima(Date.now())) el.textContent = 'Cierre de hoy';
-      else if (objetivo === lima(Date.now() + 864e5)) el.textContent = 'Mañana';
+      if (objetivo === lima(Date.now())) el.textContent = 'Pronóstico para el cierre de hoy';
+      else if (objetivo === lima(Date.now() + 864e5)) el.textContent = 'Pronóstico para mañana';
     })();
 
     // Compartir por WhatsApp: enlace de texto con el ultimo cierre oficial y el rango de manana (P10-P90)

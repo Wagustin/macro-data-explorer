@@ -223,7 +223,7 @@ const tarjetaRango = ({ titulo, subtitulo, fechaObjetivo, objetivoIso, p10, p25,
 const diaSemana = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('es-PE', { weekday: 'long', timeZone: 'UTC' });
 
 const tarjetaManana = tarjetaRango({
-  titulo: 'Proximo cierre',
+  titulo: 'Pronóstico del próximo cierre',
   objetivoIso: manana.fecha_objetivo,
   subtitulo: diaSemana(manana.fecha_objetivo),
   fechaObjetivo: fechaLarga(manana.fecha_objetivo),
@@ -240,7 +240,7 @@ const tarjetaManana = tarjetaRango({
 });
 
 const tarjetaSemana = tarjetaRango({
-  titulo: 'Proxima semana',
+  titulo: 'Pronóstico de la próxima semana',
   subtitulo: diaSemana(semana.fecha_objetivo),
   fechaObjetivo: fechaLarga(semana.fecha_objetivo),
   p10: semanaP10,
@@ -761,14 +761,14 @@ let htmlGenerado = `<!DOCTYPE html>
       }
     })();
 
-    // The first card says «Cierre de hoy» or «Mañana» only when that is true for the reader's day in Lima; otherwise it stays «Próximo cierre»
+    // The first card names today or tomorrow only when that is true for the reader's day in Lima; otherwise it stays «Pronóstico del próximo cierre»
     (function() {
       const el = document.getElementById('pdEtiquetaCierre');
       if (!el) return;
       const lima = (ms) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima' }).format(new Date(ms));
       const objetivo = el.getAttribute('data-objetivo');
-      if (objetivo === lima(Date.now())) el.textContent = 'Cierre de hoy';
-      else if (objetivo === lima(Date.now() + 864e5)) el.textContent = 'Mañana';
+      if (objetivo === lima(Date.now())) el.textContent = 'Pronóstico para el cierre de hoy';
+      else if (objetivo === lima(Date.now() + 864e5)) el.textContent = 'Pronóstico para mañana';
     })();
 
     // Compartir por WhatsApp: enlace de texto con el ultimo cierre oficial y el rango de manana (P10-P90)
