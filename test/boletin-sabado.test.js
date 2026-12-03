@@ -16,7 +16,7 @@ const crons = () =>
 
 test("boletin.yml programa lunes a sábado", () => {
   const list = crons();
-  assert.equal(list.length, 3, "boletin.yml debe tener 3 crons");
+  assert.equal(list.length, 1, "boletin.yml debe tener 1 cron");
   for (const c of list) {
     // El último campo es el día de la semana: lunes a sábado
     const fields = c.trim().split(/\s+/);

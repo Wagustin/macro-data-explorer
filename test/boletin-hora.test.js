@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { esHoraDeEnviar } from "../scripts/lib/boletin-envio.js";
+import { esHoraDeEnviar, msHasta0600 } from "../scripts/lib/boletin-envio.js";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -31,6 +31,14 @@ function preloadDataUrl() {
         return new Response(JSON.stringify({ data: [{ id: "em_1" }] }), { status: 200 });
       }
       return new Response("mocked offline", { status: 503 });
+    };
+    const RealSetTimeout = globalThis.setTimeout;
+    globalThis.setTimeout = (fn, delay = 0, ...args) => {
+      if (delay >= 1000 && !String(fn).includes("tiempo agotado")) {
+        console.log("MOCK_WAIT_MS:" + delay);
+        return RealSetTimeout(fn, 0, ...args);
+      }
+      return RealSetTimeout(fn, delay, ...args);
     };
   `;
   return `data:text/javascript;base64,${Buffer.from(code).toString("base64")}`;
@@ -76,14 +84,15 @@ function runBoletin({ nowIso, args = [], env = {} }) {
   }
 }
 
-test("esHoraDeEnviar: false antes de las 05:45 Lima (UTC-5 sin horario de verano) y true de 05:45 a 23:59", () => {
+test("esHoraDeEnviar: false antes de las 05:45 Lima o en domingo (UTC-5 sin horario de verano) y true de 05:45 a 23:59 lun-sáb", () => {
   // 00:00, 03:16 y 05:44:59 Lima -> false
   assert.equal(esHoraDeEnviar(new Date("2026-12-02T05:00:00Z")), false);
   assert.equal(esHoraDeEnviar(new Date("2026-12-02T08:16:00Z")), false);
   assert.equal(esHoraDeEnviar(new Date("2026-12-02T10:44:59Z")), false);
 
-  // 05:45:00, 05:47, 06:00 y 23:59:59 Lima -> true
+  // 05:45:00, 05:46:00, 05:47, 06:00 y 23:59:59 Lima -> true (lun-sáb)
   assert.equal(esHoraDeEnviar(new Date("2026-12-02T10:45:00Z")), true);
+  assert.equal(esHoraDeEnviar(new Date("2026-12-02T10:46:00Z")), true);
   assert.equal(esHoraDeEnviar(new Date("2026-12-02T10:47:00Z")), true);
   assert.equal(esHoraDeEnviar(new Date("2026-12-02T11:00:00Z")), true);
   assert.equal(esHoraDeEnviar(new Date("2026-12-03T04:59:59Z")), true);
@@ -91,20 +100,42 @@ test("esHoraDeEnviar: false antes de las 05:45 Lima (UTC-5 sin horario de verano
   // Al cruzar medianoche (00:00:00 Lima del día siguiente) vuelve a false
   assert.equal(esHoraDeEnviar(new Date("2026-12-03T05:00:00Z")), false);
 
+  // Sábado hasta 23:59:59 Lima -> true; domingo completo en Lima (00:00:00 a 23:59:59) -> false
+  assert.equal(esHoraDeEnviar(new Date("2026-12-05T11:00:00Z")), true);  // sáb 06:00 Lima
+  assert.equal(esHoraDeEnviar(new Date("2026-12-06T04:59:59Z")), true);  // sáb 23:59:59 Lima
+  assert.equal(esHoraDeEnviar(new Date("2026-12-06T05:00:00Z")), false); // dom 00:00 Lima
+  assert.equal(esHoraDeEnviar(new Date("2026-12-06T10:50:00Z")), false); // dom 05:50 Lima
+  assert.equal(esHoraDeEnviar(new Date("2026-12-06T11:00:00Z")), false); // dom 06:00 Lima
+  assert.equal(esHoraDeEnviar(new Date("2026-12-07T04:59:59Z")), false); // dom 23:59:59 Lima
+  assert.equal(esHoraDeEnviar(new Date("2026-12-07T10:45:00Z")), true);  // lun 05:45 Lima
+
   // Sin horario de verano en fechas de DST del hemisferio norte
   assert.equal(esHoraDeEnviar(new Date("2026-07-15T10:44:59Z")), false);
   assert.equal(esHoraDeEnviar(new Date("2026-07-15T10:45:00Z")), true);
 });
 
-test("scripts/boletin.js: antes de las 05:45 Lima sin FORCE sale con 0 y no envía", () => {
+test("msHasta0600: calcula milisegundos hasta las 06:00 Lima de hoy (05:50, 06:00 y 07:00)", () => {
+  assert.equal(msHasta0600(new Date("2026-12-03T10:50:00Z")), 10 * 60 * 1000); // 05:50 Lima
+  assert.equal(msHasta0600(new Date("2026-12-03T11:00:00Z")), 0);               // 06:00 Lima
+  assert.equal(msHasta0600(new Date("2026-12-03T12:00:00Z")), 0);               // 07:00 Lima
+  assert.equal(msHasta0600(new Date("2026-07-15T10:50:00Z")), 10 * 60 * 1000); // sin DST
+});
+
+test("scripts/boletin.js: antes de las 05:45 Lima (03:16 y 05:44) y en domingo sin FORCE sale con 0 y no envía", () => {
   const lastPath = path.join(rootDir, "data/boletin-last.json");
   const lastBefore = fs.readFileSync(lastPath, "utf8");
 
-  const res = runBoletin({ nowIso: "2026-12-03T08:16:00Z" }); // 03:16 Lima
-  assert.equal(res.status, 0);
-  assert.match(res.stdout, /Aún no es hora de enviar \(antes de las 05:45 en Lima\); no se envía/);
-  assert.ok(!res.stdout.includes("MOCK_RESEND_CALL"), "no debe llamar a Resend antes de las 05:45");
-  assert.equal(fs.readFileSync(lastPath, "utf8"), lastBefore, "no debe modificar data/boletin-last.json");
+  for (const nowIso of [
+    "2026-12-03T08:16:00Z", // jue 03:16 Lima
+    "2026-12-03T10:44:00Z", // jue 05:44 Lima
+    "2026-12-06T11:00:00Z", // dom 06:00 Lima
+  ]) {
+    const res = runBoletin({ nowIso });
+    assert.equal(res.status, 0);
+    assert.match(res.stdout, /fuera de horario o domingo/);
+    assert.ok(!res.stdout.includes("MOCK_RESEND_CALL"), `no debe llamar a Resend en ${nowIso}`);
+    assert.equal(fs.readFileSync(lastPath, "utf8"), lastBefore, "no debe modificar data/boletin-last.json");
+  }
 });
 
 test("scripts/boletin.js: antes de las 05:45 Lima con --dry-run genera vista previa con normalidad", () => {
@@ -130,16 +161,39 @@ test("scripts/boletin.js: antes de las 05:45 Lima con FORCE=true permite el env�
   assert.equal(fs.readFileSync(lastPath, "utf8"), lastBefore);
 });
 
-test("scripts/boletin.js: desde las 05:45 Lima sin FORCE avanza al envío real", () => {
+test("scripts/boletin.js: desde las 05:45 Lima (05:45, 05:46 y 06:00) sin FORCE espera hasta las 06:00 y avanza al envío real", () => {
   const lastPath = path.join(rootDir, "data/boletin-last.json");
   const lastBefore = fs.readFileSync(lastPath, "utf8");
 
-  const res = runBoletin({
+  const res0545 = runBoletin({
     nowIso: "2026-12-03T10:45:00Z", // 05:45 Lima
     env: { BOLETIN_TEST_FAIL_RESEND: "1" },
   });
-  assert.ok(res.stdout.includes("MOCK_RESEND_CALL"), "a las 05:45 Lima debe intentar enviar por Resend");
-  assert.match(res.stderr, /MOCK_RESEND_REACHED/);
-  assert.ok(!res.stdout.includes("Aún no es hora de enviar"));
+  assert.ok(res0545.stdout.includes("MOCK_WAIT_MS:900000"), "a las 05:45 Lima debe esperar hasta las 06:00");
+  assert.ok(res0545.stdout.includes("MOCK_RESEND_CALL"), "a las 05:45 Lima debe intentar enviar por Resend");
+  assert.match(res0545.stderr, /MOCK_RESEND_REACHED/);
+  assert.ok(!res0545.stdout.includes("Aún no es hora de enviar"));
   assert.equal(fs.readFileSync(lastPath, "utf8"), lastBefore);
+
+  const res0546 = runBoletin({
+    nowIso: "2026-12-03T10:46:00Z", // 05:46 Lima
+    env: { BOLETIN_TEST_FAIL_RESEND: "1" },
+  });
+  assert.ok(res0546.stdout.includes("MOCK_WAIT_MS:840000"), "a las 05:46 Lima debe esperar 14 min hasta las 06:00");
+  assert.ok(res0546.stdout.includes("MOCK_RESEND_CALL"), "a las 05:46 Lima debe intentar enviar por Resend");
+  assert.match(res0546.stderr, /MOCK_RESEND_REACHED/);
+  assert.equal(fs.readFileSync(lastPath, "utf8"), lastBefore);
+
+  const res0600 = runBoletin({
+    nowIso: "2026-12-03T11:00:00Z", // 06:00 Lima
+    env: { BOLETIN_TEST_FAIL_RESEND: "1" },
+  });
+  assert.ok(!res0600.stdout.includes("MOCK_WAIT_MS:"), "a las 06:00 Lima no debe esperar");
+  assert.ok(res0600.stdout.includes("MOCK_RESEND_CALL"), "a las 06:00 Lima debe enviar de inmediato");
+  assert.equal(fs.readFileSync(lastPath, "utf8"), lastBefore);
+});
+
+test("wrangler.jsonc programa el cron de las 10:50 UTC lunes a sábado además del tick cada 30 min", () => {
+  const wrangler = JSON.parse(fs.readFileSync(path.join(rootDir, "wrangler.jsonc"), "utf8"));
+  assert.deepEqual(wrangler.triggers?.crons, ["*/30 * * * *", "50 10 * * 1-6"]);
 });

@@ -4,14 +4,25 @@ import crypto from "crypto";
 
 const RESEND_BATCH_URL = "https://api.resend.com/emails/batch";
 
-// Ventana de envío real: desde las 05:45 hasta las 23:59 en Lima (UTC-5, sin horario de verano).
+// Ventana de envío real: lunes a sábado de 05:45 a 23:59 en Lima (UTC-5, sin horario de verano).
 export function esHoraDeEnviar(ahora = new Date()) {
   if (ahora === null) return false;
   const ms = (ahora instanceof Date ? ahora : new Date(ahora)).getTime();
   if (!Number.isFinite(ms)) return false;
   const lima = new Date(ms - 5 * 36e5);
+  if (lima.getUTCDay() === 0) return false;
   const minutos = lima.getUTCHours() * 60 + lima.getUTCMinutes();
   return minutos >= 5 * 60 + 45;
+}
+
+// Milisegundos restantes hasta las 06:00 Lima de hoy (0 si ya pasaron).
+export function msHasta0600(ahora = new Date()) {
+  if (ahora === null) return 0;
+  const ms = (ahora instanceof Date ? ahora : new Date(ahora)).getTime();
+  if (!Number.isFinite(ms)) return 0;
+  const lima = new Date(ms - 5 * 36e5);
+  const objetivo = Date.UTC(lima.getUTCFullYear(), lima.getUTCMonth(), lima.getUTCDate(), 6 + 5, 0, 0, 0);
+  return Math.max(0, objetivo - ms);
 }
 
 // Orden estable: dueños (BOLETIN_TO que no están activos en suscriptores) primero,

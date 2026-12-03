@@ -48,6 +48,7 @@ import {
   leerYaEnviados,
   enviarLotes,
   esHoraDeEnviar,
+  msHasta0600,
 } from "./lib/boletin-envio.js";
 
 const MONTHS_ES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
@@ -1329,7 +1330,7 @@ if (!DRY && !PREVIEW) {
   if (!process.env.RESEND_API_KEY) throw new Error("Falta RESEND_API_KEY");
   const force = process.env.FORCE === "true";
   if (!force && !esHoraDeEnviar()) {
-    console.log("Aún no es hora de enviar (antes de las 05:45 en Lima); no se envía");
+    console.log("Aún no es hora de enviar (fuera de horario o domingo en Lima); no se envía");
     process.exit(0);
   }
   const LAST = new URL("../data/boletin-last.json", import.meta.url);
@@ -1440,6 +1441,14 @@ if (!DRY && !PREVIEW) {
       if (token) msg.headers = { "List-Unsubscribe": `<${baja}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" };
       return msg;
     };
+
+    if (!force) {
+      const espera = msHasta0600();
+      if (espera > 0) {
+        console.log(`Esperando ${Math.ceil(espera / 1000)} s hasta las 06:00 en Lima para enviar`);
+        await new Promise((r) => setTimeout(r, espera));
+      }
+    }
 
     const resEnvio = await enviarLotes({
       slots,

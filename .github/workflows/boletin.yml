@@ -4,9 +4,7 @@ name: Boletín diario
 # y a ALERT_EMAIL (copia del dueño).
 on:
   schedule:
-    - cron: "47 10 * * 1-6"   # 05:47 en Lima: sale hacia las 06:00 aunque GitHub se retrase unos minutos
-    - cron: "37 11 * * 1-6"   # respaldo 06:37: si GitHub se saltó o retrasó el anterior (solo envía una vez al día)
-    - cron: "17 13 * * 1-6"   # respaldo 08:17
+    - cron: "50 10 * * 1-6"   # 05:50 en Lima (10:50 UTC), lunes a sábado: prepara y espera hasta las 06:00 en punto para enviar
   workflow_dispatch:
     inputs:
       force:
@@ -31,7 +29,7 @@ concurrency:
 jobs:
   send:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
