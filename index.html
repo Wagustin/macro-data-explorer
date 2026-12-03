@@ -73,7 +73,7 @@
           var dt = new Date(parseInt(pts[0], 10), parseInt(pts[1], 10) - 1, parseInt(pts[2], 10));
           var wk = dt.toLocaleDateString('es-PE', { weekday: 'long' });
           var dm = dt.toLocaleDateString('es-PE', { day: 'numeric', month: 'short' }).replace('.', '');
-          etiqueta.textContent = 'PRÓXIMO CIERRE: ' + (wk + ' ' + dm).toUpperCase();
+          etiqueta.textContent = 'PRONÓSTICO PARA EL CIERRE: ' + (wk + ' ' + dm).toUpperCase();
         }
       }
 
@@ -93,10 +93,21 @@
         }
       }
     };
+    window.__pdSunat = function (s) {
+      var caja = document.getElementById('pdSunat');
+      if (!caja || !s || !s.fecha) return;
+      var f = String(s.fecha).split('-');
+      var fecha = new Date(+f[0], +f[1] - 1, +f[2]).toLocaleDateString('es-PE', { day: 'numeric', month: 'short' }).replace('.', '');
+      document.getElementById('pdSunatFecha').textContent = fecha;
+      document.getElementById('pdSunatCompra').textContent = Number(s.compra).toFixed(3);
+      document.getElementById('pdSunatVenta').textContent = Number(s.venta).toFixed(3);
+      caja.style.display = '';
+    };
     function paintEarlyCard() {
       var fmt3 = function (v) { return typeof v === 'number' && !isNaN(v) ? v.toLocaleString('es-PE', { minimumFractionDigits: 3, maximumFractionDigits: 3 }) : '—'; };
       var fmt2 = function (v) { return typeof v === 'number' && !isNaN(v) ? v.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—'; };
       window.__pdEarly.diario.then(function (d) {
+        if (d) window.__pdSunat(d.sunat);
         if (d && d.vigente && d.manana) {
           window.__pdHeroCifras(d);
           var hHorizon = document.getElementById('pdCardHorizon');
@@ -855,10 +866,17 @@
                   <span id="pdCardLastCloseWrap">Último cierre · <span id="pdCardHoyFecha" class="tnum"><span class="pd-skeleton" style="width:44px;height:1em;display:inline-block"></span></span> · S/&nbsp;<span id="pdCardHoyCierre" class="tnum"><span class="pd-skeleton" style="width:48px;height:1em;display:inline-block"></span></span></span>
                 </span>
               </div>
+              <div id="pdSunat" style="display:none; padding:12px 0; border-bottom:1px solid var(--pd-rule);">
+                <div class="flex items-baseline justify-between gap-x-3 gap-y-1 flex-wrap">
+                  <span class="text-[12px] font-semibold text-ink">Dólar oficial SUNAT · <span id="pdSunatFecha" class="font-mono tnum"></span></span>
+                  <span class="text-[12px] text-ink-soft">Compra <span class="font-mono tnum font-semibold text-ink pdl-nowrap">S/&nbsp;<span id="pdSunatCompra"></span></span> · Venta <span class="font-mono tnum font-semibold text-ink pdl-nowrap">S/&nbsp;<span id="pdSunatVenta"></span></span></span>
+                </div>
+                <div class="text-ink-soft" style="margin:4px 0 0; font-family:var(--pd-font-ui); font-size:11px; line-height:1.5;">Tipo de cambio publicado por SUNAT para esa fecha. El precio del momento en Google, bancos o casas de cambio puede ser distinto.</div>
+              </div>
               <div class="pdl-card-body">
                 <div id="pdCardDaily" class="hidden">
                   <div class="pdl-redline">
-                    <span id="pdCardDailyLabel" class="pdl-label block mb-2" style="font-family: var(--pd-font-ui); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;">PARA EL CIERRE DE HOY</span>
+                    <span id="pdCardDailyLabel" class="pdl-label block mb-2" style="font-family: var(--pd-font-ui); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;">PRONÓSTICO PARA EL PRÓXIMO CIERRE</span>
                     <div class="flex items-baseline gap-3 flex-wrap">
                       <span class="pdl-big tnum">S/&nbsp;<span id="pdCardDailyRange"><span id="pdCardDailyP10"><span class="pd-skeleton" style="width:64px;height:1em;display:inline-block"></span></span> &ndash; <span id="pdCardDailyP90"><span class="pd-skeleton" style="width:64px;height:1em;display:inline-block"></span></span></span></span>
                       <span class="pdl-chip text-xs">8 de cada 10 veces</span>

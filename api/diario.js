@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { applyCors, setCdnCache, handleRateLimit } from "./_lib/ratelimit.js";
+import { getSunat } from "./_lib/sunat.js";
 
 const FEED_URL = "https://raw.githubusercontent.com/Wagustin/macro-data-explorer/main/data/daily-forecasts.json";
 export const CACHE_TTL_MS = 30 * 60 * 1000; // 30 min cache
@@ -30,12 +31,12 @@ export function formatFechaObjetivo(fechaStr, hoyStr) {
   const dateFormatted = `${day} ${month}`;
 
   if (diffDays === 1) {
-    return `Mañana, ${weekday} ${dateFormatted}`;
+    return `Pronóstico para mañana, ${weekday} ${dateFormatted}`;
   }
   if (diffDays === 0) {
-    return `Para el cierre de hoy, ${weekday} ${dateFormatted}`;
+    return `Pronóstico para el cierre de hoy, ${weekday} ${dateFormatted}`;
   }
-  return `El ${weekday} ${dateFormatted}`;
+  return `Pronóstico para el ${weekday} ${dateFormatted}`;
 }
 
 export function formatPreguntaObjetivo(fechaStr, hoyStr) {
@@ -164,9 +165,12 @@ export default async function handler(req, res) {
   const rawSymbol = query.symbol || "PEN";
   const symbol = String(rawSymbol).trim().replace(/=X$/i, "").toUpperCase();
 
+  // El oficial de SUNAT viaja aparte del pronóstico: se muestra aunque este no esté vigente
+  const sunat = symbol === "PEN" ? await getSunat(getTodayLima()) : null;
+
   const data = await loadDailyData();
   if (!data || !data.simbolos) {
-    return sendJson(res, { vigente: false, error: "Datos diarios no disponibles" });
+    return sendJson(res, { vigente: false, error: "Datos diarios no disponibles", sunat });
   }
 
   const symbolData = data.simbolos[symbol];
@@ -183,7 +187,8 @@ export default async function handler(req, res) {
       symbol,
       motivo: "Pronóstico anterior a hoy en Lima",
       fecha_objetivo: mananaFecha || null,
-      hoy_lima: todayLima
+      hoy_lima: todayLima,
+      sunat
     });
   }
 
@@ -201,7 +206,8 @@ export default async function handler(req, res) {
     etiqueta,
     pregunta,
     etiqueta_cierre: etiquetaCierre,
-    etiqueta_semana: etiquetaSemana
+    etiqueta_semana: etiquetaSemana,
+    sunat
   });
 }
 
