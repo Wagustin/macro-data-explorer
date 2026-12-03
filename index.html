@@ -633,7 +633,12 @@
     .pd-hero-answer { height: auto; min-height: 60px; }
     #pd-forecast-fallback { position: static; }
     .pdl-stats { min-height: 0; margin-top: 32px; }
-    .pdl-week { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; font-size: 13px; line-height: 1.4; }
+    .pdl-week { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-top: 18px; padding: 14px 0; border-top: 1px solid var(--pd-rule); line-height: 1.4; }
+    .pdl-week-label { font-family: var(--pd-font-ui); font-size: 13px; }
+    .pdl-week-value { font-size: 17px; }
+    .pdl-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .pdl-actions .pdl-btn { box-sizing: border-box; min-height: 48px; padding: 12px 16px; font-family: var(--pd-font-ui); font-size: 14px; letter-spacing: 0; text-transform: none; text-align: center; text-decoration: none; }
+    .pdl-actions .pdl-btn-secondary, html.dark .pdl-actions .pdl-btn-secondary { border-color: var(--pd-ink); }
     .pdl-nowrap { white-space: nowrap; }
     @media (min-width: 1024px) {
       .pd-hero-answer { min-height: 60px; }
@@ -883,11 +888,14 @@
                     </div>
                     <p class="pdl-central">Valor central: <span class="font-mono font-semibold text-ink tnum">S/&nbsp;<span id="pdCardMananaP50"><span class="pd-skeleton" style="width:48px;height:1em;display:inline-block"></span></span></span></p>
                   </div>
-                  <div class="pdl-week text-ink-soft font-sans">
-                    <span>Próxima semana (<span id="pdCardSemanaFecha" class="tnum font-medium text-ink"><span class="pd-skeleton" style="width:44px;height:1em;display:inline-block"></span></span>): <span class="font-mono font-medium text-ink tnum pdl-nowrap">S/&nbsp;<span id="pdCardSemanaP10"><span class="pd-skeleton" style="width:48px;height:1em;display:inline-block"></span></span> &ndash; <span id="pdCardSemanaP90"><span class="pd-skeleton" style="width:48px;height:1em;display:inline-block"></span></span></span></span>
-                    <a href="/explorer?symbol=PEN%3DX" class="pdl-link text-[13px] text-ink hover:underline">Próximo mes en la terminal &rarr;</a>
+                  <div class="pdl-week">
+                    <span class="pdl-week-label text-ink-soft">Próxima semana · <span id="pdCardSemanaFecha" class="tnum font-medium text-ink"><span class="pd-skeleton" style="width:44px;height:1em;display:inline-block"></span></span></span>
+                    <span class="pdl-week-value font-mono font-semibold text-ink tnum pdl-nowrap">S/&nbsp;<span id="pdCardSemanaP10"><span class="pd-skeleton" style="width:48px;height:1em;display:inline-block"></span></span> &ndash; <span id="pdCardSemanaP90"><span class="pd-skeleton" style="width:48px;height:1em;display:inline-block"></span></span></span>
                   </div>
-                  <a id="pdHeroWhatsApp" class="pdl-share" href="https://wa.me/?text=D%C3%B3lar%20hoy%20en%20perdata.site%2Fdolar" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+                  <div class="pdl-actions">
+                    <a href="/explorer?symbol=PEN%3DX" class="pdl-btn pdl-btn-primary">Ver el próximo mes &rarr;</a>
+                    <a id="pdHeroWhatsApp" class="pdl-btn pdl-btn-secondary" href="https://wa.me/?text=D%C3%B3lar%20hoy%20en%20perdata.site%2Fdolar" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+                  </div>
                 </div>
                 <div id="pdCardMonthly">
                   <span class="pdl-label">Valor central estimado (P50)</span>
