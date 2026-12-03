@@ -162,11 +162,12 @@ test("scripts/boletin.js: antes de las 05:45 Lima con FORCE=true permite el env�
 });
 
 test("scripts/boletin.js: desde las 05:45 Lima (05:45, 05:46 y 06:00) sin FORCE espera hasta las 06:00 y avanza al envío real", () => {
+  // Fecha lejana: la prueba no depende de si el boletín de data/boletin-last.json ya salió "hoy".
   const lastPath = path.join(rootDir, "data/boletin-last.json");
   const lastBefore = fs.readFileSync(lastPath, "utf8");
 
   const res0545 = runBoletin({
-    nowIso: "2026-12-03T10:45:00Z", // 05:45 Lima
+    nowIso: "2099-12-03T10:45:00Z", // 05:45 Lima
     env: { BOLETIN_TEST_FAIL_RESEND: "1" },
   });
   assert.ok(res0545.stdout.includes("MOCK_WAIT_MS:900000"), "a las 05:45 Lima debe esperar hasta las 06:00");
@@ -176,7 +177,7 @@ test("scripts/boletin.js: desde las 05:45 Lima (05:45, 05:46 y 06:00) sin FORCE 
   assert.equal(fs.readFileSync(lastPath, "utf8"), lastBefore);
 
   const res0546 = runBoletin({
-    nowIso: "2026-12-03T10:46:00Z", // 05:46 Lima
+    nowIso: "2099-12-03T10:46:00Z", // 05:46 Lima
     env: { BOLETIN_TEST_FAIL_RESEND: "1" },
   });
   assert.ok(res0546.stdout.includes("MOCK_WAIT_MS:840000"), "a las 05:46 Lima debe esperar 14 min hasta las 06:00");
@@ -185,7 +186,7 @@ test("scripts/boletin.js: desde las 05:45 Lima (05:45, 05:46 y 06:00) sin FORCE 
   assert.equal(fs.readFileSync(lastPath, "utf8"), lastBefore);
 
   const res0600 = runBoletin({
-    nowIso: "2026-12-03T11:00:00Z", // 06:00 Lima
+    nowIso: "2099-12-03T11:00:00Z", // 06:00 Lima
     env: { BOLETIN_TEST_FAIL_RESEND: "1" },
   });
   assert.ok(!res0600.stdout.includes("MOCK_WAIT_MS:"), "a las 06:00 Lima no debe esperar");
