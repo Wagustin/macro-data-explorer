@@ -275,6 +275,8 @@ export async function getAuthUserOrNull(req) {
 
 export function sendJson(res, status, data) {
   res.statusCode = status;
+  // A 204 can't carry a body: the Worker's Response constructor throws and the preflight became a 500
+  if (status === 204) return res.end();
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.end(JSON.stringify(data));
 }
