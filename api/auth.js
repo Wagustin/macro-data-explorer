@@ -156,7 +156,10 @@ async function signin(req, res, body) {
   if (!email || !password) {
     return sendJson(res, 400, { success: false, error: "Ingresa tu correo y contraseña." });
   }
-  if (await rateLimited(`signin:${clientIp(req)}`, 20) || await rateLimited(`signin:${email}`, 8)) {
+  // Per address, the tight limit counts per IP, so one stranger can't lock the owner out with a few bad
+  // passwords; the looser per-address cap still stops a guessing run spread over many IPs.
+  const ip = clientIp(req);
+  if (await rateLimited(`signin:${ip}`, 20) || await rateLimited(`signin:${email}:${ip}`, 8) || await rateLimited(`signin:${email}`, 40)) {
     return sendJson(res, 429, { success: false, error: "Demasiados intentos. Espera 15 minutos e intenta de nuevo." });
   }
   if (!(await turnstileOk(body.turnstile, clientIp(req)))) {
