@@ -79,18 +79,19 @@ function cleanupExpiredBuckets(now) {
 }
 
 /**
- * Per-IP rate limiter (120 req/min anon, 300 req/min with a Bearer token).
+ * Per-IP rate limiter (120 req/min anon, 300 req/min with a readable non-expired JWT).
+ * Signature verification is async (Web Crypto), so here we only require decodable claims
+ * (sub + future exp); endpoints enforce cryptographic auth themselves.
  * If rate limit exceeded, handles response with HTTP 429 and returns true.
  * Otherwise returns false.
  */
 export function handleRateLimit(req, res) {
   const ip = rateIp(req);
-  const authHeader = req.headers?.authorization;
   // La web solo autentica con "Authorization: Bearer <token>" (auth.js); no hay cookies de sesión,
-  // así que una cookie no puede subir el límite (si no, cualquier scraper la falsificaría).
-  const hasAuthHint = typeof authHeader === "string" && /^Bearer\s+\S{20,}$/.test(authHeader.trim());
+  // así que exigir un JWT legible evita que un Bearer opaco cualquiera suba el cupo a 300/min.
+  const hasAuthHint = !!decodeJwtClaims(extractToken(req));
 
-  // 120 req/min for anonymous, 300 req/min with a Bearer token
+  // 120 req/min for anonymous, 300 req/min with a readable JWT
   const limit = hasAuthHint ? 300 : 120; // 120: en Perú muchos móviles comparten IP (CGNAT)
   const now = Date.now();
   cleanupExpiredBuckets(now);
@@ -106,22 +107,6 @@ export function handleRateLimit(req, res) {
   bucket.count++;
 
   if (bucket.count > limit) {
-    // If request had an auth hint and exceeded 300/min, verify session
-    if (hasAuthHint) {
-      const token = extractToken(req);
-      const claims = token ? decodeJwtClaims(token) : null;
-      if (!claims) {
-        // Invalid session, reject immediately with 429
-        const retryAfter = Math.max(1, Math.ceil((bucket.resetAt - now) / 1000));
-        res.setHeader("Retry-After", String(retryAfter));
-        res.status(429).json({
-          error: "Límite de peticiones excedido (sesión no válida). Intenta de nuevo en unos momentos.",
-          retryAfter
-        });
-        return true;
-      }
-    }
-
     const retryAfter = Math.max(1, Math.ceil((bucket.resetAt - now) / 1000));
     res.setHeader("Retry-After", String(retryAfter));
     res.status(429).json({
