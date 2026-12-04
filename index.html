@@ -606,18 +606,15 @@
     .pd-home-status { min-height: 36px; margin: 14px 0 20px; color: var(--pd-ink-soft); font-size: 10px; line-height: 18px; font-variant-numeric: tabular-nums; }
     .pd-home-status.is-stale { opacity: .58; }
     .pdl-quote { height: 270px; min-height: 0; }
-    main .pd-home-actions { display: flex !important; height: 112px; min-height: 0; flex-direction: column !important; align-items: stretch !important; }
     .pdl-stats { min-height: 136px; }
     .pdl-card { padding: 24px 0; border-top: 1px solid var(--pd-rule); border-bottom: 1px solid var(--pd-rule); }
     .pdl-card-head { box-sizing: border-box; height: 37px; padding-bottom: 16px; border-bottom: 1px solid var(--pd-rule); }
     .pdl-card-body { box-sizing: border-box; padding: 20px 0; border-bottom: 1px solid var(--pd-rule); }
     .pdl-card-chart { box-sizing: border-box; min-height: 420px; padding-top: 32px; }
     .pd-chart-model-header { min-height: 16px; margin-bottom: 6px; }
-    @media (min-width: 640px) { main .pd-home-actions { height: 52px; min-height: 0; flex-direction: row !important; align-items: center !important; } }
     @media (min-width: 1024px) {
       .pd-home-status { min-height: 36px; }
       .pdl-quote { height: 160px; min-height: 0; }
-      main .pd-home-actions { height: 52px; min-height: 0; }
       .pdl-stats { min-height: 112px; }
       .pdl-card-chart { min-height: 412px; padding-top: 32px; }
     }
@@ -636,9 +633,6 @@
     .pdl-week { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-top: 18px; padding: 14px 0; border-top: 1px solid var(--pd-rule); line-height: 1.4; }
     .pdl-week-label { font-family: var(--pd-font-ui); font-size: 13px; }
     .pdl-week-value { font-size: 17px; }
-    .pdl-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-    .pdl-actions .pdl-btn { box-sizing: border-box; min-height: 48px; padding: 12px 16px; font-family: var(--pd-font-ui); font-size: 14px; letter-spacing: 0; text-transform: none; text-align: center; text-decoration: none; }
-    .pdl-actions .pdl-btn-secondary, html.dark .pdl-actions .pdl-btn-secondary { border-color: var(--pd-ink); }
     .pdl-nowrap { white-space: nowrap; }
     @media (min-width: 1024px) {
       .pd-hero-answer { min-height: 60px; }
@@ -648,18 +642,42 @@
     @media (min-width: 400px) and (max-width: 639px) { .pdl-card-chart { min-height: 392px; } }
     @media (min-width: 640px) and (max-width: 1023px) { .pdl-card-chart { min-height: 412px; } }
     @media (min-width: 1280px) { .pdl-card-chart { min-height: 415px; } }
-    /* La leyenda bajo el grafico solo existe cuando llegan los datos. Reservamos las lineas que
-       ocupa en cada ancho (medidas el 4-nov: 84 en movil y en 1024-1279, 56 en 768 y desde 1280)
-       para que la tarjeta no cambie de alto al cargar y no empuje lo que va debajo. */
     /* La linea de estado del mercado pasa de una a dos lineas al llegar los datos en telefonos
        estrechos (medido: 18 -> 36 px hasta 479 px). Se reserva para que no empuje el heroe. */
     #homeStatus { min-height: 18px; }
     @media (max-width: 479px) { #homeStatus { min-height: 36px; } }
-    #pdChartCaption { min-height: 84px; }
+    /* Con la leyenda en letra de interfaz de 12 px ocupa como mucho dos lineas en cualquier ancho. */
+    #pdChartCaption { min-height: 36px; }
+    /* Portada, reparto de escritorio (dic-2026): una sola accion maciza (el boletin), el resto
+       enlaces de 44 px de alto; el dato oficial y el pronostico con la misma etiqueta para que
+       se lean como dos bloques distintos; el grafico sube porque la tarjeta pierde los botones
+       a todo el ancho. */
+    .pdl-hero > div { padding-top: 40px; padding-bottom: 48px; }
+    @media (min-width: 1024px) { .pdl-hero > div { padding-top: 56px; padding-bottom: 64px; } }
+    .pdl-kicker { display: block; font-family: var(--pd-font-ui); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--pd-ink); }
+    .pdl-sunat { padding: 16px 0; border-bottom: 1px solid var(--pd-rule); }
+    .pdl-sunat-vals { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 8px; font-family: var(--pd-font-ui); font-size: 13px; color: var(--pd-ink-soft); }
+    .pdl-sunat-vals b { margin-left: 6px; font-size: 18px; font-weight: 600; color: var(--pd-ink); }
+    .pdl-sunat-note { display: block; margin-top: 6px; font-family: var(--pd-font-ui); font-size: 12px; line-height: 1.45; color: var(--pd-ink-soft); }
+    .pdl-card .pdl-big { font-size: clamp(40px, 4.2vw, 50px); }
+    .pdl-central { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 10px; }
+    .pdl-week { margin-top: 16px; padding: 12px 0 4px; }
+    .pdl-actions { display: flex; flex-wrap: wrap; gap: 0 24px; }
+    .pdl-act { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--pd-font-ui); font-size: 15px; font-weight: 600; color: var(--pd-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: var(--pd-sky); }
+    .pdl-act:hover { text-decoration-color: currentColor; }
+    .pdl-act:focus-visible { outline: 2px solid var(--pd-ink); outline-offset: 2px; }
+    .pdl-act-quiet { font-weight: 500; color: var(--pd-ink-soft); }
+    .pdl-card-chart { padding-top: 20px; }
+    .pdl-card-chart .pdl-act { margin-top: 4px; }
+    .pdl-note { font-family: var(--pd-font-ui); font-size: 12px; line-height: 1.5; }
+    .pdl-boletin-meta { display: flex; flex-wrap: wrap; column-gap: .35em; margin-top: 8px; }
+    .pdl-boletin-meta p { margin: 0; }
+    .pd-hero-copy .pdl-boletin-meta { margin-bottom: 28px; }
+    .pd-hero-copy .pdl-boletin-msg { margin-bottom: 0; }
+    main .pd-home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; margin-top: 4px; }
+    .pdl-stats { margin-top: 28px; }
+    @media (min-width: 1024px) { .pdl-stats { margin-top: 32px; } }
     .pd-chart-model-header { min-height: 24px; }
-    @media (min-width: 768px) and (max-width: 1023px) { #pdChartCaption { min-height: 56px; } }
-    @media (min-width: 1024px) and (max-width: 1279px) { #pdChartCaption { min-height: 84px; } }
-    @media (min-width: 1280px) { #pdChartCaption { min-height: 56px; } }
   </style>
   <script defer src="/motion.js"></script>
   <!-- SEO & Social Open Graph -->
@@ -871,30 +889,27 @@
                   <span id="pdCardLastCloseWrap">Último cierre · <span id="pdCardHoyFecha" class="tnum"><span class="pd-skeleton" style="width:44px;height:1em;display:inline-block"></span></span> · S/&nbsp;<span id="pdCardHoyCierre" class="tnum"><span class="pd-skeleton" style="width:48px;height:1em;display:inline-block"></span></span></span>
                 </span>
               </div>
-              <div id="pdSunat" style="display:none; padding:12px 0; border-bottom:1px solid var(--pd-rule);">
-                <div class="flex items-baseline justify-between gap-x-3 gap-y-1 flex-wrap">
-                  <span class="text-[12px] font-semibold text-ink">Dólar oficial SUNAT · <span id="pdSunatFecha" class="font-mono tnum"></span></span>
-                  <span class="text-[12px] text-ink-soft">Compra <span class="font-mono tnum font-semibold text-ink pdl-nowrap">S/&nbsp;<span id="pdSunatCompra"></span></span> · Venta <span class="font-mono tnum font-semibold text-ink pdl-nowrap">S/&nbsp;<span id="pdSunatVenta"></span></span></span>
-                </div>
-                <div class="text-ink-soft" style="margin:4px 0 0; font-family:var(--pd-font-ui); font-size:11px; line-height:1.5;">Tipo de cambio publicado por SUNAT para esa fecha. El precio del momento en Google, bancos o casas de cambio puede ser distinto.</div>
+              <div id="pdSunat" class="pdl-sunat" style="display:none">
+                <span class="pdl-kicker">Dólar oficial SUNAT · <span id="pdSunatFecha" class="font-mono tnum"></span></span>
+                <span class="pdl-sunat-vals"><span>Compra <b class="font-mono tnum pdl-nowrap">S/&nbsp;<span id="pdSunatCompra"></span></b></span> <span>Venta <b class="font-mono tnum pdl-nowrap">S/&nbsp;<span id="pdSunatVenta"></span></b></span></span>
+                <span class="pdl-sunat-note">Publicado por SUNAT para esa fecha; bancos y casas de cambio pueden cotizar distinto.</span>
               </div>
               <div class="pdl-card-body">
                 <div id="pdCardDaily" class="hidden">
                   <div class="pdl-redline">
                     <span id="pdCardDailyLabel" class="pdl-label block mb-2" style="font-family: var(--pd-font-ui); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;">PRONÓSTICO PARA EL PRÓXIMO CIERRE</span>
-                    <div class="flex items-baseline gap-3 flex-wrap">
+                    <div>
                       <span class="pdl-big tnum">S/&nbsp;<span id="pdCardDailyRange"><span id="pdCardDailyP10"><span class="pd-skeleton" style="width:64px;height:1em;display:inline-block"></span></span> &ndash; <span id="pdCardDailyP90"><span class="pd-skeleton" style="width:64px;height:1em;display:inline-block"></span></span></span></span>
-                      <span class="pdl-chip text-xs">8 de cada 10 veces</span>
                     </div>
-                    <p class="pdl-central">Valor central: <span class="font-mono font-semibold text-ink tnum">S/&nbsp;<span id="pdCardMananaP50"><span class="pd-skeleton" style="width:48px;height:1em;display:inline-block"></span></span></span></p>
+                    <p class="pdl-central"><span class="pdl-chip text-xs">8 de cada 10 veces</span> <span>Valor central: <span class="font-mono font-semibold text-ink tnum">S/&nbsp;<span id="pdCardMananaP50"><span class="pd-skeleton" style="width:48px;height:1em;display:inline-block"></span></span></span></span></p>
                   </div>
                   <div class="pdl-week">
                     <span class="pdl-week-label text-ink-soft">Próxima semana · <span id="pdCardSemanaFecha" class="tnum font-medium text-ink"><span class="pd-skeleton" style="width:44px;height:1em;display:inline-block"></span></span></span>
                     <span class="pdl-week-value font-mono font-semibold text-ink tnum pdl-nowrap">S/&nbsp;<span id="pdCardSemanaP10"><span class="pd-skeleton" style="width:48px;height:1em;display:inline-block"></span></span> &ndash; <span id="pdCardSemanaP90"><span class="pd-skeleton" style="width:48px;height:1em;display:inline-block"></span></span></span>
                   </div>
                   <div class="pdl-actions">
-                    <a href="/explorer?symbol=PEN%3DX" class="pdl-btn pdl-btn-primary">Ver el próximo mes &rarr;</a>
-                    <a id="pdHeroWhatsApp" class="pdl-btn pdl-btn-secondary" href="https://wa.me/?text=D%C3%B3lar%20hoy%20en%20perdata.site%2Fdolar" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+                    <a href="/explorer?symbol=PEN%3DX" class="pdl-act">Ver el próximo mes &rarr;</a>
+                    <a id="pdHeroWhatsApp" class="pdl-act" href="https://wa.me/?text=D%C3%B3lar%20hoy%20en%20perdata.site%2Fdolar" target="_blank" rel="noopener">Compartir por WhatsApp</a>
                   </div>
                 </div>
                 <div id="pdCardMonthly">
@@ -916,16 +931,16 @@
                   <canvas id="pdHeroChart" role="img" aria-label="Historia de USD/PEN con abanico de proyección P10-P90"></canvas>
                   <div id="pdOpeningScene" class="pd-opening-scene" hidden aria-hidden="true"></div>
                 </div>
-                <p class="mt-2 text-xs text-ink-soft leading-normal font-sans" id="pdChartCaption">Línea: precio real · Zona sombreada: dónde estaría el dólar en los próximos 3 meses (8 de cada 10 veces)</p>
+                <p class="pdl-note mt-2 text-xs text-ink-soft leading-normal font-sans" id="pdChartCaption">Línea: precio real · Zona sombreada: dónde estaría el dólar en los próximos 3 meses (8 de cada 10 veces)</p>
                 <p class="mt-1 text-[11px] text-ink-soft leading-normal" id="pdChartFooter" style="font-family: var(--pd-font-ui);"><span id="heroModelBadge" class="font-mono">Modelo: PerData Engine v6</span> · Fuente: <span id="pdChartSource">BCRP</span> · Datos al <span id="pdChartDate"><span class="pd-skeleton" style="width: 70px; height: 11px; display: inline-block;"></span></span></p>
-                <a href="/explorer?symbol=PEN%3DX" class="pdl-link mt-2 inline-block">Abrir en la terminal &rarr;</a>
+                <a href="/explorer?symbol=PEN%3DX" class="pdl-act">Abrir en la terminal &rarr;</a>
               </div>
             </div>
             <!-- Noticias como contexto -->
             <div id="pdNewsContextBlock" class="mt-4 pt-3 border-t border-[var(--pd-rule)] hidden" aria-label="Noticias de contexto">
               <div class="text-[11px] font-semibold uppercase tracking-wider text-ink mb-2" style="font-family: var(--pd-font-ui); letter-spacing: .08em;">Hoy en las noticias</div>
               <ul id="pdNewsContextList" class="list-none p-0 m-0 divide-y divide-[var(--pd-rule)]"></ul>
-              <p class="text-[12px] text-ink-soft leading-normal mt-3">Las noticias no entran en el cálculo del rango: en las pruebas de 2024-2026 no lo mejoraron. <a href="/metodologia#diario" class="pdl-link underline">Cómo lo calculamos</a></p>
+              <p class="pdl-note text-[12px] text-ink-soft leading-normal mt-3">Las noticias no entran en el cálculo del rango: en las pruebas de 2024-2026 no lo mejoraron. <a href="/metodologia#diario" class="pdl-link underline">Cómo lo calculamos</a></p>
             </div>
           </div>
 
@@ -937,8 +952,10 @@
               <input id="homeBoletinEmail" class="pdl-boletin-input" type="email" required autocomplete="email" placeholder="tu@correo.com" />
               <button type="submit" class="pdl-btn pdl-btn-primary">Recibirlo gratis</button>
             </form>
-            <p class="pdl-hero-note">Lunes a sábado, 06:00. Gratis. Te das de baja con un clic.</p>
-            <p id="homeBoletinMsg" class="pdl-boletin-msg" role="status">Te enviaremos un correo para confirmar.</p>
+            <div class="pdl-boletin-meta">
+              <p class="pdl-hero-note">Lunes a sábado, 06:00. Gratis. Te das de baja con un clic.</p>
+              <p id="homeBoletinMsg" class="pdl-boletin-msg" role="status">Te enviaremos un correo para confirmar.</p>
+            </div>
             <form class="pd-hero-search" id="pdHeroSearch" role="search" action="/empresas" method="get" data-hero-seq="3">
               <div class="pd-hero-search-box">
                 <label class="sr-only" for="pdHeroQuery">Buscar una empresa o un activo</label>
@@ -948,13 +965,13 @@
                        aria-autocomplete="list" aria-describedby="pdHeroSearchHint">
                 <ul id="pdHeroSugerencias" class="pd-hero-suggest" role="listbox" aria-label="Sugerencias" hidden></ul>
               </div>
-              <button type="submit" class="pdl-btn pdl-btn-primary">Buscar</button>
-              <p id="pdHeroSearchHint" class="pd-hero-search-hint">Busca por nombre o nemónico entre las 182 emisoras de la BVL.</p>
+              <button type="submit" class="pdl-btn pdl-btn-boletin">Buscar</button>
+              <p id="pdHeroSearchHint" class="pd-hero-search-hint pdl-note">Busca por nombre o nemónico entre las 182 emisoras de la BVL.</p>
             </form>
 
-            <div class="pd-home-actions flex flex-col sm:flex-row items-stretch sm:items-center gap-3" data-hero-seq="4">
-              <a href="/explorer?symbol=PEN%3DX" class="pdl-btn pdl-btn-primary">Abrir la terminal <span aria-hidden="true">&#8599;</span></a>
-              <a href="#metodologia" class="pd-link-quiet">Cómo lo calculamos</a>
+            <div class="pd-home-actions" data-hero-seq="4">
+              <a href="/explorer?symbol=PEN%3DX" class="pdl-act">Abrir la terminal <span aria-hidden="true">&#8599;</span></a>
+              <a href="#metodologia" class="pdl-act pdl-act-quiet">Cómo lo calculamos</a>
             </div>
             <dl class="pdl-stats">
               <div><dt class="pdl-label">Activos con datos</dt><dd class="pdl-stat-val"><span data-stat="tradable-count">61</span></dd></div>
