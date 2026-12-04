@@ -287,9 +287,8 @@ async function forgot(req, res, body) {
     if (gl.ok) {
       const data = await gl.json();
       const hashed = data.hashed_token || data.properties?.hashed_token;
-      const name = data.user_metadata?.name || data.user?.user_metadata?.name || "";
       if (hashed && EMAIL_ENABLED) {
-        const msg = passwordResetEmail(name, `${appUrl(req)}/restablecer?token=${encodeURIComponent(hashed)}`);
+        const msg = passwordResetEmail(`${appUrl(req)}/restablecer?token=${encodeURIComponent(hashed)}`);
         await sendEmail({ to: email, ...msg });
       }
     }
@@ -431,7 +430,7 @@ async function signupWithConfirmation(req, res, { email, password, name }) {
     const hashed = data.hashed_token || data.properties?.hashed_token;
     if (!hashed) return sendJson(res, 502, { success: false, error: CONFIRM_SEND_ERROR });
     try {
-      const msg = confirmEmailEmail(displayName, `${appUrl(req)}/entrar?confirmar=${encodeURIComponent(hashed)}`);
+      const msg = confirmEmailEmail(`${appUrl(req)}/entrar?confirmar=${encodeURIComponent(hashed)}`);
       await sendEmail({ to: email, ...msg });
     } catch (e) {
       console.error("[auth] confirmation email failed:", e.message);

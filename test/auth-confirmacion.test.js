@@ -54,6 +54,7 @@ globalThis.fetch = async (url, init = {}) => {
     if (user && user.email_confirmed_at && body.type === "signup") return json({ msg: "User already registered" }, 422);
     if (!user && body.type === "recovery") return json({ msg: "User not found" }, 404);
     if (!user) user = newUser(body.email, body.password, body.data?.name);
+    else if (body.type === "signup" && body.data) user.user_metadata = body.data;
     const hashed = crypto.randomBytes(24).toString("base64url");
     sb.tokens.set(hashed, { id: user.id, type: body.type });
     return json({ ...publicFields(user), hashed_token: hashed });
@@ -285,6 +286,28 @@ test("confirmed user requesting forgot can reset with the same password", async 
   const reset = await call({ action: "reset", token: link.searchParams.get("token"), password: "clave-actual-1" });
   assert.equal(reset.status, 200);
   assert.equal(typeof reset.data.token, "string");
+});
+
+test("signup confirmation email omits third-party name and states 1 hour expiry", async () => {
+  const email = "sin-nombre-ajeno@ejemplo.com";
+  const r = await call({ action: "signup", email, password: "clave-segura-9", name: "Visita sitio-falso.com" });
+  assert.equal(r.status, 200);
+  const sent = sb.sent.at(-1);
+  assert.ok(!sent.text.includes("sitio-falso"));
+  assert.ok(!sent.html.includes("sitio-falso"));
+  assert.match(sent.text, /1 hora/);
+  assert.match(sent.html, /1 hora/);
+  assert.ok(!/24 horas/.test(sent.text) && !/24 horas/.test(sent.html));
+});
+
+test("forgot email omits user_metadata.name from greeting", async () => {
+  const email = "forgot-sin-nombre@ejemplo.com";
+  newUser(email, "clave-segura-10", "Intruso", { email_confirmed_at: "2026-01-10T10:00:00Z" });
+  const r = await call({ action: "forgot", email });
+  assert.equal(r.status, 200);
+  const sent = sb.sent.at(-1);
+  assert.ok(!sent.text.includes("Intruso"));
+  assert.ok(!sent.html.includes("Intruso"));
 });
 
 test.after(() => {
