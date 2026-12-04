@@ -28,3 +28,18 @@ test("los enlaces de hechos de importancia solo aceptan https", () => {
   assert.equal(safeUrl(ok), ok);
   assert.match(fs.readFileSync("scripts/build-empresas-html.js", "utf-8"), /\/\^https:\\\/\\\/\/i\.test\(String\(h\.url_oficial/);
 });
+
+test("ninguna ficha empresa/*.html conserva esc(h.url_oficial) sin safeUrl", () => {
+  const files = fs.readdirSync("empresa").filter((f) => f.endsWith(".html"));
+  assert.ok(files.length > 0);
+  for (const name of files) {
+    const html = fs.readFileSync(`empresa/${name}`, "utf-8");
+    assert.ok(!html.includes("esc(h.url_oficial)"), name);
+  }
+});
+
+test("scripts/boletin.js filtra los enlaces de la SMV con httpsUrl", () => {
+  const src = fs.readFileSync("scripts/boletin.js", "utf-8");
+  assert.ok(!src.includes("esc(h.url_oficial)"));
+  assert.ok(src.includes("httpsUrl(h.url_oficial)"));
+});

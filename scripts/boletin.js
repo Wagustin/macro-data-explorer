@@ -413,6 +413,7 @@ const getJson = async (url) => {
   return r.json();
 };
 const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const httpsUrl = (u) => /^https:\/\//i.test(String(u || "")) ? u : "https://www.smv.gob.pe";
 const fmt = (v, d = 2) => Number(v).toLocaleString("es-PE", { minimumFractionDigits: d, maximumFractionDigits: d });
 const pct = (a, b) => ((a / b - 1) * 100);
 const KEEP = new Set(["BBVA", "AFP", "BVL", "FTE", "IDE", "SEAL", "AIB", "XP", "OH!"]);
@@ -754,7 +755,7 @@ function render(f, ai, dateLabel, lectura, img) {
   // Hechos de importancia de la SMV (máximo 3, una línea cada uno).
   const smv = f.smvFacts.slice(0, 3).map((h) => `<tr><td style="padding:8px 0;font-family:${UI_F};font-size:13px;line-height:1.45;color:${C.ink}">
     <span style="font-weight:600">${esc(h.empresa)}:</span>
-    <a href="${esc(h.url_oficial)}" style="color:${C.ink};text-decoration:underline;text-decoration-color:${C.rule}">${esc(h.titulo || h.tipo)}</a>
+    <a href="${esc(httpsUrl(h.url_oficial))}" style="color:${C.ink};text-decoration:underline;text-decoration-color:${C.rule}">${esc(h.titulo || h.tipo)}</a>
     <span style="font-family:${MONO_F};font-size:11px;color:${C.soft}"> · ${esc(formatSMVFecha(h.fecha))}</span>
   </td></tr>`).join("");
 
@@ -1095,7 +1096,7 @@ function renderPersonal(cards, lecturas, img) {
 
     // Hechos SMV y noticias: máximo 2 en total, una línea cada uno.
     const lineas = [
-      ...c.smv.map((h) => `<span style="color:${C.soft}">SMV</span> <a href="${esc(h.url_oficial)}" style="color:${C.ink}">${esc(recortar(h.titulo, 110))}</a>`),
+      ...c.smv.map((h) => `<span style="color:${C.soft}">SMV</span> <a href="${esc(httpsUrl(h.url_oficial))}" style="color:${C.ink}">${esc(recortar(h.titulo, 110))}</a>`),
       ...c.news.map((n) => `<a href="${esc(n.url)}" style="color:${C.ink}">${esc(recortar(n.titulo, 110))}</a> <span style="color:${C.soft}">· ${esc(n.fuente)}</span>`),
     ].slice(0, 2);
     const hechosHtml = lineas.length
