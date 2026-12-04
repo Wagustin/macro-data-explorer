@@ -1,13 +1,14 @@
 // Cloudflare Turnstile: comprueba el token que manda el formulario.
-// Sin TURNSTILE_SECRET_KEY no hace nada. Mientras TURNSTILE_ENFORCE no sea "1",
-// un token ausente se acepta y se anota (solo se rechaza un token inválido),
-// para poder activarlo sin romper formularios que aún no lo envían.
-export async function turnstileOk(token, ip) {
+// Sin TURNSTILE_SECRET_KEY no hace nada. Con TURNSTILE_ENFORCE="1" exige token siempre;
+// con TURNSTILE_ENFORCE="signup" solo lo exige cuando accion === "signup".
+// Con cualquier otro valor, un token ausente se acepta y se anota (solo se rechaza un token inválido).
+export async function turnstileOk(token, ip, accion = "") {
   const secret = process.env.TURNSTILE_SECRET_KEY;
   if (!secret) return true;
   if (!token) {
-    if (process.env.TURNSTILE_ENFORCE === "1") return false;
-    console.warn("[turnstile] petición sin token");
+    const enforce = process.env.TURNSTILE_ENFORCE;
+    if (enforce === "1" || (enforce === "signup" && accion === "signup")) return false;
+    console.warn("[turnstile] petición sin token", accion);
     return true;
   }
   try {

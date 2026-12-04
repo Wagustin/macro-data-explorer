@@ -29,3 +29,24 @@ test("turnstile: un token inválido se rechaza según la respuesta de Cloudflare
     await conEnv({ TURNSTILE_SECRET_KEY: "x" }, async () => assert.equal(await turnstileOk("bueno"), true));
   } finally { globalThis.fetch = orig; }
 });
+
+test("turnstile: TURNSTILE_ENFORCE=signup exige token solo en signup", async () => {
+  await conEnv({ TURNSTILE_SECRET_KEY: "x", TURNSTILE_ENFORCE: "signup" }, async () => {
+    assert.equal(await turnstileOk("", "1.1.1.1", "signup"), false);
+    assert.equal(await turnstileOk("", "1.1.1.1", "signin"), true);
+  });
+  await conEnv({ TURNSTILE_SECRET_KEY: "x", TURNSTILE_ENFORCE: "1" }, async () => {
+    assert.equal(await turnstileOk("", "1.1.1.1", "signup"), false);
+    assert.equal(await turnstileOk("", "1.1.1.1", "signin"), false);
+  });
+  const prevEnforce = process.env.TURNSTILE_ENFORCE;
+  delete process.env.TURNSTILE_ENFORCE;
+  try {
+    await conEnv({ TURNSTILE_SECRET_KEY: "x" }, async () => {
+      assert.equal(await turnstileOk("", "1.1.1.1", "signup"), true);
+      assert.equal(await turnstileOk("", "1.1.1.1", "signin"), true);
+    });
+  } finally {
+    if (prevEnforce !== undefined) process.env.TURNSTILE_ENFORCE = prevEnforce;
+  }
+});

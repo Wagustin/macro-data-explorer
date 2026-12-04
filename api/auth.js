@@ -72,7 +72,7 @@ async function signup(req, res, body) {
   if (!EMAIL_RE.test(email) || email.length > 254) {
     return sendJson(res, 400, { success: false, error: "Ingresa un correo electrónico válido." });
   }
-  if (!(await turnstileOk(body.turnstile, clientIp(req)))) {
+  if (!(await turnstileOk(body.turnstile, clientIp(req), "signup"))) {
     return sendJson(res, 403, { success: false, error: "No pudimos comprobar que no eres un robot. Recarga la página e inténtalo de nuevo." });
   }
   if (password.length < MIN_PASSWORD || password.length > 200) {
@@ -162,7 +162,7 @@ async function signin(req, res, body) {
   if (await rateLimited(`signin:${ip}`, 20) || await rateLimited(`signin:${email}:${ip}`, 8) || await rateLimited(`signin:${email}`, 40)) {
     return sendJson(res, 429, { success: false, error: "Demasiados intentos. Espera 15 minutos e intenta de nuevo." });
   }
-  if (!(await turnstileOk(body.turnstile, clientIp(req)))) {
+  if (!(await turnstileOk(body.turnstile, clientIp(req), "signin"))) {
     return sendJson(res, 403, { success: false, error: "No pudimos comprobar que no eres un robot. Recarga la página e inténtalo de nuevo." });
   }
 
