@@ -1,9 +1,10 @@
 /**
  * PerData - Newsletter sign-up with double opt-in.
  *   POST /api/boletin  {email, origen?}         -> stores a pending subscriber and emails a confirm link
- *   GET  /api/boletin?accion=confirmar&t=TOKEN  -> activates and redirects to /boletin?estado=confirmado
- *   GET  /api/boletin?accion=baja&t=TOKEN       -> unsubscribes and redirects to /boletin?estado=baja
- *   POST /api/boletin?accion=baja&t=TOKEN       -> one-click unsubscribe (List-Unsubscribe-Post)
+ *   GET/HEAD /api/boletin?accion=confirmar&t=TOKEN -> redirects to /boletin?accion=confirmar&t=TOKEN (no DB change)
+ *   GET/HEAD /api/boletin?accion=baja&t=TOKEN      -> redirects to /boletin?accion=baja&t=TOKEN (no DB change)
+ *   POST     /api/boletin?accion=confirmar&t=TOKEN -> activates subscriber -> {ok}
+ *   POST     /api/boletin?accion=baja&t=TOKEN      -> one-click / confirmed unsubscribe (List-Unsubscribe-Post) -> {ok}
  *   GET  /api/boletin?accion=preferencias&t=TOKEN          -> {email (masked), estado, empresas}
  *   POST /api/boletin?accion=preferencias&t=TOKEN {empresas} -> saves up to 15 tickers from data/empresas.json
  * The answer to POST never says whether an address was already subscribed.
@@ -111,20 +112,22 @@ export default async function handler(req, res) {
   }
 
   if (accion === "confirmar" || accion === "baja") {
-    if (!/^[a-f0-9]{48}$/.test(token)) return redirect(res, "invalido");
+    if (!/^[a-f0-9]{48}$/.test(token)) {
+      return req.method === "POST" ? send(res, 400, { ok: false }) : redirect(res, "invalido");
+    }
+    if (req.method === "GET" || req.method === "HEAD") {
+      res.statusCode = 303;
+      res.setHeader("Location", `/boletin?accion=${accion}&t=${token}`);
+      res.setHeader("Cache-Control", "no-store");
+      return res.end();
+    }
+    if (req.method !== "POST") return send(res, 405, { error: "Método no permitido" });
     const patch = accion === "confirmar"
       ? { estado: "activo", confirmado: new Date().toISOString(), baja: null }
       : { estado: "baja", baja: new Date().toISOString() };
     const r = await db(`?token=eq.${token}`, { method: "PATCH", body: JSON.stringify(patch) });
     const rows = r.ok ? await r.json() : [];
-    if (req.method === "POST") return send(res, rows.length ? 200 : 404, { ok: rows.length > 0 });
-    if (rows.length && accion === "confirmar") {
-      res.statusCode = 303;
-      res.setHeader("Location", `/boletin?estado=confirmado&t=${token}#empresas`);
-      res.setHeader("Cache-Control", "no-store");
-      return res.end();
-    }
-    return redirect(res, rows.length ? (accion === "confirmar" ? "confirmado" : "baja") : "invalido");
+    return send(res, rows.length ? 200 : 404, { ok: rows.length > 0 });
   }
 
   if (req.method !== "POST") return send(res, 405, { error: "Método no permitido" });

@@ -448,7 +448,8 @@
     var form = document.getElementById("boletinForm");
     var input = document.getElementById("boletinEmail");
     function show(t) { msg.textContent = t; msg.classList.remove("hidden"); }
-    var estado = new URLSearchParams(location.search).get("estado");
+    var searchParams = new URLSearchParams(location.search);
+    var estado = searchParams.get("estado");
     var textos = {
       confirmado: "Listo: tu suscripción está confirmada. Recibirás el próximo boletín a las 06:00 (hora de Lima). Ahora puedes elegir tus empresas.",
       baja: "Te diste de baja. No recibirás más boletines. Puedes volver a suscribirte cuando quieras.",
@@ -456,9 +457,51 @@
     };
     if (textos[estado]) show(textos[estado]);
 
-    // Preferences: the personal link of each newsletter carries ?t=TOKEN
-    var token = new URLSearchParams(location.search).get("t");
-    if (token && /^[a-f0-9]{48}$/.test(token)) {
+    // Preferences or explicit GET confirmation/unsubscribe prompt
+    var accion = searchParams.get("accion");
+    var token = searchParams.get("t");
+    if ((accion === "confirmar" || accion === "baja") && token && /^[a-f0-9]{48}$/.test(token)) {
+      msg.textContent = "";
+      var promptEl = document.createElement("p");
+      promptEl.textContent = accion === "confirmar"
+        ? "Confirma tu suscripción al boletín diario."
+        : "¿Quieres dejar de recibir el boletín?";
+      promptEl.style.marginBottom = "12px";
+      var btnAccion = document.createElement("button");
+      btnAccion.type = "button";
+      btnAccion.className = "pdl-btn pdl-btn-primary";
+      btnAccion.textContent = accion === "confirmar" ? "Confirmar suscripción" : "Darme de baja";
+      var errEl = document.createElement("p");
+      errEl.className = "text-sm text-ink-soft";
+      errEl.style.marginTop = "8px";
+      msg.appendChild(promptEl);
+      msg.appendChild(btnAccion);
+      msg.appendChild(errEl);
+      msg.classList.remove("hidden");
+      btnAccion.addEventListener("click", function () {
+        btnAccion.disabled = true;
+        errEl.textContent = "";
+        fetch("/api/boletin?accion=" + accion + "&t=" + token, { method: "POST" })
+          .then(function (r) {
+            if (r.status === 200) {
+              location.replace(accion === "confirmar"
+                ? "/boletin?estado=confirmado&t=" + token + "#empresas"
+                : "/boletin?estado=baja");
+              return;
+            }
+            if (r.status === 404 || r.status === 400) {
+              location.replace("/boletin?estado=invalido");
+              return;
+            }
+            btnAccion.disabled = false;
+            errEl.textContent = "No pudimos completar la solicitud. Inténtalo de nuevo.";
+          })
+          .catch(function () {
+            btnAccion.disabled = false;
+            errEl.textContent = "No pudimos conectar. Inténtalo de nuevo.";
+          });
+      });
+    } else if (token && /^[a-f0-9]{48}$/.test(token)) {
       var sec = document.getElementById("empresas");
       var chips = document.getElementById("prefChips");
       var search = document.getElementById("prefSearch");
