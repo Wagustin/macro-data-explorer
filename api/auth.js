@@ -475,8 +475,12 @@ async function sendActivationLink(req, res, email, headers) {
 // Exchanges the one-time token from the confirmation link for a session. Nothing is granted before this.
 async function confirm(req, res, body) {
   const token = String(body.token || "");
+  const password = String(body.password || "");
   if (await rateLimited(`confirm-ip:${clientIp(req)}`, 20)) {
     return sendJson(res, 429, { success: false, error: "Demasiados intentos. Espera unos minutos." });
+  }
+  if (password && (password.length < MIN_PASSWORD || password.length > 200)) {
+    return sendJson(res, 400, { success: false, error: `La contraseña debe tener al menos ${MIN_PASSWORD} caracteres.` });
   }
   const invalid = () => sendJson(res, 400, { success: false, error: "El enlace no es válido o ya venció. Regístrate de nuevo con el mismo correo y te enviamos otro." });
   if (!/^[A-Za-z0-9_-]{20,200}$/.test(token)) return invalid();
@@ -490,7 +494,7 @@ async function confirm(req, res, body) {
     const session = vr.ok ? await vr.json() : null;
     if (!session?.access_token) return invalid();
 
-    const sbUser = session.user || {};
+    const sbUser = password ? await setPasswordAfterVerify(session, password) : (session.user || {});
     const email = String(sbUser.email || "");
     const isOwner = await isOwnerEmail(email);
     const plan = isOwner ? "pro" : (sbUser.app_metadata?.plan === "pro" ? "pro" : "free");
@@ -503,6 +507,9 @@ async function confirm(req, res, body) {
     };
     return sendJson(res, 200, { success: true, user: publicUser(userObj), token: session.access_token });
   } catch (e) {
+    if (e.code === "weak_password") {
+      return sendJson(res, 400, { success: false, error: "Elige una contraseña más segura: al menos 8 caracteres." });
+    }
     console.error("[auth] confirm failed:", e.message);
   }
   return invalid();

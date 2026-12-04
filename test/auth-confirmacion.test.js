@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
+import fs from "node:fs";
 
 // Sign-up with email on: the account waits for the confirmation link. Supabase and Resend are faked.
 process.env.SUPABASE_URL = "https://test.supabase.co";
@@ -308,6 +309,40 @@ test("forgot email omits user_metadata.name from greeting", async () => {
   const sent = sb.sent.at(-1);
   assert.ok(!sent.text.includes("Intruso"));
   assert.ok(!sent.html.includes("Intruso"));
+});
+
+test("confirm with password replaces pre-registered intruder password", async () => {
+  const email = "victima-otro-navegador@ejemplo.com";
+  await call({ action: "signup", email, password: "clave-intruso-1", name: "Intruso" });
+  const token = linkFromLastEmail().searchParams.get("confirmar");
+
+  const c = await call({ action: "confirm", token, password: "clave-victima-1" });
+  assert.equal(c.status, 200);
+  assert.equal(typeof c.data.token, "string");
+
+  const intruder = await call({ action: "signin", email, password: "clave-intruso-1" });
+  assert.equal(intruder.status, 401);
+  const victim = await call({ action: "signin", email, password: "clave-victima-1" });
+  assert.equal(victim.status, 200);
+});
+
+test("confirm with too-short password returns 400 without consuming the token", async () => {
+  const email = "clave-corta-confirm@ejemplo.com";
+  await call({ action: "signup", email, password: "clave-inicial-1", name: "User" });
+  const token = linkFromLastEmail().searchParams.get("confirmar");
+
+  const bad = await call({ action: "confirm", token, password: "abc" });
+  assert.equal(bad.status, 400);
+
+  const ok = await call({ action: "confirm", token, password: "clave-buena-1" });
+  assert.equal(ok.status, 200);
+  assert.equal(typeof ok.data.token, "string");
+});
+
+test("entrar.js records pending signup browser and redirects unknown browsers to /restablecer", () => {
+  const src = fs.readFileSync("entrar.js", "utf-8");
+  assert.ok(src.includes("pd_alta_pendiente"));
+  assert.ok(src.includes("/restablecer?confirmar="));
 });
 
 test.after(() => {

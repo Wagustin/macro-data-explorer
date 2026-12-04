@@ -219,6 +219,9 @@
       } else {
         localStorage.setItem('mde_auth_session', JSON.stringify({ user: d.user, access_token: d.token }));
       }
+      try {
+        localStorage.removeItem('pd_alta_pendiente');
+      } catch (err) {}
       setStatus('Correo confirmado. Entrando…', 'ok');
       setTimeout(() => {
         window.location.href = volver;
@@ -275,6 +278,18 @@
     // Sign-up confirmation link: handled at the end of init, after the page is wired up
     const confirmToken = params.get('confirmar') || '';
     if (confirmToken) {
+      let sameBrowser = false;
+      try {
+        const raw = localStorage.getItem('pd_alta_pendiente');
+        const parsed = raw ? JSON.parse(raw) : null;
+        sameBrowser = Boolean(parsed && typeof parsed.at === 'number' && Date.now() - parsed.at < 7 * 24 * 60 * 60 * 1000);
+      } catch (err) {
+        sameBrowser = false;
+      }
+      if (!sameBrowser) {
+        window.location.replace('/restablecer?confirmar=' + encodeURIComponent(confirmToken));
+        return;
+      }
       const p = new URLSearchParams(window.location.search);
       p.delete('confirmar');
       const qs = p.toString();
@@ -383,7 +398,13 @@
               const r = await fetch('/api/auth', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ action: 'signup', email: email.toLowerCase(), password, name })
+                body: JSON.stringify({
+                  action: 'signup',
+                  email: email.toLowerCase(),
+                  password,
+                  name,
+                  turnstile: window.pdTurnstile ? await window.pdTurnstile() : ''
+                })
               });
               const d = await r.json().catch(() => ({}));
               if (!r.ok || !d.success) res = { success: false, error: d.error || 'No se pudo crear la cuenta.' };
@@ -399,6 +420,9 @@
             return;
           }
           if (res.pendingConfirmation) {
+            try {
+              localStorage.setItem('pd_alta_pendiente', JSON.stringify({ at: Date.now() }));
+            } catch (err) {}
             // No session yet: the person must open the link we emailed
             setStatus(res.message || 'Te enviamos un correo para confirmar tu cuenta.', 'ok');
             return;
@@ -426,7 +450,12 @@
             const r = await fetch('/api/auth', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ action: 'signin', email, password })
+              body: JSON.stringify({
+                action: 'signin',
+                email,
+                password,
+                turnstile: window.pdTurnstile ? await window.pdTurnstile() : ''
+              })
             });
             const d = await r.json().catch(() => ({}));
             if (!r.ok || !d.success) res = { success: false, error: d.error || 'Credenciales incorrectas.' };
