@@ -68,7 +68,13 @@ const RUTAS_PERMITIDAS = {
       "api/_lib/turnstile.js",
       "api/_lib/users.js",
       "api/_lib/backup.js",
-      "api/_lib/d1.js"
+      "api/_lib/d1.js",
+      "api/stripe-webhook.js",
+      "api/_lib/plans.js",
+      "api/seguimiento.js",
+      "api/interes.js",
+      "api/_lib/email.js",
+      "api/_lib/ratelimit.js"
     ]
   },
   workflows: {
@@ -281,6 +287,24 @@ export function rutaPermitida(ruta) {
   return false;
 }
 
+// Workflows: el reparador no crea workflows, no toca los que reciben secretos (un cambio fusionado ahí
+// podría filtrar claves) y no añade secretos ni permisos a ninguno. Los demás siguen siendo reparables.
+const PATRON_SECRETOS = /\$\{\{[^}]*\bsecrets\b|^\s*secrets\s*:/m;
+const PATRON_PERMISOS = /^\s*permissions\s*:|^\s*[a-z-]+\s*:\s*write\b|\bwrite-all\b/m;
+export function motivoWorkflowSensible(arch, raiz = REPO_ROOT) {
+  if (arch.nuevo) return `Se prohíbe crear workflows: ${arch.ruta}`;
+  const añadidas = arch.seccion.split("\n").filter(l => l.startsWith("+") && !l.startsWith("+++")).map(l => l.slice(1)).join("\n");
+  if (PATRON_SECRETOS.test(añadidas) || PATRON_PERMISOS.test(añadidas)) {
+    return `Se prohíbe añadir secretos o permisos a un workflow: ${arch.ruta}`;
+  }
+  if (!rutaSegura(arch.ruta, raiz)) return `Ruta no permitida: ${arch.ruta}`;
+  const completa = path.join(raiz, arch.ruta);
+  if (fs.existsSync(completa) && PATRON_SECRETOS.test(fs.readFileSync(completa, "utf-8"))) {
+    return `Workflow con secretos, se revisa a mano: ${arch.ruta}`;
+  }
+  return null;
+}
+
 // Separa el diff por archivo y cuenta solo las líneas +/- dentro de los hunks.
 export function parsearDiff(diff) {
   const secciones = diff.split(/^(?=diff --git )/m).filter(s => s.startsWith("diff --git "));
@@ -350,6 +374,10 @@ export async function validarDiff(diff, { comprobarAplica = comprobarAplicaReal 
     }
     if (arch.borrado) {
       return `Se prohíbe borrar archivos: ${arch.ruta}`;
+    }
+    if (arch.ruta.startsWith(".github/workflows/")) {
+      const motivo = motivoWorkflowSensible(arch);
+      if (motivo) return motivo;
     }
     totalLineas += arch.lineasCambiadas;
   }
