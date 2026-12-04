@@ -52,9 +52,10 @@ globalThis.fetch = async (url, init = {}) => {
     sb.generateCalls += 1;
     let user = findByEmail(body.email);
     if (user && user.email_confirmed_at) return json({ msg: "User already registered" }, 422);
+    if (!user && body.type === "recovery") return json({ msg: "User not found" }, 404);
     if (!user) user = newUser(body.email, body.password, body.data?.name);
     const hashed = crypto.randomBytes(24).toString("base64url");
-    sb.tokens.set(hashed, user.id);
+    sb.tokens.set(hashed, { id: user.id, type: body.type });
     return json({ ...publicFields(user), hashed_token: hashed });
   }
   if (u.pathname.startsWith("/auth/v1/admin/users/") && method === "PUT") {
@@ -65,12 +66,19 @@ globalThis.fetch = async (url, init = {}) => {
     return json(publicFields(user));
   }
   if (u.pathname === "/auth/v1/verify") {
-    const id = sb.tokens.get(body.token_hash);
-    if (!id || body.type !== "signup") return json({ msg: "Token has expired or is invalid" }, 403);
+    const t = sb.tokens.get(body.token_hash);
+    if (!t || body.type !== t.type) return json({ msg: "Token has expired or is invalid" }, 403);
     sb.tokens.delete(body.token_hash);
-    const user = sb.users.get(id);
+    const user = sb.users.get(t.id);
+    // Supabase confirms the address on a signup link and on a recovery link alike
     user.email_confirmed_at = new Date().toISOString();
     return json({ access_token: fakeJwt(user.id), token_type: "bearer", user: publicFields(user) });
+  }
+  if (u.pathname === "/auth/v1/user" && method === "PUT") {
+    const sub = JSON.parse(Buffer.from(String(init.headers.Authorization).split(".")[1], "base64url").toString()).sub;
+    const user = sb.users.get(sub);
+    user.password = body.password;
+    return json(publicFields(user));
   }
   if (u.pathname === "/auth/v1/token") {
     const user = findByEmail(body.email);
@@ -172,23 +180,61 @@ test("failed confirmation email gives 502 and no session", async () => {
   }
 });
 
-test("unconfirmed account older than 30 minutes takes the newest password", async () => {
+test("re-sign-up of an older unconfirmed account changes no password and emails a link to choose it", async () => {
   const old = newUser("vieja-espera@ejemplo.com", "clave-vieja-1", "Vieja", {
     created_at: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString()
   });
   const r = await call({ action: "signup", email: old.email, password: "clave-nueva-1", name: "Vieja" });
   assert.equal(r.status, 200);
-  assert.ok(sb.passwordSets.includes(old.id));
-  assert.equal(old.password, "clave-nueva-1");
+  assert.equal(r.data.pendingConfirmation, true);
+  assert.equal(r.data.token, undefined);
+  assert.ok(!sb.passwordSets.includes(old.id));
+  assert.equal(old.password, "clave-vieja-1");
+  assert.equal(sb.sent.at(-1).subject, "Activa tu cuenta de PerData");
+  assert.equal(linkFromLastEmail().pathname, "/restablecer");
 });
 
-test("unconfirmed account younger than 30 minutes keeps its password", async () => {
+test("pre-registered address: the owner's own sign-up ends with the owner's password, not the intruder's", async () => {
+  // Someone registered the victim's address earlier with a password they know
+  const victim = "victima-prerregistro@ejemplo.com";
+  newUser(victim, "clave-del-intruso", "Intruso", { created_at: new Date(Date.now() - 45 * 60 * 1000).toISOString() });
+
+  const r = await call({ action: "signup", email: victim, password: "clave-de-la-duena", name: "Duena" });
+  assert.equal(r.status, 200);
+  assert.deepEqual(sb.sent.at(-1).to, [victim]);
+  const link = linkFromLastEmail();
+  assert.equal(link.pathname, "/restablecer");
+
+  const reset = await call({ action: "reset", token: link.searchParams.get("token"), password: "clave-elegida-por-la-duena" });
+  assert.equal(reset.status, 200);
+  assert.equal(typeof reset.data.token, "string");
+
+  const intruder = await call({ action: "signin", email: victim, password: "clave-del-intruso" });
+  assert.equal(intruder.status, 401);
+  const owner = await call({ action: "signin", email: victim, password: "clave-elegida-por-la-duena" });
+  assert.equal(owner.status, 200);
+});
+
+test("intruder re-sign-up of an older pending account can't replace the owner's password", async () => {
+  const pending = newUser("duena-pendiente@ejemplo.com", "clave-duena-1", "Duena", {
+    created_at: new Date(Date.now() - 40 * 60 * 1000).toISOString()
+  });
+  const r = await call({ action: "signup", email: pending.email, password: "clave-intruso-2", name: "Intruso" });
+  assert.equal(r.status, 200);
+  assert.equal(pending.password, "clave-duena-1");
+  assert.ok(!sb.passwordSets.includes(pending.id));
+  const s = await call({ action: "signin", email: pending.email, password: "clave-intruso-2" });
+  assert.notEqual(s.status, 200);
+});
+
+test("unconfirmed account created moments ago keeps its password and gets a new confirmation link", async () => {
   const fresh = newUser("reciente-espera@ejemplo.com", "clave-original-1", "Reciente");
   const r = await call({ action: "signup", email: fresh.email, password: "clave-intruso-1", name: "Reciente" });
   assert.equal(r.status, 200);
   assert.equal(r.data.pendingConfirmation, true);
   assert.ok(!sb.passwordSets.includes(fresh.id));
   assert.equal(fresh.password, "clave-original-1");
+  assert.equal(linkFromLastEmail().pathname, "/entrar");
 });
 
 test("confirmed accounts sign in as before", async () => {

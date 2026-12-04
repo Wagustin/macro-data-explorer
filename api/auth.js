@@ -18,7 +18,7 @@
 import crypto from "crypto";
 import { turnstileOk } from "./_lib/turnstile.js";
 import { findUserByEmail, findUserByResetHash, findUserById, insertUser, updateUser, publicUser, IS_PRODUCTION } from "./_lib/users.js";
-import { EMAIL_ENABLED, sendEmail, passwordResetEmail, confirmEmailEmail } from "./_lib/email.js";
+import { EMAIL_ENABLED, sendEmail, passwordResetEmail, confirmEmailEmail, activateAccountEmail } from "./_lib/email.js";
 import {
   hashPassword, signSession, getAuthUser, isOwnerEmail, forgetCachedUser,
   sendJson, securityHeaders, readJsonBody, rateLimited, clientIp
@@ -372,6 +372,7 @@ async function signupWithConfirmation(req, res, { email, password, name }) {
   }
   const displayName = name || email.split("@")[0];
   const headers = { apikey: SUPABASE_SERVICE_KEY, Authorization: `Bearer ${SUPABASE_SERVICE_KEY}`, "Content-Type": "application/json" };
+  const startedMs = Date.now();
   try {
     // generate_link creates the unconfirmed account with this password and returns the link token
     const gl = await fetch(`${SUPABASE_URL}/auth/v1/admin/generate_link`, {
@@ -392,18 +393,13 @@ async function signupWithConfirmation(req, res, { email, password, name }) {
       return sendJson(res, 409, { success: false, error: "Ya existe una cuenta con este correo. Inicia sesión." });
     }
 
-    // An account created more than 30 minutes ago and still unconfirmed takes the newest password (last sign-up wins).
-    // Within 30 minutes the password is kept, so someone registering a third party's address
-    // can't change the password of an account that is still waiting for its owner to confirm.
+    // An unconfirmed account that already existed before this request: neither its password nor the one typed
+    // now is proven to belong to the owner of the address (anyone can sign up a third party's address).
+    // No password is changed here and no confirmation link goes out for it; the address gets a link to choose
+    // the password itself (/restablecer), which also confirms the account. A pre-registered password dies there.
     const createdMs = Date.parse(sbUser.created_at || "");
-    const existed = Number.isFinite(createdMs) && Date.now() - createdMs > 30 * 60 * 1000;
-    if (existed && sbUser.id) {
-      const up = await fetch(`${SUPABASE_URL}/auth/v1/admin/users/${encodeURIComponent(sbUser.id)}`, {
-        method: "PUT",
-        headers,
-        body: JSON.stringify({ password })
-      });
-      if (!up.ok) throw new Error(`update password HTTP ${up.status}`);
+    if (Number.isFinite(createdMs) && createdMs < startedMs - 60 * 1000) {
+      return await sendActivationLink(req, res, email, headers);
     }
 
     insertUser({
@@ -434,6 +430,30 @@ async function signupWithConfirmation(req, res, { email, password, name }) {
     console.error("[auth] signup confirmation failed:", err.message);
     return sendJson(res, 503, { success: false, error: "Servicio de autenticación no disponible." });
   }
+}
+
+// Re-sign-up of an account still waiting for confirmation: emails a recovery link, so whoever owns the
+// address chooses the password. Same answer as a new sign-up.
+async function sendActivationLink(req, res, email, headers) {
+  const gl = await fetch(`${SUPABASE_URL}/auth/v1/admin/generate_link`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({ type: "recovery", email })
+  });
+  const data = gl.ok ? await gl.json().catch(() => ({})) : {};
+  const hashed = data.hashed_token || data.properties?.hashed_token;
+  if (!hashed) return sendJson(res, 502, { success: false, error: CONFIRM_SEND_ERROR });
+  try {
+    await sendEmail({ to: email, ...activateAccountEmail(`${appUrl(req)}/restablecer?token=${encodeURIComponent(hashed)}`) });
+  } catch (e) {
+    console.error("[auth] activation email failed:", e.message);
+    return sendJson(res, 502, { success: false, error: CONFIRM_SEND_ERROR });
+  }
+  return sendJson(res, 200, {
+    success: true,
+    pendingConfirmation: true,
+    message: `Te enviamos un correo a ${email}. Abre el enlace para activar tu cuenta. Si no lo ves, revisa la carpeta de spam.`
+  });
 }
 
 // Exchanges the one-time token from the confirmation link for a session. Nothing is granted before this.
