@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { rutaPermitida, validarDiff, motivoWorkflowSensible } from "../scripts/reparador.mjs";
+import { rutaPermitida, validarDiff, motivoWorkflowSensible, scriptsDeWorkflowsConSecretos } from "../scripts/reparador.mjs";
 
 // The auto-repair bot merges after npm test: it must not touch payments, plans, mail or secret-bearing workflows.
 const aplicaOk = async () => {};
@@ -20,8 +20,22 @@ for (const ruta of ["api/stripe-webhook.js", "api/_lib/plans.js", "api/seguimien
 }
 
 test("sigue permitiendo scripts y api no sensibles", () => {
-  assert.equal(rutaPermitida("scripts/fetch-news.js"), true);
+  assert.equal(rutaPermitida("scripts/engine-daily.js"), true);
   assert.equal(rutaPermitida("api/news.js"), true);
+});
+
+test("no permite scripts ejecutados por workflows con secretos", () => {
+  const tmpRaiz = fs.mkdtempSync(path.join(os.tmpdir(), "reparador-sec-"));
+  fs.mkdirSync(path.join(tmpRaiz, ".github/workflows"), { recursive: true });
+  fs.writeFileSync(path.join(tmpRaiz, ".github/workflows/con-secreto.yml"), "jobs:\n  a:\n    steps:\n      - env:\n          K: ${{ secrets.API_KEY }}\n      - run: node scripts/a.js\n");
+  fs.writeFileSync(path.join(tmpRaiz, ".github/workflows/sin-secreto.yml"), "jobs:\n  b:\n    steps:\n      - run: node scripts/b.js\n");
+  const denegados = scriptsDeWorkflowsConSecretos(tmpRaiz);
+  assert.equal(denegados.has("scripts/a.js"), true);
+  assert.equal(denegados.has("scripts/b.js"), false);
+  assert.equal(denegados.has("scripts/lib/**"), true);
+
+  assert.equal(rutaPermitida("scripts/fetch-news.js"), false);
+  assert.equal(rutaPermitida("scripts/lib/algo.js"), false);
 });
 
 // A temporary repo root, so the test does not depend on the real workflows changing

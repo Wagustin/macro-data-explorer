@@ -275,11 +275,37 @@ function globARegExp(patron) {
   return new RegExp(re + "$");
 }
 
+// Workflows: el reparador no crea workflows, no toca los que reciben secretos (un cambio fusionado ahí
+// podría filtrar claves) y no añade secretos ni permisos a ninguno. Los demás siguen siendo reparables.
+const PATRON_SECRETOS = /\$\{\{[^}]*\bsecrets\b|^\s*secrets\s*:/m;
+const PATRON_PERMISOS = /^\s*permissions\s*:|^\s*[a-z-]+\s*:\s*write\b|\bwrite-all\b/m;
+
+let scriptsProtegidosCache = null;
+
+export function scriptsDeWorkflowsConSecretos(raiz = REPO_ROOT) {
+  const dir = path.join(raiz, ".github", "workflows");
+  const scripts = new Set();
+  if (fs.existsSync(dir)) {
+    for (const nombre of fs.readdirSync(dir)) {
+      if (!/\.yml$/i.test(nombre)) continue;
+      const texto = fs.readFileSync(path.join(dir, nombre), "utf-8");
+      if (!PATRON_SECRETOS.test(texto)) continue;
+      for (const m of texto.matchAll(/\bscripts\/[\w./-]+/g)) {
+        scripts.add(m[0]);
+      }
+    }
+  }
+  scripts.add("scripts/lib/**");
+  return scripts;
+}
+
 export function rutaPermitida(ruta) {
   if (!rutaRelativaSegura(ruta)) return false;
   for (const prohibida of RUTAS_PROHIBIDAS) {
     if (coincideGlob(ruta, prohibida)) return false;
   }
+  if (!scriptsProtegidosCache) scriptsProtegidosCache = scriptsDeWorkflowsConSecretos();
+  if (scriptsProtegidosCache.has(ruta) || coincideGlob(ruta, "scripts/lib/**")) return false;
   for (const config of Object.values(RUTAS_PERMITIDAS)) {
     if (config.deny.some(d => coincideGlob(ruta, d))) return false;
     if (config.allow.some(a => coincideGlob(ruta, a))) return true;
@@ -287,10 +313,6 @@ export function rutaPermitida(ruta) {
   return false;
 }
 
-// Workflows: el reparador no crea workflows, no toca los que reciben secretos (un cambio fusionado ahí
-// podría filtrar claves) y no añade secretos ni permisos a ninguno. Los demás siguen siendo reparables.
-const PATRON_SECRETOS = /\$\{\{[^}]*\bsecrets\b|^\s*secrets\s*:/m;
-const PATRON_PERMISOS = /^\s*permissions\s*:|^\s*[a-z-]+\s*:\s*write\b|\bwrite-all\b/m;
 export function motivoWorkflowSensible(arch, raiz = REPO_ROOT) {
   if (arch.nuevo) return `Se prohíbe crear workflows: ${arch.ruta}`;
   const añadidas = arch.seccion.split("\n").filter(l => l.startsWith("+") && !l.startsWith("+++")).map(l => l.slice(1)).join("\n");
