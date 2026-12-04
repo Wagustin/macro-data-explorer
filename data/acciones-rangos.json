@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-04T01:24:58.765Z",
+  "actualizado": "2026-12-04T02:27:20.948Z",
   "ultimo_dia": "2026-12-03",
   "metodo": "FHS diario con EWMA 0.97 y calibracion expansiva; validacion 2025-2026 fuera de muestra; segundo escalon con fondo comun y correccion en linea",
   "valores": {
@@ -292,7 +292,7 @@
     "AUNA": {
       "grupo": "A",
       "dias_12m": 250,
-      "ultimo_cierre": 4,
+      "ultimo_cierre": 3.97,
       "ultima_negociacion": "2026-12-03",
       "primera_fecha": "2025-07-17",
       "semana": {
@@ -300,13 +300,13 @@
         "fecha_objetivo": "2026-12-14",
         "publicable": true,
         "motivo": null,
-        "p10": 3.7,
-        "p25": 3.87,
-        "p50": 4,
-        "p75": 4.22,
-        "p90": 4.4,
-        "ancho80_pct": 17.38,
-        "ancho50_pct": 8.91,
+        "p10": 3.67,
+        "p25": 3.84,
+        "p50": 3.97,
+        "p75": 4.19,
+        "p90": 4.36,
+        "ancho80_pct": 17.45,
+        "ancho50_pct": 8.87,
         "validacion": {
           "cortes": 256,
           "cobertura80": 82.03,
@@ -314,8 +314,8 @@
           "ancho80_mediano_pct": 16.56,
           "ancho50_mediano_pct": 8.03,
           "score80": 0.2991,
-          "score80_referencia": 0.2634,
-          "cobertura80_referencia": 67.97,
+          "score80_referencia": 0.2632,
+          "cobertura80_referencia": 68.36,
           "sin_operar_pct": 0
         },
         "metodo": "fondo"
@@ -338,7 +338,7 @@
           "cobertura50": 48.21,
           "ancho80_mediano_pct": 25.95,
           "ancho50_mediano_pct": 12.45,
-          "score80": 0.4607,
+          "score80": 0.461,
           "score80_referencia": 0.4735,
           "cobertura80_referencia": 72.77,
           "sin_operar_pct": 0
@@ -3346,7 +3346,7 @@
         "fecha_objetivo": "2027-01-07",
         "publicable": true,
         "motivo": null,
-        "p10": 0.57,
+        "p10": 0.5699,
         "p25": 0.6612,
         "p50": 0.7,
         "p75": 0.7631,
