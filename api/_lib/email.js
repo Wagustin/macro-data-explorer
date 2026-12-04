@@ -3,10 +3,19 @@
  * Needs RESEND_API_KEY and EMAIL_FROM (a sender on a domain verified in Resend).
  */
 
+import { rateLimited } from "./session.js";
+
 const RESEND_API_KEY = process.env.RESEND_API_KEY || "";
 const EMAIL_FROM = process.env.EMAIL_FROM || "";
 
 export const EMAIL_ENABLED = !!(RESEND_API_KEY && EMAIL_FROM);
+
+export async function cupoCorreoAnonimo() {
+  const tope = Number(process.env.ANON_EMAIL_HOURLY_CAP) || 40;
+  const sinCupo = await rateLimited("correo-anonimo:hora", tope, 60 * 60 * 1000);
+  if (sinCupo) console.error("[email] tope horario de correos anónimos alcanzado");
+  return !sinCupo;
+}
 
 export async function sendEmail({ to, subject, html, text }) {
   if (!EMAIL_ENABLED) throw new Error("Email provider not configured");

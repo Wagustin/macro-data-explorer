@@ -18,7 +18,7 @@
 import crypto from "crypto";
 import { turnstileOk } from "./_lib/turnstile.js";
 import { findUserByEmail, findUserByResetHash, findUserById, insertUser, updateUser, publicUser, IS_PRODUCTION } from "./_lib/users.js";
-import { EMAIL_ENABLED, sendEmail, passwordResetEmail, confirmEmailEmail, activateAccountEmail } from "./_lib/email.js";
+import { EMAIL_ENABLED, sendEmail, passwordResetEmail, confirmEmailEmail, activateAccountEmail, cupoCorreoAnonimo } from "./_lib/email.js";
 import {
   hashPassword, signSession, getAuthUser, isOwnerEmail, forgetCachedUser,
   sendJson, securityHeaders, readJsonBody, rateLimited, clientIp, rateIp
@@ -274,6 +274,10 @@ async function forgot(req, res, body) {
   if (await rateLimited(`forgot:${rateIp(req)}`, 5) || await rateLimited(`forgot:${email}`, 3)) {
     return sendJson(res, 429, { success: false, error: "Demasiadas solicitudes. Espera unos minutos." });
   }
+  const genericMessage = "Si existe una cuenta con ese correo, te enviamos un enlace para restablecer la contraseña. Revisa tu bandeja y la carpeta de spam.";
+  if (EMAIL_ENABLED && !(await cupoCorreoAnonimo())) {
+    return sendJson(res, 200, { success: true, message: genericMessage });
+  }
 
   // We generate the recovery token ourselves (admin API) and send the email through Resend from our
   // domain: Supabase's built-in mailer allows very few emails per hour and often lands in spam.
@@ -299,7 +303,7 @@ async function forgot(req, res, body) {
   // Same answer whether or not the account exists
   return sendJson(res, 200, {
     success: true,
-    message: "Si existe una cuenta con ese correo, te enviamos un enlace para restablecer la contraseña. Revisa tu bandeja y la carpeta de spam."
+    message: genericMessage
   });
 }
 
@@ -385,6 +389,9 @@ async function reset(req, res, body) {
 async function signupWithConfirmation(req, res, { email, password, name }) {
   if (await rateLimited(`confirm:${email}`, 3, 10 * 60 * 1000)) {
     return sendJson(res, 429, { success: false, error: "Ya te enviamos un correo de confirmación. Revisa tu bandeja y la carpeta de spam, o inténtalo en unos minutos." });
+  }
+  if (!(await cupoCorreoAnonimo())) {
+    return sendJson(res, 503, { success: false, error: "Ahora no podemos enviar correos de confirmación. Inténtalo en una hora." });
   }
   const displayName = name || email.split("@")[0];
   const headers = { apikey: SUPABASE_SERVICE_KEY, Authorization: `Bearer ${SUPABASE_SERVICE_KEY}`, "Content-Type": "application/json" };

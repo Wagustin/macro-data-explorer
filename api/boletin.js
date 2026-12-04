@@ -11,7 +11,7 @@
 import crypto from "crypto";
 import EMPRESAS from "../data/empresas.json" with { type: "json" };
 import { applyCors, handleRateLimit } from "./_lib/ratelimit.js";
-import { sendEmail, EMAIL_ENABLED } from "./_lib/email.js";
+import { sendEmail, EMAIL_ENABLED, cupoCorreoAnonimo } from "./_lib/email.js";
 import { rateLimited, rateIp } from "./_lib/session.js";
 
 const TABLE = "boletin_suscriptores";
@@ -142,6 +142,9 @@ export default async function handler(req, res) {
   }
   // Over the limit: same answer, and the link already sent stays valid
   if (!(await puedeEnviarConfirmacion(email))) return send(res, 200, generic);
+  if (EMAIL_ENABLED && !(await cupoCorreoAnonimo())) {
+    return send(res, 503, { error: "Ahora no podemos enviar correos de confirmación. Inténtalo en una hora." });
+  }
 
   const newToken = crypto.randomBytes(24).toString("hex");
   const row = { email, estado: "pendiente", token: newToken, origen: String(body.origen || "").slice(0, 60) || null, baja: null };
