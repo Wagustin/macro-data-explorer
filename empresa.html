@@ -1006,7 +1006,8 @@ html.dark .ui-switch {
           list.innerHTML = '<li class="hechos-empty">Aún no hay hechos de importancia de esta empresa. Los recopilamos de la SMV cada día desde el 24 de octubre de 2026.</li>';
           return;
         }
-        list.innerHTML = items.map((h) => `<li><a href="${esc(h.url_oficial)}" target="_blank" rel="noopener">
+        const safeUrl = (u) => /^https:\/\//i.test(String(u || "")) ? u : "https://www.smv.gob.pe";
+        list.innerHTML = items.map((h) => `<li><a href="${esc(safeUrl(h.url_oficial))}" target="_blank" rel="noopener">
           <span class="hecho-meta">${esc(h.fecha)} · Exp. ${esc(h.expediente)}</span>
           <span class="hecho-titulo">${esc(sentence(h.titulo) || sentence(h.tipo))}</span>
           ${h.titulo && h.tipo && h.titulo.toUpperCase() !== h.tipo.toUpperCase() ? `<span class="hecho-tipo">${esc(sentence(h.tipo))}</span>` : ""}</a></li>`).join("");

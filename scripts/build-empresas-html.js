@@ -1043,7 +1043,7 @@ function buildFichas() {
       if (issuerHechos.length > 0) {
         hechosHtml = issuerHechos.slice(0, 5).map(h => {
           const cleanFecha = h.fecha ? h.fecha.split(" ")[0] : "";
-          const url = h.url_oficial ? escapeHtml(h.url_oficial) : "https://www.smv.gob.pe";
+          const url = /^https:\/\//i.test(String(h.url_oficial || "")) ? escapeHtml(h.url_oficial) : "https://www.smv.gob.pe";
           return `<li class="hecho-item"><div class="hecho-meta"><span class="hecho-fecha">${escapeHtml(cleanFecha)}</span><span class="hecho-tipo">${escapeHtml(h.tipo || "COMUNICADO")}</span></div><div class="hecho-titulo"><a href="${url}" target="_blank" rel="noopener">${escapeHtml(h.titulo)}</a></div></li>`;
         }).join("");
       } else {
