@@ -304,6 +304,39 @@ async function forgot(req, res, body) {
   });
 }
 
+// Sets the password via the admin API after /verify so repeating the current password works.
+// El token devuelto sigue valiendo para PerData porque session.js verifica la firma localmente y password_changed_at va 1 s después de su iat (la API admin cierra las sesiones de Supabase, que PerData no usa).
+async function setPasswordAfterVerify(session, password) {
+  const userId = session.user?.id;
+  if (!userId) throw new Error("verify missing user id");
+  const sbRes = await fetch(`${SUPABASE_URL}/auth/v1/admin/users/${encodeURIComponent(userId)}`, {
+    method: "PUT",
+    headers: {
+      apikey: SUPABASE_SERVICE_KEY,
+      Authorization: `Bearer ${SUPABASE_SERVICE_KEY}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ password })
+  });
+  if (!sbRes.ok) {
+    const data = await sbRes.json().catch(() => ({}));
+    const err = new Error(`admin user update HTTP ${sbRes.status}`);
+    err.code = data?.error_code;
+    throw err;
+  }
+  const sbData = await sbRes.json();
+  const sbUser = sbData.user || sbData;
+  const issuedMs = tokenIssuedAtMs(session.access_token);
+  const changedAt = new Date(issuedMs ? issuedMs + 1000 : Date.now() - 5000).toISOString();
+  try {
+    await updateUser(sbUser.id, { password_changed_at: changedAt });
+  } catch (e) {
+    console.error("[auth] could not record password change:", e.message);
+  }
+  forgetCachedUser(sbUser.id);
+  return sbUser;
+}
+
 async function reset(req, res, body) {
   const token = String(body.token || "");
   const password = String(body.password || "");
@@ -317,7 +350,7 @@ async function reset(req, res, body) {
   if (!/^[A-Za-z0-9_-]{20,200}$/.test(token)) {
     return sendJson(res, 400, { success: false, error: "El enlace no es válido o ya venció. Solicita uno nuevo." });
   }
-  // Exchange the one-time hashed token for a session, then set the new password with it
+  // Exchange the one-time hashed token for a session, then set the new password with the admin API
   try {
     const vr = await fetch(`${SUPABASE_URL}/auth/v1/verify`, {
       method: "POST",
@@ -326,41 +359,22 @@ async function reset(req, res, body) {
     });
     const session = vr.ok ? await vr.json() : null;
     if (!session?.access_token) throw new Error(`verify HTTP ${vr.status}`);
-    const accessToken = session.access_token;
-    const sbRes = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
-      method: "PUT",
-      headers: {
-        apikey: SUPABASE_SERVICE_KEY,
-        Authorization: `Bearer ${accessToken}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ password })
-    });
-    if (sbRes.ok) {
-      const sbUser = await sbRes.json();
-      // Sessions issued before now stop working (session.js compares each token's iat with this date).
-      // The token returned below was issued just before this date, so it keeps working.
-      const issuedMs = tokenIssuedAtMs(accessToken);
-      const changedAt = new Date(issuedMs ? issuedMs + 1000 : Date.now() - 5000).toISOString();
-      try {
-        await updateUser(sbUser.id, { password_changed_at: changedAt });
-      } catch (e) {
-        console.error("[auth] could not record password change:", e.message);
-      }
-      forgetCachedUser(sbUser.id);
-      const isOwner = await isOwnerEmail(sbUser.email);
-      // Display only; the real plan always comes from public.users (session.js)
-      const plan = isOwner ? "pro" : (sbUser.app_metadata?.plan === "pro" ? "pro" : "free");
-      const userObj = {
-        id: sbUser.id,
-        email: sbUser.email,
-        name: sbUser.user_metadata?.name || sbUser.email.split("@")[0],
-        plan,
-        role: isOwner ? "pro" : "user"
-      };
-      return sendJson(res, 200, { success: true, user: publicUser(userObj), token: accessToken });
-    }
+    const sbUser = await setPasswordAfterVerify(session, password);
+    const isOwner = await isOwnerEmail(sbUser.email);
+    // Display only; the real plan always comes from public.users (session.js)
+    const plan = isOwner ? "pro" : (sbUser.app_metadata?.plan === "pro" ? "pro" : "free");
+    const userObj = {
+      id: sbUser.id,
+      email: sbUser.email,
+      name: sbUser.user_metadata?.name || sbUser.email.split("@")[0],
+      plan,
+      role: isOwner ? "pro" : "user"
+    };
+    return sendJson(res, 200, { success: true, user: publicUser(userObj), token: session.access_token });
   } catch (e) {
+    if (e.code === "weak_password") {
+      return sendJson(res, 400, { success: false, error: "Elige una contraseña más segura: al menos 8 caracteres." });
+    }
     console.error("[auth] reset failed:", e.message);
   }
 

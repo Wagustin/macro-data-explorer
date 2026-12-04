@@ -25,7 +25,16 @@ globalThis.fetch = async (url, init = {}) => {
     return json({ access_token: state.token || jwtWithIat(state.iat), user: { id: "user-9", email: "reset@ejemplo.com" } });
   }
   if (u.pathname === "/auth/v1/user") {
+    if (body.password === "clave-nueva-reset-1") {
+      return json({ error_code: "same_password", msg: "New password should be different" }, 422);
+    }
     return json({ id: "user-9", email: "reset@ejemplo.com", user_metadata: { name: "Reset" } });
+  }
+  if (u.pathname.startsWith("/auth/v1/admin/users/") && init.method === "PUT") {
+    if (body.password === "debil-123") {
+      return json({ error_code: "weak_password", msg: "Password is too weak" }, 422);
+    }
+    return json({ id: u.pathname.split("/").pop(), email: "reset@ejemplo.com", user_metadata: { name: "Reset" } });
   }
   if (u.pathname === "/rest/v1/users" && init.method === "PATCH") {
     state.patches.push({ query: u.search, body });
@@ -90,6 +99,17 @@ test("a failed password_changed_at write does not break reset", async () => {
     console.error = originalError;
     state.patchStatus = 200;
   }
+});
+
+test("reset maps weak_password 422 from admin API to 400 guidance", async () => {
+  state.iat = 1_800_000_200;
+  state.patches = [];
+  const res = response();
+  await handler({ method: "POST", url: "/api/auth", headers: { host: "perdata.site", "cf-connecting-ip": `10.3.0.${++ipSeq}` },
+    body: { action: "reset", token: "token-de-recuperacion-valido-1", password: "debil-123" } }, res);
+  const data = JSON.parse(res.body);
+  assert.equal(res.statusCode, 400);
+  assert.equal(data.error, "Elige una contraseña más segura: al menos 8 caracteres.");
 });
 
 test.after(() => {

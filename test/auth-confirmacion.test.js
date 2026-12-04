@@ -51,7 +51,7 @@ globalThis.fetch = async (url, init = {}) => {
   if (u.pathname === "/auth/v1/admin/generate_link") {
     sb.generateCalls += 1;
     let user = findByEmail(body.email);
-    if (user && user.email_confirmed_at) return json({ msg: "User already registered" }, 422);
+    if (user && user.email_confirmed_at && body.type === "signup") return json({ msg: "User already registered" }, 422);
     if (!user && body.type === "recovery") return json({ msg: "User not found" }, 404);
     if (!user) user = newUser(body.email, body.password, body.data?.name);
     const hashed = crypto.randomBytes(24).toString("base64url");
@@ -77,6 +77,9 @@ globalThis.fetch = async (url, init = {}) => {
   if (u.pathname === "/auth/v1/user" && method === "PUT") {
     const sub = JSON.parse(Buffer.from(String(init.headers.Authorization).split(".")[1], "base64url").toString()).sub;
     const user = sb.users.get(sub);
+    if (body.password === user.password) {
+      return json({ error_code: "same_password", msg: "New password should be different from the old password." }, 422);
+    }
     user.password = body.password;
     return json(publicFields(user));
   }
@@ -251,6 +254,37 @@ test("a sign-in response without the email_confirmed_at field is not blocked", a
   const r = await call({ action: "signin", email: user.email, password: "clave-campo-1" });
   assert.equal(r.status, 200);
   assert.equal(typeof r.data.token, "string");
+});
+
+test("re-sign-up of an older pending account lets the user keep the same password on /restablecer", async () => {
+  const email = "misma-clave-pendiente@ejemplo.com";
+  newUser(email, "clave-igual-1", "Pendiente", { created_at: new Date(Date.now() - 40 * 60 * 1000).toISOString() });
+
+  const r = await call({ action: "signup", email, password: "clave-igual-1", name: "Pendiente" });
+  assert.equal(r.status, 200);
+  const link = linkFromLastEmail();
+  assert.equal(link.pathname, "/restablecer");
+
+  const reset = await call({ action: "reset", token: link.searchParams.get("token"), password: "clave-igual-1" });
+  assert.equal(reset.status, 200);
+  assert.equal(typeof reset.data.token, "string");
+
+  const s = await call({ action: "signin", email, password: "clave-igual-1" });
+  assert.equal(s.status, 200);
+});
+
+test("confirmed user requesting forgot can reset with the same password", async () => {
+  const email = "misma-clave-confirmada@ejemplo.com";
+  newUser(email, "clave-actual-1", "Confirmada", { email_confirmed_at: "2026-01-10T10:00:00Z" });
+
+  const f = await call({ action: "forgot", email });
+  assert.equal(f.status, 200);
+  const link = linkFromLastEmail();
+  assert.equal(link.pathname, "/restablecer");
+
+  const reset = await call({ action: "reset", token: link.searchParams.get("token"), password: "clave-actual-1" });
+  assert.equal(reset.status, 200);
+  assert.equal(typeof reset.data.token, "string");
 });
 
 test.after(() => {
