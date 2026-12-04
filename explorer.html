@@ -48,7 +48,7 @@
   <!-- Typography: institutional terminal stack -->
 
   <!-- Chart.js & Componente de Gráfico Propio -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js" integrity="sha384-G436+Z2nlA8+PNoeRvWdxKbvOf8E/y+lYxqht2iBwNHTQDV5CJr3+AGVj8fGZi5t" crossorigin="anonymous" defer></script>
   <script src="pd-chart.js" defer></script>
 
   <style>
@@ -2367,6 +2367,8 @@ const state = {
       xlsxLoadPromise = new Promise((resolve, reject) => {
         const script = document.createElement("script");
         script.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
+        script.integrity = "sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw";
+        script.crossOrigin = "anonymous";
         script.async = true;
         script.onload = () => window.XLSX
           ? resolve(window.XLSX)
@@ -2387,6 +2389,7 @@ const state = {
       link.rel = "prefetch";
       link.href = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
       link.as = "script";
+      link.crossOrigin = "anonymous";
       document.head.appendChild(link);
     }
 
