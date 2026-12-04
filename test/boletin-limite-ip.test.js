@@ -12,6 +12,9 @@ const sent = [];
 globalThis.fetch = async (url, init = {}) => {
   const u = new URL(String(url));
   if (u.hostname === "api.resend.com") { sent.push(JSON.parse(init.body).to[0]); return new Response('{"id":"e"}'); }
+  if ((init.method || "GET") === "GET" && u.searchParams.get("email") === "eq.ya-activo@ejemplo.pe") {
+    return new Response(JSON.stringify([{ estado: "activo" }]), { status: 200 });
+  }
   return new Response((init.method || "GET") === "GET" ? "[]" : "", { status: 200 });
 };
 
@@ -30,4 +33,13 @@ test("una IP no puede mandar confirmaciones a decenas de direcciones distintas",
   // Otra IP sigue pudiendo suscribirse
   assert.equal(await subscribe("lectora@ejemplo.pe", "198.51.100.7"), 200);
   assert.equal(sent.at(-1), "lectora@ejemplo.pe");
+});
+
+test("repetir el formulario con un correo ya activo no gasta el cupo por IP", async () => {
+  const ip = "198.51.100.88";
+  for (let i = 0; i < 12; i++) {
+    assert.equal(await subscribe("ya-activo@ejemplo.pe", ip), 200);
+  }
+  assert.equal(await subscribe("nueva-desde-cgnat@ejemplo.pe", ip), 200);
+  assert.equal(sent.at(-1), "nueva-desde-cgnat@ejemplo.pe");
 });

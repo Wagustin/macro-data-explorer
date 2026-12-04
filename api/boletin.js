@@ -12,7 +12,7 @@ import crypto from "crypto";
 import EMPRESAS from "../data/empresas.json" with { type: "json" };
 import { applyCors, handleRateLimit } from "./_lib/ratelimit.js";
 import { sendEmail, EMAIL_ENABLED } from "./_lib/email.js";
-import { rateLimited, clientIp } from "./_lib/session.js";
+import { rateLimited, rateIp } from "./_lib/session.js";
 
 const TABLE = "boletin_suscriptores";
 const SITE = process.env.APP_URL || "https://perdata.site";
@@ -131,15 +131,15 @@ export default async function handler(req, res) {
   const body = await readBody(req);
   const email = String(body.email || "").trim().toLowerCase();
   if (!EMAIL_RE.test(email)) return send(res, 400, { error: "Escribe un correo válido." });
-  // Per IP too: the per-address limit alone lets one client mail thousands of different strangers
-  if (await rateLimited(`boletin-ip:${clientIp(req)}`, 10, 60 * 60 * 1000)) {
-    return send(res, 429, { error: "Demasiadas solicitudes. Inténtalo más tarde." });
-  }
   const generic = { ok: true, mensaje: "Te enviamos un correo para confirmar. Revisa tu bandeja de entrada (y la de spam)." };
 
   const found = await db(`?email=eq.${encodeURIComponent(email)}&select=estado,token`);
   const existing = found.ok ? (await found.json())[0] : null;
   if (existing?.estado === "activo") return send(res, 200, generic);
+  // Per IP too: the per-address limit alone lets one client mail thousands of different strangers
+  if (await rateLimited(`boletin-ip:${rateIp(req)}`, 10, 60 * 60 * 1000)) {
+    return send(res, 429, { error: "Demasiadas solicitudes. Inténtalo más tarde." });
+  }
   // Over the limit: same answer, and the link already sent stays valid
   if (!(await puedeEnviarConfirmacion(email))) return send(res, 200, generic);
 

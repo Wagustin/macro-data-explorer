@@ -21,7 +21,7 @@ import { findUserByEmail, findUserByResetHash, findUserById, insertUser, updateU
 import { EMAIL_ENABLED, sendEmail, passwordResetEmail, confirmEmailEmail, activateAccountEmail } from "./_lib/email.js";
 import {
   hashPassword, signSession, getAuthUser, isOwnerEmail, forgetCachedUser,
-  sendJson, securityHeaders, readJsonBody, rateLimited, clientIp
+  sendJson, securityHeaders, readJsonBody, rateLimited, clientIp, rateIp
 } from "./_lib/session.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -66,7 +66,7 @@ async function signup(req, res, body) {
   const password = String(body.password || "");
   const name = String(body.name || "").trim().slice(0, 80);
 
-  if (await rateLimited(`signup:${clientIp(req)}`, 8)) {
+  if (await rateLimited(`signup:${rateIp(req)}`, 8)) {
     return sendJson(res, 429, { success: false, error: "Demasiados intentos. Espera unos minutos." });
   }
   if (!EMAIL_RE.test(email) || email.length > 254) {
@@ -158,7 +158,7 @@ async function signin(req, res, body) {
   }
   // Per address, the tight limit counts per IP, so one stranger can't lock the owner out with a few bad
   // passwords; the looser per-address cap still stops a guessing run spread over many IPs.
-  const ip = clientIp(req);
+  const ip = rateIp(req);
   if (await rateLimited(`signin:${ip}`, 20) || await rateLimited(`signin:${email}:${ip}`, 8) || await rateLimited(`signin:${email}`, 40)) {
     return sendJson(res, 429, { success: false, error: "Demasiados intentos. Espera 15 minutos e intenta de nuevo." });
   }
@@ -271,7 +271,7 @@ async function forgot(req, res, body) {
   if (!EMAIL_RE.test(email)) {
     return sendJson(res, 400, { success: false, error: "Ingresa un correo electrónico válido." });
   }
-  if (await rateLimited(`forgot:${clientIp(req)}`, 5) || await rateLimited(`forgot:${email}`, 3)) {
+  if (await rateLimited(`forgot:${rateIp(req)}`, 5) || await rateLimited(`forgot:${email}`, 3)) {
     return sendJson(res, 429, { success: false, error: "Demasiadas solicitudes. Espera unos minutos." });
   }
 
@@ -339,7 +339,7 @@ async function setPasswordAfterVerify(session, password) {
 async function reset(req, res, body) {
   const token = String(body.token || "");
   const password = String(body.password || "");
-  if (await rateLimited(`reset:${clientIp(req)}`, 10)) {
+  if (await rateLimited(`reset:${rateIp(req)}`, 10)) {
     return sendJson(res, 429, { success: false, error: "Demasiados intentos. Espera unos minutos." });
   }
   if (password.length < MIN_PASSWORD || password.length > 200) {
@@ -476,7 +476,7 @@ async function sendActivationLink(req, res, email, headers) {
 async function confirm(req, res, body) {
   const token = String(body.token || "");
   const password = String(body.password || "");
-  if (await rateLimited(`confirm-ip:${clientIp(req)}`, 20)) {
+  if (await rateLimited(`confirm-ip:${rateIp(req)}`, 20)) {
     return sendJson(res, 429, { success: false, error: "Demasiados intentos. Espera unos minutos." });
   }
   if (password && (password.length < MIN_PASSWORD || password.length > 200)) {

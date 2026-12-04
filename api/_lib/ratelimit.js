@@ -3,7 +3,7 @@
  * Zero external dependencies.
  */
 
-import { decodeJwtClaims, extractToken } from "./session.js";
+import { decodeJwtClaims, extractToken, rateIp } from "./session.js";
 
 const ALLOWED_ORIGIN_PATTERNS = [
   /^https:\/\/(www\.)?perdata\.site$/i,
@@ -84,7 +84,7 @@ function cleanupExpiredBuckets(now) {
  * Otherwise returns false.
  */
 export function handleRateLimit(req, res) {
-  const ip = getClientIp(req);
+  const ip = rateIp(req);
   const authHeader = req.headers?.authorization;
   // La web solo autentica con "Authorization: Bearer <token>" (auth.js); no hay cookies de sesión,
   // así que una cookie no puede subir el límite (si no, cualquier scraper la falsificaría).

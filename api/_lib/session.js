@@ -386,3 +386,21 @@ export function clientIp(req) {
   const fwd = req.headers?.["x-forwarded-for"];
   return (typeof fwd === "string" && fwd.split(",")[0].trim()) || req.socket?.remoteAddress || "unknown";
 }
+
+/** Normalizes client IP for rate limiting: groups IPv6 by /64 and unwraps ::ffff: IPv4-mapped addresses. */
+export function rateIp(req) {
+  const raw = clientIp(req);
+  if (!raw.includes(":")) return raw;
+  const ip = raw.split("%")[0].toLowerCase();
+  const mapped = ip.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/);
+  if (mapped) return mapped[1];
+  const halves = ip.split("::");
+  if (halves.length > 2) return raw;
+  const head = halves[0] ? halves[0].split(":") : [];
+  const tail = halves.length === 2 && halves[1] ? halves[1].split(":") : [];
+  const missing = 8 - head.length - tail.length;
+  if (missing < 0 || (halves.length === 1 && missing !== 0)) return raw;
+  const expanded = [...head, ...Array(missing).fill("0"), ...tail];
+  if (!expanded.every((g) => /^[0-9a-f]{1,4}$/.test(g))) return raw;
+  return `${expanded.slice(0, 4).map((g) => parseInt(g, 16).toString(16)).join(":")}::/64`;
+}

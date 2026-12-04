@@ -37,3 +37,13 @@ test("a guessing run spread over many IPs still hits the per-address cap", async
   assert.ok(statuses.slice(0, 40).every(s => s === 401));
   assert.equal(statuses.at(-1), 429);
 });
+
+test("9 failed attempts from distinct addresses in the same /64 hit 429 on the 9th", async () => {
+  const email = "ipv6-misma-red@ejemplo.com";
+  const statuses = [];
+  for (let i = 1; i <= 9; i++) {
+    statuses.push(await signin(email, `2001:db8:abcd:42:${i}::1`));
+  }
+  assert.ok(statuses.slice(0, 8).every(s => s === 401));
+  assert.equal(statuses[8], 429);
+});
