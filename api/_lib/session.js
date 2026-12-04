@@ -201,6 +201,9 @@ export async function isOwnerEmail(email) {
 // In-memory cache for user plan lookups (TTL 5 minutes)
 const userProfileCache = new Map();
 const USER_CACHE_TTL_MS = 5 * 60 * 1000;
+// No profile found (or the lookup failed: findUserById swallows store errors): the revocation date is
+// unknown, so this answer is only reused briefly and the next request asks the store again.
+const USER_CACHE_MISS_TTL_MS = 30 * 1000;
 
 /** Test-only hook: clears the cached user profiles. */
 export function _clearUserCache() { userProfileCache.clear(); }
@@ -232,11 +235,12 @@ export async function getAuthUser(req) {
 
   // Check cache or store
   const cached = userProfileCache.get(claims.sub);
-  if (cached && Date.now() - cached.cachedAt < USER_CACHE_TTL_MS) {
+  if (cached && Date.now() - cached.cachedAt < cached.ttl) {
     return isRevoked(claims, cached.passwordChangedAt) ? null : cached.user;
   }
 
   let passwordChangedAt = null;
+  let ttl = USER_CACHE_MISS_TTL_MS;
   try {
     const dbUser = (await findUserById(claims.sub)) || (email ? await findUserByEmail(email) : null);
     if (dbUser) {
@@ -244,6 +248,7 @@ export async function getAuthUser(req) {
         return null;
       }
       passwordChangedAt = dbUser.password_changed_at || null;
+      ttl = USER_CACHE_TTL_MS;
       if (dbUser.plan) plan = isOwner ? "pro" : dbUser.plan;
       if (dbUser.name) name = dbUser.name;
     }
@@ -259,7 +264,7 @@ export async function getAuthUser(req) {
     role: isOwner ? "pro" : (claims.role || "user")
   };
 
-  userProfileCache.set(claims.sub, { user, cachedAt: Date.now(), passwordChangedAt });
+  userProfileCache.set(claims.sub, { user, cachedAt: Date.now(), passwordChangedAt, ttl });
   return user;
 }
 
