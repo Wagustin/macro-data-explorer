@@ -465,3 +465,39 @@ test("envío real: solo se referencian los PNG publicados (el gratis usa «dolar
   assert.match(pagado, /<img src="https:\/\/x\.invalid\/b\/dolar\.png"/);
   assert.ok(!/<img/i.test(gratis), "el gratis no lleva ninguna imagen");
 });
+
+test("lectura del dólar en el correo: «sin un factor claro hoy» y «qué mirar hoy» se muestran sin dirección", async () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "boletin-render-"));
+  process.env.BOLETIN_PREVIEW_PATH = path.join(tmp, "preview.html");
+  if (!process.argv.includes("--dry-run")) process.argv.push("--dry-run");
+  const { renderForTests } = await import("../scripts/boletin.js");
+  const facts = {
+    cierre: { valor: 3.42, fecha: "2026-11-10", fuente: "BCRP" },
+    markets: [], smvFacts: [], historiasTodas: [], historiasTop3: [],
+    daily: null, forecast: null, bcrp: { series: {} },
+  };
+  const ctx = { texto: "La tasa de referencia del BCRP está en 4.50 % desde el 13 de noviembre de 2026.", hechos: ["tasa"] };
+  const sinFactor = {
+    horizontes: { manana: { al_alza: [], a_la_baja: [], contexto: [ctx] } },
+    sin_factor: "Sin un factor claro hoy. En cinco sesiones, el cobre subió 1.40 % (al 9 de noviembre de 2026).",
+    mirar_hoy: [{ texto: "Hoy es feriado en EE. UU. (Día de Acción de Gracias) y la plaza de Lima abre.", hechos: ["calendario"] }],
+  };
+  for (const html of Object.values(renderForTests(facts, "jueves, 26 de noviembre de 2026", { lecturaDolar: sinFactor, img: null }))) {
+    assert.equal((html.match(/Qué podría presionar al dólar/g) || []).length, 1);
+    assert.match(html, /Sin un factor claro hoy/);
+    assert.match(html, />Qué mirar hoy</);
+    assert.ok(html.indexOf("Sin un factor claro hoy") < html.indexOf("Qué mirar hoy"));
+    assert.doesNotMatch(html, /Podría presionar al dólar (?:al alza|a la baja)/);
+  }
+  // Con factores, la frase de «sin factor» no sale aunque venga en la lectura, y cada factor sale una vez
+  const cobre = { texto: "El cobre bajó 3.50 % en las cinco sesiones al 9 de noviembre de 2026; suele acompañar un dólar más alto.", hechos: ["cobre-5"] };
+  const brl = { texto: "El real brasileño se debilitó 2.40 % frente al dólar en cinco sesiones al 9 de noviembre de 2026; suele acompañar un dólar más alto en Lima.", hechos: ["brl-5"] };
+  const conFactor = {
+    horizontes: { manana: { al_alza: [cobre, brl], a_la_baja: [] }, semana: { al_alza: [{ ...cobre, texto: `${cobre.texto} Otra redacción.` }], a_la_baja: [] } },
+    sin_factor: "Sin un factor claro hoy.", mirar_hoy: [],
+  };
+  const { pagado } = renderForTests(facts, "lunes, 9 de noviembre de 2026", { lecturaDolar: conFactor, img: null });
+  assert.doesNotMatch(pagado, /Sin un factor claro hoy/);
+  assert.equal((pagado.match(/El cobre bajó/g) || []).length, 1);
+  assert.match(pagado, /El real brasileño se debilitó/);
+});

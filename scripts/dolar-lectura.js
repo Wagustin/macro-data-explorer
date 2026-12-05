@@ -15,6 +15,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { askJSON, askNIM } from "./llm.js";
 import { textoValido } from "./news-digest.js";
+import { PERU_HOLIDAYS } from "./engine-daily.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (f, fallback) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data", f), "utf8")); } catch (e) { return fallback; } };
@@ -40,12 +41,86 @@ const fechaLarga = (iso) => {
 const FUENTE_BCRP_DIARIA = "BCRP, estadísticas diarias";
 const FUENTE_BCRP_CONTEXTO = "BCRP, estadísticas macroeconómicas y monetarias";
 
+// Factores con dirección. Medido con datos de 2012 a 2026 (umbral fijado en 2012-2018 y
+// comprobado fuera de muestra en 2019-2022 y 2023-2026; ver research/factores-dolar/): cuando
+// el factor se mueve al menos `umbral` % en cinco sesiones, el sol se movió en el sentido
+// indicado en la MISMA ventana entre el 66 % y el 77 % de las veces. Ninguno anticipa el
+// siguiente cierre mejor que el azar, por eso el texto dice «suele acompañar» y nunca afirma
+// una causa ni un pronóstico. `dolarSiSube`: lado del dólar cuando la variación es positiva
+// (precio del cobre al alza; dólar más caro en reales o en pesos).
+export const FACTORES = [
+  { id: "cobre-5", umbral: 3, dolarSiSube: "a_la_baja" },
+  { id: "brl-5", umbral: 2, dolarSiSube: "al_alza" },
+  { id: "cop-5", umbral: 2, dolarSiSube: "al_alza" },
+];
+
+// Datos viejos no se usan: un factor cuyo último dato tiene más de 3 días hábiles respecto del
+// último cierre del dólar (o más de 4 respecto de `hoy`, la fecha del boletín) se descarta.
+// El cobre del BCRP suele llegar con 2 días hábiles de rezago; el real y el peso, el mismo día.
+const weekday = (iso) => new Date(`${iso}T12:00:00Z`).getUTCDay();
+export function habilesEntre(desde, hasta) {
+  let n = 0;
+  const d = new Date(`${String(desde).slice(0, 10)}T12:00:00Z`);
+  const fin = new Date(`${String(hasta).slice(0, 10)}T12:00:00Z`);
+  while (d < fin) {
+    d.setUTCDate(d.getUTCDate() + 1);
+    if (d.getUTCDay() !== 0 && d.getUTCDay() !== 6) n++;
+  }
+  return n;
+}
+
+// Feriados de EE. UU. con la plaza de Lima abierta: en 2012-2026 (100 sesiones) el dólar se
+// movió en promedio 0.17 % frente a 0.23 % en el resto, y la diferencia se repite en los tres
+// periodos. Las reuniones de la Fed (2021-2026) no mostraron más movimiento al día siguiente,
+// y la regularización del impuesto a la renta no tuvo un signo estable: no se mencionan.
+function nEsimo(anio, mes, diaSemana, n) {
+  const d = new Date(Date.UTC(anio, mes - 1, 1));
+  let c = 0;
+  while (true) {
+    if (d.getUTCDay() === diaSemana && ++c === n) return d.toISOString().slice(0, 10);
+    d.setUTCDate(d.getUTCDate() + 1);
+  }
+}
+function ultimo(anio, mes, diaSemana) {
+  const d = new Date(Date.UTC(anio, mes, 0));
+  while (d.getUTCDay() !== diaSemana) d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
+function observado(anio, mes, dia) {
+  const d = new Date(Date.UTC(anio, mes - 1, dia));
+  if (d.getUTCDay() === 6) d.setUTCDate(d.getUTCDate() - 1);
+  if (d.getUTCDay() === 0) d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+export function feriadoEEUU(iso) {
+  const anio = Number(String(iso).slice(0, 4));
+  const lista = {
+    [observado(anio, 1, 1)]: "Año Nuevo",
+    [nEsimo(anio, 1, 1, 3)]: "Día de Martin Luther King",
+    [nEsimo(anio, 2, 1, 3)]: "Día de los Presidentes",
+    [ultimo(anio, 5, 1)]: "Día de los Caídos",
+    [observado(anio, 6, 19)]: "Juneteenth",
+    [observado(anio, 7, 4)]: "Día de la Independencia",
+    [nEsimo(anio, 9, 1, 1)]: "Día del Trabajo",
+    [nEsimo(anio, 11, 4, 4)]: "Día de Acción de Gracias",
+    [observado(anio, 12, 25)]: "Navidad",
+  };
+  return lista[String(iso).slice(0, 10)] || null;
+}
+
 export function hechosDolar(datos = {}) {
   const hechos = [];
   const d = datos || {};
   const series = d.series || {};
 
   const serieDe = (clave) => (serieOk(series[clave]?.serie) ? series[clave].serie : null);
+  const penRef = serieDe("PEN")?.at(-1)?.[0] || null;
+  const hoy = typeof d.hoy === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.hoy) ? d.hoy : null;
+  const reciente = (fecha) => {
+    if (hoy) return habilesEntre(fecha, hoy) <= 4;
+    if (penRef) return habilesEntre(fecha, penRef) <= 3;
+    return true;
+  };
 
   // Dólar: variación en 1 y 5 sesiones
   const pen = serieDe("PEN");
@@ -68,18 +143,43 @@ export function hechosDolar(datos = {}) {
   // Cobre, oro y WTI: variación en 5 sesiones (%)
   const variacion5 = (clave, nombre, unidadFmt) => {
     const s = serieDe(clave);
-    if (!s) return;
+    if (!s || s.length < 6) return;
     const [f0, v0] = s[s.length - 1];
-    const f5 = s[Math.max(0, s.length - 6)];
+    if (!reciente(f0)) return;
+    const f5 = s[s.length - 6];
+    const v = varPct(v0, f5[1]);
     hechos.push({
       id: `${clave.toLowerCase()}-5`,
-      texto: `El ${nombre} acumuló ${pctSigno(varPct(v0, f5[1]))} en cinco sesiones, a ${unidadFmt(v0)} el ${fechaLarga(f0)}.`,
+      texto: `El ${nombre} acumuló ${pctSigno(v)} en cinco sesiones, a ${unidadFmt(v0)} el ${fechaLarga(f0)}.`,
       fuente: FUENTE_BCRP_DIARIA,
+      fecha: f0,
+      variacion: round2(v),
     });
   };
   variacion5("COBRE", "cobre", (v) => `US$ ${n2(v)} por libra`);
   variacion5("ORO", "oro", (v) => `US$ ${n2(v)} por onza`);
   variacion5("WTI", "petróleo WTI", (v) => `US$ ${n2(v)} por barril`);
+
+  // Monedas de la región: variación del dólar en reales (PTAX) y en pesos colombianos (TRM,
+  // fechada por su día de vigencia, que se fija con las operaciones del día hábil anterior).
+  const moneda = (clave, id, nombre, simbolo, cuando, fuente) => {
+    const s = serieDe(clave);
+    if (!s || s.length < 6) return;
+    const [f0, v0] = s[s.length - 1];
+    if (!reciente(f0)) return;
+    const f5 = s[s.length - 6];
+    const v = varPct(v0, f5[1]);
+    const dec = v0 >= 100 ? 2 : 4;
+    hechos.push({
+      id,
+      texto: `El ${nombre} se ${v >= 0 ? "debilitó" : "fortaleció"} ${fmtPctAbs(v)} frente al dólar en cinco sesiones, de ${simbolo} ${nf(dec).format(f5[1])} a ${simbolo} ${nf(dec).format(v0)} por dólar ${cuando(f0)}.`,
+      fuente,
+      fecha: f0,
+      variacion: round2(v),
+    });
+  };
+  moneda("USDBRL", "brl-5", "real brasileño", "R$", (f) => `al ${fechaLarga(f)}`, "Banco Central do Brasil, PTAX");
+  moneda("USDCOP", "cop-5", "peso colombiano", "COP", (f) => `en la TRM vigente el ${fechaLarga(f)}`, "Superintendencia Financiera de Colombia, TRM");
 
   // Intervención cambiaria del BCRP: suma de las últimas 5 sesiones (millones de US$)
   const interv = (d.contexto || {}).INTERVENCION_BCRP;
@@ -88,7 +188,7 @@ export function hechosDolar(datos = {}) {
     const total = ultimas.reduce((acc, [, v]) => acc + Number(v), 0);
     hechos.push({
       id: "intervencion-5",
-      texto: `La intervención cambiaria del BCRP sumó US$ ${n2(round2(total))} millones en las últimas 5 sesiones.`,
+      texto: `La intervención cambiaria del BCRP sumó US$ ${n2(round2(total))} millones en las 5 sesiones al ${fechaLarga(ultimas[ultimas.length - 1][0])}.`,
       fuente: FUENTE_BCRP_CONTEXTO,
     });
   }
@@ -96,7 +196,11 @@ export function hechosDolar(datos = {}) {
   // Tasa de referencia y reservas (RIN) con su fecha
   const tasa = (d.contexto || {}).TASA_REFERENCIA;
   if (serieOk(tasa?.serie)) {
-    const [f, v] = tasa.serie[tasa.serie.length - 1];
+    // «desde»: the first day of the current value, not the last day of the series
+    let i = tasa.serie.length - 1;
+    while (i > 0 && Number(tasa.serie[i - 1][1]) === Number(tasa.serie[i][1])) i--;
+    const [f] = tasa.serie[i];
+    const v = tasa.serie[tasa.serie.length - 1][1];
     hechos.push({
       id: "tasa",
       texto: `La tasa de referencia del BCRP está en ${pctFmt(v)} desde el ${fechaLarga(f)}.`,
@@ -127,7 +231,86 @@ export function hechosDolar(datos = {}) {
     });
   });
 
+  // Qué mirar hoy (sin dirección): solo días hábiles y con la fecha del boletín explícita.
+  if (hoy && weekday(hoy) !== 0 && weekday(hoy) !== 6) {
+    if (PERU_HOLIDAYS.has(hoy)) {
+      hechos.push({ id: "calendario", texto: "Hoy es feriado en el Perú: no habrá cierre del dólar en Lima.", fuente: "Feriados del Perú" });
+    } else if (feriadoEEUU(hoy)) {
+      hechos.push({
+        id: "calendario",
+        texto: `Hoy es feriado en EE. UU. (${feriadoEEUU(hoy)}) y la plaza de Lima abre: en esos días el dólar se movió en promedio ${pctFmt(0.17)} frente a ${pctFmt(0.23)} en el resto de sesiones (2012-2026).`,
+        fuente: "Medición de PerData con el tipo de cambio del BCRP",
+      });
+    }
+  }
+
   return hechos;
+}
+
+// ---------- 1b. Factores activos, «sin un factor claro» y «qué mirar hoy» ----------
+function fechaDeHecho(h) {
+  if (h?.fecha) return h.fecha;
+  const m = String(h?.texto || "").match(/(\d{1,2}) de ([a-záéíóú]+) de (\d{4})/);
+  if (!m) return null;
+  const meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const mes = meses.indexOf(m[2]) + 1;
+  return mes ? `${m[3]}-${String(mes).padStart(2, "0")}-${String(m[1]).padStart(2, "0")}` : null;
+}
+function variacionDeHecho(h) {
+  if (Number.isFinite(h?.variacion)) return h.variacion;
+  const m = String(h?.texto || "").match(/([+−-]?\d+(?:[.,]\d+)?) %/);
+  return m ? Number(m[1].replace(",", ".").replace("−", "-")) : null;
+}
+
+function fraseFactor(id, v, fecha) {
+  const p = fmtPctAbs(v);
+  const f = fechaLarga(fecha);
+  const dolarAlto = id === "cobre-5" ? v < 0 : v > 0;
+  const dolar = dolarAlto ? "un dólar más alto" : "un dólar más bajo";
+  if (id === "cobre-5") {
+    return `El cobre ${v > 0 ? "subió" : "bajó"} ${p} en las cinco sesiones al ${f}; en la historia, un movimiento así suele acompañar un sol más ${dolarAlto ? "débil" : "fuerte"} y, con él, ${dolar}.`;
+  }
+  const nombre = id === "brl-5" ? "El real brasileño" : "El peso colombiano";
+  const cuando = id === "brl-5" ? `al ${f}` : `según la TRM vigente el ${f}`;
+  return `${nombre} se ${v > 0 ? "debilitó" : "fortaleció"} ${p} frente al dólar en cinco sesiones ${cuando}; las monedas de la región suelen moverse con el sol, así que eso suele acompañar ${dolar} en Lima.`;
+}
+
+// Factores que hoy superan su umbral, con su lado y su frase. Puro: depende solo de los hechos.
+export function factoresActivos(hechos) {
+  const out = [];
+  for (const fac of FACTORES) {
+    const h = (hechos || []).find((x) => x.id === fac.id);
+    const v = variacionDeHecho(h);
+    const fecha = fechaDeHecho(h);
+    if (v == null || !fecha || Math.abs(v) < fac.umbral) continue;
+    const lado = v > 0 ? fac.dolarSiSube : (fac.dolarSiSube === "al_alza" ? "a_la_baja" : "al_alza");
+    out.push({ id: fac.id, lado, texto: fraseFactor(fac.id, v, fecha), fecha });
+  }
+  return out;
+}
+
+// Frase para los días sin factor: dice qué se midió y por qué no alcanza, con cifra y fecha.
+export function sinFactorClaro(hechos) {
+  if (factoresActivos(hechos).length) return null;
+  const partes = [];
+  const byId = (id) => (hechos || []).find((x) => x.id === id);
+  const cobre = byId("cobre-5");
+  if (variacionDeHecho(cobre) != null && fechaDeHecho(cobre)) {
+    const v = variacionDeHecho(cobre);
+    partes.push(`el cobre ${v >= 0 ? "subió" : "bajó"} ${fmtPctAbs(v)} (al ${fechaLarga(fechaDeHecho(cobre))})`);
+  }
+  for (const [id, nombre, pre] of [["brl-5", "el real brasileño", "al"], ["cop-5", "el peso colombiano", "TRM del"]]) {
+    const h = byId(id);
+    const v = variacionDeHecho(h);
+    if (v != null && fechaDeHecho(h)) partes.push(`${nombre} se ${v >= 0 ? "debilitó" : "fortaleció"} ${fmtPctAbs(v)} frente al dólar (${pre} ${fechaLarga(fechaDeHecho(h))})`);
+  }
+  if (!partes.length) return "Sin un factor claro hoy: no hay datos recientes del cobre ni de las monedas de la región.";
+  const lista = partes.length > 1 ? `${partes.slice(0, -1).join(", ")} y ${partes.at(-1)}` : partes[0];
+  return `Sin un factor claro hoy. En cinco sesiones, ${lista}: ninguno llega al umbral (3 % en el cobre, 2 % en las monedas) desde el que esos movimientos suelen acompañar al sol.`;
+}
+
+export function mirarHoy(hechos) {
+  return (hechos || []).filter((h) => h.id === "calendario").map((h) => ({ texto: h.texto, hechos: [h.id] }));
 }
 
 // ---------- 2. Validación de forma, cifras y prohibición de afirmaciones ----------
@@ -143,6 +326,9 @@ const PROHIBIDO = [
   { re: palabra("vender") , msg: "recomienda comprar o vender" },
   { re: palabra("recomendamos") , msg: "recomienda acción" },
   { re: palabra("timesfm") , msg: "nombra TimesFM" },
+  { re: palabra("presionará"), msg: "afirma la presión como certeza" },
+  { re: palabra("provocará"), msg: "afirma una causa" },
+  { re: palabra("causará"), msg: "afirma una causa" },
 ];
 
 export function prohibidoOk(texto) {
@@ -192,7 +378,16 @@ const RANGOS_TRAD = {
   mes: "el próximo mes",
 };
 
-function promptHorizonte(nombreHor, hechos, rango) {
+const paraModelo = (hechos) => hechos.filter((h) => h.id !== "calendario");
+function lineaActivos(hechos) {
+  const act = factoresActivos(hechos);
+  if (!act.length) return "Factores que hoy superan su umbral: ninguno. Deja al_alza y a_la_baja vacíos.";
+  return `Factores que hoy superan su umbral (y el único lado permitido para cada uno): ${act.map((a) => `${a.id} → ${a.lado}`).join("; ")}.`;
+}
+const REGLAS_DIRECCION = `Reglas de dirección (obligatorias, medidas con datos de 2012 a 2026): solo tres hechos pueden ir en al_alza o a_la_baja, y solo si superan su umbral de variación en cinco sesiones: el cobre (cobre-5, umbral 3 %: si sube, suele acompañar un sol más fuerte y un dólar más bajo; si baja, lo contrario), el real brasileño (brl-5) y el peso colombiano (cop-5) (umbral 2 %: si se debilitan frente al dólar, suele acompañar un dólar más alto en Lima; si se fortalecen, uno más bajo). Es una relación de acompañamiento en la misma ventana, no una causa ni un pronóstico: escribe «suele acompañar», nunca «provoca», «hará» ni «presionará». Cada punto con dirección cita su cifra y la fecha del dato tal como aparece en el hecho. El oro, el petróleo, los movimientos del propio dólar, las operaciones del BCRP, la tasa de referencia, las reservas y los titulares van solo en «contexto», con su cifra y sin decir hacia dónde empujan.`;
+
+function promptHorizonte(nombreHor, hechosTodos, rango) {
+  const hechos = paraModelo(hechosTodos);
   const lista = hechos.map((h) => `${h.id}|${h.fuente}|${h.texto}`).join("\n");
   return `Eres el redactor del boletín de PerData, un medio económico del Perú. Escribes la lectura de lo que PODRÍA presionar al alza o a la baja al dólar en ${RANGOS_TRAD[nombreHor] || nombreHor}, sin afirmar la dirección.
 Hechos disponibles (formato: id|fuente|hecho):
@@ -201,17 +396,19 @@ ${lista}
 Rango estadístico para ${RANGOS_TRAD[nombreHor] || nombreHor}: P10 S/ ${n3(rango.p10)}, P50 S/ ${n3(rango.p50)}, P90 S/ ${n3(rango.p90)}${rango.fecha ? `, fecha objetivo ${rango.fecha}` : ""}. El rango es estadístico: describe una frecuencia histórica, no una promesa; el centro es el último cierre.
 El modelo de PerData NO predice dirección: nunca afirmas «subirá» ni «bajará», nunca recomiendas comprar o vender, nunca nombras TimesFM y no usas cifras que no estén en los hechos citados. Cada punto cita los ids de los hechos que lo respaldan.
 
-Reglas económicas (obligatorias): el cobre es la principal exportación del Perú: si el cobre sube, suele acompañar un sol más fuerte (dólar a la baja); si baja, un sol más débil (dólar al alza). NO atribuyas dirección al oro, al petróleo, a los movimientos recientes del propio dólar, a las operaciones del BCRP, a la tasa de referencia ni a las reservas: esos hechos solo van en «contexto», con su cifra y sin decir hacia dónde empujan. Un titular solo puede ir en al_alza o a_la_baja si el propio titular menciona un mecanismo claro que mueva el dólar (el BCRP, minería, aranceles, tasas, política económica); si no, va en «contexto».
+${REGLAS_DIRECCION}
+${lineaActivos(hechosTodos)}
 
 Escribe en español de Perú, tono llano de periodista económico, sin emojis, con tildes.
 
 Devuelve SOLO este JSON:
 {"contexto":[{"texto":"hecho relevante sin dirección, con su cifra","hechos":["id"]}],"al_alza":[{"texto":"una frase que describe un factor que podría presionar el dólar al alza, con su cifra","hechos":["id de hecho"]}],"a_la_baja":[{"texto":"una frase que describe un factor que podría presionar el dólar a la baja, con su cifra","hechos":["id de hecho"]}],"resumen":"resumen de máximo 45 palabras que cita el rango"}
-0-3 puntos por lado, solo si hay hechos que los respalden; es válido dejar un lado vacío.`;
+Como máximo un punto por factor; es válido dejar un lado vacío.`;
 }
 
-function promptReintento(nombreHor, horizontesFallidos, hechos, rango, motivo) {
+function promptReintento(nombreHor, horizontesFallidos, hechosTodos, rango, motivo) {
   const fallido = horizontesFallidos || {};
+  const hechos = paraModelo(hechosTodos);
   const lista = hechos.map((h) => `${h.id}|${h.fuente}|${h.texto}`).join("\n");
   const detalle = motivo ? `El revisor rechazó el texto por: ${motivo}.` : "El texto anterior no pasó el control de forma o de cifras.";
   return `Eres el redactor del boletín de PerData. ${detalle} Vuelve a redactar el horizonte ${nombreHor} desde estos hechos (formato: id|fuente|hecho):
@@ -220,10 +417,12 @@ ${lista}
 Rango estadístico: P10 S/ ${n3(rango.p10)}, P50 S/ ${n3(rango.p50)}, P90 S/ ${n3(rango.p90)}.
 Texto rechazado: ${String(fallido.texto || "").slice(0, 400)}
 
-Reglas obligatorias: todo en español con tildes, tono llano, sin emojis; frases completas terminadas en punto; nunca afirmas «subirá», «bajará», «comprar» ni «vender»; ninguna cifra fuera de los hechos citados (cada punto cita sus ids);Resumen de máximo 45 palabras que cita el rango.
+${REGLAS_DIRECCION}
+${lineaActivos(hechosTodos)}
+Reglas obligatorias: todo en español con tildes, tono llano, sin emojis; frases completas terminadas en punto; nunca afirmas «subirá», «bajará», «comprar» ni «vender»; ninguna cifra fuera de los hechos citados (cada punto cita sus ids); resumen de máximo 45 palabras que cita el rango.
 
 Devuelve SOLO este JSON:
-{"al_alza":[{"texto":"frase","hechos":["id"]}],"a_la_baja":[{"texto":"frase","hechos":["id"]}],"resumen":"máximo 45 palabras"}`;
+{"contexto":[{"texto":"frase sin dirección","hechos":["id"]}],"al_alza":[{"texto":"frase","hechos":["id"]}],"a_la_baja":[{"texto":"frase","hechos":["id"]}],"resumen":"máximo 45 palabras"}`;
 }
 
 function promptRevision(nombreHor, texto, hechosIds, hechos) {
@@ -239,7 +438,7 @@ ${String(texto || "").slice(0, 600)}
 
 Evalúa solo estos tres puntos:
 (a) Fidelidad: el texto no añade hechos, cifras, causas ni nombres que no estén en los hechos citados.
-(b) El texto no afirma dirección («subirá», «bajará») ni recomienda comprar o vender, y no nombra TimesFM.
+(b) El texto no afirma dirección («subirá», «bajará») ni causas («provoca», «hará»), no recomienda comprar o vender y no nombra TimesFM; un factor con dirección se describe como algo que «suele acompañar» al sol.
 (c) El español es correcto, con tildes, sin emojis ni palabras cortadas.
 
 Devuelve SOLO este JSON:
@@ -267,44 +466,18 @@ async function revisorNIM(nombreHor, texto, hechosIds, hechos) {
 // ---------- 5. Versión determinista ----------
 export function lecturaDeterminista(hechos, rango, nombreHor) {
   const byId = (id) => hechos.find((h) => h.id === id);
-  const cobre = byId("cobre-5");
-  const oro = byId("oro-5");
-  const wti = byId("wti-5");
-  const interv = byId("intervencion-5");
-  const dolar5 = byId("dolar-5");
-  const dolar1 = byId("dolar-1");
-  const tasa = byId("tasa");
-  const rin = byId("rin");
-  const titulares = hechos.filter((h) => /^titular-\d+$/.test(h.id));
-
-  const pctDe = (h) => {
-    const m = String(h?.texto || "").match(/([+\−-]?\d+(?:[.,]\d+)?) %/);
-    return m ? Number(m[1].replace(",", ".").replace("−", "-")) : null;
-  };
-  const cifraDe = (h) => {
-    const m = String(h?.texto || "").match(/US\$ (\d+(?:[.,]\d+)?) millones/);
-    return m ? Number(m[1].replace(",", ".")) : null;
-  };
-
-  // Only one link is directional and documented: copper is Peru's main export, so a rising copper
-  // price tends to go with a stronger sol (dollar down) and a falling one with a weaker sol (dollar
-  // up). Gold, oil, the dollar's own recent moves and the BCRP operations (the sign convention of
-  // the series is not stated in the data) are NOT given a direction: they go to «contexto».
+  // Direction only for the factors measured in FACTORES (copper, Brazilian real, Colombian peso)
+  // and only above their threshold. Gold, oil, the dollar's own moves and the BCRP operations
+  // are NOT given a direction: they go to «contexto». Headlines are not added: a headline is not a factor.
   const al_alza = [];
   const a_la_baja = [];
-  const contexto = [];
-  if (cobre && pctDe(cobre) != null && Math.abs(pctDe(cobre)) >= 1) {
-    const v = pctDe(cobre);
-    const txt = v > 0
-      ? `El cobre subió ${fmtPctAbs(v)} en cinco sesiones, un factor que suele acompañar un sol más fuerte y, con él, un dólar más bajo.`
-      : `El cobre bajó ${fmtPctAbs(v)} en cinco sesiones, un factor que suele acompañar un sol más débil y, con él, un dólar más alto.`;
-    if (bloqueValido(txt, ["cobre-5"], hechos)) (v > 0 ? a_la_baja : al_alza).push({ texto: txt, hechos: ["cobre-5"] });
+  for (const f of factoresActivos(hechos)) {
+    if (bloqueValido(f.texto, [f.id], hechos)) (f.lado === "al_alza" ? al_alza : a_la_baja).push({ texto: f.texto, hechos: [f.id] });
   }
-  // Neutral context: the facts as they are, without claiming a direction
-  for (const h of [interv, tasa, rin, dolar5]) {
+  const contexto = [];
+  for (const h of [byId("intervencion-5"), byId("tasa"), byId("rin"), byId("dolar-5")]) {
     if (h && bloqueValido(h.texto, [h.id], hechos)) contexto.push({ texto: h.texto, hechos: [h.id] });
   }
-  // Headlines are not added here: the topic filter lets unrelated stories through and a headline is not a factor
 
   const resumen = `El rango para ${RANGOS_TRAD[nombreHor] || nombreHor} va entre S/ ${n3(rango.p10)} y S/ ${n3(rango.p90)}, con centro en el último cierre; es una estadística, no una promesa.`;
   return {
@@ -315,30 +488,31 @@ export function lecturaDeterminista(hechos, rango, nombreHor) {
   };
 }
 
-// Directional guard for the model's output: the copper link is forced to its correct side, and a
-// point that is supported only by facts without a documented direction moves to «contexto».
-const SIN_DIRECCION = new Set(["oro-5", "wti-5", "dolar-1", "dolar-5", "intervencion-5", "tasa", "rin"]);
+// Directional guard for the model's output. A point keeps a direction only when it cites an
+// active factor: it goes to that factor's side, and if its wording lacks the date of the data or
+// the prudent «suele» it is replaced by the deterministic sentence. A directional point without an
+// active factor is dropped (not moved to «contexto», where its wording would still claim a
+// direction). Active factors the model left out are added with their deterministic sentence.
+const ID_FACTOR = new Set(FACTORES.map((f) => f.id));
+const DIRECCIONAL = /presion|al alza|a la baja|suele acompañar|sol más (?:fuerte|débil)|dólar más (?:alto|bajo)|empuj/i;
 export function corregirDireccion(out, hechos) {
-  const byId = (id) => hechos.find((h) => h.id === id);
-  const pct = (h) => {
-    const m = String(h?.texto || "").match(/([+\u2212-]?\d+(?:[.,]\d+)?) %/);
-    return m ? Number(m[1].replace(",", ".").replace("\u2212", "-")) : null;
+  const activos = Object.fromEntries(factoresActivos(hechos).map((f) => [f.id, f]));
+  const alza = []; const baja = []; const usados = new Set();
+  const reparte = (p) => {
+    const id = (p?.hechos || []).find((x) => ID_FACTOR.has(x));
+    const f = id && activos[id];
+    if (!f || usados.has(id)) return;
+    usados.add(id);
+    const fecha = fechaLarga(f.fecha);
+    const prudente = /suele/i.test(p.texto || "") && String(p.texto || "").includes(fecha);
+    (f.lado === "al_alza" ? alza : baja).push(prudente ? p : { texto: f.texto, hechos: [id] });
   };
-  const alza = []; const baja = []; const contexto = Array.isArray(out?.contexto) ? [...out.contexto] : [];
-  const reparte = (p, lado) => {
-    const ids = p.hechos || [];
-    if (ids.includes("cobre-5")) {
-      const v = pct(byId("cobre-5"));
-      if (v == null || Math.abs(v) < 1) { contexto.push(p); return; }
-      (v > 0 ? baja : alza).push(p);
-    } else if (ids.length && ids.every((id) => SIN_DIRECCION.has(id))) {
-      contexto.push(p);
-    } else {
-      (lado === "alza" ? alza : baja).push(p);
-    }
-  };
-  for (const p of out?.al_alza || []) reparte(p, "alza");
-  for (const p of out?.a_la_baja || []) reparte(p, "baja");
+  for (const p of out?.al_alza || []) reparte(p);
+  for (const p of out?.a_la_baja || []) reparte(p);
+  for (const f of Object.values(activos)) {
+    if (!usados.has(f.id)) (f.lado === "al_alza" ? alza : baja).push({ texto: f.texto, hechos: [f.id] });
+  }
+  const contexto = (Array.isArray(out?.contexto) ? out.contexto : []).filter((p) => p && !DIRECCIONAL.test(String(p.texto || "")));
   return { ...out, al_alza: alza, a_la_baja: baja, contexto };
 }
 
@@ -354,7 +528,11 @@ export async function lecturaDolar(datos, opciones = {}) {
   const ask = opciones.askJSON || askJSON;
   const revisar = opciones.revisar || revisorNIM;
 
-  const resultado = { actualizado: new Date().toISOString(), hechos, horizontes: {}, modelo: null, revision: null };
+  // «Sin un factor claro hoy» and «Qué mirar hoy» do not depend on the horizon or on the model.
+  const resultado = {
+    actualizado: new Date().toISOString(), hechos, horizontes: {}, modelo: null, revision: null,
+    sin_factor: sinFactorClaro(hechos), mirar_hoy: mirarHoy(hechos),
+  };
 
   for (const nombreHor of horizontes) {
     const rango = rangos[nombreHor];
@@ -407,7 +585,11 @@ export async function lecturaDolar(datos, opciones = {}) {
           console.error(`Lectura ${nombreHor}: ${e.message}`);
         }
         if (!res || !res.out) continue;
+        // Form, figures and forbidden words are checked on the model's raw points, before the
+        // direction guard may replace a sentence with the deterministic one.
+        const malCrudo = ordena(res.out).mal;
         const cand = ordena(corregirDireccion(res.out, hechos));
+        cand.mal = malCrudo.concat(cand.mal);
         if (!pasaControles(cand)) {
           if (intento === 0) {
             salidaPrev = { texto: (cand.mal?.[0]?.texto || textoDe(cand)).slice(0, 400) };
@@ -486,8 +668,11 @@ function armaDatosDemo(mes) {
   };
   const series = {};
   for (const k of ["PEN", "COBRE", "ORO", "WTI"]) if (bcrp.series?.[k]?.serie) series[k] = { serie: bcrp.series[k].serie };
+  const region = read("official/region-fx.json", { series: {} });
+  for (const k of ["USDBRL", "USDCOP"]) if (region.series?.[k]?.serie) series[k] = { serie: region.series[k].serie };
   const contexto = {};
   for (const k of ["INTERVENCION_BCRP", "TASA_REFERENCIA", "RIN"]) if (ctx.series?.[k]?.serie) contexto[k] = { serie: ctx.series[k].serie };
+  const hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Lima" }).format(new Date());
 
   const clasif = read("noticias-clasificadas.json", { items: {} }).items || {};
   const feed = read("noticias.json", { noticias: [] }).noticias || [];
@@ -502,7 +687,7 @@ function armaDatosDemo(mes) {
     .slice(0, 12)
     .map((n) => ({ titulo: n.titulo, fuente: n.fuente, fecha_iso: n.fecha_iso }));
 
-  return { series, contexto, rangos, noticias };
+  return { series, contexto, rangos, noticias, hoy };
 }
 
 async function main() {

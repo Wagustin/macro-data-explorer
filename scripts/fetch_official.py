@@ -13,6 +13,9 @@ Writes to data/official/:
                       net international reserves, policy rate, FX interventions, swaps, CDRs,
                       the 1:30 pm closing rate, annual inflation, terms of trade and export
                       copper price.
+  region-fx.json      last 60 days of USD/BRL (Banco Central do Brasil PTAX, ODbL) and USD/COP
+                      (Colombian TRM by validity date, datos.gov.co, CC BY-SA 4.0), for the
+                      «Qué podría presionar al dólar» reading of the newsletter.
 
 Identified User-Agent, a few requests per day, nothing behind logins or bot checks.
 Needs: xlrd, openpyxl.  Usage: python scripts/fetch_official.py
@@ -319,9 +322,51 @@ def fed_rates():
     return "Fed: " + ", ".join(f"{key} {len(points)} puntos {points[0][0]}–{points[-1][0]}" for key, points in series.items())
 
 
+def region_fx():
+    # Two regional currencies published the same day, without keys, under open licences.
+    # They feed the «Qué podría presionar al dólar» reading (scripts/dolar-lectura.js); the
+    # Fed H.10 series above are weekly and arrive too late for a 06:00 email.
+    start = dt.date.today() - dt.timedelta(days=60)
+    raw = get(
+        "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/"
+        "CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)"
+        f"?@dataInicial='{start:%m-%d-%Y}'&@dataFinalCotacao='{dt.date.today():%m-%d-%Y}'"
+        "&$format=json&$select=cotacaoVenda,dataHoraCotacao"
+    )
+    brl = sorted({p["dataHoraCotacao"][:10]: float(p["cotacaoVenda"]) for p in json.loads(raw)["value"]}.items())
+    time.sleep(1)
+    raw = get(
+        "https://www.datos.gov.co/resource/32sa-8pi3.json?$select=valor,vigenciadesde"
+        f"&$where=vigenciadesde%3E%3D'{start:%Y-%m-%d}'&$order=vigenciadesde&$limit=500"
+    )
+    cop = sorted({p["vigenciadesde"][:10]: float(p["valor"]) for p in json.loads(raw)}.items())
+    if len(brl) < 6 or len(cop) < 6:
+        raise RuntimeError(f"monedas de la región: muy pocos datos (BRL {len(brl)}, COP {len(cop)})")
+    save("region-fx.json", {
+        "fuente": "Monedas de la región: Banco Central do Brasil (PTAX) y Superintendencia Financiera de Colombia (TRM)",
+        "series": {
+            "USDBRL": {
+                "fuente": "Banco Central do Brasil, PTAX (venta)",
+                "url": "https://dadosabertos.bcb.gov.br/dataset/dolar-americano-usd-todos-os-boletins-diarios",
+                "licencia": "Open Database License (ODbL), Banco Central do Brasil",
+                "unidad": "BRL por US$",
+                "serie": [list(p) for p in brl],
+            },
+            "USDCOP": {
+                "fuente": "Superintendencia Financiera de Colombia, TRM (fecha de vigencia)",
+                "url": "https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-TRM/32sa-8pi3",
+                "licencia": "CC BY-SA 4.0, Superintendencia Financiera de Colombia",
+                "unidad": "COP por US$",
+                "serie": [list(p) for p in cop],
+            },
+        },
+    })
+    return f"Región: BRL {brl[-1]}, COP {cop[-1]}"
+
+
 if __name__ == "__main__":
     errors = []
-    for job in (bcrp_daily, bcrp_contexto, eia_oil, wb_metals, sunat_fx, fed_rates):
+    for job in (bcrp_daily, bcrp_contexto, eia_oil, wb_metals, sunat_fx, fed_rates, region_fx):
         try:
             print(job())
         except Exception as e:  # one source failing must not block the others
