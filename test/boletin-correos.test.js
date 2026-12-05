@@ -501,3 +501,10 @@ test("lectura del dólar en el correo: «sin un factor claro hoy» y «qué mira
   assert.equal((pagado.match(/El cobre bajó/g) || []).length, 1);
   assert.match(pagado, /El real brasileño se debilitó/);
 });
+
+test("el bloque del dólar atribuye las monedas de la región solo cuando se citan", () => {
+  const fuente = fs.readFileSync(new URL("../scripts/boletin.js", import.meta.url), "utf8");
+  assert.match(fuente, /real brasileño: Banco Central do Brasil \(ODbL\)/);
+  assert.match(fuente, /peso colombiano: TRM, datos\.gov\.co \(CC BY-SA 4\.0\)/);
+  assert.match(fuente, /if \(fuentes\.length\) partes\.push/);
+});

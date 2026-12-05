@@ -364,6 +364,13 @@ function bloquePresionDolar(lectura, soloManana = false) {
   if (sinFactor) partes.push(punto({ texto: sinFactor }, "sin_factor"));
   if (mirarHoy.length) partes.push(etiqueta("Qué mirar hoy"), mirarHoy.map((p) => punto(p, "mirar")).join(""));
   if (contexto.length) partes.push(etiqueta("Contexto"), contexto.map((p) => punto(p, "contexto")).join(""));
+  // Atribución que piden las licencias de las monedas de la región, solo cuando se citan
+  const citado = [...alAlza, ...aLaBaja, ...contexto].map((p) => p.texto).join(" ") + sinFactor;
+  const fuentes = [
+    /real brasileño/i.test(citado) && "real brasileño: Banco Central do Brasil (ODbL)",
+    /peso colombiano/i.test(citado) && "peso colombiano: TRM, datos.gov.co (CC BY-SA 4.0)",
+  ].filter(Boolean);
+  if (fuentes.length) partes.push(`<div style="font-family:${UI_F};font-size:11px;line-height:1.45;margin:8px 0 0;color:${C.soft}">Fuentes: ${fuentes.join("; ")}.</div>`);
   return `<tr><td style="padding:12px 0 8px">
     <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%" width="100%"><tr><td style="border-left:3px solid ${C.ink};padding-left:10px;font-family:${UI_F};font-size:14px;font-weight:600;color:${C.ink};text-transform:uppercase;letter-spacing:0.5px">Qué podría presionar al dólar</td></tr></table>
     ${partes.join("")}
