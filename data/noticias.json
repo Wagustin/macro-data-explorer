@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-05T18:01:34.303Z",
+  "actualizado": "2026-12-05T20:28:36.713Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,17 +24,17 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 60
+      "items": 57
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 54
+      "items": 52
     },
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 8
+      "items": 7
     },
     "la_republica": {
       "nombre": "La República Economía",
@@ -54,7 +54,7 @@
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 23
+      "items": 24
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -64,13 +64,139 @@
   },
   "noticias": [
     {
+      "id": "la_republica-e5d1a76428",
+      "titulo": "Despacho Presidencial fija ingresos de hasta S/12.200 para trabajadores del régimen 728",
+      "url": "https://larepublica.pe/economia/2026/12/05/despacho-presidencial-fija-ingresos-de-hasta-s12200-para-trabajadores-del-regimen-728-hnews-111915",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-05T20:02:55.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-335ece2766",
+      "titulo": "MEF amplía el presupuesto en S/1.152 millones y el Consejo Fiscal cuestiona que no pase por el Congreso",
+      "url": "https://larepublica.pe/economia/2026/12/05/mef-amplia-el-presupuesto-en-s1152-millones-y-el-consejo-fiscal-cuestiona-que-no-pase-por-el-congreso-hnews-123560",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-05T20:02:12.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-ab9c8eef5b",
+      "titulo": "Oro, bonos y chips: dónde invertir US$10.000 en medio de la volatilidad de Wall Street, según tres expertos",
+      "url": "https://www.bloomberglinea.com/mercados/oro-bonos-y-chips-donde-invertir-us10000-en-medio-de-la-volatilidad-de-wall-street-segun-tres-expertos/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-05T20:00:06.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-62fbf9f4f2",
+      "titulo": "Precio del dólar en Perú HOY: revisa el tipo de cambio del sábado 5 de diciembre de 2026",
+      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-2026-a-cuanto-esta-el-dolar-este-sabado-5-de-diciembre-tipo-de-cambio-segun-el-bcrp-tasa-cotizacion-compra-y-venta-segun-bcrp-dolares-a-soles-sbs-ocona-lbposting-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-05T19:41:54.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-00cb8b85d8",
+      "titulo": "Pago ONP diciembre 2026: Mira el cronograma por apellido para pensión, bono y 'grati'",
+      "url": "https://andina.pe/agencia/noticia-pago-onp-diciembre-2026-mira-cronograma-apellido-para-pension-bono-y-grati-1102127.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-05T19:20:51.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "gestion-08f939623c",
+      "titulo": "Pesimismo no se va: expectativas sobre la economía a 3 meses se mantienen en terreno negativo",
+      "url": "https://gestion.pe/economia/expectativas-sobre-la-economia-a-3-meses-se-mantienen-en-terreno-negativo-en-noviembre-y-pesimismo-no-se-va-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-05T19:01:08.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-a92a0c2bc5",
+      "titulo": "Inflación: expectativas de analistas y sistema financiero superan el 5% en 2026, ¿y 2027?",
+      "url": "https://gestion.pe/economia/alza-de-precios-expectativas-de-analistas-y-sistema-financiero-sobre-inflacion-superan-el-5-para-2026-y-2027-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-05T19:00:36.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-d3359c7bda",
+      "titulo": "Indecopi: empresas ya no podrían “retractarse” tras allanarse a una denuncia",
+      "url": "https://gestion.pe/economia/indecopi-cambia-de-criterio-empresas-ya-no-podrian-retractarse-tras-allanarse-a-una-denuncia-de-que-se-trata-el-ajuste-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-05T19:00:04.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-09b9e4b2ea",
+      "titulo": "Trabajadores temporales: los “verdaderos” requisitos para justificar esto contratos",
+      "url": "https://gestion.pe/economia/management-empleo/trabajadores-temporales-por-incremento-de-actividad-los-verdaderos-requisitos-para-justificar-esto-contratos-lo-que-dice-sunafil-y-el-tribunal-de-fiscalizacion-laboral-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-05T18:59:28.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-1b6090ba35",
+      "titulo": "Doble pensión ONP con bono de S/200 se paga desde este 7 de diciembre a 689 mil 89 jubilados",
+      "url": "https://www.infobae.com/peru/2026/12/05/doble-pension-onp-con-bono-de-s200-se-paga-desde-este-7-de-diciembre-a-689-mil-89-jubilados/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-05T18:52:03.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-03d2c48e28",
+      "titulo": "Familias peruanas podrán cobrar inclusive más de S/700 con los dos bonos FEN: Las condiciones",
+      "url": "https://www.infobae.com/peru/2026/12/05/familias-peruanas-podran-cobrar-inclusive-mas-de-s700-con-los-dos-bonos-fen-las-condiciones/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-05T18:32:10.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-e1a1acded9",
+      "titulo": "Bono de S/ 200: así podrás saber si estás en la lista de beneficiarios sin hacer trámites",
+      "url": "https://gestion.pe/economia/midis-beneficiarios-del-bono-de-s200-seran-identificados-sin-tramites-y-podran-consultar-con-dni-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-05T18:23:25.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "andina-e5964832a5",
       "titulo": "MEF aprueba nueva escala de ingresos de servidores del DL 728 del Despacho Presidencial",
       "url": "https://andina.pe/agencia/noticia-mef-aprueba-nueva-escala-ingresos-servidores-del-dl-728-del-despacho-presidencial-1102724.aspx",
       "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-05T18:00:00.000Z",
+      "fecha_iso": "2026-12-05T18:22:46.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "VERDE"
+    },
+    {
+      "id": "gestion-065ff5ac5c",
+      "titulo": "Finlandia, el país “más feliz” del mundo, apunta a los minerales críticos de Perú: ¿por qué?",
+      "url": "https://gestion.pe/economia/finlandia-el-pais-mas-feliz-del-mundo-apunta-a-los-minerales-criticos-de-peru-por-que-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-05T18:02:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-812de19e8f",
+      "titulo": "Jockey Club del Perú proyecta utilidad de S/ 2 millones en 2026 tras más de una década de pérdidas",
+      "url": "https://gestion.pe/economia/jockey-club-del-peru-proyecta-utilidad-de-s2-millones-en-2026-tras-mas-de-una-decada-de-perdidas-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-05T17:59:50.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
     },
     {
       "id": "el_comercio-559341fc9d",
@@ -82,30 +208,12 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "la_republica-335ece2766",
-      "titulo": "MEF amplía el presupuesto en S/1.152 millones y el Consejo Fiscal cuestiona que no pase por el Congreso",
-      "url": "https://larepublica.pe/economia/2026/12/05/mef-amplia-el-presupuesto-en-s1152-millones-y-el-consejo-fiscal-cuestiona-que-no-pase-por-el-congreso-hnews-123560",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-12-05T17:37:59.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-70dc87a161",
       "titulo": "Transfieren S/ 85 millones al Fondo MiVivienda para financiar el bono habitacional",
       "url": "https://gestion.pe/economia/transfieren-s-85-millones-al-fondo-mivivienda-para-financiar-el-bono-habitacional-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2026-12-05T17:37:28.000Z",
       "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-d3359c7bda",
-      "titulo": "Indecopi: empresas ya no podrían “retractarse” tras allanarse a una denuncia",
-      "url": "https://gestion.pe/economia/indecopi-cambia-de-criterio-empresas-ya-no-podrian-retractarse-tras-allanarse-a-una-denuncia-de-que-se-trata-el-ajuste-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-05T17:29:17.000Z",
-      "categoria": "Bolsa y empresas",
       "semaforo": "AMARILLO"
     },
     {
@@ -124,15 +232,6 @@
       "fuente": "RPP Noticias",
       "fecha_iso": "2026-12-05T17:12:23.000Z",
       "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-62fbf9f4f2",
-      "titulo": "Precio del dólar en Perú HOY: revisa el tipo de cambio del sábado 5 de diciembre de 2026",
-      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-2026-a-cuanto-esta-el-dolar-este-sabado-5-de-diciembre-tipo-de-cambio-segun-el-bcrp-tasa-cotizacion-compra-y-venta-segun-bcrp-dolares-a-soles-sbs-ocona-lbposting-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-05T16:58:44.000Z",
-      "categoria": "Dólar y BCRP",
       "semaforo": "AMARILLO"
     },
     {
@@ -289,15 +388,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-e1a1acded9",
-      "titulo": "Bono de S/ 200: así podrás saber si estás en la lista de beneficiarios sin hacer trámites",
-      "url": "https://gestion.pe/economia/midis-beneficiarios-del-bono-de-s200-seran-identificados-sin-tramites-y-podran-consultar-con-dni-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-05T13:26:51.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "infobae-cb8bdc9ca8",
       "titulo": "Bono FEN de S/200: Link de consulta con DNI se activará desde la tercera semana de diciembre",
       "url": "https://www.infobae.com/peru/2026/12/05/bono-fen-de-s200-link-de-consulta-con-dni-se-activara-desde-la-tercera-semana-de-diciembre/",
@@ -314,15 +404,6 @@
       "fecha_iso": "2026-12-05T13:16:35.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "rpp-3ef48d31cf",
-      "titulo": "Tragedia en China: mueren 26 personas tras incendiarse camión dentro de un túnel",
-      "url": "https://rpp.pe/mundo/china/china-mueren-26-personas-tras-incendiarse-camion-dentro-de-un-tunel-noticia-1721397",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-05T12:45:21.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
     },
     {
       "id": "infobae-eba71f40a3",
@@ -361,47 +442,11 @@
       "semaforo": "VERDE"
     },
     {
-      "id": "gestion-812de19e8f",
-      "titulo": "Jockey Club del Perú proyecta utilidad de S/2 millones en 2026 tras más de una década de pérdidas",
-      "url": "https://gestion.pe/economia/jockey-club-del-peru-proyecta-utilidad-de-s2-millones-en-2026-tras-mas-de-una-decada-de-perdidas-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-05T12:00:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "el_comercio-e95627498c",
       "titulo": "La inflación golpea fuerte, pero es temporal",
       "url": "https://elcomercio.pe/economia/opinion/la-inflacion-golpea-fuerte-pero-es-temporal-por-jose-carlos-saavedra-opinion-apoyo-consultoria-noticia/",
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-05T11:00:01.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-08f939623c",
-      "titulo": "Pesimismo no se va: expectativas sobre la economía a 3 meses se mantienen en terreno negativo",
-      "url": "https://gestion.pe/economia/expectativas-sobre-la-economia-a-3-meses-se-mantienen-en-terreno-negativo-en-noviembre-y-pesimismo-no-se-va-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-05T10:59:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-a92a0c2bc5",
-      "titulo": "Inflación: expectativas de analistas y sistema financiero superan el 5% en 2026, ¿y 2027?",
-      "url": "https://gestion.pe/economia/alza-de-precios-expectativas-de-analistas-y-sistema-financiero-sobre-inflacion-superan-el-5-para-2026-y-2027-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-05T10:48:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-09b9e4b2ea",
-      "titulo": "Trabajadores temporales: los “verdaderos” requisitos para justificar esto contratos",
-      "url": "https://gestion.pe/economia/management-empleo/trabajadores-temporales-por-incremento-de-actividad-los-verdaderos-requisitos-para-justificar-esto-contratos-lo-que-dice-sunafil-y-el-tribunal-de-fiscalizacion-laboral-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-05T10:05:00.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
@@ -523,15 +568,6 @@
       "semaforo": "VERDE"
     },
     {
-      "id": "gestion-065ff5ac5c",
-      "titulo": "Finlandia, el país “más feliz” del mundo, apunta a los minerales críticos de Perú: ¿por qué?",
-      "url": "https://gestion.pe/economia/finlandia-el-pais-mas-feliz-del-mundo-apunta-a-los-minerales-criticos-de-peru-por-que-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-05T00:54:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "andina-4afc4b2cd9",
       "titulo": "Ministro de Vivienda: cinco sistemas pluviales operan en Piura tras intensa lluvia",
       "url": "https://andina.pe/agencia/noticia-ministro-vivienda-cinco-sistemas-pluviales-operan-piura-tras-intensa-lluvia-1102655.aspx",
@@ -640,15 +676,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "andina-2ee3206626",
-      "titulo": "Produce impulsa ventas de mype textiles con campaña navideña en Gamarra",
-      "url": "https://andina.pe/agencia/noticia-produce-impulsa-ventas-mype-textiles-campana-navidena-gamarra-1102637.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-04T22:23:25.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
       "id": "bloomberg_linea-c7434ff231",
       "titulo": "Nvidia retrasará la presentación de su informe ante la SEC tras escándalo de Jensen Huang",
       "url": "https://www.bloomberglinea.com/mercados/nvidia-retrasara-la-presentacion-de-su-informe-ante-la-sec-tras-escandalo-de-jensen-huang/",
@@ -712,24 +739,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "infobae-4d53506539",
-      "titulo": "Elecciones regionales en Tacna: las hojas de vida y los planes de gobierno de Mario Ruiz y Walter Anchapuri",
-      "url": "https://www.infobae.com/peru/2026/12/04/elecciones-regionales-en-tacna-las-hojas-de-vida-y-los-planes-de-gobierno-de-mario-ruiz-y-walter-anchapuri/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-04T21:51:53.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-632fdae61e",
-      "titulo": "Lima: este es el precio de la gasolina este viernes 4 de diciembre",
-      "url": "https://www.infobae.com/peru/2026/12/04/lima-este-es-el-precio-de-la-gasolina-este-viernes-4-de-diciembre/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-04T21:51:51.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "bloomberg_linea-9dd38e0709",
       "titulo": "Rey Carlos III reúne a Nvidia, Anthropic y otros gigantes para impulsar principios sobre la IA",
       "url": "https://www.bloomberglinea.com/mundo/rey-carlos-iii-reune-a-nvidia-anthropic-y-otros-gigantes-para-impulsar-principios-sobre-la-ia/",
@@ -763,15 +772,6 @@
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-04T21:36:42.000Z",
       "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-8566f3636b",
-      "titulo": "Dos mineros quedaron atrapados en un socavón de La Libertad: maquinaria pesada permitió rescatarlos con vida tras más de 18 horas",
-      "url": "https://www.infobae.com/peru/2026/12/04/dos-mineros-quedaron-atrapados-en-un-socavon-de-la-libertad-maquinaria-pesada-permitio-rescatarlos-con-vida-tras-mas-de-18-horas/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-04T21:35:48.000Z",
-      "categoria": "Minería y metales",
       "semaforo": "AMARILLO"
     },
     {
@@ -960,24 +960,6 @@
       "url": "https://gestion.pe/economia/empresas/airport-dimensions-del-grupo-collinson-operara-salas-vip-en-aeropuertos-del-peru-ademas-del-jorge-chavez-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2026-12-04T17:40:52.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-74e0bd55ea",
-      "titulo": "Más de 56 mil vehículos fueron financiados con crédito vehicular, según cifras de la Asociación Automotriz del Perú",
-      "url": "https://elcomercio.pe/economia/peru/mas-de-56-mil-vehiculos-fueron-financiados-con-credito-vehicular-segun-cifras-de-la-asociacion-automotriz-del-peru-l-ultimas-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-04T17:25:57.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-bc2cbe04af",
-      "titulo": "Mercados e indicadores – Hoy viernes 4 de diciembre",
-      "url": "https://gestion.pe/economia/mercados/mercados-e-indicadores-viernes-4-de-diciembre-2026-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-04T17:02:01.000Z",
       "categoria": "Otros",
       "semaforo": "AMARILLO"
     }
