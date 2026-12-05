@@ -1,12 +1,41 @@
 import fs from "fs";
 import path from "path";
-import { fileURLToPath } from "url";
+import { fileURLToPath, pathToFileURL } from "url";
 import { bloqueRango } from "./ficha-rango.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, "..");
 
+function escapeHtml(str) {
+  return String(str ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
+}
+
+export function formatShareholdersDate(raw) {
+  if (typeof raw !== "string" || !raw.trim()) return "";
+  const parsed = new Date(raw.trim());
+  if (Number.isNaN(parsed.getTime())) return "";
+  return new Intl.DateTimeFormat("es-PE", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(parsed);
+}
+
+export function shareholdersSourceHtml(actualizado) {
+  const fecha = formatShareholdersDate(actualizado);
+  const sufijo = fecha ? ` · datos al <span class="mono tnum">${escapeHtml(fecha)}</span>` : "";
+  return `Fuente: Superintendencia del Mercado de Valores (SMV), Datos Abiertos bajo licencia ODC-BY${sufijo}.`;
+}
+
+function main() {
 const data = JSON.parse(fs.readFileSync(path.join(projectRoot, "data", "empresas.json"), "utf8"));
 const statusPath = path.join(projectRoot, "data", "empresas-estado.json");
 const issuerStatuses = fs.existsSync(statusPath)
@@ -17,7 +46,9 @@ const rucsPath = path.join(projectRoot, "data", "empresas-ruc.json");
 const rucs = fs.existsSync(rucsPath) ? JSON.parse(fs.readFileSync(rucsPath, "utf8")) : {};
 
 const shPath = path.join(projectRoot, "data", "smv-accionistas.json");
-const shareholdersData = fs.existsSync(shPath) ? (JSON.parse(fs.readFileSync(shPath, "utf8")).emisores || {}) : {};
+const shJson = fs.existsSync(shPath) ? JSON.parse(fs.readFileSync(shPath, "utf8")) : {};
+const shareholdersData = shJson.emisores || {};
+const shareholdersUpdatedAt = shJson.actualizado || null;
 
 const hechosPath = path.join(projectRoot, "data", "smv-hechos.json");
 const hechosData = fs.existsSync(hechosPath) ? (JSON.parse(fs.readFileSync(hechosPath, "utf8")).hechos || {}) : {};
@@ -845,16 +876,6 @@ const SECTOR_ACTIVIDAD = {
   "DIVERSAS": "actividades empresariales multisectoriales o holding de inversiones corporativas en diversos rubros comerciales y de servicios en el Perú."
 };
 
-function escapeHtml(str) {
-  return String(str ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[c]));
-}
-
 function generateCompanyTextBlock(e, primaryValor) {
   const status = issuerStatuses[e.codigoBVL] || {};
   const ruc = rucs[e.codigoBVL] || null;
@@ -1136,7 +1157,7 @@ function buildFichas() {
       if (holders.length > 0) {
         fichaHtml = fichaHtml.replace(/<div class="section hidden" id="shareholdersSection">/, `<div class="section" id="shareholdersSection">`);
         fichaHtml = fichaHtml.replace(/<tbody id="shareholdersRows"><\/tbody>/, `<tbody id="shareholdersRows">${shHtml}</tbody>`);
-        fichaHtml = fichaHtml.replace(/<p class="shareholders-source" id="shareholdersSource"><\/p>/, `<p class="shareholders-source" id="shareholdersSource">Fuente: Superintendencia del Mercado de Valores (SMV), Datos Abiertos bajo licencia ODC-BY.</p>`);
+        fichaHtml = fichaHtml.replace(/<p class="shareholders-source" id="shareholdersSource"><\/p>/, `<p class="shareholders-source" id="shareholdersSource">${shareholdersSourceHtml(shareholdersUpdatedAt)}</p>`);
       }
 
       // Hechos
@@ -1169,3 +1190,8 @@ function buildFichas() {
 }
 
 buildFichas();
+}
+
+if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
+  main();
+}

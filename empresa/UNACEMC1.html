@@ -102,6 +102,7 @@
     .shareholders-table th { color: var(--pd-ink-soft); font-size: 11px; font-weight: 600; }
     .shareholders-table .numeric { text-align: right; font-family: var(--pd-font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .shareholders-source { margin-top: 12px; font-size: 12px; color: var(--pd-ink-soft); line-height: 1.5; }
+    .shareholders-source .mono { font-variant-numeric: tabular-nums; }
     @media (max-width: 390px) { .shareholders-table { font-size: 11px; } .shareholders-table th, .shareholders-table td { padding: 8px 3px; } }
     .price-2nd {
       display: flex;
@@ -517,7 +518,7 @@ html.dark .ui-switch {
         <div class="section" id="shareholdersSection">
           <h2 class="section-title">Accionistas principales (más del 4 %)</h2>
           <div class="overflow-x-auto"><table class="shareholders-table"><thead><tr><th>Accionista</th><th>País</th><th>Desde</th><th class="numeric">Participación</th></tr></thead><tbody id="shareholdersRows"><tr><td>INVERSIONES JRPR S.A.</td><td>PERU</td><td>2015-12-28</td><td class="numeric">34.81 %</td></tr><tr><td>NUEVAS INVERSIONES S A</td><td>PERU</td><td>2019-01-01</td><td class="numeric">28.80 %</td></tr></tbody></table></div>
-          <p class="shareholders-source" id="shareholdersSource">Fuente: Superintendencia del Mercado de Valores (SMV), Datos Abiertos bajo licencia ODC-BY.</p>
+          <p class="shareholders-source" id="shareholdersSource">Fuente: Superintendencia del Mercado de Valores (SMV), Datos Abiertos bajo licencia ODC-BY · datos al <span class="mono tnum">5 de diciembre de 2026</span>.</p>
         </div>
 
         <!-- Hechos de Importancia -->
@@ -776,7 +777,13 @@ html.dark .ui-switch {
           document.getElementById("shareholdersRows").innerHTML = shareholderRows.map((holder) => `<tr><td>${escapeHTML(holder.nombre)}</td><td>${escapeHTML(holder.nacionalidad)}</td><td>${escapeHTML(holder.desde)}</td><td class="numeric">${escapeHTML(Number(holder.pct).toLocaleString("es-PE", { maximumFractionDigits: 2 }))} %</td></tr>`).join("");
           const datasetUrl = escapeHTML(shareholders.url_conjunto || "https://www.datosabiertos.gob.pe/dataset/listado-de-accionistas-mayores-al-4-vigentes-comunicados-la-superintendencia-del-mercado-de");
           const licenseUrl = escapeHTML(shareholders.url_licencia || "https://opendefinition.org/licenses/odc-by/");
-          document.getElementById("shareholdersSource").innerHTML = `Fuente: <a href="${datasetUrl}" target="_blank" rel="noopener">Superintendencia del Mercado de Valores (SMV), datos abiertos</a>, licencia <a href="${licenseUrl}" target="_blank" rel="noopener">ODC-BY</a>`;
+          const updatedRaw = typeof shareholders.actualizado === "string" ? shareholders.actualizado.trim() : "";
+          const updatedAt = updatedRaw ? new Date(updatedRaw) : null;
+          const updatedDate = updatedAt && !Number.isNaN(updatedAt.getTime())
+            ? new Intl.DateTimeFormat("es-PE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(updatedAt)
+            : "";
+          const updatedHtml = updatedDate ? ` · datos al <span class="mono tnum">${escapeHTML(updatedDate)}</span>` : "";
+          document.getElementById("shareholdersSource").innerHTML = `Fuente: <a href="${datasetUrl}" target="_blank" rel="noopener">Superintendencia del Mercado de Valores (SMV), datos abiertos</a>, licencia <a href="${licenseUrl}" target="_blank" rel="noopener">ODC-BY</a>${updatedHtml}`;
           document.getElementById("shareholdersSection").classList.remove("hidden");
         }
 
