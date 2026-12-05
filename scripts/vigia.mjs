@@ -86,7 +86,7 @@ const LATIDO = new Set([
   "watchdog.yml",
 ]);
 const CODIGOS_NEMOTRON = ["SMV_BLOQUEO", "CHOQUE_PUSH", "RED_PASAJERA", "DESCONOCIDO"];
-const PREFIJOS_RUNS = ["SMV_BLOQUEO", "CHOQUE_PUSH", "RED_PASAJERA", "WATCHDOG_SMOKE", "CI_ROJO", "DESCONOCIDO"];
+const PREFIJOS_RUNS = ["SMV_BLOQUEO", "CHOQUE_PUSH", "RED_PASAJERA", "WATCHDOG_SMOKE", "CI_ROJO", "FUENTE_EXTERNA_CAIDA", "DESCONOCIDO"];
 const CAMPOS_RUNS = "name,workflowName,workflowDatabaseId,conclusion,status,createdAt,databaseId";
 // Procesos del watchdog (nombre del check en scripts/watchdog.js) -> workflow que los reparte.
 // Sin entrada, el proceso no tiene dueño y su fallo se avisa (DESCONOCIDO). La copia de seguridad
@@ -104,6 +104,7 @@ const PROCESO_DUENO = [
 const QUE_HACER = {
   SMV_BLOQUEO: "curl -s https://perdata.site/api/status | jq '.smv.ageHours' ; tail -n 5 ~/.local/state/smv-plan-b.log",
   FUENTE_CAMBIO: "gh run view <run-id> -R Wagustin/macro-data-explorer --log-failed | grep -E 'HTTP (404|410)' ; abrir la URL de la fuente en el navegador",
+  FUENTE_EXTERNA_CAIDA: "curl -sI https://mvnet.smv.gob.pe/SMV.OData.Api/api/registro/AccionistaSMVEmisor | head -n 1 ; curl -s https://raw.githubusercontent.com/Wagustin/macro-data-explorer/main/data/smv-accionistas.json | jq .actualizado",
   CHOQUE_PUSH: "curl -s https://perdata.site/api/status | jq '.news.ageHours' ; gh api repos/Wagustin/macro-data-explorer/actions/jobs/<job-id>/logs | grep -E \"CONFLICT|rejected|non-fast-forward|could not apply\"",
   RED_PASAJERA: "gh api repos/Wagustin/macro-data-explorer/actions/jobs/<job-id>/logs | grep -E \"ECONNRESET|ETIMEDOUT|socket hang up|502|503|504|rate limit|fetch failed\"",
   WATCHDOG_SMOKE: "gh run list -R Wagustin/macro-data-explorer --workflow watchdog.yml --limit 4 --json conclusion,createdAt ; npm run smoke:prod",
@@ -129,7 +130,22 @@ const senales = new Set();
 const nombreArchivo = (p = "") => path.posix.basename(String(p));
 const esFallo = (run) => run?.status === "completed" && ["failure", "timed_out", "startup_failure"].includes(run.conclusion);
 const cola = (texto, n) => String(texto ?? "").split(/\r?\n/).slice(-n).join("\n");
-const queHacer = (codigo) => QUE_HACER[codigo] ?? QUE_HACER_DEFECTO;
+const queHacer = (codigo, inc = {}) => {
+  const tpl = QUE_HACER[codigo] ?? QUE_HACER_DEFECTO;
+  const wfFlag = inc?.workflow ? ` --workflow ${inc.workflow}` : "";
+  const fallbackList = `gh run list -R ${REPO}${wfFlag} --limit 3 --json databaseId,workflowName,conclusion,createdAt`;
+  let cmd = tpl;
+  if (cmd.includes("<job-id>")) {
+    if (inc?.jobId) cmd = cmd.replaceAll("<job-id>", String(inc.jobId));
+    else if (inc?.runId) cmd = cmd.replaceAll(`gh api repos/${REPO}/actions/jobs/<job-id>/logs`, `gh run view ${inc.runId} -R ${REPO} --log-failed`);
+    else cmd = cmd.replace(/gh api repos\/[^\s]+\/actions\/jobs\/<job-id>\/logs(?:\s*\|\s*[^;]+)?/g, fallbackList);
+  }
+  if (cmd.includes("<run-id>")) {
+    if (inc?.runId) cmd = cmd.replaceAll("<run-id>", String(inc.runId));
+    else cmd = cmd.replace(/gh run view <run-id> -R [^\s]+ --log-failed(?:\s*\|\s*[^;]+)?/g, fallbackList);
+  }
+  return cmd;
+};
 const etiquetaDe = (inc) => {
   const donde = inc.origen || inc.workflow || inc.bloque;
   return donde ? `${inc.codigo}@${donde}` : inc.codigo;
@@ -159,9 +175,17 @@ function horasDe(detalle) {
   return /^d/i.test(m[2]) ? n * 24 : n;
 }
 
+const FUENTE_EXTERNA_DETALLE_RE = /fuente externa ca[ií]da|fuente externa no responde|fuente congelada|el BCRP no responde/i;
+const ACCIONISTAS_ATRASADO_RE = /actualizado hace|fuente externa|sin fecha|hace \d+|congelad|atrasad/i;
+
+function esFuenteExternaCaida(proceso, detalle) {
+  if (FUENTE_EXTERNA_DETALLE_RE.test(detalle)) return true;
+  return /Accionistas/i.test(proceso) && ACCIONISTAS_ATRASADO_RE.test(detalle);
+}
+
 // Un fallo del watchdog es WATCHDOG_SMOKE solo si falla el smoke. Si no, cada línea «FALLA  <proceso>: <detalle>»
-// se clasifica por su nombre: SMV -> SMV_BLOQUEO (espera), proceso con dueño y «hace N h» -> DATO_VIEJO,
-// el resto -> DESCONOCIDO. Devuelve una lista (un incidente por proceso que falla).
+// se clasifica por su nombre: SMV -> SMV_BLOQUEO (espera), fuente externa caída/congelada -> FUENTE_EXTERNA_CAIDA,
+// proceso con dueño y «hace N h» -> DATO_VIEJO, el resto -> DESCONOCIDO. Devuelve una lista (un incidente por proceso que falla).
 export function clasificarWatchdog(logTail) {
   const lineas = String(logTail ?? "").split(/\r?\n/);
   if (lineas.some((l) => SMOKE_RE.test(l))) return [{ codigo: "WATCHDOG_SMOKE", clave: "WATCHDOG_SMOKE" }];
@@ -179,6 +203,12 @@ export function clasificarWatchdog(logTail) {
         codigo: "SMV_BLOQUEO", proceso, workflow, origen: "watchdog", motivo,
         ageHoras: horasDe(detalle), umbralHoras: /Hechos/.test(proceso) ? 48 : 72,
         clave: `SMV_BLOQUEO:watchdog:${proceso}`,
+      };
+    }
+    if (esFuenteExternaCaida(proceso, detalle)) {
+      return {
+        codigo: "FUENTE_EXTERNA_CAIDA", proceso, origen: "watchdog", motivo,
+        clave: `FUENTE_EXTERNA_CAIDA:watchdog:${proceso}`,
       };
     }
     const horas = horasDe(detalle);
@@ -477,7 +507,7 @@ export function decidir(incidentes, memoria = {}, ahora = new Date(), enCurso = 
 
   function aviso(inc, motivo, regla) {
     const v = veredicto(inc, "AVISAR", motivo, regla);
-    acciones.push({ tipo: "AVISAR", codigo: inc.codigo, motivo, accion: null, incidente: inc, claves: [inc.clave], avisoKey: inc.avisoKey, veredicto: v });
+    acciones.push({ tipo: "AVISAR", codigo: inc.codigo, motivo, accion: null, incidente: inc, claves: [inc.clave], avisoKey: inc.avisoKey, ventanaMs: inc.ventanaMs, veredicto: v });
   }
 
   // Con el token sin permiso de escritura no se intenta ninguna acción de escritura antes de 6 h (VIGIA_ROTO ya avisa).
@@ -652,6 +682,14 @@ export function decidir(incidentes, memoria = {}, ahora = new Date(), enCurso = 
         // Relanzar no arregla una URL que cambió: solo avisar, con el script y la URL del log.
         aviso({ ...inc, avisoKey: `FUENTE_CAMBIO:${inc.workflow}` }, inc.motivo, "FUENTE_CAMBIO: avisar, no relanzar");
         break;
+      case "FUENTE_EXTERNA_CAIDA":
+        // Fuente externa caída o congelada: solo avisar como máximo una vez al día, sin reparar ni ocultar otros fallos.
+        aviso(
+          { ...inc, avisoKey: `FUENTE_EXTERNA_CAIDA:${inc.proceso ?? inc.workflow ?? inc.clave}`, ventanaMs: 24 * H },
+          inc.motivo || "fuente externa caída",
+          "FUENTE_EXTERNA_CAIDA: solo avisar (sin reparar), como máximo una vez al día",
+        );
+        break;
       case "ERROR_CODIGO":
         // El aviso va con clave propia por workflow: un error en un workflow no silencia el de otro.
         aviso({ ...inc, avisoKey: `ERROR_CODIGO:${inc.workflow}` }, `${inc.motivo}${motivoNoReparar(inc.workflow) ? `; ${motivoNoReparar(inc.workflow)}` : ""}`, "ERROR_CODIGO: avisar");
@@ -710,7 +748,7 @@ export function textoAviso(a, secretos = [], ahora = new Date()) {
     `PerData vigía · ${a.codigo}`,
     `Diagnóstico: ${a.motivo}`,
     `Acción: ${a.accion || "ninguna, solo aviso"}`,
-    `Qué hacer a mano: ${queHacer(a.codigo)}`,
+    `Qué hacer a mano: ${queHacer(a.codigo, inc)}`,
     `Momento: ${new Date(ahora).toISOString()} (UTC)`,
     inc.workflow ? `Workflow: ${inc.workflow}` : null,
     inc.runId ? `Ejecución: ${inc.runId} (gh run view ${inc.runId} -R ${REPO})` : null,
@@ -943,7 +981,7 @@ function construirCorreo(a) {
     `Momento: ${new Date().toISOString()} (UTC)`,
     `Diagnóstico: ${a.motivo}`,
     `Acción: ${a.accion || "ninguna, solo aviso"}`,
-    `Qué hacer a mano: ${queHacer(a.codigo)}`,
+    `Qué hacer a mano: ${queHacer(a.codigo, inc)}`,
     inc.workflow ? `Workflow: ${inc.workflow}` : null,
     inc.runId ? `Ejecución: ${inc.runId} (gh run view ${inc.runId} -R ${REPO})` : null,
     inc.paso ? `Paso fallido: ${inc.paso}` : null,
@@ -1120,10 +1158,12 @@ export async function ejecutar(acciones, memoria, { seco, ahora = new Date(), gh
       }
     } else if (a.tipo === "AVISAR") {
       const clave = a.avisoKey ?? a.codigo;
+      const ventana = a.ventanaMs ?? (a.codigo === "FUENTE_EXTERNA_CAIDA" ? 24 * H : 6 * H);
       const previo = m.avisos[clave];
-      if (previo && new Date(ahora) - Date.parse(previo) < 6 * H) {
-        notas.push(`AVISAR ${a.codigo} suprimido (ya se avisó en 6 h)`);
-        marca(a, "suprimido: ya avisado en las últimas 6 h");
+      if (previo && new Date(ahora) - Date.parse(previo) < ventana) {
+        const horasVentana = Math.round(ventana / H);
+        notas.push(`AVISAR ${a.codigo} suprimido (ya se avisó en ${horasVentana} h)`);
+        marca(a, `suprimido: ya avisado en las últimas ${horasVentana} h`);
         continue;
       }
       const critico = a.critico || CRITICOS_SILENCIO.has(a.codigo) || (a.vuelta && volverHecho);
@@ -1249,7 +1289,7 @@ export function resolverAbiertos(m, {
     }
     const acc = e.ultimaAccion;
     const efecto = acc && (e.tipo === "estado" || Date.parse(cuando) > Date.parse(acc.fecha));
-    const como = efecto ? (ACCION_COMO[acc.tipo] ?? "se resolvió solo") : "se resolvió solo";
+    const como = efecto ? (ACCION_COMO[acc.tipo] ?? "se resolvió sin intervención del vigía") : "se resolvió sin intervención del vigía";
     const duracion = formatearDuracion(Date.parse(cuando) - Date.parse(e.inicio));
     salida.push({
       clave, critico: e.critico, avisoKey: `RESUELTO:${clave}:${e.inicio}`,
@@ -1480,7 +1520,7 @@ async function detalleFallo(run, g = gh) {
   const job = jobs.find((j) => j.conclusion === "failure") || jobs.find((j) => j.conclusion && j.conclusion !== "success") || jobs[0];
   const paso = job?.steps?.find((s) => s.conclusion === "failure")?.name ?? "";
   const log = job?.databaseId ? await g(["api", `repos/${REPO}/actions/jobs/${job.databaseId}/logs`]) : "";
-  return { paso, jobName: job?.name ?? "", logTail: cola(log, 80) };
+  return { paso, jobName: job?.name ?? "", jobId: job?.databaseId ?? null, logTail: cola(log, 80) };
 }
 
 // Servidor de casa: Tailscale (par «wagus-server», campo Online) y, de respaldo, TCP al puerto 22.
@@ -1622,7 +1662,7 @@ export async function pasada(ahora, { seco, cfg, memoriaFile, soloResumen = fals
       for (const d of clasificarWatchdog(detalle.logTail)) {
         const ageHoras = d.ageHoras ?? (d.codigo === "SMV_BLOQUEO" && /Cotizaciones/.test(d.proceso) ? status?.smv?.ageHours : undefined);
         incidentes.push({
-          ...d, ageHoras, workflow: d.workflow, runId: run.databaseId, desde: run.createdAt,
+          ...d, ageHoras, workflow: d.workflow, runId: run.databaseId, jobId: detalle.jobId, desde: run.createdAt,
           paso: detalle.paso, logTail: detalle.logTail, via: "reglas",
           motivo: d.motivo ? `${d.motivo} (watchdog, ejecución ${run.databaseId})` : `${motivoBase}; smoke`,
         });
@@ -1639,7 +1679,7 @@ export async function pasada(ahora, { seco, cfg, memoriaFile, soloResumen = fals
     const clave = `${codigo}:${wf}:${run.databaseId}`;
     const fuente = codigo === "FUENTE_CAMBIO" ? motivoFuente(detalle.logTail) : null;
     incidentes.push({
-      codigo, workflow: wf, runId: run.databaseId, desde: run.createdAt, paso: detalle.paso, logTail: detalle.logTail,
+      codigo, workflow: wf, runId: run.databaseId, jobId: detalle.jobId, desde: run.createdAt, paso: detalle.paso, logTail: detalle.logTail,
       clave, via, motivo: fuente ? `${motivoBase}; ${fuente}` : `${motivoBase}; clasificado por ${via}`,
       ...(codigo === "SMV_BLOQUEO" ? { ageHoras: status?.smv?.ageHours } : {}),
     });

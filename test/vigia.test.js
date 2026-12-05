@@ -13,7 +13,7 @@ import {
   tcpAbierto, esErrorAuth, detectarVigiaRoto, esErrorCodigo, argumentosReparar, diagnosticoSmoke,
   adquirirLock, liberarLock, cargarMemoria, guardarMemoria,
   aceptarCodigoNemotron, fuenteCambio, motivoFuente, formatearDuracion, resolverAbiertos, registrarAbiertos,
-  claveSeguimiento, permisoBloquea, accionistasViejos,
+  claveSeguimiento, permisoBloquea, accionistasViejos, pasada,
 } from "../scripts/vigia.mjs";
 import { checkAccionistasSmv } from "../scripts/watchdog.js";
 
@@ -357,7 +357,7 @@ test("Resuelto: un incidente que se cierra con el run completo del workflow, con
   assert.equal(clave, "RED_PASAJERA:news.yml");
   const runs = [{ wf: "news.yml", status: "completed", conclusion: "success", createdAt: "2026-11-20T15:20:00Z" }];
   assert.deepEqual(resolverAbiertos(m, { ahora: new Date("2026-11-20T15:30:00Z"), runs, actuales: new Set() }).map((r) => r.texto),
-    ["Resuelto: RED_PASAJERA en news.yml — se resolvió solo, duró 1 h 20 min"]);
+    ["Resuelto: RED_PASAJERA en news.yml — se resolvió sin intervención del vigía, duró 1 h 20 min"]);
   assert.deepEqual(m.abiertos, {});
 });
 
@@ -366,7 +366,7 @@ test("Resuelto de noche: va al resumen si el incidente no era crítico y sale al
   const mem = { contadores: cont(), incidentes: {}, avisos: {}, historial: [], silencio: [] };
   const avisados = [];
   const accion = (codigo, critico) => ({
-    tipo: "AVISAR", codigo: "RESUELTO", resuelto: true, motivo: `Resuelto: ${codigo} en x — se resolvió solo, duró 1 h`, claves: [],
+    tipo: "AVISAR", codigo: "RESUELTO", resuelto: true, motivo: `Resuelto: ${codigo} en x — se resolvió sin intervención del vigía, duró 1 h`, claves: [],
     avisoKey: `RESUELTO:${codigo}`, critico, veredicto: { etiqueta: codigo, codigo: "RESUELTO", accion: "AVISAR", motivo: "", regla: "" },
   });
   await ejecutar([accion("DESCONOCIDO", false), accion("VIGIA_ROTO", true)], mem, {
@@ -985,7 +985,7 @@ test("RED_RE: los errores de red del smoke (sin distinguir mayúsculas) son RED_
   }
 });
 
-test("smv-accionistas.json viejo (> 5 días): watchdog lo marca y vigia.mjs solo avisa (no despliega ni revierte)", async () => {
+test("smv-accionistas.json viejo (> 5 días): watchdog lo marca como FUENTE_EXTERNA_CAIDA y vigia.mjs solo avisa", async () => {
   const t = Date.parse("2026-11-26T15:00:00Z");
   const conFecha = (dias) => async () => new Response(JSON.stringify({ actualizado: new Date(t - dias * 864e5).toISOString() }), { status: 200 });
   assert.match(await checkAccionistasSmv({ fetchImpl: conFecha(4.9), now: t }), /^actualizado hace \d+ h$/);
@@ -997,12 +997,13 @@ test("smv-accionistas.json viejo (> 5 días): watchdog lo marca y vigia.mjs solo
     "FALLA  Accionistas (SMV): actualizado hace 6 días (2026-11-20T15:00:00.000Z)",
     "OK     Pruebas completas (smoke): TOTAL: 165 pruebas | 165 OK | 0 FAIL",
   ].join("\n");
-  assert.equal(clasificarFallo({ workflowPath: "watchdog.yml", stepName: PASO_WATCHDOG, logTail: log }), "DESCONOCIDO");
+  assert.equal(clasificarFallo({ workflowPath: "watchdog.yml", stepName: PASO_WATCHDOG, logTail: log }), "FUENTE_EXTERNA_CAIDA");
   const incs = clasificarWatchdog(log);
   assert.equal(incs.length, 1);
-  assert.equal(incs[0].codigo, "DESCONOCIDO");
+  assert.equal(incs[0].codigo, "FUENTE_EXTERNA_CAIDA");
   const acc = decidir(incs, { incidentes: { [incs[0].clave]: { pasadas: 4, desplegadoEn: "2026-11-25T15:00:00Z", trasDespliegue: 2 } } }, ahora);
   assert.deepEqual(acc.map((a) => a.tipo), ["AVISAR"]);
+  assert.ok(!acc.some((a) => a.tipo === "REPARAR"));
   const diag = await diagnosticoSmoke([fallo(3, "2026-11-20T14:30:00Z"), fallo(2, "2026-11-20T14:00:00Z")], async () => ({ logTail: log }));
   assert.deepEqual(diag, { fallosSeguidos: 0, todosRed: false });
 });
@@ -1017,4 +1018,93 @@ test("resumen diario añade línea de aviso cuando smv-accionistas.json supera 5
   const resumen = textoResumen({ ...TODO_BIEN, accionistas: viejo });
   assert.equal(resumen.split("\n")[0], "PerData · 2026-11-20: OK");
   assert.match(resumen, /^AVISO Accionistas SMV: datos del 2026-11-14 \(hace 6 días\)\.$/m);
+});
+
+test("FUENTE_EXTERNA_CAIDA: avisa como máximo una vez al día y no oculta fallos distintos", async () => {
+  const logMixto = [
+    "FALLA  Accionistas (SMV): actualizado hace 6 días (2026-11-14T12:00:00Z)",
+    "FALLA  Copia de seguridad: última copia de 2026-11-19, hace 40 h",
+  ].join("\n");
+  const incs = clasificarWatchdog(logMixto);
+  assert.deepEqual(incs.map((i) => i.codigo), ["FUENTE_EXTERNA_CAIDA", "DESCONOCIDO"]);
+
+  const mem = { contadores: cont(), incidentes: {}, avisos: {}, historial: [], silencio: [] };
+  const enviados = [];
+  const enviar = async (a) => { enviados.push({ codigo: a.codigo, clave: a.avisoKey ?? a.codigo }); return { canal: "telegram" }; };
+
+  await ejecutar(decidir(incs, mem, ahora), mem, { seco: false, ahora, gh: async () => {}, avisar: enviar });
+  assert.deepEqual(enviados.map((e) => e.codigo), ["FUENTE_EXTERNA_CAIDA", "DESCONOCIDO"]);
+
+  // 12 h después (mismo límite de 24 h): Accionistas se suprime, pero otro control con fuente caída u otro fallo NO se ocultan.
+  const t12h = new Date(ahora.getTime() + 12 * H);
+  const otros = [
+    ...incs,
+    ...clasificarWatchdog("FALLA  Datos del dólar (BCRP): el BCRP no responde; se está usando Yahoo"),
+  ];
+  enviados.length = 0;
+  const notas12h = await ejecutar(decidir(otros, mem, t12h), mem, { seco: false, ahora: t12h, gh: async () => {}, avisar: enviar });
+  assert.ok(notas12h.some((n) => n.includes("AVISAR FUENTE_EXTERNA_CAIDA suprimido (ya se avisó en 24 h)")));
+  assert.deepEqual(enviados.map((e) => e.clave), ["DESCONOCIDO", "FUENTE_EXTERNA_CAIDA:Datos del dólar (BCRP)"]);
+
+  // A las 24 h vuelve a avisar Accionistas (SMV).
+  const t24h = new Date(ahora.getTime() + 24 * H);
+  enviados.length = 0;
+  await ejecutar(decidir([incs[0]], mem, t24h), mem, { seco: false, ahora: t24h, gh: async () => {}, avisar: enviar });
+  assert.deepEqual(enviados.map((e) => e.codigo), ["FUENTE_EXTERNA_CAIDA"]);
+});
+
+test("textoAviso: sustituye <job-id> y <run-id> por IDs reales o comandos completos sin placeholders", async () => {
+  for (const codigo of ["DESCONOCIDO", "RED_PASAJERA", "CHOQUE_PUSH", "FUENTE_CAMBIO"]) {
+    const conIds = textoAviso({ codigo, motivo: "x", incidente: { workflow: "news.yml", runId: 44610, jobId: 13586 } }, [], ahora);
+    assert.ok(!conIds.includes("<job-id>") && !conIds.includes("<run-id>"), `${codigo} con IDs`);
+    if (codigo !== "FUENTE_CAMBIO") assert.match(conIds, /actions\/jobs\/13586\/logs/);
+    else assert.match(conIds, /gh run view 44610/);
+
+    const soloRun = textoAviso({ codigo, motivo: "x", incidente: { workflow: "news.yml", runId: 44610 } }, [], ahora);
+    assert.ok(!soloRun.includes("<job-id>") && !soloRun.includes("<run-id>"), `${codigo} solo runId`);
+    assert.match(soloRun, /gh run view 44610/);
+
+    const sinIds = textoAviso({ codigo, motivo: "x", incidente: { workflow: "news.yml" } }, [], ahora);
+    assert.ok(!sinIds.includes("<job-id>") && !sinIds.includes("<run-id>"), `${codigo} sin IDs`);
+    assert.match(sinIds, /gh run list -R Wagustin\/macro-data-explorer --workflow news\.yml/);
+  }
+
+  // En pasada() real, detalleFallo propaga jobId del job fallido hasta el aviso.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "vigia-jobid-"));
+  const avisos = [];
+  try {
+    const gh = async (args) => {
+      if (args[0] === "run" && args[1] === "list") {
+        return JSON.stringify([{ databaseId: 777111, workflowDatabaseId: 10, workflowName: "News", status: "completed", conclusion: "failure", createdAt: "2026-11-20T14:50:00Z" }]);
+      }
+      if (args[0] === "workflow") return JSON.stringify([{ id: 10, name: "News", path: ".github/workflows/news.yml" }]);
+      if (args[0] === "run" && args[1] === "view") {
+        return JSON.stringify({ jobs: [{ databaseId: 999222, conclusion: "failure", name: "build", steps: [{ name: "Paso X", conclusion: "failure" }] }] });
+      }
+      if (args[0] === "api" && args[1].includes("actions/jobs/999222/logs")) return "fallo misterioso sin patron";
+      if (args[0] === "api" && args[1].includes("commits")) return JSON.stringify([{ commit: { message: "data(boletin): enviado 2026-11-20" } }]);
+      return "[]";
+    };
+    const fetch = async (url) => {
+      if (url.endsWith("/api/status")) return new Response(JSON.stringify({ backup: { fecha: "2026-11-20" } }), { status: 200 });
+      if (url.includes("/api/billing")) return new Response(JSON.stringify({ paymentsEnabled: false }), { status: 200 });
+      if (url.includes("smv-hechos.json")) return new Response(JSON.stringify({ actualizado: "2026-11-20T14:00:00Z" }), { status: 200 });
+      return new Response("ok", { status: 200 });
+    };
+    await pasada(ahora, {
+      seco: false,
+      cfg: {},
+      memoriaFile: path.join(dir, "mem.json"),
+      io: {
+        gh, fetch,
+        tailscale: async () => true, tcp: async () => true, esperar: async () => {},
+        avisar: async (a) => { avisos.push(textoAviso(a, [], ahora)); return { canal: "telegram" }; },
+      },
+    });
+    assert.equal(avisos.length, 1);
+    assert.match(avisos[0], /actions\/jobs\/999222\/logs/);
+    assert.ok(!avisos[0].includes("<job-id>"));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
