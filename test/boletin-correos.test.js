@@ -499,7 +499,13 @@ test("lectura del dólar en el correo: «sin un factor claro hoy» y «qué mira
   const { pagado } = renderForTests(facts, "lunes, 9 de noviembre de 2026", { lecturaDolar: conFactor, img: null });
   assert.doesNotMatch(pagado, /Sin un factor claro hoy/);
   assert.equal((pagado.match(/El cobre bajó/g) || []).length, 1);
-  assert.match(pagado, /El real brasileño se debilitó/);
+  // Las monedas vecinas ya no son protagonistas: sin matiz en la lectura, no salen como punto con dirección
+  assert.doesNotMatch(pagado, /El real brasileño se debilitó/);
+  const conMatiz = { ...conFactor, matiz_regional: "Matiz regional: en cinco sesiones el real brasileño se debilitó 2.40 % frente al dólar, en el mismo sentido que el sol." };
+  const html2 = renderForTests(facts, "lunes, 9 de noviembre de 2026", { lecturaDolar: conMatiz, img: null }).pagado;
+  assert.equal((html2.match(/real brasileño se debilitó/g) || []).length, 1, "una sola vez, como matiz");
+  assert.ok(html2.indexOf("Matiz regional") > html2.indexOf("El cobre bajó"), "el matiz va después de los factores");
+  assert.match(html2, /real brasileño: Banco Central do Brasil/);
 });
 
 test("el bloque del dólar atribuye las monedas de la región solo cuando se citan", () => {

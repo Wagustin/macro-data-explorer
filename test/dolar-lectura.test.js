@@ -268,12 +268,14 @@ test("sin factor sobre su umbral: «sin un factor claro hoy» con cifras y fecha
   const txt = sinFactorClaro(hechos);
   assert.match(txt, /^Sin un factor claro hoy\./);
   assert.match(txt, /el cobre subió 1.40 % \(al 9 de noviembre de 2026\)/);
-  assert.match(txt, /el real brasileño se debilitó 0.50 %/);
-  assert.match(txt, /el peso colombiano se fortaleció 1.20 %/);
+  assert.doesNotMatch(txt, /real brasileño|peso colombiano/, "las monedas vecinas no protagonizan la frase");
+  assert.match(txt, /no llega al umbral \(3 % en el cobre\)/);
   const out = await lecturaDolar(datos);
   assert.equal(out.sin_factor, txt);
   for (const h of ["manana", "semana", "mes"]) assert.equal(out.horizontes[h].al_alza.length + out.horizontes[h].a_la_baja.length, 0);
   assert.equal(sinFactorClaro(hechosDolar(DATOS)), null, "con el cobre sobre el umbral no hay frase de «sin factor»");
+  const soloRegion = hechosDolar(conRegion(2.5, 0.3, { series: { ...conRegion(2.5, 0.3).series, COBRE: { serie: serie6(FECHAS, 6, 1.4) } } }));
+  assert.match(sinFactorClaro(soloRegion), /^Sin un factor claro hoy\./, "si solo se mueve una moneda vecina, sigue sin factor claro");
   assert.match(sinFactorClaro([]), /no hay datos recientes/);
 });
 

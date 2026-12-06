@@ -1,0 +1,12 @@
+Dólar global (índice amplio de la Fed, H.10, data/official/fed-fx-rates.json DXY_AMPLIO) frente al sol (BCRP PEN).
+Variación en 5 sesiones, misma ventana (CONTEMP). acierto = el sol se movió en el sentido del índice cuando |índice| >= umbral.
+Medido el 2026-12-06 con el mismo criterio que medir.py. UST10Y (bonos a 10 años, cambio en puntos) no es estable: no se usa.
+DXY_AMPLIO umbral 1 2012-2018: r=+0.45 activo=15% acierto=85% n=246
+DXY_AMPLIO umbral 1 2019-2022: r=+0.38 activo=15% acierto=78% n=149
+DXY_AMPLIO umbral 1 2023-2026: r=+0.48 activo=12% acierto=89% n=115
+DXY_AMPLIO umbral 1.5 2012-2018: r=+0.45 activo=3% acierto=94% n=54
+DXY_AMPLIO umbral 1.5 2019-2022: r=+0.38 activo=6% acierto=86% n=57
+DXY_AMPLIO umbral 1.5 2023-2026: r=+0.48 activo=3% acierto=93% n=28
+UST10Y umbral 0.2 2012-2018: r=+0.04 activo=4% acierto=58% n=60
+UST10Y umbral 0.2 2019-2022: r=-0.08 activo=11% acierto=44% n=107
+UST10Y umbral 0.2 2023-2026: r=+0.31 activo=12% acierto=70% n=109

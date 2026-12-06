@@ -336,7 +336,9 @@ function puntosLecturaDolar(lectura, soloManana = false) {
   const vistos = new Set();
   // Same factor in several horizons: keep it once (the key is its first cited fact).
   const clave = (p) => (Array.isArray(p.hechos) && p.hechos[0]) || p.texto;
-  const toma = (arr) => (Array.isArray(arr) ? arr : []).filter((p) => p && p.texto && !vistos.has(clave(p)) && vistos.add(clave(p)));
+  // Las monedas vecinas no son protagonistas: salen solo en el matiz regional.
+  const REGION = new Set(["brl-5", "cop-5"]);
+  const toma = (arr) => (Array.isArray(arr) ? arr : []).filter((p) => p && p.texto && !(Array.isArray(p.hechos) && p.hechos.length && p.hechos.every((id) => REGION.has(id))) && !vistos.has(clave(p)) && vistos.add(clave(p)));
   const alAlza = [];
   const aLaBaja = [];
   const contexto = [];
@@ -347,28 +349,45 @@ function puntosLecturaDolar(lectura, soloManana = false) {
     for (const p of toma(h.a_la_baja)) if (aLaBaja.length < 3) aLaBaja.push(p);
     for (const p of toma(h.contexto)) if (contexto.length < 2) contexto.push(p);
   }
+  // Lo más relevante del día sin dirección (BCRP, tasa, petróleo, titulares) reemplaza al contexto fijo.
+  const relevantes = (Array.isArray(lectura?.relevantes) ? lectura.relevantes : []).filter((p) => p && p.texto);
+  if (relevantes.length) contexto.splice(0, contexto.length, ...relevantes.slice(0, 3));
+  const matiz = typeof lectura?.matiz_regional === "string" ? lectura.matiz_regional : "";
   const mirarHoy = (Array.isArray(lectura?.mirar_hoy) ? lectura.mirar_hoy : []).filter((p) => p && p.texto).slice(0, 2);
   const sinFactor = !alAlza.length && !aLaBaja.length && typeof lectura?.sin_factor === "string" ? lectura.sin_factor : "";
-  return { alAlza, aLaBaja, contexto, mirarHoy, sinFactor };
+  // Explicación del movimiento (factores frente a lo que hizo el sol), determinista o del modelo.
+  const ex = lectura?.explicacion;
+  const explicacion = ex?.fuente === "modelo" && Array.isArray(ex.puntos)
+    ? [...ex.puntos.filter((p) => p && p.texto && p.peso !== "contexto").map((p) => p.texto), ex.incertidumbre].filter(Boolean).join(" ")
+    : typeof ex?.texto === "string" ? ex.texto : "";
+  // With the model's explanation, a factor it already explains is not repeated below.
+  if (ex?.fuente === "modelo" && Array.isArray(ex.puntos)) {
+    const ya = new Set(ex.puntos.filter((p) => p && p.peso !== "contexto").flatMap((p) => p.hechos || []));
+    for (const lado of [alAlza, aLaBaja]) lado.splice(0, lado.length, ...lado.filter((p) => !(p.hechos || []).some((id) => ya.has(id))));
+  }
+  return { alAlza, aLaBaja, contexto, mirarHoy, sinFactor, explicacion, matiz, relevantesHoy: relevantes.length > 0 };
 }
 
 // Bloque «Qué podría presionar al dólar» (una sola vez en el correo).
 function bloquePresionDolar(lectura, soloManana = false) {
-  const { alAlza, aLaBaja, contexto, mirarHoy, sinFactor } = puntosLecturaDolar(lectura, soloManana);
-  if (!alAlza.length && !aLaBaja.length && !contexto.length && !mirarHoy.length && !sinFactor) return "";
+  const { alAlza, aLaBaja, contexto, mirarHoy, sinFactor, explicacion, matiz, relevantesHoy } = puntosLecturaDolar(lectura, soloManana);
+  if (!alAlza.length && !aLaBaja.length && !contexto.length && !mirarHoy.length && !sinFactor && !explicacion && !matiz) return "";
   const punto = (p, tipo) => `<div style="margin:0 0 6px;padding-left:12px;border-left:2px solid ${tipo === "al_alza" ? C.pos : tipo === "a_la_baja" ? C.neg : C.soft};opacity:${tipo === "contexto" ? "0.7" : "1"};font-family:${SERIF_F};font-size:15px;line-height:1.5;color:${C.ink}">${esc(p.texto)}</div>`;
   const etiqueta = (txt) => `<div style="font-family:${UI_F};font-size:12px;font-weight:600;margin:10px 0 4px">${txt}</div>`;
   const partes = [];
+  if (explicacion) partes.push(`<div style="margin:8px 0 6px;font-family:${SERIF_F};font-size:15px;line-height:1.5;color:${C.ink}">${esc(explicacion)}</div>`);
   if (alAlza.length) partes.push(etiqueta("Podría presionar al dólar al alza"), alAlza.map((p) => punto(p, "al_alza")).join(""));
   if (aLaBaja.length) partes.push(etiqueta("Podría presionar al dólar a la baja"), aLaBaja.map((p) => punto(p, "a_la_baja")).join(""));
   if (sinFactor) partes.push(punto({ texto: sinFactor }, "sin_factor"));
+  if (matiz) partes.push(`<div style="font-family:${UI_F};font-size:13px;line-height:1.45;margin:4px 0 6px;color:${C.soft}">${esc(matiz)}</div>`);
   if (mirarHoy.length) partes.push(etiqueta("Qué mirar hoy"), mirarHoy.map((p) => punto(p, "mirar")).join(""));
-  if (contexto.length) partes.push(etiqueta("Contexto"), contexto.map((p) => punto(p, "contexto")).join(""));
+  if (contexto.length) partes.push(etiqueta(relevantesHoy ? "También importa hoy" : "Contexto"), contexto.map((p) => punto(p, relevantesHoy ? "relevante" : "contexto")).join(""));
   // Atribución que piden las licencias de las monedas de la región, solo cuando se citan
-  const citado = [...alAlza, ...aLaBaja, ...contexto].map((p) => p.texto).join(" ") + sinFactor;
+  const citado = [...alAlza, ...aLaBaja, ...contexto].map((p) => p.texto).join(" ") + sinFactor + explicacion + matiz;
   const fuentes = [
     /real brasileño/i.test(citado) && "real brasileño: Banco Central do Brasil (ODbL)",
     /peso colombiano/i.test(citado) && "peso colombiano: TRM, datos.gov.co (CC BY-SA 4.0)",
+    /dólar global/i.test(citado) && "dólar global: Reserva Federal de EE. UU., H.10",
   ].filter(Boolean);
   if (fuentes.length) partes.push(`<div style="font-family:${UI_F};font-size:11px;line-height:1.45;margin:8px 0 0;color:${C.soft}">Fuentes: ${fuentes.join("; ")}.</div>`);
   return `<tr><td style="padding:12px 0 8px">
@@ -667,6 +686,9 @@ function armaDatosDolar(f, clasif, newsById) {
   const series = {};
   for (const k of ["PEN", "COBRE", "ORO", "WTI"]) if (f.bcrp?.series?.[k]?.serie) series[k] = { serie: f.bcrp.series[k].serie };
   for (const k of ["USDBRL", "USDCOP"]) if (f.region?.series?.[k]?.serie) series[k] = { serie: f.region.series[k].serie };
+  // Dólar global: índice amplio de la Fed (H.10), del snapshot local; sin él, simplemente no sale.
+  const dxy = readLocal("data/official/fed-fx-rates.json", null)?.series?.DXY_AMPLIO;
+  if (Array.isArray(dxy)) series.DXY = { serie: dxy.filter((p) => Array.isArray(p) && Number.isFinite(Number(p[1]))) };
   const contexto = {};
   for (const k of ["INTERVENCION_BCRP", "TASA_REFERENCIA", "RIN"]) if (f.ctx?.series?.[k]?.serie) contexto[k] = { serie: f.ctx.series[k].serie };
   const pen = f.daily || {};
@@ -679,11 +701,11 @@ function armaDatosDolar(f, clasif, newsById) {
   const TEMAS = new Set(["Dólar y BCRP", "Minería y metales", "Economía y fiscal"]);
   const noticias = Object.entries(clasif || {})
     .filter(([, v]) => TEMAS.has(v.tema))
-    .map(([id]) => newsById?.[id])
+    .map(([id, v]) => newsById?.[id] && { ...newsById[id], tema: v.tema, relevancia: v.relevancia })
     .filter((n) => n && Date.parse(n.fecha_iso) >= since)
     .sort((a, b) => String(b.fecha_iso).localeCompare(String(a.fecha_iso)))
     .slice(0, 12)
-    .map((n) => ({ titulo: n.titulo, fuente: n.fuente, fecha_iso: n.fecha_iso }));
+    .map((n) => ({ titulo: n.titulo, fuente: n.fuente, fecha_iso: n.fecha_iso, tema: n.tema, relevancia: n.relevancia }));
   return { series, contexto, rangos, noticias, hoy: f.todayLima };
 }
 
@@ -692,16 +714,26 @@ async function lecturaDolarSegura(f, clasif, newsById, deadline) {
     const datos = armaDatosDolar(f, clasif, newsById);
     const hechos = hechosDolar(datos);
     const left = deadline - Date.now();
-    if (left <= 5000) return { dolar: null, determinista: true, fuente: "sin tiempo", hechos };
+    if (left <= 5000) return { dolar: await lecturaDolar(datos, { sinModelo: true }), determinista: true, fuente: "determinista", hechos };
     let out = null;
     try {
+      // The reading gets at most 60 of the 90 s (the company readings need the rest) and stops
+      // calling models 5 s before its own limit.
+      const propio = Math.min(left, 60 * 1000);
       out = await Promise.race([
-        lecturaDolar(datos),
-        new Promise((_, rej) => { const t = setTimeout(() => rej(new Error("tiempo agotado")), Math.max(5000, left)); t.unref?.(); }),
+        lecturaDolar(datos, { deadline: Date.now() + propio - 5000 }),
+        new Promise((_, rej) => { const t = setTimeout(() => rej(new Error("tiempo agotado")), Math.max(5000, propio)); t.unref?.(); }),
       ]);
     } catch (e) {
-      console.log(`Lectura del dólar no disponible: ${e.message} (se envía sin la sección)`);
-      return { dolar: null, determinista: true, fuente: "sin lectura", hechos };
+      // Safe fallback: the deterministic reading (instant, no model) instead of dropping the section.
+      try {
+        out = await lecturaDolar(datos, { sinModelo: true });
+        console.log(`Lectura del dólar con modelo no disponible: ${e.message} (se envía la versión determinista)`);
+        return { dolar: out, determinista: true, fuente: "determinista", hechos };
+      } catch (e2) {
+        console.log(`Lectura del dólar no disponible: ${e2.message} (se envía sin la sección)`);
+        return { dolar: null, determinista: true, fuente: "sin lectura", hechos };
+      }
     }
     const todosDet = ["manana", "semana", "mes"].every((h) => out?.horizontes?.[h]?.determinista);
     console.log(`Lectura del dólar: ${todosDet ? "determinista (sin LLM)" : `LLM (${out.modelo || "modelo no registrado"})`}`);
