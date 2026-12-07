@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-07T02:31:32.515Z",
+  "actualizado": "2026-12-07T05:31:29.433Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -34,17 +34,17 @@
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 9
+      "items": 10
     },
     "la_republica": {
       "nombre": "La República Economía",
       "ok": true,
-      "items": 11
+      "items": 12
     },
     "infobae": {
       "nombre": "Infobae Perú",
       "ok": true,
-      "items": 23
+      "items": 25
     },
     "semana_economica": {
       "nombre": "Semana Económica",
@@ -54,7 +54,7 @@
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 26
+      "items": 27
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -64,11 +64,119 @@
   },
   "noticias": [
     {
+      "id": "la_republica-a623a9917a",
+      "titulo": "Precio del dólar hoy en Perú, lunes 7 de diciembre: revisa el tipo de cambio en bancos y casas de cambio",
+      "url": "https://larepublica.pe/economia/precio-del-dolar/2026/12/07/precio-del-dolar-hoy-en-peru-lunes-7-de-diciembre-revisa-el-tipo-de-cambio-en-bancos-y-casas-de-cambio-558906",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-07T05:00:00.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-89e7269ad6",
+      "titulo": "Palacio de Gobierno ha destinado más de S/ 2 millones en pagos a abogados de expresidentes investigados",
+      "url": "https://rpp.pe/politica/gobierno/palacio-de-gobierno-ha-destinado-mas-de-s-2-millones-en-pagos-a-abogados-de-expresidentes-investigados-noticia-1721596",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-07T04:43:08.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-910da6fb68",
+      "titulo": "León XIV pide una respuesta humanitaria urgente ante las inundaciones en la Franja de Gaza",
+      "url": "https://rpp.pe/mundo/actualidad/leon-xiv-pide-una-respuesta-humanitaria-urgente-ante-las-inundaciones-en-la-franja-de-gaza-noticia-1721599",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-07T04:42:07.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-391c2f1d01",
+      "titulo": "Wall Street pone en marcha en Asia su nueva jornada bursátil de 23 horas",
+      "url": "https://www.bloomberglinea.com/mercados/wall-street-pone-en-marcha-en-asia-su-nueva-jornada-bursatil-de-23-horas/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-07T04:05:05.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-80392bdc68",
+      "titulo": "Resultados ONPE EN VIVO: conteo de votos de las Elecciones Regionales 2026, segunda vuelta",
+      "url": "https://www.infobae.com/peru/2026/12/06/resultados-onpe-en-vivo-conteo-de-votos-de-la-segunda-vuelta-regional-2026-y-los-nuevos-presidentes-regionales/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-07T03:37:26.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-dc8e12f9d9",
+      "titulo": "La reina del terminal pesquero del Callao, investigada por presuntos cobros de cupos que superaron los S/15 millones",
+      "url": "https://www.infobae.com/peru/2026/12/07/la-reina-del-terminal-pesquero-del-callao-investigada-por-presuntos-cobros-de-cupos-que-superaron-los-s15-millones/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-07T03:26:52.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-cfcc9b1986",
+      "titulo": "Gobierno oficializó el bono de S/200 por el fenómeno de El Niño: conoce los requisitos para la entrega del subsidio",
+      "url": "https://rpp.pe/peru/actualidad/gobierno-oficializo-el-bono-de-s-200-por-el-fenomeno-de-el-nino-conoce-los-requisitos-para-la-entrega-del-subsidio-noticia-1721593",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-07T03:25:15.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-a2f1075fed",
+      "titulo": "Alejandra Baigorria responde a una seguidora que cuestionó si realmente usa la ropa de su marca y defiende su colección: \"Anda trabaja\"",
+      "url": "https://www.infobae.com/peru/2026/12/07/alejandra-baigorria-responde-a-una-seguidora-que-cuestiono-si-realmente-usa-la-ropa-de-su-marca-y-defiende-su-coleccion-anda-trabaja/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-07T03:06:12.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-38fa750e73",
+      "titulo": "Precio del dólar del lunes 7 de diciembre: conoce cuál es el tipo de cambio",
+      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-cuanto-esta-el-este-lunes-7-de-diciembre-tipo-de-cambio-tasa-cotizacion-compra-y-venta-segun-bcrp-dolares-a-soles-sbs-ocona-lbposting-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-07T03:04:04.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-b017dbe965",
+      "titulo": "Gadi Eisenkot: ¿Quién es este exjefe del Ejército que busca cerrar la era Netanyahu en Israel?",
+      "url": "https://rpp.pe/mundo/actualidad/gadi-eisenkot-quien-es-el-exjefe-del-ejercito-que-busca-reemplazar-a-netanyahu-en-israel-noticia-1721595",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-07T02:58:09.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-1890737223",
+      "titulo": "Almacenes tipo A ganan terreno en Lima: precios se ajustan ligeramente al alza",
+      "url": "https://gestion.pe/economia/empresas/almacenes-tipo-a-ganan-terreno-en-el-mercado-precios-se-ajustan-ligeramente-al-alza-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-07T02:46:51.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-2c6eca15cd",
+      "titulo": "Altas temperaturas: ¿Las empresas están obligadas a adecuar sus instalaciones?",
+      "url": "https://gestion.pe/economia/management-empleo/altas-temperaturas-las-empresas-deben-adecuar-sus-instalaciones-para-proteger-a-su-personal-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-07T02:30:57.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "infobae-38500c4e6e",
-      "titulo": "Elecciones regionales 2026 EN VIVO: concluye el proceso de votación con el 99.94 % de mesas instaladas e inicia el conteo oficial de la ONPE",
+      "titulo": "Elecciones regionales 2026: concluye el proceso de votación con el 99.94 % de mesas instaladas e inicia el conteo oficial de la ONPE",
       "url": "https://www.infobae.com/peru/2026/12/06/elecciones-regionales-2026-en-vivo-minuto-a-minuto-de-la-segunda-vuelta-electoral-en-las-15-regiones-del-peru-hoy-domingo-6-de-diciembre/",
       "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-07T02:22:36.000Z",
+      "fecha_iso": "2026-12-07T02:29:26.000Z",
       "categoria": "Mundo",
       "semaforo": "AMARILLO"
     },
@@ -88,15 +196,6 @@
       "fuente": "RPP Noticias",
       "fecha_iso": "2026-12-07T02:10:14.000Z",
       "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-80392bdc68",
-      "titulo": "Resultados ONPE EN VIVO: conteo de votos de las Elecciones Regionales 2026, segunda vuelta",
-      "url": "https://www.infobae.com/peru/2026/12/06/resultados-onpe-en-vivo-conteo-de-votos-de-la-segunda-vuelta-regional-2026-y-los-nuevos-presidentes-regionales/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-07T02:06:28.000Z",
-      "categoria": "Mundo",
       "semaforo": "AMARILLO"
     },
     {
@@ -299,7 +398,7 @@
     },
     {
       "id": "el_comercio-eb32169ac4",
-      "titulo": "MINEM flexibiliza obligaciones para garantizar abastecimiento de combustibles ante cierre de puertos y vías",
+      "titulo": "Minem flexibiliza obligaciones para garantizar abastecimiento de combustibles ante cierre de puertos y vías",
       "url": "https://elcomercio.pe/economia/minem-flexibiliza-obligaciones-para-garantizar-abastecimiento-de-combustibles-ante-cierre-de-puertos-y-vias-fen-osinergmin-noticia/",
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-06T20:01:10.000Z",
@@ -370,24 +469,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-2c6eca15cd",
-      "titulo": "Altas temperaturas: ¿Las empresas están obligadas a adecuar sus instalaciones?",
-      "url": "https://gestion.pe/economia/management-empleo/altas-temperaturas-las-empresas-deben-adecuar-sus-instalaciones-para-proteger-a-su-personal-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-06T17:54:00.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-364988d876",
-      "titulo": "Exportaciones peruanas baten récord en 2026: en solo 10 meses superaron todo lo enviado al exterior durante el 2025",
-      "url": "https://rpp.pe/economia/economia/exportaciones-peruanas-baten-record-en-2026-en-solo-10-meses-superaron-todo-lo-enviado-al-exterior-durante-el-2025-noticia-1721544",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-06T17:46:27.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "andina-8f72dde346",
       "titulo": "Ministerio de Energía y Minas emite norma para asegurar abastecimiento de combustibles",
       "url": "https://andina.pe/agencia/noticia-ministerio-energia-y-minas-emite-norma-para-asegurar-abastecimiento-combustibles-1102808.aspx",
@@ -406,30 +487,12 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "rpp-90eb4d3499",
-      "titulo": "David Tuesta cuestiona nuevo retiro de AFP por Fenómeno El Niño: “Carece completamente de sustento”",
-      "url": "https://rpp.pe/economia/economia/david-tuesta-cuestiona-nuevo-retiro-de-afp-por-fenomeno-el-nino-carece-completamente-de-sustento-noticia-1721538",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-06T17:35:12.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-d3359c7bda",
       "titulo": "Indecopi: empresas ya no podrían “retractarse” tras allanarse a una denuncia",
       "url": "https://gestion.pe/economia/indecopi-cambia-de-criterio-empresas-ya-no-podrian-retractarse-tras-allanarse-a-una-denuncia-de-que-se-trata-el-ajuste-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2026-12-06T17:35:00.000Z",
       "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-d876bf8b93",
-      "titulo": "Berlín acogerá en diciembre una cumbre para poner fin a las guerras de Irán y Ucrania",
-      "url": "https://rpp.pe/mundo/europa/berlin-acogera-en-diciembre-una-cumbre-para-poner-fin-a-las-guerras-de-iran-y-ucrania-noticia-1721536",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-06T17:20:36.000Z",
-      "categoria": "Mundo",
       "semaforo": "AMARILLO"
     },
     {
@@ -703,15 +766,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "infobae-1a888de4c6",
-      "titulo": "Nuevo centro comercial en Surco: conoce la ubicación del mall que requirió una inversión que sobrepasó los S/ 100 millones",
-      "url": "https://www.infobae.com/peru/2026/12/06/nuevo-centro-comercial-en-surco-conoce-la-ubicacion-del-mall-que-requirio-una-inversion-que-sobrepaso-los-s-100-millones/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-06T02:20:52.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "la_republica-335ece2766",
       "titulo": "MEF amplía el presupuesto en S/1.152 millones y el Consejo Fiscal cuestiona que no pase por el Congreso",
       "url": "https://larepublica.pe/economia/2026/12/05/mef-amplia-el-presupuesto-en-s1152-millones-y-el-consejo-fiscal-cuestiona-que-no-pase-por-el-congreso-hnews-123560",
@@ -901,15 +955,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-1890737223",
-      "titulo": "Almacenes tipo A ganan terreno en Lima: precios se ajustan ligeramente al alza",
-      "url": "https://gestion.pe/economia/empresas/almacenes-tipo-a-ganan-terreno-en-el-mercado-precios-se-ajustan-ligeramente-al-alza-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-05T15:22:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "bloomberg_linea-2b44a68cbb",
       "titulo": "Nvidia revisa sus envíos en Taiwán mientras crece la presión de EE.UU. por sus chips en China",
       "url": "https://www.bloomberglinea.com/negocios/nvidia-revisa-sus-envios-en-taiwan-mientras-crece-la-presion-de-eeuu-por-sus-chips-en-china/",
@@ -937,15 +982,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "el_comercio-883d706c2f",
-      "titulo": "Luis Galarreta sobre suspensión perfecta ante El Niño: “No estamos impulsando que hagan eso los empresarios”",
-      "url": "https://elcomercio.pe/economia/peru/luis-galarreta-sobre-suspension-perfecta-ante-el-nino-no-estamos-impulsando-que-hagan-eso-los-empresarios-fenomeno-el-nino-ultimas-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-05T03:42:16.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "bloomberg_linea-8aba1c425a",
       "titulo": "Wall Street se prepara para operar 23 horas al día, pero los grandes bancos no están convencidos: las razones",
       "url": "https://www.bloomberglinea.com/mercados/wall-street-se-prepara-para-operar-23-horas-al-dia-pero-los-grandes-bancos-no-estan-convencidos-las-razones/",
@@ -969,51 +1005,6 @@
       "url": "https://www.bloomberglinea.com/mundo/estados-unidos/trump-pone-a-los-lideres-del-g-20-ante-un-dilema-alojarse-en-su-resort-o-mantener-distancia/",
       "fuente": "Bloomberg Línea",
       "fecha_iso": "2026-12-05T00:32:15.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-99490080f7",
-      "titulo": "Milei y Lula llevan su guerra política al Mercosur y profundizan la fractura regional",
-      "url": "https://www.bloomberglinea.com/latinoamerica/milei-y-lula-llevan-su-guerra-politica-al-mercosur-y-profundizan-la-fractura-regional/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-05T00:02:37.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-e076daab55",
-      "titulo": "Argentina y EE.UU. modifican acuerdo comercial para facilitar su ratificación en el Congreso",
-      "url": "https://www.bloomberglinea.com/latinoamerica/argentina/argentina-y-eeuu-modifican-acuerdo-comercial-para-facilitar-su-ratificacion-en-el-congreso/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-04T23:10:37.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-582a3a766a",
-      "titulo": "Acuerdo comercial entre Argentina y Estados Unidos: qué productos incluye y cómo impacta en el Mercosur",
-      "url": "https://www.bloomberglinea.com/latinoamerica/argentina/acuerdo-comercial-entre-argentina-y-estados-unidos-que-productos-incluye-y-como-impacta-en-el-mercosur/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-04T23:01:44.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-7b939f6067",
-      "titulo": "Escándalo de Jensen Huang golpea la moral de Nvidia y eleva el riesgo de una fuga de talento",
-      "url": "https://www.bloomberglinea.com/negocios/escandalo-de-jensen-huang-golpea-la-moral-de-nvidia-y-eleva-el-riesgo-de-una-fuga-de-talento/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-04T23:01:21.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-c7434ff231",
-      "titulo": "Nvidia retrasará la presentación de su informe ante la SEC tras escándalo de Jensen Huang",
-      "url": "https://www.bloomberglinea.com/mercados/nvidia-retrasara-la-presentacion-de-su-informe-ante-la-sec-tras-escandalo-de-jensen-huang/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-04T22:12:09.000Z",
       "categoria": "Mundo",
       "semaforo": "AMARILLO"
     }
