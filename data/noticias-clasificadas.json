@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-06T23:31:40.558Z",
+ "actualizado": "2026-12-07T02:31:38.141Z",
  "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
  "items": {
   "gestion-065ff5ac5c": {
@@ -70,14 +70,6 @@
    "sentimiento": "NEUTRO",
    "empresas": []
   },
-  "infobae-337ecd5792": {
-   "relevancia": "MEDIA",
-   "tema": "Economía y fiscal",
-   "sentimiento": "POSITIVO",
-   "empresas": [
-    "COFIDCC1"
-   ]
-  },
   "gestion-812de19e8f": {
    "relevancia": "ALTA",
    "tema": "Economía y fiscal",
@@ -123,12 +115,6 @@
    "empresas": []
   },
   "andina-a61a73b770": {
-   "relevancia": "BAJA",
-   "tema": "Economía y fiscal",
-   "sentimiento": "NEUTRO",
-   "empresas": []
-  },
-  "andina-f38a4d9b8b": {
    "relevancia": "BAJA",
    "tema": "Economía y fiscal",
    "sentimiento": "NEUTRO",
@@ -532,24 +518,6 @@
    "sentimiento": "NEUTRO",
    "empresas": []
   },
-  "gestion-a2c8d75deb": {
-   "relevancia": "ALTA",
-   "tema": "Economía y fiscal",
-   "sentimiento": "NEUTRO",
-   "empresas": []
-  },
-  "el_comercio-25ae12b3d5": {
-   "relevancia": "ALTA",
-   "tema": "Dólar y BCRP",
-   "sentimiento": "NEUTRO",
-   "empresas": []
-  },
-  "gestion-be49f79aee": {
-   "relevancia": "ALTA",
-   "tema": "Energía",
-   "sentimiento": "NEUTRO",
-   "empresas": []
-  },
   "bloomberg_linea-99490080f7": {
    "relevancia": "ALTA",
    "tema": "Mundo",
@@ -651,6 +619,43 @@
    ]
   },
   "el_comercio-59389e03a4": {
+   "relevancia": "ALTA",
+   "tema": "Bolsa y empresas",
+   "sentimiento": "NEGATIVO",
+   "empresas": [
+    "CREDITC1",
+    "INTERBC1",
+    "BBVAC1",
+    "SCOTIAC1",
+    "BAP",
+    "IFS"
+   ]
+  },
+  "infobae-469eb9c266": {
+   "relevancia": "NINGUNA",
+   "tema": "Mundo",
+   "sentimiento": "NEUTRO",
+   "empresas": []
+  },
+  "rpp-2c6bcb57f8": {
+   "relevancia": "MEDIA",
+   "tema": "Mundo",
+   "sentimiento": "NEGATIVO",
+   "empresas": []
+  },
+  "andina-e4a64048c5": {
+   "relevancia": "BAJA",
+   "tema": "Economía y fiscal",
+   "sentimiento": "POSITIVO",
+   "empresas": []
+  },
+  "infobae-61fab3fa00": {
+   "relevancia": "BAJA",
+   "tema": "Economía y fiscal",
+   "sentimiento": "NEUTRO",
+   "empresas": []
+  },
+  "el_comercio-038bc2f3b6": {
    "relevancia": "ALTA",
    "tema": "Bolsa y empresas",
    "sentimiento": "NEGATIVO",
@@ -1341,6 +1346,7 @@
   "infobae-9957e7bac1",
   "infobae-81559d15fa",
   "andina-979e610a21",
-  "andina-40cda09fc2"
+  "andina-40cda09fc2",
+  "rpp-fae843de44"
  ]
 }

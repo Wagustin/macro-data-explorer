@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-06T23:31:32.410Z",
+  "actualizado": "2026-12-07T02:31:32.515Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,17 +24,17 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 25
+      "items": 23
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 17
+      "items": 16
     },
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 7
+      "items": 9
     },
     "la_republica": {
       "nombre": "La República Economía",
@@ -44,7 +44,7 @@
     "infobae": {
       "nombre": "Infobae Perú",
       "ok": true,
-      "items": 22
+      "items": 23
     },
     "semana_economica": {
       "nombre": "Semana Económica",
@@ -65,11 +65,29 @@
   "noticias": [
     {
       "id": "infobae-38500c4e6e",
-      "titulo": "Elecciones regionales 2026 EN VIVO: concluye el proceso de votación e incia el escrutinio de la segunda vuelta en 15 regiones del Perú",
+      "titulo": "Elecciones regionales 2026 EN VIVO: concluye el proceso de votación con el 99.94 % de mesas instaladas e inicia el conteo oficial de la ONPE",
       "url": "https://www.infobae.com/peru/2026/12/06/elecciones-regionales-2026-en-vivo-minuto-a-minuto-de-la-segunda-vuelta-electoral-en-las-15-regiones-del-peru-hoy-domingo-6-de-diciembre/",
       "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-06T23:20:24.000Z",
+      "fecha_iso": "2026-12-07T02:22:36.000Z",
       "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-469eb9c266",
+      "titulo": "Áncash: detienen a ciudadano por fotografiar su cédula de votación durante elecciones en Nuevo Chimbote",
+      "url": "https://www.infobae.com/peru/2026/12/07/ancash-detienen-a-ciudadano-por-fotografiar-su-cedula-de-votacion-durante-elecciones-en-nuevo-chimbote/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-07T02:16:42.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-2c6bcb57f8",
+      "titulo": "Lula da Silva acusó a Trump de intentar boicotear las exportaciones brasileñas en Filipinas",
+      "url": "https://rpp.pe/mundo/actualidad/lula-da-silva-acuso-a-trump-de-intentar-boicotear-las-exportaciones-brasilenas-en-filipinas-noticia-1721588",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-07T02:10:14.000Z",
+      "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
     {
@@ -77,7 +95,52 @@
       "titulo": "Resultados ONPE EN VIVO: conteo de votos de las Elecciones Regionales 2026, segunda vuelta",
       "url": "https://www.infobae.com/peru/2026/12/06/resultados-onpe-en-vivo-conteo-de-votos-de-la-segunda-vuelta-regional-2026-y-los-nuevos-presidentes-regionales/",
       "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-06T23:17:05.000Z",
+      "fecha_iso": "2026-12-07T02:06:28.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-3a5abadf50",
+      "titulo": "El oro exportado de origen ilegal superaría las 120 toneladas en el 2026, ¿qué está pasando?",
+      "url": "https://elcomercio.pe/economia/reinfo-ipe-oro-exportado-de-origen-ilegal-superaria-120-toneladas-en-el-2026-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-07T02:01:39.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-7ecd23334f",
+      "titulo": "Del mercado San Pedro a Asia: la historia de la familia detrás de Sol del Cusco",
+      "url": "https://gestion.pe/economia/empresas/de-un-puesto-en-san-pedro-a-exportar-a-asia-la-historia-de-incasur-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-07T01:26:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-e4a64048c5",
+      "titulo": "Mincetur elabora Portafolio Nacional de Productos Turísticos y fortalecer el destino Perú",
+      "url": "https://andina.pe/agencia/noticia-mincetur-elabora-portafolio-nacional-productos-turisticos-y-fortalecer-destino-peru-1102843.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-07T00:33:44.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "el_comercio-c943be0a13",
+      "titulo": "Precio del dólar en Perú: cuál fue el tipo de cambio del domingo 6 de diciembre",
+      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-cuanto-esta-este-domingo-6-de-dicimebre-tipo-de-cambio-tasa-cotizacion-compra-y-venta-segun-bcrp-dolares-a-soles-sbs-ocona-lbposting-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-07T00:00:00.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-61fab3fa00",
+      "titulo": "Gobierno crea red de análisis de riesgos migratorios e incorpora inteligencia artificial para detectar amenazas",
+      "url": "https://www.infobae.com/peru/2026/12/06/gobierno-crea-red-de-analisis-de-riesgos-migratorios-e-incorpora-inteligencia-artificial-para-detectar-amenazas/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-06T23:48:37.000Z",
       "categoria": "Mundo",
       "semaforo": "AMARILLO"
     },
@@ -106,15 +169,6 @@
       "fuente": "La República Economía",
       "fecha_iso": "2026-12-06T22:41:18.000Z",
       "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-c943be0a13",
-      "titulo": "Precio del dólar en Perú: cuál fue el tipo de cambio del domingo 6 de diciembre",
-      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-cuanto-esta-este-domingo-6-de-dicimebre-tipo-de-cambio-tasa-cotizacion-compra-y-venta-segun-bcrp-dolares-a-soles-sbs-ocona-lbposting-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-06T22:38:22.000Z",
-      "categoria": "Dólar y BCRP",
       "semaforo": "AMARILLO"
     },
     {
@@ -205,6 +259,15 @@
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-06T20:46:01.000Z",
       "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-038bc2f3b6",
+      "titulo": "McKinsey & Company: Banca peruana registra gastos operativos superiores a los de Brasil, Chile y Colombia",
+      "url": "https://elcomercio.pe/economia/peru/mckinsey-company-banca-peruana-registra-gastos-operativos-superiores-a-los-de-brasil-chile-y-colombia-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-06T20:32:03.000Z",
+      "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
     {
@@ -586,15 +649,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "el_comercio-3a5abadf50",
-      "titulo": "El oro exportado de origen ilegal superaría las 120 toneladas en el 2026, ¿qué está pasando?",
-      "url": "https://elcomercio.pe/economia/reinfo-ipe-oro-exportado-de-origen-ilegal-superaria-120-toneladas-en-el-2026-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-06T12:49:37.000Z",
-      "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "andina-b7f12505b7",
       "titulo": "Bono FEN de S/ 200: Gobierno publica medidas para la entrega de la ayuda económica",
       "url": "https://andina.pe/agencia/noticia-bono-fen-s-200-gobierno-publica-medidas-para-entrega-de-ayuda-economica-1102780.aspx",
@@ -631,15 +685,6 @@
       "semaforo": "VERDE"
     },
     {
-      "id": "gestion-7ecd23334f",
-      "titulo": "Del mercado San Pedro a Asia: la historia de la familia detrás de Sol del Cusco",
-      "url": "https://gestion.pe/economia/empresas/de-un-puesto-en-san-pedro-a-exportar-a-asia-la-historia-de-incasur-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-06T10:00:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "bloomberg_linea-01f55c8884",
       "titulo": "Las etiquetas que pueden confundir a los inversores: qué enseñanzas deja 2026 para Wall Street",
       "url": "https://www.bloomberglinea.com/latinoamerica/argentina/las-etiquetas-que-pueden-confundir-a-los-inversores-que-ensenanzas-deja-2026-para-wall-street/",
@@ -673,15 +718,6 @@
       "fuente": "La República Economía",
       "fecha_iso": "2026-12-06T01:50:51.000Z",
       "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-337ecd5792",
-      "titulo": "Cómo ahorrar en combustible en Lima: estos son los grifos con los precios más bajos de gasolina y diésel",
-      "url": "https://www.infobae.com/peru/2026/12/05/como-ahorrar-en-combustible-en-lima-estos-son-los-grifos-con-los-precios-mas-bajos-de-gasolina-y-diesel/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-06T01:30:06.000Z",
-      "categoria": "Energía",
       "semaforo": "AMARILLO"
     },
     {
@@ -856,15 +892,6 @@
       "semaforo": "VERDE"
     },
     {
-      "id": "andina-f38a4d9b8b",
-      "titulo": "MEF autoriza S/ 8.36 millones para financiar Hospital Antonio Lorena del Cusco",
-      "url": "https://andina.pe/agencia/noticia-mef-autoriza-s-836-millones-para-financiar-hospital-antonio-lorena-del-cusco-1102708.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-05T15:43:52.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
       "id": "bloomberg_linea-facbfac3aa",
       "titulo": "EE.UU. sospecha que Irán derribó un caza F-16 cerca de Ormuz: el piloto fue rescatado",
       "url": "https://www.bloomberglinea.com/mundo/estados-unidos/eeuu-sospecha-que-iran-derribo-un-caza-f-16-cerca-de-ormuz-el-piloto-fue-rescatado/",
@@ -943,33 +970,6 @@
       "fuente": "Bloomberg Línea",
       "fecha_iso": "2026-12-05T00:32:15.000Z",
       "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-a2c8d75deb",
-      "titulo": "Autorizan aumento de la cuota del Perú en el FMI: ¿Cuántos millones se aportará ahora?",
-      "url": "https://gestion.pe/economia/autorizan-aumento-de-la-cuota-del-peru-en-el-fmi-cuanto-se-aportara-ahora-el-pais-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-05T00:13:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-25ae12b3d5",
-      "titulo": "Precio del dólar en Perú: a cuánto cerró el tipo de cambio este viernes 4 de diciembre",
-      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-2026-a-cuanto-esta-el-dolar-este-viernes-4-de-diciembre-tipo-de-cambio-segun-el-bcrp-tasa-cotizacion-compra-y-venta-segun-bcrp-dolares-a-soles-sbs-ocona-lbposting-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-05T00:09:25.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-be49f79aee",
-      "titulo": "Roque Benavides: casi el 50% del consumo de electricidad del Perú proviene de la minería",
-      "url": "https://gestion.pe/economia/roque-benavides-casi-el-50-del-consumo-de-electricidad-del-peru-proviene-de-la-mineria-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-05T00:04:55.000Z",
-      "categoria": "Minería y metales",
       "semaforo": "AMARILLO"
     },
     {
