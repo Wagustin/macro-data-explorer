@@ -3,11 +3,18 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
+// El mismo entorno fijo en este proceso: renderForTests importa scripts/boletin.js aquí.
+import "./fixtures/boletin/entorno.mjs";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const read = (rel) => fs.readFileSync(path.join(rootDir, rel), "utf8");
+// Datos y reloj fijos (test/fixtures/boletin/): las pruebas no dependen de la fecha
+// actual ni de los datos del día. Lo que se lee de data/ sale de la misma copia.
+const FIJO = path.join(rootDir, "test", "fixtures", "boletin");
+const ENTORNO = path.join(FIJO, "entorno.mjs");
+const read = (rel) => fs.readFileSync(path.join(rel.startsWith("data/") ? FIJO : rootDir, rel), "utf8");
+const SIN_CLAVES = ["NVIDIA_API_KEY", "GEMINI_API_KEY", "RESEND_API_KEY", "SUPABASE_URL", "SUPABASE_SERVICE_KEY", "BOLETIN_IMG_BASE", "BOLETIN_TO", "DOLAR_EXPLICACION_LLM", "FORCE"];
 const QA = path.join(rootDir, "..", "handoff", "qa");
 
 // Same generator as the previews: spawn the script with PREVIEW_EMPRESAS and
@@ -17,10 +24,12 @@ function generar(plan, extra = {}, empresas = "ALICORC1,BVN,CVERDEC1") {
   // Los mismos nombres que los artefactos finales de QA: así las rutas
   // relativas de las imágenes (<ruta-sin-ext>-img/) resuelven en la captura.
   const out = path.join(QA, plan === "gratis" ? "correo-gratis.html" : "correo-pagado.html");
-  execFileSync(process.execPath, ["scripts/boletin.js", "--dry-run"], {
+  const env = { ...process.env };
+  for (const k of SIN_CLAVES) delete env[k];
+  execFileSync(process.execPath, ["--import", pathToFileURL(ENTORNO).href, "scripts/boletin.js", "--dry-run"], {
     cwd: rootDir,
     env: {
-      ...process.env,
+      ...env,
       PREVIEW_EMPRESAS: empresas,
       PREVIEW_PLAN: plan,
       BOLETIN_PREVIEW_PATH: out,
@@ -36,7 +45,7 @@ const plano = (html) => html.replace(/\s+/g, " ").trim();
 // Formato de cifras y etiquetas (mismo que usa el correo).
 const DIAS_ES = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
 const MESES_ES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
-const hoyLima = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Lima" }).format(new Date());
+const hoyLima = "2026-12-08"; // la fecha del entorno fijo (test/fixtures/boletin/entorno.mjs)
 const fmt3 = (v) => Number(v).toLocaleString("es-PE", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 const diaCorta = (fecha) => {
   const d = new Date(`${String(fecha).slice(0, 10)}T12:00:00Z`);
@@ -430,9 +439,11 @@ test("correos: sin tablas anidadas de dos celdas, la cabecera en una columna y l
 test("correo pagado: si pasaría el límite de tamaño, quita lecturas de empresa desde la última y conserva el pie", () => {
   const out = path.join(QA, "correo-limite.html");
   const gen = (extra) => {
-    execFileSync(process.execPath, ["scripts/boletin.js", "--dry-run"], {
+    const env = { ...process.env };
+    for (const k of SIN_CLAVES) delete env[k];
+    execFileSync(process.execPath, ["--import", pathToFileURL(ENTORNO).href, "scripts/boletin.js", "--dry-run"], {
       cwd: rootDir,
-      env: { ...process.env, PREVIEW_EMPRESAS: "ALICORC1,BVN,CVERDEC1", PREVIEW_PLAN: "boletin", BOLETIN_PREVIEW_PATH: out, ...extra },
+      env: { ...env, PREVIEW_EMPRESAS: "ALICORC1,BVN,CVERDEC1", PREVIEW_PLAN: "boletin", BOLETIN_PREVIEW_PATH: out, ...extra },
     });
     return fs.readFileSync(out, "utf8");
   };

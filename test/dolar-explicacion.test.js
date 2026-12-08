@@ -45,11 +45,12 @@ test("relevancia para un lector peruano: BCRP, tasa, cobre y dólar global antes
   assert.equal(rel.find((r) => r.id === "titular-2").score < 1, true);
   assert.equal(rel.find((r) => r.id === "cobre-5").score < 1, true, "un cobre de 1.5 % no es relevante");
   assert.equal(relevancia([titular("Dólar y BCRP", "ALTA"), { ...titular("Dólar y BCRP", "ALTA", 3), texto: "Titular de El Comercio: Precio del dólar en Perú hoy: a cuánto está el tipo de cambio" }]).find((r) => r.id === "titular-3").score, 0, "nota de servicio sin valor");
-  assert.match(matizRegional(hechos), /^Matiz regional: en cinco sesiones el peso colombiano se debilitó 4\.20 % frente al dólar, en el mismo sentido que el sol\.$/);
+  assert.match(matizRegional(hechos), /^Matiz regional: en cinco sesiones el peso colombiano se debilitó 4\.20 % frente al dólar \(TRM vigente el 20 de noviembre de 2026\), en el mismo sentido que el sol\.$/);
   assert.equal(matizRegional([dolar5(0.4), cop(1)]), null);
   const sinTasaReciente = relevancia([dolar1, { ...tasa, desde: "2026-09-10" }]);
   assert.ok(!sinTasaReciente.some((r) => r.id === "tasa"), "una tasa sin cambios recientes no es noticia");
-  assert.match(sinFactorClaro([dolar5(0.4), cobre(1.5), dxy(0.3), cop(4.2)]), /cobre subió 1\.50 %.*dólar global se fortaleció 0\.30 %.*ninguno llega al umbral \(3 % en el cobre, 1 % en el dólar global\)/);
+  assert.match(sinFactorClaro([dolar5(0.4), cobre(1.5), dxy(0.3), cop(4.2)]), /^Sin un factor claro hoy\. El cobre subió 1\.50 % en las cinco sesiones al 18 de noviembre de 2026, por debajo del 3 % desde el que suele acompañar al sol; el dólar global tampoco llegó a su umbral\.$/);
+  assert.match(sinFactorClaro([dolar5(0.4), cobre(-2), dxy(0.8)]), /El cobre bajó 2\.00 % en las cinco sesiones al 18 de noviembre de 2026 y el dólar global se fortaleció 0\.80 % en las cinco sesiones al 18 de noviembre de 2026: ninguno llega a su umbral \(3 % y 1 %\)/);
 });
 
 test("hechosDolar: el dólar global sale del índice amplio de la Fed, con fecha y solo si es reciente", () => {

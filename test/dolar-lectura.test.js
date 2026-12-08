@@ -78,7 +78,7 @@ test("hechosDolar calcula variaciones y sumas desde las series de ejemplo", () =
   const porId = Object.fromEntries(hechos.map((h) => [h.id, h.texto]));
 
   assert.equal(porId["dolar-1"], "El dólar cerró en S/ 3.450 el 9 de noviembre de 2026, con una variación de +0.29 % en una sesión.");
-  assert.equal(porId["dolar-5"], "El dólar cambió +1.47 % en las últimas 5 sesiones (de S/ 3.400 el 3 de noviembre de 2026 a S/ 3.450).");
+  assert.equal(porId["dolar-5"], "El dólar cambió +1.47 % en las últimas 5 sesiones (de S/ 3.400 el 3 de noviembre de 2026 a S/ 3.450 el 9 de noviembre de 2026).");
   assert.equal(porId["cobre-5"], "El cobre acumuló +8.33 % en cinco sesiones, a US$ 6.50 por libra el 9 de noviembre de 2026.");
   assert.equal(porId["oro-5"], "El oro acumuló +1.25 % en cinco sesiones, a US$ 4,050.00 por onza el 9 de noviembre de 2026.");
   assert.equal(porId["wti-5"], "El petróleo WTI acumuló +5.56 % en cinco sesiones, a US$ 95.00 por barril el 9 de noviembre de 2026.");
@@ -263,13 +263,15 @@ test("datos viejos no se usan: un factor con más de 3 días hábiles de rezago 
 });
 
 test("sin factor sobre su umbral: «sin un factor claro hoy» con cifras y fechas, y ningún lado", async () => {
-  const datos = conRegion(0.5, -1.2, { series: { ...conRegion(0.5, -1.2).series, COBRE: { serie: serie6(FECHAS, 6, 1.4) } } });
+  const datos = conRegion(0.5, -1.2, { series: { ...conRegion(0.5, -1.2).series, COBRE: { serie: serie6(FECHAS, 6, 1.8) } } });
   const hechos = hechosDolar(datos);
   const txt = sinFactorClaro(hechos);
   assert.match(txt, /^Sin un factor claro hoy\./);
-  assert.match(txt, /el cobre subió 1.40 % \(al 9 de noviembre de 2026\)/);
+  assert.match(txt, /El cobre subió 1.80 % en las cinco sesiones al 9 de noviembre de 2026, por debajo del 3 %/);
   assert.doesNotMatch(txt, /real brasileño|peso colombiano/, "las monedas vecinas no protagonizan la frase");
-  assert.match(txt, /no llega al umbral \(3 % en el cobre\)/);
+  // Un cobre que casi no se movió se nombra sin cifra: no sale todos los días con un dato sin peso.
+  const quieto = sinFactorClaro(hechosDolar({ ...datos, series: { ...datos.series, COBRE: { serie: serie6(FECHAS, 6, 0.4) } } }));
+  assert.equal(quieto, "Sin un factor claro hoy. El cobre no se movió en cinco sesiones lo suficiente para acompañar al sol.");
   const out = await lecturaDolar(datos);
   assert.equal(out.sin_factor, txt);
   for (const h of ["manana", "semana", "mes"]) assert.equal(out.horizontes[h].al_alza.length + out.horizontes[h].a_la_baja.length, 0);
@@ -288,7 +290,9 @@ test("qué mirar hoy: feriado en EE. UU. con Lima abierta o feriado en el Perú,
   assert.match(gracias.mirar_hoy[0].texto, /^Hoy es feriado en EE\. UU\. \(Día de Acción de Gracias\)/);
   assert.doesNotMatch(gracias.mirar_hoy[0].texto, /alza|baja|suele acompañar/);
   const peru = await lecturaDolar({ ...DATOS, hoy: "2026-12-08" });
-  assert.match(peru.mirar_hoy[0].texto, /feriado en el Perú/);
+  assert.match(peru.mirar_hoy[0].texto, /^Hoy y mañana son feriados en el Perú/, "8 y 9 de diciembre seguidos");
+  const unSolo = await lecturaDolar({ ...DATOS, hoy: "2026-07-29" });
+  assert.match(unSolo.mirar_hoy[0].texto, /^Hoy es feriado en el Perú/);
   const sabado = await lecturaDolar({ ...DATOS, hoy: "2026-11-14" });
   assert.equal(sabado.mirar_hoy.length, 0);
   const sinFecha = await lecturaDolar(DATOS);

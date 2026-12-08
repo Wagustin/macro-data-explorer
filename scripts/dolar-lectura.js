@@ -143,7 +143,7 @@ export function hechosDolar(datos = {}) {
     });
     hechos.push({
       id: "dolar-5",
-      texto: `El dólar cambió ${pctSigno(varPct(v0, f5[1]))} en las últimas 5 sesiones (de S/ ${n3(f5[1])} el ${fechaLarga(f5[0])} a S/ ${n3(v0)}).`,
+      texto: `El dólar cambió ${pctSigno(varPct(v0, f5[1]))} en las últimas 5 sesiones (de S/ ${n3(f5[1])} el ${fechaLarga(f5[0])} a S/ ${n3(v0)} el ${fechaLarga(f0)}).`,
       fuente: FUENTE_BCRP_DIARIA,
       fecha: f0,
       variacion: round2(varPct(v0, f5[1])),
@@ -265,7 +265,18 @@ export function hechosDolar(datos = {}) {
   // Qué mirar hoy (sin dirección): solo días hábiles y con la fecha del boletín explícita.
   if (hoy && weekday(hoy) !== 0 && weekday(hoy) !== 6) {
     if (PERU_HOLIDAYS.has(hoy)) {
-      hechos.push({ id: "calendario", texto: "Hoy es feriado en el Perú: no habrá cierre del dólar en Lima.", fuente: "Feriados del Perú" });
+      // Feriados seguidos (8 y 9 de diciembre): se dice que mañana tampoco hay cierre.
+      const manana = new Date(`${hoy}T12:00:00Z`);
+      manana.setUTCDate(manana.getUTCDate() + 1);
+      const mananaIso = manana.toISOString().slice(0, 10);
+      const dos = weekday(mananaIso) !== 0 && weekday(mananaIso) !== 6 && PERU_HOLIDAYS.has(mananaIso);
+      hechos.push({
+        id: "calendario",
+        texto: dos
+          ? "Hoy y mañana son feriados en el Perú: no habrá cierre del dólar en Lima en ninguno de los dos días."
+          : "Hoy es feriado en el Perú: no habrá cierre del dólar en Lima.",
+        fuente: "Feriados del Perú",
+      });
     } else if (feriadoEEUU(hoy)) {
       hechos.push({
         id: "calendario",
@@ -327,25 +338,36 @@ export function factoresActivos(hechos) {
 const esRegion = (id) => Boolean(FACTORES.find((f) => f.id === id)?.region);
 
 // «Sin un factor claro hoy»: cuando ni el cobre ni el dólar global llegan a su umbral. Las monedas
-// vecinas no cuentan aquí: si se movieron, salen aparte como matiz (matizRegional).
+// vecinas no cuentan aquí: si se movieron, salen aparte como matiz (matizRegional). Solo se cita
+// con cifra y fecha el factor que llegó al menos a la mitad de su umbral; uno que casi no se movió
+// se nombra sin cifra, para que el cobre no salga todos los días con un dato sin peso.
+const MEDIDOS = [
+  { id: "cobre-5", nombre: "el cobre", umbral: 3, verbo: (v) => (v >= 0 ? "subió" : "bajó") },
+  { id: "dxy-5", nombre: "el dólar global", umbral: 1, verbo: (v) => (v >= 0 ? "se fortaleció" : "se debilitó") },
+];
+const mayus = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 export function sinFactorClaro(hechos) {
   if (factoresActivos(hechos).some((f) => !esRegion(f.id))) return null;
-  const partes = [];
-  const byId = (id) => (hechos || []).find((x) => x.id === id);
-  const cobre = byId("cobre-5");
-  if (variacionDeHecho(cobre) != null && fechaDeHecho(cobre)) {
-    const v = variacionDeHecho(cobre);
-    partes.push(`el cobre ${v >= 0 ? "subió" : "bajó"} ${fmtPctAbs(v)} (al ${fechaLarga(fechaDeHecho(cobre))})`);
+  const medidos = MEDIDOS.map((m) => {
+    const h = (hechos || []).find((x) => x.id === m.id);
+    const v = variacionDeHecho(h);
+    const fecha = fechaDeHecho(h);
+    return v != null && fecha ? { ...m, v, fecha } : null;
+  }).filter(Boolean);
+  if (!medidos.length) return "Sin un factor claro hoy: no hay datos recientes del cobre ni del dólar global.";
+  const cerca = medidos.filter((m) => Math.abs(m.v) >= m.umbral / 2);
+  const lejos = medidos.filter((m) => Math.abs(m.v) < m.umbral / 2);
+  if (!cerca.length) {
+    const quienes = lejos.length > 1 ? `Ni ${lejos[0].nombre} ni ${lejos[1].nombre} se movieron` : `${mayus(lejos[0].nombre)} no se movió`;
+    return `Sin un factor claro hoy. ${quienes} en cinco sesiones lo suficiente para acompañar al sol.`;
   }
-  const dxy = byId("dxy-5");
-  if (variacionDeHecho(dxy) != null && fechaDeHecho(dxy)) {
-    const v = variacionDeHecho(dxy);
-    partes.push(`el dólar global se ${v >= 0 ? "fortaleció" : "debilitó"} ${fmtPctAbs(v)} (al ${fechaLarga(fechaDeHecho(dxy))})`);
-  }
-  if (!partes.length) return "Sin un factor claro hoy: no hay datos recientes del cobre ni del dólar global.";
-  const lista = partes.length > 1 ? `${partes.slice(0, -1).join(", ")} y ${partes.at(-1)}` : partes[0];
-  const umbrales = [cobre && "3 % en el cobre", dxy && "1 % en el dólar global"].filter(Boolean).join(", ");
-  return `Sin un factor claro hoy. En cinco sesiones, ${lista}: ${partes.length > 1 ? "ninguno llega" : "no llega"} al umbral (${umbrales}) desde el que esos movimientos suelen acompañar al sol.`;
+  const frases = cerca.map((m) => `${m.nombre} ${m.verbo(m.v)} ${fmtPctAbs(m.v)} en las cinco sesiones al ${fechaLarga(m.fecha)}`);
+  const umbrales = cerca.map((m) => `${m.umbral} %`);
+  const principal = cerca.length > 1
+    ? `${mayus(listaY(frases))}: ninguno llega a su umbral (${listaY(umbrales)}) desde el que suele acompañar al sol`
+    : `${mayus(frases[0])}, por debajo del ${umbrales[0]} desde el que suele acompañar al sol`;
+  const resto = lejos.length ? `; ${lejos.map((m) => m.nombre).join(" y ")} tampoco llegó a su umbral` : "";
+  return `Sin un factor claro hoy. ${principal}${resto}.`;
 }
 
 // Matiz regional: una frase corta, nunca protagonista. Solo si alguna moneda vecina pasó su umbral.
@@ -355,12 +377,13 @@ export function matizRegional(hechos) {
   const d5 = (hechos || []).find((x) => x.id === "dolar-5")?.variacion;
   const partes = act.map((f) => {
     const v = variacionDeHecho((hechos || []).find((x) => x.id === f.id));
-    return `${f.id === "brl-5" ? "el real brasileño" : "el peso colombiano"} se ${v > 0 ? "debilitó" : "fortaleció"} ${fmtPctAbs(v)}`;
+    const cuando = f.id === "brl-5" ? `al ${fechaLarga(f.fecha)}` : `TRM vigente el ${fechaLarga(f.fecha)}`;
+    return `${f.id === "brl-5" ? "el real brasileño" : "el peso colombiano"} se ${v > 0 ? "debilitó" : "fortaleció"} ${fmtPctAbs(v)} frente al dólar (${cuando})`;
   });
   const lados = new Set(act.map((f) => f.lado));
   const sentido = lados.size > 1 || !Number.isFinite(d5) || Math.abs(d5) < QUIETO ? null
     : (d5 > 0) === lados.has("al_alza") ? "en el mismo sentido que el sol" : "al revés que el sol";
-  return `Matiz regional: en cinco sesiones ${listaY(partes)} frente al dólar${sentido ? `, ${sentido}` : ""}.`;
+  return `Matiz regional: en cinco sesiones ${listaY(partes)}${sentido ? `, ${sentido}` : ""}.`;
 }
 
 // ---------- 1b'. Relevancia para un lector peruano ----------
