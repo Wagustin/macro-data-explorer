@@ -292,7 +292,7 @@ test("o) RELANZAR de news.yml por DATO_VIEJO y, en la pasada siguiente, run en �
   assert.deepEqual(await m.pasada(), ["RELANZAR:news.yml"]);
   m.at("2026-11-25T15:30:00Z").run("news.yml", { conclusion: "success", hace: 5 });
   m.status.news.ageHours = 0.2;
-  assert.deepEqual(await m.pasada(), ["AVISAR:RESUELTO:DATO_VIEJO:news.yml:2026-11-25T15:00:00.000Z"]);
+  assert.deepEqual(await m.pasada(), ["AVISAR:RESUELTO:DATO_VIEJO:news:2026-11-25T15:00:00.000Z"]);
   assert.equal(m.motivos.at(-1), "Resuelto: DATO_VIEJO en news.yml — relanzado por el vigía, duró 30 min");
   m.at("2026-11-25T16:00:00Z");
   assert.deepEqual(await m.pasada(), []);
@@ -390,11 +390,11 @@ test("f) respaldo de hoy sin hacer: antes de las 12:00 UTC nada; después solo a
 
 // ---------- g) boletín ----------
 
-test("g) boletín: lunes 09:30 de Lima sin commit relanza boletin.yml; 11:00 avisa; domingo no hace nada", async (t) => {
+test("g) boletín: lunes 09:30 de Lima sin commit relanza boletin.yml y lo avisa; 11:00 avisa; domingo no hace nada", async (t) => {
   const lunes = new Mundo("2026-11-30T14:30:00Z"); // lunes 09:30 Lima
   t.after(() => lunes.limpiar());
   lunes.commits = [];
-  assert.deepEqual(await lunes.pasada(), ["RELANZAR:boletin.yml"]);
+  assert.deepEqual(await lunes.pasada(), ["RELANZAR:boletin.yml", "AVISAR:relanzado:BOLETIN_NO_SALIO:2026-11-30"]);
   lunes.at("2026-11-30T15:00:00Z");
   assert.deepEqual(await lunes.pasada(), []);
   lunes.at("2026-11-30T16:00:00Z"); // 11:00 Lima
@@ -528,5 +528,5 @@ test("g) boletín: con 120 commits de datos después del boletín no hay falso a
   const sinBoletin = new Mundo("2026-11-25T14:30:00Z"); // 09:30 Lima
   t.after(() => sinBoletin.limpiar());
   sinBoletin.commits = datos;
-  assert.deepEqual(await sinBoletin.pasada(), ["RELANZAR:boletin.yml"]);
+  assert.deepEqual(await sinBoletin.pasada(), ["RELANZAR:boletin.yml", "AVISAR:relanzado:BOLETIN_NO_SALIO:2026-11-25"]);
 });

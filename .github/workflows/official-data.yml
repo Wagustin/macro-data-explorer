@@ -25,8 +25,13 @@ jobs:
         with:
           node-version: 22
       - run: pip install xlrd==2.0.1 openpyxl==3.1.5
+      # Si una fuente falla, las demás ya quedaron guardadas y el resto del flujo (motor, página, nota)
+      # corre con el dato anterior de esa fuente. El último paso marca la ejecución en rojo para el vigía.
       - name: Descargar datos oficiales
-        run: python scripts/fetch_official.py
+        id: oficiales
+        continue-on-error: true
+        shell: bash
+        run: python scripts/fetch_official.py 2>&1 | tee "$RUNNER_TEMP/oficiales.log"
       # Dato de investigación (no lo usa el motor): si la fuente no responde, el motor corre igual.
       - name: Descargar índices EPU
         continue-on-error: true
@@ -64,3 +69,9 @@ jobs:
               sleep $((i*5))
             done
           fi
+      - name: Fuentes oficiales con error
+        if: steps.oficiales.outcome == 'failure'
+        run: |
+          echo "Fuentes que fallaron (el resto del flujo usó su dato anterior):"
+          grep -E "^ERROR " "$RUNNER_TEMP/oficiales.log" || echo "ERROR sin detalle: ver el paso «Descargar datos oficiales»"
+          exit 1

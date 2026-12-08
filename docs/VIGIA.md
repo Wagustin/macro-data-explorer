@@ -197,6 +197,20 @@ En cada pasada, el vigía lee `data/smv-hechos.json` del repo (raíz `actualizad
 y avisa con SMV_BLOQUEO si tiene más de 48 h, aunque el watchdog no corra. Si el watchdog ya avisa de hechos por
 encima de 48 h, no se duplica.
 
+## Boletín y fuentes de la lectura del dólar
+
+- BOLETIN_NO_SALIO: de lunes a sábado, desde las 06:30 de Lima, si no hay commit «data(boletin): enviado» de hoy,
+  relanza `boletin.yml` una vez y avisa en el momento (también de madrugada) qué hizo. Relanzar no duplica correos:
+  `boletin.yml` comprueba `data/boletin-last.json`, el registro por destinatario `boletin_envios` (Supabase) y la
+  Idempotency-Key de Resend. A las 11:00 de Lima, si sigue sin salir, avisa otra vez.
+- BOLETIN_SIN_LECTURA: lee `data/boletin-last.json`; si el boletín de hoy salió sin la sección del dólar
+  (`lectura_dolar: "sin lectura"`), avisa una vez. No reenvía.
+- DATO_VIEJO de `cobre` (cobre y WTI del BCRP, límite 144 h) y `regionFx` (real y peso colombiano, 120 h), en
+  `/api/status`: relanza `official-data.yml` una vez; si 6 h después sigue viejo, la fuente externa no publica y
+  avisa como máximo una vez al día. El boletín ya descarta solo los factores con más de 4 días hábiles.
+- Los fallos se clasifican con las líneas del error (`not ok`, `ERROR`, `TypeError`...) además del final del log;
+  un «Connection reset by peer» de Python cuenta como red pasajera (relanzar tras 30 min).
+
 ## Autodiagnóstico (VIGIA_ROTO)
 
 Si `gh` responde 401/403 o «Bad credentials» (un límite de peticiones no cuenta), si la API de NVIDIA responde

@@ -1229,6 +1229,7 @@ const lecturaDeadline = Date.now() + 90 * 1000;
 // Lecturas de empresa con el tiempo que quede; si no alcanza o el modelo tarda, la versión
 // determinista: el correo pagado nunca pierde la sección por un modelo lento (pasó el 7 y el
 // 8 de diciembre de 2026: «Lecturas de empresa omitidas»).
+let lecturasEmpresasFuente = "ninguna";
 async function lecturasConPresupuesto(listaDatos) {
   const left = lecturaDeadline - Date.now();
   if (left > 5000) {
@@ -1239,6 +1240,7 @@ async function lecturasConPresupuesto(listaDatos) {
       ]);
       const todosDet = listaDatos.every((d) => map.get(d.nemo)?.determinista);
       console.log(`Lecturas de empresa: ${todosDet ? "determinista (sin LLM)" : "LLM"}`);
+      lecturasEmpresasFuente = todosDet ? "determinista" : "llm";
       return map;
     } catch (e) {
       console.log(`Lecturas de empresa con modelo: ${e.message}; se usa la determinista`);
@@ -1246,9 +1248,10 @@ async function lecturasConPresupuesto(listaDatos) {
   } else {
     console.log("Lecturas de empresa: sin tiempo para el modelo; se usa la determinista");
   }
+  lecturasEmpresasFuente = "determinista";
   return lecturasEmpresas(listaDatos, { sinModelo: true });
 }
-const { dolar: lecturaDolarOut } = await lecturaDolarSegura(f, clasif, newsById, lecturaDeadline);
+const { dolar: lecturaDolarOut, fuente: lecturaDolarFuente } = await lecturaDolarSegura(f, clasif, newsById, lecturaDeadline);
 
 // Vista previa local: los PNG se escriben junto al HTML y se referencian con
 // una ruta relativa («<archivo>-img/»). En el envío real las imágenes solo
@@ -1508,7 +1511,15 @@ if (!DRY && !PREVIEW) {
   }
 
   console.log(`Enviado a ${sent} destinatario(s)${omitidos ? ` (${omitidos} ya enviado(s) hoy)` : ""}`);
-  if (!force) fs.writeFileSync(LAST, JSON.stringify({ date: today, sentAt: new Date().toISOString(), recipients: totalActivos }) + "\n");
+  // lectura_dolar y lecturas_empresas: qué llevó el correo («llm», «determinista», «sin lectura»/«ninguna»).
+  // El vigía avisa si salió sin la lectura del dólar (BOLETIN_SIN_LECTURA); nunca se reenvía.
+  if (!force) {
+    fs.writeFileSync(LAST, JSON.stringify({
+      date: today, sentAt: new Date().toISOString(), recipients: totalActivos,
+      lectura_dolar: lecturaDolarOut?.horizontes ? lecturaDolarFuente : "sin lectura",
+      lecturas_empresas: lecturasEmpresasFuente,
+    }) + "\n");
+  }
 }
 
 // Self-contained smoke used in tests: no fetch, same renderers as the previews.

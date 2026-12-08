@@ -74,16 +74,25 @@ async function latestNews() {
   }
 }
 
-async function latestOfficial(file, staleAfterHours) {
+// Fecha del último dato del archivo. Con `series`, la del más atrasado de esas series: así un cobre
+// detenido no queda tapado por un dólar al día (factores de la lectura del dólar del boletín).
+export async function latestOfficial(file, staleAfterHours, { series = null } = {}) {
   try {
     const r = await fetch(`https://raw.githubusercontent.com/Wagustin/macro-data-explorer/main/data/official/${file}.json`, { signal: AbortSignal.timeout(6000) });
     if (!r.ok) throw new Error("official data unavailable");
     const data = await r.json();
-    const dates = Object.values(data.series || {}).flatMap((item) => {
-      const rows = Array.isArray(item) ? item : item.serie;
-      return Array.isArray(rows) ? rows.map((row) => row?.[0]).filter(Boolean) : [];
-    }).sort();
-    return source(dates.at(-1) ? `${dates.at(-1)}T23:59:59Z` : null, staleAfterHours, { observationDate: dates.at(-1) || null });
+    const lastOf = (item) => {
+      const rows = Array.isArray(item) ? item : item?.serie;
+      return Array.isArray(rows) ? rows.map((row) => row?.[0]).filter(Boolean).sort().at(-1) || null : null;
+    };
+    let date;
+    if (series) {
+      const lasts = series.map((k) => lastOf(data.series?.[k]));
+      date = lasts.includes(null) ? null : lasts.sort()[0];
+    } else {
+      date = Object.values(data.series || {}).map(lastOf).filter(Boolean).sort().at(-1) || null;
+    }
+    return source(date ? `${date}T23:59:59Z` : null, staleAfterHours, { observationDate: date });
   } catch {
     return source(null, staleAfterHours, { error: "official_data_unreachable" });
   }
@@ -105,11 +114,14 @@ export default async function handler(req, res) {
   if (req.method === "OPTIONS") return res.status(200).end();
   if (req.method !== "GET") return res.status(405).json({ error: "Método no permitido." });
   if (handleRateLimit(req, res)) return;
-  const [forecasts, news, smv, bcrp, eia, d1Sync, backup] = await Promise.all([
+  // cobre: cobre y WTI del BCRP (llegan con 2 días hábiles de rezago; feriados largos: 6 días).
+  // regionFx: real brasileño (PTAX) y peso colombiano (TRM), publicados el mismo día.
+  const [forecasts, news, smv, bcrp, eia, d1Sync, backup, cobre, regionFx] = await Promise.all([
     latestForecastRun(), latestNews(), latestSmvClose(), latestOfficial("bcrp-daily", 96), latestOfficial("eia-oil", 240), latestD1Sync(), backupStatus({ BACKUPS: globalThis.PERDATA_BACKUPS, BACKUP_KEY: process.env.BACKUP_KEY }),
+    latestOfficial("bcrp-daily", 144, { series: ["COBRE", "WTI"] }), latestOfficial("region-fx", 120, { series: ["USDBRL", "USDCOP"] }),
   ]);
   res.statusCode = 200;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
-  res.end(JSON.stringify({ ok: true, now: new Date().toISOString(), forecasts, news, smv, bcrp, eia, d1Sync, backup }));
+  res.end(JSON.stringify({ ok: true, now: new Date().toISOString(), forecasts, news, smv, bcrp, eia, d1Sync, backup, cobre, regionFx }));
 }

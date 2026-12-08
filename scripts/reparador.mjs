@@ -9,6 +9,7 @@ import { promisify } from "node:util";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { extractoLog } from "./vigia.mjs";
 
 const execFileAsync = promisify(execFile);
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -209,7 +210,8 @@ export async function recogerContexto({ runId, workflow, gh = ghReal, raiz = REP
   }
   log = redactar(log);
 
-  const logRecortado = log.split("\n").slice(-150).join("\n");
+  // Las líneas del error primero (un «not ok» de CI queda cientos de líneas antes del final) y luego el final.
+  const logRecortado = extractoLog(log, { maxErrores: 60, cola: 100 });
 
   const rutas = new Set();
   const regexRuta = /(?:scripts|api|\.github\/workflows|test)\/[^\s:)'"`]+\.(?:js|mjs|yml)/g;

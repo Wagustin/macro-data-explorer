@@ -57,11 +57,17 @@ const SCRIPT_RE = /scripts\/[\w.-]+\.(?:mjs|js|py|sh)\b/;
 // Mientras el token no tenga permiso de escritura, las acciones de escritura no se reintentan antes de 6 h.
 const PERMISO_REINTENTO_H = 6;
 // Errores de red transitorios (también los del smoke: «This operation was aborted», AbortError...).
-const RED_RE = /ECONNRESET|ETIMEDOUT|socket hang up|\b50[234]\b|rate limit|fetch failed|This operation was aborted|AbortError|The operation was aborted due to timeout|operaci[oó]n abortada|network timeout|EAI_AGAIN|ENOTFOUND|ECONNREFUSED|UND_ERR_CONNECT_TIMEOUT|other side closed/i;
+const RED_RE = /ECONNRESET|ETIMEDOUT|socket hang up|\b50[234]\b|rate limit|fetch failed|This operation was aborted|AbortError|The operation was aborted due to timeout|operaci[oó]n abortada|network timeout|EAI_AGAIN|ENOTFOUND|ECONNREFUSED|UND_ERR_CONNECT_TIMEOUT|other side closed|Connection reset by peer|Errno 104|Errno 110|RemoteDisconnected|Temporary failure in name resolution|IncompleteRead|urlopen error \[?timed out|read operation timed out/i;
 const DUENO = {
   forecasts: "timesfm.yml", news: "news.yml", smv: "smv-precios.yml", bcrp: "official-data.yml",
   eia: "official-data.yml", d1Sync: "d1-backfill.yml",
+  // Factores de la lectura del dólar del boletín (api/status.js): cobre y WTI del BCRP, real (PTAX) y peso colombiano (TRM).
+  cobre: "official-data.yml", regionFx: "official-data.yml",
 };
+// Bloques que dependen de una fuente externa: si siguen viejos 6 h después de relanzar, la fuente no publica o no
+// responde. Se avisa una vez al día (no cada 6 h): el boletín ya no usa factores con más de 4 días hábiles.
+const BLOQUES_EXTERNOS = new Set(["bcrp", "eia", "cobre", "regionFx"]);
+const BOLETIN_URL = `https://raw.githubusercontent.com/${REPO}/main/data/boletin-last.json`;
 // REPARAR: reparar.yml pide un parche al modelo y, si tiene éxito, relanza el workflow afectado.
 const REPARAR_WF = "reparar.yml";
 const REPARAR_MAX_DIA = 2;
@@ -108,6 +114,7 @@ const QUE_HACER = {
   CHOQUE_PUSH: "curl -s https://perdata.site/api/status | jq '.news.ageHours' ; gh api repos/Wagustin/macro-data-explorer/actions/jobs/<job-id>/logs | grep -E \"CONFLICT|rejected|non-fast-forward|could not apply\"",
   RED_PASAJERA: "gh api repos/Wagustin/macro-data-explorer/actions/jobs/<job-id>/logs | grep -E \"ECONNRESET|ETIMEDOUT|socket hang up|502|503|504|rate limit|fetch failed\"",
   WATCHDOG_SMOKE: "gh run list -R Wagustin/macro-data-explorer --workflow watchdog.yml --limit 4 --json conclusion,createdAt ; npm run smoke:prod",
+  BOLETIN_SIN_LECTURA: "curl -s https://raw.githubusercontent.com/Wagustin/macro-data-explorer/main/data/boletin-last.json ; gh run list -R Wagustin/macro-data-explorer --workflow boletin.yml --limit 3 --json databaseId,conclusion,createdAt",
   BOLETIN_NO_SALIO: "gh api \"repos/Wagustin/macro-data-explorer/commits?sha=main&per_page=40\" --jq '.[].commit.message' | grep -F \"data(boletin): enviado $(TZ=America/Lima date +%F)\"",
   DATO_VIEJO: "curl -s https://perdata.site/api/status | jq 'map_values({ageHours, staleAfterHours, error, fecha, edadHoras})'",
   PAGINA_CAIDA: "for p in / /dolar /precios /boletin; do echo \"$p $(curl -s -o /dev/null -w '%{http_code}' https://perdata.site$p)\"; done",
@@ -129,7 +136,6 @@ const senales = new Set();
 
 const nombreArchivo = (p = "") => path.posix.basename(String(p));
 const esFallo = (run) => run?.status === "completed" && ["failure", "timed_out", "startup_failure"].includes(run.conclusion);
-const cola = (texto, n) => String(texto ?? "").split(/\r?\n/).slice(-n).join("\n");
 const queHacer = (codigo, inc = {}) => {
   const tpl = QUE_HACER[codigo] ?? QUE_HACER_DEFECTO;
   const wfFlag = inc?.workflow ? ` --workflow ${inc.workflow}` : "";
@@ -286,7 +292,8 @@ export function evaluarStatus(status, ahora = new Date()) {
     if (typeof b?.ageHours === "number" && typeof b.staleAfterHours === "number" && b.ageHours > b.staleAfterHours) {
       out.push({
         codigo: "DATO_VIEJO", clave: `DATO_VIEJO:${bloque}`, bloque, workflow, ageHours: b.ageHours,
-        motivo: `${bloque} con ${b.ageHours} h (límite ${b.staleAfterHours} h)`,
+        motivo: `${bloque} con ${b.ageHours} h (límite ${b.staleAfterHours} h)${b.observationDate ? `, último dato del ${b.observationDate}` : ""}`,
+        ...(BLOQUES_EXTERNOS.has(bloque) ? { externa: true } : {}),
       });
     }
   }
@@ -306,10 +313,14 @@ export function boletinEnviado(commits, ahora = new Date()) {
   return (commits || []).some((c) => String(c?.commit?.message ?? c?.message ?? "").startsWith(prefijo));
 }
 
-// True si es lunes a sábado entre las 09:00 y las 19:00 de Lima y todavía no hay commit de hoy.
+// True si es lunes a sábado entre las 06:30 y las 19:00 de Lima y todavía no hay commit de hoy. El envío es a
+// las 06:00 y tarda segundos: a las 06:30 ya debería estar el commit «data(boletin): enviado».
+export const BOLETIN_DESDE_MIN = 6 * 60 + 30;
 export function boletinPendiente(commits, ahora = new Date()) {
-  const { hora, dia } = limaParts(new Date(ahora));
-  if (dia === 0 || hora < 9 || hora >= 19) return false;
+  const instante = new Date(ahora);
+  const { hora, dia } = limaParts(instante);
+  const minutos = hora * 60 + Number(new Intl.DateTimeFormat("en-GB", { timeZone: "America/Lima", minute: "2-digit" }).format(instante));
+  if (dia === 0 || minutos < BOLETIN_DESDE_MIN || hora >= 19) return false;
   return !boletinEnviado(commits, ahora);
 }
 
@@ -318,6 +329,18 @@ export function estadoBoletin(commits, ahora = new Date()) {
   if (limaParts(new Date(ahora)).dia === 0) return "domingo";
   if (!Array.isArray(commits)) return "sin dato";
   return boletinEnviado(commits, ahora) ? "enviado" : "no salió";
+}
+
+// El boletín de hoy salió sin la lectura del dólar (boletin-last.json, campo lectura_dolar que escribe
+// scripts/boletin.js). No se reenvía (el envío es uno al día): se avisa para revisar los datos de entrada.
+export function incidenteBoletin(last, ahora = new Date()) {
+  const hoy = limaParts(new Date(ahora)).fecha;
+  if (!last || last.date !== hoy) return null;
+  if (last.lectura_dolar !== "sin lectura") return null;
+  return {
+    codigo: "BOLETIN_SIN_LECTURA", clave: `BOLETIN_SIN_LECTURA:${hoy}`, workflow: "boletin.yml", logTail: "",
+    motivo: `el boletín de hoy salió a ${last.recipients ?? "?"} destinatario(s) sin la sección del dólar: ni la lectura con modelo ni la determinista se pudieron armar (datos de entrada vacíos o rotos). No se reenvía: el envío es uno al día`,
+  };
 }
 
 // Latido del servidor de casa: falla si /api/status no responde o si el último run de cualquier
@@ -397,7 +420,7 @@ export async function clasificarConNemotron({ workflow, paso, logTail }, { apiKe
       "RED_PASAJERA: error de red transitorio (ECONNRESET, ETIMEDOUT, 502/503/504, rate limit).",
       "DESCONOCIDO: no encaja en ninguno.",
       `Workflow: ${workflow}. Paso que falló: ${paso || "desconocido"}.`,
-      "Final del log:", '"""', redactar(cola(logTail, 60).slice(-4000)), '"""',
+      "Errores y final del log:", '"""', redactar(recortarExtracto(logTail, { errores: 20, final: 40, maxChars: 5000 })), '"""',
       'Responde solo con JSON: {"codigo": "...", "confianza": 0.0-1.0, "motivo": "frase corta"}.',
     ].join("\n");
     const r = await fetchImpl(`${NIM}/chat/completions`, {
@@ -638,7 +661,15 @@ export function decidir(incidentes, memoria = {}, ahora = new Date(), enCurso = 
         if (inc.bloque === "backup") { aviso(inc, `${inc.motivo}; relanzar backup.yml no lo arregla, la copia la hace el Worker`, "backup: solo avisar, lo hace el Worker"); break; }
         if (enCurso.has(inc.workflow)) { veredicto(inc, "ESPERAR", `${inc.workflow} ya tiene una ejecución en curso`, "no relanzar con el workflow en curso"); break; }
         if (est.relanzadoEn) {
-          if (est.desde && instante - Date.parse(est.desde) >= 6 * H) aviso(inc, "sigue viejo 6 h después del RELANZAR", "DATO_VIEJO: sigue viejo 6 h después del RELANZAR");
+          if (est.desde && instante - Date.parse(est.desde) >= 6 * H) {
+            if (inc.externa) {
+              aviso(
+                { ...inc, avisoKey: `DATO_VIEJO:${inc.bloque}`, ventanaMs: 24 * H },
+                `${inc.motivo}; sigue viejo 6 h después de relanzar ${inc.workflow}: la fuente externa no publica o no responde. El boletín no usa factores con más de 4 días hábiles (los omite, no inventa)`,
+                "DATO_VIEJO de fuente externa: relanzar una vez y, si sigue, avisar como máximo una vez al día",
+              );
+            } else aviso(inc, "sigue viejo 6 h después del RELANZAR", "DATO_VIEJO: sigue viejo 6 h después del RELANZAR");
+          }
           else veredicto(inc, "ESPERAR", "ya relanzado; se mira en la siguiente pasada", "DATO_VIEJO: avisar si sigue 6 h después del RELANZAR");
           break;
         }
@@ -646,8 +677,23 @@ export function decidir(incidentes, memoria = {}, ahora = new Date(), enCurso = 
         break;
       case "BOLETIN_NO_SALIO":
         if (limaParts(instante).hora >= 11) aviso(inc, "a las 11:00 de Lima el boletín sigue sin salir", "BOLETIN_NO_SALIO: a las 11:00 avisar");
-        else if (!est.relanzadoEn) relanzar(inc, "boletin.yml", inc.motivo, "BOLETIN_NO_SALIO: relanzar (es seguro, envía una vez al día)");
-        else veredicto(inc, "ESPERAR", "ya relanzado hoy", "BOLETIN_NO_SALIO: avisar a las 11:00");
+        else if (!est.relanzadoEn) {
+          const n = acciones.length;
+          relanzar(inc, "boletin.yml", inc.motivo, "BOLETIN_NO_SALIO: relanzar (es seguro, envía una vez al día)");
+          // Qué pasó y qué hizo, en el momento (también de madrugada): el relanzo no duplica correos porque
+          // boletin.yml comprueba boletin-last.json, el registro boletin_envios y la Idempotency-Key de Resend.
+          if (acciones.slice(n).some((a) => a.tipo === "RELANZAR")) {
+            acciones.push({
+              // Clave propia: no tapa el aviso de las 11:00 si el relanzo tampoco lo saca.
+              tipo: "AVISAR", codigo: inc.codigo, critico: true, claves: [inc.clave], incidente: inc, avisoKey: `relanzado:${inc.clave}`,
+              motivo: `${inc.motivo}; el vigía relanzó boletin.yml (no duplica correos: boletin-last.json, boletin_envios e Idempotency-Key de Resend)`,
+              accion: "RELANZAR boletin.yml",
+            });
+          }
+        } else veredicto(inc, "ESPERAR", "ya relanzado hoy", "BOLETIN_NO_SALIO: avisar a las 11:00");
+        break;
+      case "BOLETIN_SIN_LECTURA":
+        aviso({ ...inc, avisoKey: inc.clave, ventanaMs: 24 * H }, inc.motivo, "BOLETIN_SIN_LECTURA: avisar una vez, no reenviar");
         break;
       case "PAGINA_CAIDA":
         if (est.desplegadoEn) {
@@ -754,8 +800,8 @@ export function textoAviso(a, secretos = [], ahora = new Date()) {
     inc.runId ? `Ejecución: ${inc.runId} (gh run view ${inc.runId} -R ${REPO})` : null,
     inc.paso ? `Paso fallido: ${inc.paso}` : null,
     "",
-    "Final del log:",
-    inc.logTail ? cola(inc.logTail, 40) : "(sin log disponible)",
+    "Errores y final del log:",
+    inc.logTail ? recortarExtracto(inc.logTail) : "(sin log disponible)",
   ].filter((l) => l !== null);
   return redactar(lineas.join("\n"), secretos).slice(0, TG_MAX);
 }
@@ -986,8 +1032,8 @@ function construirCorreo(a) {
     inc.runId ? `Ejecución: ${inc.runId} (gh run view ${inc.runId} -R ${REPO})` : null,
     inc.paso ? `Paso fallido: ${inc.paso}` : null,
     "",
-    "Final del log:",
-    inc.logTail ? cola(inc.logTail, 40) : "(sin log disponible)",
+    "Errores y final del log:",
+    inc.logTail ? recortarExtracto(inc.logTail) : "(sin log disponible)",
   ].filter((l) => l !== null);
   return cuerpo.join("\n");
 }
@@ -1206,7 +1252,7 @@ const ABIERTO_MAX_DIAS = 7;
 // Clave estable de un incidente: el runId cambia en cada ejecución fallida, así que un fallo de workflow se sigue
 // por workflow (y proceso, si es del watchdog). Los datos viejos se siguen por su dueño.
 export function claveSeguimiento(inc) {
-  if (inc.codigo === "DATO_VIEJO") return `DATO_VIEJO:${inc.workflow}`;
+  if (inc.codigo === "DATO_VIEJO") return `DATO_VIEJO:${inc.bloque ?? inc.workflow}`;
   if (inc.runId) return `${inc.codigo}:${inc.workflow ?? "watchdog.yml"}${inc.proceso ? `:${inc.proceso}` : ""}`;
   return inc.clave;
 }
@@ -1515,12 +1561,38 @@ async function contarSmoke(fallidas, detalleDe = detalleFallo, max = 6) {
   return n;
 }
 
+// Extracto del log para clasificar y para el reparador: las líneas con el error (con una de contexto antes y
+// dos después) y el final del log. Con solo el final, un CI rojo mostraba el resumen de los tests que pasan y un
+// «ERROR sunat_fx» de official-data.yml quedaba 200 líneas más arriba.
+const LINEA_ERROR_RE = /^not ok\b|^ERROR\b|\bERROR [\w.-]+:|##\[error\]|\b(?:Type|Reference|Syntax|Range|Assertion)Error\b|^\s*[Ee]rror\b|\bFALLA\b|Traceback \(most recent call last\)/;
+export function extractoLog(log, { maxErrores = 20, cola: n = 40 } = {}) {
+  const lineas = String(log ?? "").split(/\r?\n/).map((l) => l.replace(/^\d{4}-\d{2}-\d{2}T[\d:.]+Z /, ""));
+  const finCola = Math.max(0, lineas.length - n);
+  const elegidas = new Set();
+  for (let i = 0; i < finCola && elegidas.size < maxErrores; i++) {
+    if (!LINEA_ERROR_RE.test(lineas[i])) continue;
+    for (let j = Math.max(0, i - 1); j <= Math.min(finCola - 1, i + 2); j++) elegidas.add(j);
+  }
+  const errores = [...elegidas].sort((a, b) => a - b).slice(0, maxErrores).map((i) => lineas[i]);
+  const final = lineas.slice(finCola);
+  return errores.length ? [...errores, SEPARADOR_EXTRACTO, ...final].join("\n") : final.join("\n");
+}
+const SEPARADOR_EXTRACTO = "[...]";
+// Versión corta de un extracto (aviso de Telegram, prompt del clasificador): errores primero, luego el final.
+export function recortarExtracto(t, { errores: ne = 12, final: nf = 20, maxChars = 3000 } = {}) {
+  const lineas = String(t ?? "").split(/\r?\n/);
+  const i = lineas.indexOf(SEPARADOR_EXTRACTO);
+  const texto = i === -1 ? lineas.slice(-nf * 2) : [...lineas.slice(0, Math.min(i, ne)), SEPARADOR_EXTRACTO, ...lineas.slice(i + 1).slice(-nf)];
+  const unido = texto.join("\n");
+  return unido.length <= maxChars ? unido : `${unido.slice(0, maxChars / 2)}\n[...]\n${unido.slice(-maxChars / 2)}`;
+}
+
 async function detalleFallo(run, g = gh) {
   const { jobs = [] } = JSON.parse(await g(["run", "view", String(run.databaseId), "-R", REPO, "--json", "jobs"]));
   const job = jobs.find((j) => j.conclusion === "failure") || jobs.find((j) => j.conclusion && j.conclusion !== "success") || jobs[0];
   const paso = job?.steps?.find((s) => s.conclusion === "failure")?.name ?? "";
   const log = job?.databaseId ? await g(["api", `repos/${REPO}/actions/jobs/${job.databaseId}/logs`]) : "";
-  return { paso, jobName: job?.name ?? "", jobId: job?.databaseId ?? null, logTail: cola(log, 80) };
+  return { paso, jobName: job?.name ?? "", jobId: job?.databaseId ?? null, logTail: extractoLog(log) };
 }
 
 // Servidor de casa: Tailscale (par «wagus-server», campo Online) y, de respaldo, TCP al puerto 22.
@@ -1618,7 +1690,7 @@ export async function pasada(ahora, { seco, cfg, memoriaFile, soloResumen = fals
   const conTelegram = Boolean(cfg.telegramToken && cfg.telegramChat);
   const hacerResumen = soloResumen || (conTelegram && debeEnviarResumen(memoriaPrevia, ahora));
 
-  const [runsRaw, workflows, status, billing, paginas, commits, hechos, casa, checkout, accionistas] = await Promise.all([
+  const [runsRaw, workflows, status, billing, paginas, commits, hechos, casa, checkout, accionistas, boletinLast] = await Promise.all([
     intentar("runs", async () => JSON.parse(await G(["run", "list", "-R", REPO, "-L", "200", "--branch", "main", "--json", CAMPOS_RUNS]))),
     intentar("workflows", async () => JSON.parse(await G(["workflow", "list", "-R", REPO, "-a", "--json", "id,name,path"]))),
     intentar("api/status", () => fetchJson(`${BASE}/api/status`, io.fetch)),
@@ -1629,6 +1701,7 @@ export async function pasada(ahora, { seco, cfg, memoriaFile, soloResumen = fals
     comprobarCasa({ tailscale: io.tailscale, tcp: io.tcp }),
     hacerResumen ? intentar("checkout", () => comprobarCheckout(io.fetch)) : null,
     hacerResumen ? intentar("accionistas de la SMV", () => fetchJson(`${ACCIONISTAS_URL}?t=${Date.now()}`, io.fetch)) : null,
+    intentar("boletín", () => fetchJson(`${BOLETIN_URL}?t=${Date.now()}`, io.fetch)),
   ]);
 
   const rutaPorId = new Map((workflows || []).map((w) => [w.id, nombreArchivo(w.path)]));
@@ -1710,6 +1783,8 @@ export async function pasada(ahora, { seco, cfg, memoriaFile, soloResumen = fals
     const hoy = ahora.toISOString().slice(0, 10);
     incidentes.push({ codigo: "BOLETIN_NO_SALIO", clave: `BOLETIN_NO_SALIO:${hoy}`, workflow: "boletin.yml", motivo: `no hay commit «data(boletin): enviado ${hoy}» en main`, logTail: "" });
   }
+  const sinLectura = incidenteBoletin(boletinLast, ahora);
+  if (sinLectura) incidentes.push(sinLectura);
   const latido = evaluarLatido({ runs: runsRaw && workflows ? runs : null, statusFallo: status === null, ahora });
   if (latido) incidentes.push(latido);
   const directo = incidenteHechos(hechos, ahora, incidentes);

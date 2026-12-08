@@ -499,12 +499,15 @@ describe("reparador - redactar", () => {
 });
 
 describe("reparador - recogerContexto (gh simulado)", () => {
-  it("extrae rutas del log, lee el archivo y recorta a 150 líneas", async () => {
+  it("extrae rutas del log, lee el archivo y deja la línea del error y las 100 últimas", async () => {
     const lineas = Array.from({ length: 300 }, (_, i) => `linea ${i}`);
     lineas.splice(10, 0, "error en scripts/reparador.mjs:12: falla");
     const gh = ghFalso([["run view", lineas.join("\n")]]);
     const ctx = await recogerContexto({ runId: "1", workflow: "ci.yml", gh, raiz: REPO_ROOT });
-    assert.strictEqual(ctx.log.split("\n").length, 150);
+    const log = ctx.log.split("\n");
+    assert.ok(log.includes("error en scripts/reparador.mjs:12: falla"), "la línea del error, aunque esté lejos del final");
+    assert.deepEqual(log.slice(-100), lineas.slice(-100));
+    assert.ok(log.length <= 100 + 4 + 1);
     const archivo = ctx.archivos.find(a => a.ruta === "scripts/reparador.mjs");
     assert.ok(archivo, "debe leer scripts/reparador.mjs");
     assert.ok(archivo.fin - archivo.inicio + 1 <= 400);

@@ -14,6 +14,7 @@ import {
   adquirirLock, liberarLock, cargarMemoria, guardarMemoria,
   aceptarCodigoNemotron, fuenteCambio, motivoFuente, formatearDuracion, resolverAbiertos, registrarAbiertos,
   claveSeguimiento, permisoBloquea, accionistasViejos, pasada,
+  extractoLog, recortarExtracto, incidenteBoletin,
 } from "../scripts/vigia.mjs";
 import { checkAccionistasSmv } from "../scripts/watchdog.js";
 
@@ -109,10 +110,12 @@ test("boletinPendiente: domingo nunca, lunes 10:00 Lima sin commit sí", () => {
   assert.equal(boletinPendiente([], new Date("2026-11-23T15:00:00Z")), true); // lunes 10:00 Lima
 });
 
-test("boletinPendiente: compara con la fecha UTC y respeta la ventana 09-19 Lima", () => {
+test("boletinPendiente: compara con la fecha UTC y respeta la ventana 06:30-19 Lima", () => {
   const conCommit = [{ commit: { message: "data(boletin): enviado 2026-11-23" } }];
   assert.equal(boletinPendiente(conCommit, new Date("2026-11-23T15:00:00Z")), false);
-  assert.equal(boletinPendiente([], new Date("2026-11-23T13:00:00Z")), false); // 08:00 Lima
+  assert.equal(boletinPendiente([], new Date("2026-11-23T11:20:00Z")), false); // 06:20 Lima: aún puede estar saliendo
+  assert.equal(boletinPendiente([], new Date("2026-11-23T11:40:00Z")), true); // 06:40 Lima
+  assert.equal(boletinPendiente([], new Date("2026-11-23T13:00:00Z")), true); // 08:00 Lima
   assert.equal(boletinPendiente([], new Date("2026-11-24T23:30:00Z")), true); // 18:30 Lima, sigue dentro
   assert.equal(boletinPendiente([], new Date("2026-11-25T00:30:00Z")), false); // 19:30 Lima, fuera
 });
@@ -1104,6 +1107,145 @@ test("textoAviso: sustituye <job-id> y <run-id> por IDs reales o comandos comple
     assert.equal(avisos.length, 1);
     assert.match(avisos[0], /actions\/jobs\/999222\/logs/);
     assert.ok(!avisos[0].includes("<job-id>"));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+
+// ---------- Boletín y flujo de datos: detectar y reparar solo ----------
+
+test("extractoLog: el CI rojo y el ERROR de una fuente llegan al clasificador aunque estén lejos del final", () => {
+  const relleno = (n, t) => Array.from({ length: n }, (_, i) => `2026-12-08T18:2${i % 10}:00.0000000Z ${t} ${i}`);
+  const ci = [...relleno(300, "ok"), "2026-12-08T18:29:00.0000000Z not ok 79 - correo gratis: tabla de rangos", "  error: ENOENT: no such file", "  at x", ...relleno(200, "ok"), "# pass 711", "# fail 16"].join("\n");
+  const e = extractoLog(ci);
+  assert.match(e, /^ok 299\nnot ok 79 - correo gratis/m, "la línea del test que falla, sin la marca de tiempo");
+  assert.match(e, /ENOENT/);
+  assert.match(e, /# fail 16$/, "y el final del log");
+  assert.ok(e.split("\n").length <= 20 + 1 + 40);
+  const oficial = ["BCRP: PEN 3716 puntos", "ERROR sunat_fx: <urlopen error [Errno 104] Connection reset by peer>", ...relleno(120, "paso siguiente")].join("\n");
+  assert.equal(clasificarFallo({ workflowPath: "official-data.yml", stepName: "Descargar datos oficiales", logTail: extractoLog(oficial) }), "RED_PASAJERA");
+  assert.equal(clasificarFallo({ workflowPath: "official-data.yml", stepName: "Descargar datos oficiales", logTail: relleno(80, "x").join("\n") }), "DESCONOCIDO", "sin la línea del error no se adivina");
+  // Telegram: errores primero y luego el final, dentro del límite
+  const corto = recortarExtracto(e);
+  assert.ok(corto.indexOf("not ok 79") < corto.indexOf("# fail 16"));
+  assert.ok(corto.length <= 3000);
+  assert.equal(extractoLog("a\nb"), "a\nb");
+});
+
+test("evaluarStatus: el cobre y las monedas de la región viejos son DATO_VIEJO externo de official-data.yml", () => {
+  const status = {
+    regionFx: { ageHours: 130, staleAfterHours: 120, observationDate: "2026-12-02" },
+    cobre: { ageHours: 20, staleAfterHours: 144 },
+    news: { ageHours: 9, staleAfterHours: 6 },
+  };
+  const r = evaluarStatus(status, new Date("2026-12-08T11:00:00Z"));
+  const region = r.find((i) => i.bloque === "regionFx");
+  assert.equal(region.workflow, "official-data.yml");
+  assert.equal(region.externa, true);
+  assert.match(region.motivo, /último dato del 2026-12-02/);
+  assert.ok(!r.some((i) => i.bloque === "cobre"));
+  assert.equal(r.find((i) => i.bloque === "news").externa, undefined);
+  assert.equal(claveSeguimiento(region), "DATO_VIEJO:regionFx", "cada fuente se sigue por separado");
+});
+
+test("decidir: fuente externa vieja relanza una vez y, si sigue 6 h después, avisa una vez al día sin relanzar más", () => {
+  const inc = { codigo: "DATO_VIEJO", clave: "DATO_VIEJO:regionFx", bloque: "regionFx", workflow: "official-data.yml", externa: true, motivo: "regionFx con 130 h (límite 120 h)" };
+  assert.deepEqual(decidir([inc], {}, ahora).map((a) => [a.tipo, a.workflow]), [["RELANZAR", "official-data.yml"]]);
+  const mem = { incidentes: { "DATO_VIEJO:regionFx": { desde: "2026-11-20T08:00:00Z", relanzadoEn: "2026-11-20T08:00:00Z", pasadas: 14 } } };
+  const acc = decidir([inc], mem, ahora);
+  assert.deepEqual(acc.map((a) => a.tipo), ["AVISAR"]);
+  assert.equal(acc[0].ventanaMs, 24 * H);
+  assert.equal(acc[0].avisoKey, "DATO_VIEJO:regionFx");
+  assert.match(acc[0].motivo, /fuente externa no publica o no responde.*omite/);
+});
+
+test("decidir: el boletín sin commit a las 06:40 se relanza y se avisa en el momento qué se hizo", () => {
+  const seis40 = new Date("2026-11-23T11:40:00Z");
+  const inc = { codigo: "BOLETIN_NO_SALIO", clave: "BOLETIN_NO_SALIO:2026-11-23", workflow: "boletin.yml", motivo: "no hay commit" };
+  const acc = decidir([inc], {}, seis40);
+  assert.deepEqual(acc.map((a) => a.tipo), ["RELANZAR", "AVISAR"]);
+  assert.equal(acc[1].critico, true, "sale aunque sean horas de silencio");
+  assert.match(acc[1].motivo, /relanzó boletin\.yml \(no duplica correos/);
+  assert.deepEqual(decidir([inc], {}, seis40, new Set(["boletin.yml"])), [], "con boletin.yml en curso se espera y no se avisa");
+});
+
+test("incidenteBoletin: avisa si el boletín de hoy salió sin la lectura del dólar; nunca reenvía", () => {
+  const lunes = new Date("2026-11-23T13:00:00Z");
+  assert.equal(incidenteBoletin({ date: "2026-11-23", recipients: 2, lectura_dolar: "determinista" }, lunes), null);
+  assert.equal(incidenteBoletin({ date: "2026-11-21", lectura_dolar: "sin lectura" }, lunes), null, "de otro día no");
+  assert.equal(incidenteBoletin(null, lunes), null);
+  const inc = incidenteBoletin({ date: "2026-11-23", recipients: 2, lectura_dolar: "sin lectura" }, lunes);
+  assert.equal(inc.codigo, "BOLETIN_SIN_LECTURA");
+  const acc = decidir([inc], {}, lunes);
+  assert.deepEqual(acc.map((a) => a.tipo), ["AVISAR"], "solo aviso: el envío es uno al día");
+  assert.equal(acc[0].ventanaMs, 24 * H);
+});
+
+test("simulacro: el boletín no salió y el real quedó viejo; el vigía relanza, avisa sin duplicar y cierra al recuperarse", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "vigia-simulacro-"));
+  const memoriaFile = path.join(dir, "mem.json");
+  const REPO = "Wagustin/macro-data-explorer";
+  const estado = { enviado: false, regionViejo: true, boletinEnCurso: false };
+  const llamadas = [];
+  const avisos = [];
+  const gh = async (args) => {
+    llamadas.push(args.join(" "));
+    if (args[0] === "run" && args[1] === "list") {
+      const runs = [{ databaseId: 1, workflowDatabaseId: 20, workflowName: "News", status: "completed", conclusion: "success", createdAt: "2026-11-23T11:00:00Z" }];
+      if (estado.boletinEnCurso) runs.push({ databaseId: 2, workflowDatabaseId: 30, workflowName: "Boletín diario", status: "in_progress", conclusion: "", createdAt: "2026-11-23T11:41:00Z" });
+      if (estado.enviado) runs.push({ databaseId: 3, workflowDatabaseId: 30, workflowName: "Boletín diario", status: "completed", conclusion: "success", createdAt: "2026-11-23T11:41:00Z" });
+      return JSON.stringify(runs);
+    }
+    if (args[0] === "workflow" && args[1] === "list") return JSON.stringify([{ id: 20, name: "News", path: ".github/workflows/news.yml" }, { id: 30, name: "Boletín diario", path: ".github/workflows/boletin.yml" }]);
+    if (args[0] === "workflow" && args[1] === "run") return "";
+    if (args[0] === "api" && args[1].includes("commits")) return JSON.stringify(estado.enviado ? [{ commit: { message: "data(boletin): enviado 2026-11-23" } }] : []);
+    return "[]";
+  };
+  const fetch = async (url) => {
+    const json = (o) => new Response(JSON.stringify(o), { status: 200 });
+    if (url.endsWith("/api/status")) {
+      return json({
+        backup: { fecha: "2026-11-23" }, news: { ageHours: 1, staleAfterHours: 6 },
+        regionFx: estado.regionViejo ? { ageHours: 130, staleAfterHours: 120, observationDate: "2026-11-17" } : { ageHours: 12, staleAfterHours: 120, observationDate: "2026-11-22" },
+      });
+    }
+    if (url.includes("/api/billing")) return json({ paymentsEnabled: false });
+    if (url.includes("smv-hechos.json")) return json({ actualizado: "2026-11-23T10:00:00Z" });
+    if (url.includes("boletin-last.json")) return json(estado.enviado ? { date: "2026-11-23", recipients: 2, lectura_dolar: "determinista" } : { date: "2026-11-21", recipients: 2 });
+    return new Response("ok", { status: 200 });
+  };
+  const io = {
+    gh, fetch, tailscale: async () => true, tcp: async () => true, esperar: async () => {},
+    avisar: async (a) => { avisos.push({ codigo: a.codigo, texto: textoAviso(a, [], new Date()) }); return { canal: "telegram" }; },
+  };
+  const correr = (iso) => pasada(new Date(iso), { seco: false, cfg: {}, memoriaFile, io });
+  const relanzos = () => llamadas.filter((l) => l.startsWith("workflow run"));
+  try {
+    // 06:40 Lima: no hay commit del envío y el real brasileño tiene 130 h.
+    const t1 = await correr("2026-11-23T11:40:00Z");
+    assert.match(t1, /BOLETIN_NO_SALIO@boletin\.yml/);
+    assert.deepEqual(relanzos().sort(), [`workflow run boletin.yml -R ${REPO}`, `workflow run official-data.yml -R ${REPO}`], "relanza solo boletin.yml y official-data.yml, sin entradas (nunca force)");
+    assert.deepEqual(avisos.map((a) => a.codigo), ["BOLETIN_NO_SALIO"], "el aviso del relanzo sale en el momento");
+    assert.match(avisos[0].texto, /Acción: RELANZAR boletin\.yml/);
+
+    // 07:10: boletin.yml en curso, todo sigue igual: no se relanza otra vez ni se repite el aviso.
+    estado.boletinEnCurso = true;
+    await correr("2026-11-23T12:10:00Z");
+    assert.equal(relanzos().length, 2);
+    assert.equal(avisos.length, 1);
+
+    // 07:40: salió el boletín y official-data trajo el dato: dos «Resuelto» con lo que hizo el vigía.
+    estado.boletinEnCurso = false;
+    estado.enviado = true;
+    estado.regionViejo = false;
+    const t3 = await correr("2026-11-23T12:40:00Z");
+    assert.match(t3, /incidentes: ninguno/);
+    assert.equal(relanzos().length, 2, "nada más que relanzar");
+    const resueltos = avisos.filter((a) => a.codigo === "RESUELTO").map((a) => a.texto);
+    assert.equal(resueltos.length, 2);
+    assert.ok(resueltos.some((t) => /BOLETIN_NO_SALIO en boletin\.yml — relanzado por el vigía/.test(t)));
+    assert.ok(resueltos.some((t) => /DATO_VIEJO en official-data\.yml — relanzado por el vigía/.test(t)));
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
