@@ -408,7 +408,8 @@ export async function lecturaEmpresa(datos, opciones = {}) {
   let salidaPrev = null;
   let motivoPrev = null;
 
-  if (process.env.NVIDIA_API_KEY || opciones.askJSON) {
+  // opciones.sinModelo: versión determinista directa (el correo se quedó sin tiempo para el modelo).
+  if (!opciones.sinModelo && (process.env.NVIDIA_API_KEY || opciones.askJSON)) {
     for (let intento = 0; intento < 2 && !salida; intento++) {
       const prompt = intento === 0 ? promptLectura(d, hechos) : promptReintento(d, salidaPrev, motivoPrev);
       let res = null;

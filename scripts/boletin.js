@@ -1226,6 +1226,28 @@ if (!Object.keys(clasif).length || !Object.keys(newsById).length) {
 // the dollar/historias/presiona pieces only, and the paid preview only adds
 // «Tus empresas».
 const lecturaDeadline = Date.now() + 90 * 1000;
+// Lecturas de empresa con el tiempo que quede; si no alcanza o el modelo tarda, la versión
+// determinista: el correo pagado nunca pierde la sección por un modelo lento (pasó el 7 y el
+// 8 de diciembre de 2026: «Lecturas de empresa omitidas»).
+async function lecturasConPresupuesto(listaDatos) {
+  const left = lecturaDeadline - Date.now();
+  if (left > 5000) {
+    try {
+      const map = await Promise.race([
+        lecturasEmpresas(listaDatos),
+        new Promise((_, rej) => { const t = setTimeout(() => rej(new Error("tiempo agotado")), left); t.unref?.(); }),
+      ]);
+      const todosDet = listaDatos.every((d) => map.get(d.nemo)?.determinista);
+      console.log(`Lecturas de empresa: ${todosDet ? "determinista (sin LLM)" : "LLM"}`);
+      return map;
+    } catch (e) {
+      console.log(`Lecturas de empresa con modelo: ${e.message}; se usa la determinista`);
+    }
+  } else {
+    console.log("Lecturas de empresa: sin tiempo para el modelo; se usa la determinista");
+  }
+  return lecturasEmpresas(listaDatos, { sinModelo: true });
+}
 const { dolar: lecturaDolarOut } = await lecturaDolarSegura(f, clasif, newsById, lecturaDeadline);
 
 // Vista previa local: los PNG se escriben junto al HTML y se referencian con
@@ -1262,22 +1284,7 @@ if (process.env.PREVIEW_EMPRESAS) {
       noticias: (c.news || []).map((n) => ({ titular: n.titulo, fuente: n.fuente, fecha: String(n.fecha_iso || "").slice(0, 10), sentimiento: n.sentimiento })),
       macro,
     }));
-    try {
-      const left = lecturaDeadline - Date.now();
-      if (left > 5000) {
-        const lecturas = await Promise.race([
-          lecturasEmpresas(listaDatos),
-          new Promise((_, rej) => { const t = setTimeout(() => rej(new Error("tiempo agotado")), Math.max(5000, left)); t.unref?.(); }),
-        ]);
-        for (const [nemo, lec] of lecturas) lecturasPreview[nemo] = lec;
-        const todosDet = listaDatos.every((d) => lecturas.get(d.nemo)?.determinista);
-        console.log(`Lecturas de empresa: ${todosDet ? "determinista (sin LLM)" : "LLM"}`);
-      } else {
-        console.log("Lecturas de empresa omitidas: sin tiempo (se envía sin la sección)");
-      }
-    } catch (e) {
-      console.log(`Lecturas de empresa no disponibles: ${e.message} (se envía sin la sección)`);
-    }
+    for (const [nemo, lec] of await lecturasConPresupuesto(listaDatos)) lecturasPreview[nemo] = lec;
   }
   previewPersonal = PREVIEW_PLAN === "gratis" ? upsell : renderPersonal(cards, lecturasPreview, imgPreview);
   previewCards = cards;
@@ -1445,22 +1452,7 @@ if (!DRY && !PREVIEW) {
         noticias: (c.news || []).map((n) => ({ titular: n.titulo, fuente: n.fuente, fecha: String(n.fecha_iso || "").slice(0, 10), sentimiento: n.sentimiento })),
         macro,
       }));
-      try {
-        const left = lecturaDeadline - Date.now();
-        if (left > 5000) {
-          const map = await Promise.race([
-            lecturasEmpresas(listaDatos),
-            new Promise((_, rej) => { const t = setTimeout(() => rej(new Error("tiempo agotado")), Math.max(5000, left)); t.unref?.(); }),
-          ]);
-          for (const [nemo, lec] of map) lecturas[nemo] = lec;
-          const todosDet = listaDatos.every((d) => map.get(d.nemo)?.determinista);
-          console.log(`Lecturas de empresa: ${todosDet ? "determinista (sin LLM)" : "LLM"}`);
-        } else {
-          console.log("Lecturas de empresa omitidas: sin tiempo (se envía sin la sección)");
-        }
-      } catch (e) {
-        console.log(`Lecturas de empresa no disponibles: ${e.message} (se envía sin la sección)`);
-      }
+      for (const [nemo, lec] of await lecturasConPresupuesto(listaDatos)) lecturas[nemo] = lec;
     }
 
     // Imágenes del envío: manda la base ya configurada; si no hay, se publican

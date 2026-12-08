@@ -299,3 +299,14 @@ test("lecturasEmpresas procesa el lote con concurrencia limitada y devuelve un M
   for (const nemo of ["A", "B", "C", "D", "E"]) assert.ok(salida.has(nemo), `falta ${nemo}`);
   assert.ok(pico <= 3, `concurrencia ${pico} supera el límite de 3`);
 });
+test("sin tiempo para el modelo (sinModelo), la lectura es la determinista y no llama al modelo", async () => {
+  let llamadas = 0;
+  const lecturas = await lecturasEmpresas([DATOS], {
+    sinModelo: true,
+    askJSON: async () => { llamadas++; throw new Error("no debería llamarse"); },
+  });
+  const out = lecturas.get(DATOS.nemo);
+  assert.equal(llamadas, 0);
+  assert.equal(out.determinista, true);
+  assert.deepEqual(out, await lecturaEmpresa(DATOS, { sinModelo: true }));
+});
