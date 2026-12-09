@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-08T21:31:29.779Z",
+  "actualizado": "2026-12-09T00:31:33.970Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,22 +24,22 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 44
+      "items": 46
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 61
+      "items": 63
     },
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 9
+      "items": 4
     },
     "la_republica": {
       "nombre": "La República Economía",
       "ok": true,
-      "items": 17
+      "items": 15
     },
     "infobae": {
       "nombre": "Infobae Perú",
@@ -54,7 +54,7 @@
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 19
+      "items": 20
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -64,12 +64,84 @@
   },
   "noticias": [
     {
-      "id": "infobae-291c190fe6",
-      "titulo": "COFIDE adjudica S/ 520,7 millones en garantías para facilitar créditos a MYPE afectadas por El Niño",
-      "url": "https://www.infobae.com/peru/2026/12/08/cofide-adjudica-s-5207-millones-en-garantias-para-facilitar-creditos-a-mype-afectadas-por-el-nino/",
+      "id": "infobae-2a65120d72",
+      "titulo": "Ganancia por pasajero de las aerolíneas bajará a USD 2,7 en 2027 por el alza del precio del combustible: una caída del 35%",
+      "url": "https://www.infobae.com/peru/2026/12/09/ganancia-por-pasajero-de-las-aerolineas-bajara-a-usd-27-en-2027-por-el-alza-del-precio-del-combustible-una-caida-del-35/",
       "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-08T21:25:28.000Z",
+      "fecha_iso": "2026-12-09T00:24:03.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-09b5ce7aa8",
+      "titulo": "The New York Times demanda a la unidad de IA de SpaceX por infringir derechos de autor",
+      "url": "https://www.bloomberglinea.com/actualidad/the-new-york-times-demanda-a-la-unidad-de-ia-de-spacex-por-infringir-derechos-de-autor/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-09T00:11:03.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-ab9592f38a",
+      "titulo": "“Ojalá Dios proteja al país”: Julio Velarde, presidente del BCR, estima pérdidas económicas cercanas al 2 % del PBI por El Niño",
+      "url": "https://www.infobae.com/peru/2026/12/08/ojala-dios-proteja-al-pais-julio-velarde-presidente-del-bcr-estima-perdidas-economicas-cercanas-al-2-del-pbi-por-el-nino/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-09T00:02:31.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-ec24860391",
+      "titulo": "MEF transfiere S/ 114 millones a Mindef para reforzar seguridad en penales y lucha contra el crimen",
+      "url": "https://gestion.pe/economia/mef-transfiere-s114-millones-a-mindef-para-reforzar-seguridad-en-penales-y-lucha-contra-el-crimen-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-08T23:28:03.000Z",
       "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-1002aa625c",
+      "titulo": "Precio del dólar hoy, martes 8 de diciembre: en cuánto cerró el tipo de cambio en Perú",
+      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-hoy-en-peru-2026-a-cuanto-esta-el-tipo-de-cambio-del-martes-8-de-diciembre-tasa-cotizacion-compra-y-venta-segun-bcrp-dolares-a-soles-sbs-ocona-lbposting-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-08T23:00:00.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-e73b1b2cdc",
+      "titulo": "Julio Velarde advierte sobre un fenómeno de El Niño “fuertísimo”: “Ojalá Dios proteja al país”",
+      "url": "https://elcomercio.pe/economia/peru/julio-velarde-advierte-sobre-un-fenomeno-de-el-nino-fuertisimo-cuanto-podria-afectar-a-la-economia-peruana-bcr-fen-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-08T22:54:36.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-2b64dc3fa5",
+      "titulo": "Nu celebra cinco años en la Bolsa de Nueva York: “Estamos entre las empresas financieras más rentables del mundo”",
+      "url": "https://elcomercio.pe/economia/peru/nu-celebra-cinco-anos-en-la-bolsa-de-nueva-york-estamos-entre-las-empresas-financieras-mas-rentables-del-mundo-nubank-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-08T22:51:45.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-8475a63e34",
+      "titulo": "Gobiernos regionales y locales tendrán S/3.696 millones en 2027: 77% será gasto corriente",
+      "url": "https://larepublica.pe/economia/2026/12/08/gobiernos-regionales-y-locales-tendran-s3696-millones-en-2027-77-sera-gasto-corriente-hnews-170272",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-08T22:48:38.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-80392bdc68",
+      "titulo": "Resultados ONPE EN VIVO: así va el conteo de votos de las Elecciones Regionales 2026, segunda vuelta",
+      "url": "https://www.infobae.com/peru/2026/12/06/resultados-onpe-en-vivo-conteo-de-votos-de-la-segunda-vuelta-regional-2026-y-los-nuevos-presidentes-regionales/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-08T22:45:25.000Z",
+      "categoria": "Mundo",
       "semaforo": "AMARILLO"
     },
     {
@@ -77,7 +149,142 @@
       "titulo": "Nestlé, dueña de D’Onofrio y Buon Natale: “Todo se define la semana de Navidad, que concentra el 60% del consumo”",
       "url": "https://elcomercio.pe/economia/nestle-duena-de-donofrio-y-buon-natale-todo-se-define-la-semana-de-navidad-que-concentra-el-60-del-consumo-noticia/",
       "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-08T21:16:29.000Z",
+      "fecha_iso": "2026-12-08T22:34:33.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-47c386a140",
+      "titulo": "Navidad 2026: peruanos mantienen las ganas de celebrar, pero el consumo será más cauteloso, ¿será una feliz celebración?",
+      "url": "https://elcomercio.pe/economia/dia-1/navidad-2026-peruanos-mantienen-las-ganas-de-celebrar-pero-el-consumo-sera-mas-cauteloso-sera-una-feliz-celebracion-navidad-en-lima-consumo-navideno-navidad-en-peru-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-08T22:28:09.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-b8e9e2f222",
+      "titulo": "China y Corea del Norte apoyan a Infantino en su reelección al frente de la FIFA",
+      "url": "https://gestion.pe/economia/empresas/china-y-corea-del-norte-apoyan-a-infantino-en-su-reeleccion-al-frente-de-la-fifa-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-08T22:22:54.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-0269db0dfb",
+      "titulo": "Un magnate petrolero respaldado por Trump intenta dejar atrás su imagen de villano en Venezuela",
+      "url": "https://www.bloomberglinea.com/latinoamerica/venezuela/el-magnate-petrolero-respaldado-por-trump-intenta-dejar-atras-su-imagen-de-villano-en-venezuela/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-08T22:22:10.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-050dd7da65",
+      "titulo": "¿Boletos aéreos más caros en 2027? El combustible presiona las tarifas",
+      "url": "https://gestion.pe/mundo/internacional/viajar-en-avion-seria-mas-caro-en-2027-iata-anticipa-un-alza-en-los-pasajes-a-nivel-mundial-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-08T22:15:36.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-d45aaf46df",
+      "titulo": "Minem aprueba reglamento de generación distribuida para impulsar el autoconsumo eléctrico",
+      "url": "https://andina.pe/agencia/noticia-minem-aprueba-reglamento-generacion-distribuida-para-impulsar-autoconsumo-electrico-1103077.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-08T22:15:35.000Z",
+      "categoria": "Energía",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "el_comercio-87ef43b9ca",
+      "titulo": "Minsur firma proyecto de exploración de cobre en Lima: el acuerdo con Latin Metals para quedarse con proyecto Lacsha",
+      "url": "https://elcomercio.pe/economia/peru/minsur-firma-proyecto-de-exploracion-de-cobre-en-lima-el-acuerdo-con-latin-metals-para-quedarse-proyecto-lacsha-l-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-08T22:03:24.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-bd19a52e11",
+      "titulo": "Inversión privada crecería 6,9% en 2027 pese a los riesgos económicos y climáticos, según la Asociación Automotriz del Perú",
+      "url": "https://elcomercio.pe/economia/peru/inversion-privada-creceria-69-en-2027-pese-a-los-riesgos-economicos-y-climaticos-segun-la-asociacion-automotriz-del-peru-l-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-08T22:03:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-b5f56469b7",
+      "titulo": "Presidente de Microsoft pide al Congreso de Estados Unidos una ley para restringir la IA",
+      "url": "https://gestion.pe/economia/empresas/presidente-de-microsoft-pide-al-congreso-de-estados-unidos-una-ley-para-restringir-la-ia-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-08T22:02:39.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-d3f0367036",
+      "titulo": "Wall Street cierra en verde mientras el sector tecnológico se recupera de las pérdidas",
+      "url": "https://elcomercio.pe/economia/mercados/wall-street-cierra-en-verde-mientras-el-sector-tecnologico-se-recupera-de-las-perdidas-estados-unidos-nasdaq-dow-jones-sp-500-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-08T21:59:44.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-624445ca66",
+      "titulo": "Mientras Central Plaza sigue en obra, Los Olivos plantea otro mall: ¿en qué terreno?",
+      "url": "https://gestion.pe/economia/los-olivos-reaviva-su-busqueda-de-un-mall-plantea-uno-en-su-sede-y-otro-estaria-en-2027-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-08T21:58:42.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-8d8c3090fd",
+      "titulo": "Lluvias en Pasco desbordan ríos, inundan viviendas y dejan a una niña de tres años desaparecida tras vuelco de bote",
+      "url": "https://www.infobae.com/peru/2026/12/08/lluvias-en-pasco-desbordan-rios-inundan-viviendas-y-dejan-a-una-nina-de-tres-anos-desaparecida-tras-vuelco-de-bote/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-08T21:44:26.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-99ef09727b",
+      "titulo": "Crece la trama por contrabando de chips Nvidia: EE. UU. imputa a tres hombres por desviar servidores de IA a China vía Megaspeed",
+      "url": "https://rpp.pe/mundo/actualidad/caso-nvidia-ee-uu-imputa-a-tres-hombres-por-desviar-chips-a-china-noticia-1721874",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-08T21:43:42.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-f679466fe2",
+      "titulo": "Wall Street registra un repunte cauteloso en medio de la volatilidad de Nvidia",
+      "url": "https://www.bloomberglinea.com/mercados/wall-street-repunta-de-la-mano-de-nvidia-mientras-los-mercados-esperan-la-decision-de-la-fed/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-08T21:37:24.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-7c57afe878",
+      "titulo": "Hogares podrán bajar sus recibos de luz aprovechando la ola de calor: Minem aprueba reglamento para impulsar el autoconsumo eléctrico",
+      "url": "https://elcomercio.pe/economia/peru/hogares-podran-bajar-sus-recibos-de-luz-aprovechando-la-ola-de-calor-minem-aprueba-reglamento-para-impulsar-el-autoconsumo-electrico-l-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-08T21:33:05.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-291c190fe6",
+      "titulo": "COFIDE adjudica S/ 520,7 millones en garantías para facilitar créditos a MYPE afectadas por El Niño",
+      "url": "https://www.infobae.com/peru/2026/12/08/cofide-adjudica-s-5207-millones-en-garantias-para-facilitar-creditos-a-mype-afectadas-por-el-nino/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-08T21:25:28.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
@@ -134,33 +341,6 @@
       "fecha_iso": "2026-12-08T20:32:47.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "el_comercio-1002aa625c",
-      "titulo": "Precio del dólar hoy, martes 8 de diciembre: en cuánto cerró el tipo de cambio en Perú",
-      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-hoy-en-peru-2026-a-cuanto-esta-el-tipo-de-cambio-del-martes-8-de-diciembre-tasa-cotizacion-compra-y-venta-segun-bcrp-dolares-a-soles-sbs-ocona-lbposting-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-08T20:30:54.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-47c386a140",
-      "titulo": "Navidad 2026: peruanos mantienen las ganas de celebrar, pero el consumo será más cauteloso, ¿será una feliz celebración?",
-      "url": "https://elcomercio.pe/economia/dia-1/navidad-2026-peruanos-mantienen-las-ganas-de-celebrar-pero-el-consumo-sera-mas-cauteloso-sera-una-feliz-celebracion-navidad-en-lima-consumo-navideno-navidad-en-peru-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-08T20:24:04.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-80392bdc68",
-      "titulo": "Resultados ONPE EN VIVO: así va el conteo de votos de las Elecciones Regionales 2026, segunda vuelta",
-      "url": "https://www.infobae.com/peru/2026/12/06/resultados-onpe-en-vivo-conteo-de-votos-de-la-segunda-vuelta-regional-2026-y-los-nuevos-presidentes-regionales/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-08T20:23:36.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
     },
     {
       "id": "infobae-2e6d5b3f94",
@@ -244,33 +424,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "infobae-ab9592f38a",
-      "titulo": "“Ojalá Dios proteja al país”: Julio Velarde, presidente del BCR, estima pérdidas económicas cercanas al 2 % del PBI por El Niño",
-      "url": "https://www.infobae.com/peru/2026/12/08/ojala-dios-proteja-al-pais-julio-velarde-presidente-del-bcr-estima-perdidas-economicas-cercanas-al-2-del-pbi-por-el-nino/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-08T19:41:30.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-87ef43b9ca",
-      "titulo": "Minsur firma proyecto de exploración de cobre en Lima: el acuerdo con Latin Metals para quedarse proyecto Lacsha",
-      "url": "https://elcomercio.pe/economia/peru/minsur-firma-proyecto-de-exploracion-de-cobre-en-lima-el-acuerdo-con-latin-metals-para-quedarse-proyecto-lacsha-l-ultimas-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-08T19:39:07.000Z",
-      "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-e73b1b2cdc",
-      "titulo": "Julio Velarde advierte sobre un fenómeno de El Niño “fuertísimo”: “Ojalá Dios proteja al país”",
-      "url": "https://elcomercio.pe/economia/peru/julio-velarde-advierte-sobre-un-fenomeno-de-el-nino-fuertisimo-cuanto-podria-afectar-a-la-economia-peruana-bcr-fen-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-08T19:33:06.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "mef-9292ac162a",
       "titulo": "Perú fortalece su agenda de inversiones y reformas económicas en encuentro de alto nivel de la OCDE en París",
       "url": "https://www.gob.pe/institucion/mef/noticias/1485750-peru-fortalece-su-agenda-de-inversiones-y-reformas-economicas-en-encuentro-de-alto-nivel-de-la-ocde-en-paris",
@@ -278,15 +431,6 @@
       "fecha_iso": "2026-12-08T19:33:00.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "el_comercio-2b64dc3fa5",
-      "titulo": "Nu celebra cinco años en la Bolsa de Nueva York: “Estamos entre las empresas financieras más rentables del mundo”",
-      "url": "https://elcomercio.pe/economia/peru/nu-celebra-cinco-anos-en-la-bolsa-de-nueva-york-estamos-entre-las-empresas-financieras-mas-rentables-del-mundo-nubank-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-08T19:31:31.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
     },
     {
       "id": "andina-8a3054ffba",
@@ -415,24 +559,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "rpp-0a84248940",
-      "titulo": "Cusco: suspenden tramo ferroviario entre Machupicchu e Hidroeléctrica tras caída de rocas a la vía",
-      "url": "https://rpp.pe/peru/cusco/cusco-suspenden-tramo-ferroviario-entre-machupicchu-e-hidroelectrica-tras-caida-de-rocas-a-la-via-noticia-1721835",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-08T18:00:55.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-624445ca66",
-      "titulo": "Mientras Central Plaza sigue en obra, Los Olivos plantea otro mall: ¿en qué terreno?",
-      "url": "https://gestion.pe/economia/los-olivos-reaviva-su-busqueda-de-un-mall-plantea-uno-en-su-sede-y-otro-estaria-en-2027-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-08T17:51:54.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "infobae-dd8e4990d3",
       "titulo": "Visita del papa León XIV impulsaría las cifras de turismo con respecto al 2025, pero aún estaría lejos de su meta",
       "url": "https://www.infobae.com/peru/2026/12/08/visita-del-papa-leon-xiv-impulsaria-las-cifras-de-turismo-con-respecto-al-2025-pero-aun-estaria-lejos-de-su-meta/",
@@ -457,15 +583,6 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-12-08T17:31:03.000Z",
       "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-66e88a75a0",
-      "titulo": "Rusia condonará deudas a quienes se alisten para combatir en Ucrania",
-      "url": "https://rpp.pe/mundo/rusia/rusia-condonara-deudas-a-quienes-se-alisten-para-combatir-en-ucrania-noticia-1721822",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-08T17:30:08.000Z",
-      "categoria": "Mundo",
       "semaforo": "AMARILLO"
     },
     {
@@ -514,15 +631,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "bloomberg_linea-f679466fe2",
-      "titulo": "Wall Street repunta de la mano de Nvidia mientras los mercados esperan la decisión de la Fed",
-      "url": "https://www.bloomberglinea.com/mercados/wall-street-repunta-de-la-mano-de-nvidia-mientras-los-mercados-esperan-la-decision-de-la-fed/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-08T17:11:38.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-0789ce6338",
       "titulo": "Falabella amplía su apuesta en Perú: ¿nueva marca de la chilena a la vista?",
       "url": "https://gestion.pe/economia/empresas/falabella-amplia-su-apuesta-por-las-marcas-propias-en-peru-que-prepara-la-chilena-para-el-mercado-peruano-noticia/",
@@ -538,15 +646,6 @@
       "fuente": "Infobae Perú",
       "fecha_iso": "2026-12-08T17:05:44.000Z",
       "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-54bb846093",
-      "titulo": "Departamento de Estado de EE.UU. confirma que fue blanco de un ciberataque",
-      "url": "https://rpp.pe/mundo/estados-unidos/departamento-de-estado-de-eeuu-confirma-que-fue-blanco-de-un-ciberataque-noticia-1721824",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-08T17:00:03.000Z",
-      "categoria": "Mundo",
       "semaforo": "AMARILLO"
     },
     {
@@ -566,15 +665,6 @@
       "fecha_iso": "2026-12-08T16:56:03.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "rpp-af983190ff",
-      "titulo": "“No han sido olvidados”: Michael Jordan donó 20 millones de dólares para ayudar a exjugadores de la NBA en dificultades",
-      "url": "https://rpp.pe/multideportes/mas-deportes/michael-jordan-dono-20-millones-para-ayudar-a-exjugadores-de-la-nba-en-dificultades-noticia-1721823",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-08T16:55:09.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
     },
     {
       "id": "gestion-dd8682b1dc",
@@ -658,15 +748,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "rpp-f85ad1bc32",
-      "titulo": "Bus de la empresa El Rápido se despistó, chocó con puente peatonal y terminó bloqueando la Panamericana Norte",
-      "url": "https://rpp.pe/lima/accidentes/smp-bus-de-la-empresa-el-rapido-se-despisto-choco-con-puente-peatonal-y-termino-bloqueando-la-panamericana-norte-noticia-1721817",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-08T16:00:40.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "andina-02ea3a13d3",
       "titulo": "Minem capacitó a más de 230 estudiantes de la Universidad Nacional del Altiplano",
       "url": "https://andina.pe/agencia/noticia-minem-capacito-a-mas-230-estudiantes-de-universidad-nacional-del-altiplano-1103044.aspx",
@@ -674,15 +755,6 @@
       "fecha_iso": "2026-12-08T15:35:15.000Z",
       "categoria": "Otros",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "rpp-32e315b7c0",
-      "titulo": "Especialista en conflictos sociales advierte que plazo de seis meses para formalización minera \"es muy difícil\" de cumplir",
-      "url": "https://rpp.pe/peru/actualidad/especialista-en-conflictos-sociales-advierte-que-plazo-de-seis-meses-para-formalizacion-minera-es-muy-dificil-de-cumplir-noticia-1721811",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-08T15:30:10.000Z",
-      "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
     },
     {
       "id": "infobae-4c0110783a",
@@ -709,15 +781,6 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-12-08T15:00:00.000Z",
       "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-07f755a41f",
-      "titulo": "La tecnología en puertos como Chancay pone contra las cuerdas al Ministerio de Trabajo",
-      "url": "https://www.infobae.com/peru/2026/12/08/la-tecnologia-en-puertos-como-chancay-pone-contra-las-cuerdas-al-ministerio-de-trabajo/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-08T14:56:45.000Z",
-      "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
     {
@@ -791,24 +854,6 @@
       "fecha_iso": "2026-12-08T13:55:57.000Z",
       "categoria": "Bolsa y empresas",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "infobae-cb93f75ceb",
-      "titulo": "Hogares, empresas y comercios podrán aprovechar la ola de calor para bajar sus recibos de luz en invierno",
-      "url": "https://www.infobae.com/peru/2026/12/08/hogares-comercios-y-empresas-podran-aprovechar-la-ola-de-calor-para-bajar-sus-recibos-de-luz-en-invierno/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-08T13:37:23.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-050dd7da65",
-      "titulo": "¿Boletos aéreos más caros en 2027? El combustible presiona las tarifas",
-      "url": "https://gestion.pe/mundo/internacional/viajar-en-avion-seria-mas-caro-en-2027-iata-anticipa-un-alza-en-los-pasajes-a-nivel-mundial-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-08T13:35:14.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
     },
     {
       "id": "andina-148639da80",
@@ -919,15 +964,6 @@
       "semaforo": "VERDE"
     },
     {
-      "id": "andina-e5bf072685",
-      "titulo": "¿Más contrataciones laborales por fiestas?: las 4 claves para evitar errores en la empresa",
-      "url": "https://andina.pe/agencia/noticia-mas-contrataciones-laborales-fiestas-las-4-claves-para-evitar-errores-la-empresa-1103014.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-08T08:00:00.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "VERDE"
-    },
-    {
       "id": "gestion-eb300d2cac",
       "titulo": "Contraloría tendrá acceso a información financiera y contable de la Sunat",
       "url": "https://gestion.pe/economia/contraloria-tendra-acceso-a-informacion-financiera-y-contable-de-la-sunat-noticia/",
@@ -1015,51 +1051,6 @@
       "fuente": "Bloomberg Línea",
       "fecha_iso": "2026-12-08T00:30:49.000Z",
       "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-db81bdaa86",
-      "titulo": "Gustavo Yamada, vicerrector de Investigación de la UP: “Las mypes no pueden tener la carga de una gran empresa”",
-      "url": "https://elcomercio.pe/economia/peru/gustavo-yamada-vicerrector-de-investigacion-de-la-up-las-mypes-no-pueden-tener-la-carga-de-una-gran-empresa-universidad-del-pacifico-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-08T00:27:45.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-3b64686fc8",
-      "titulo": "Perú lideraría crecimiento económico en la región: OCDE estima un aumento de 3,1% este 2026, ¿qué lo explica?",
-      "url": "https://elcomercio.pe/economia/peru-lideraria-crecimiento-economico-en-la-region-ocde-estima-un-aumento-de-31-este-2026-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-08T00:23:04.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-4045fe6470",
-      "titulo": "Claro-Wow: Indecopi pasa a segunda fase evaluación de compra y analiza riesgos de competencia",
-      "url": "https://gestion.pe/economia/empresas/claro-wow-indecopi-identifica-riesgos-de-competencia-y-pasa-compra-a-segunda-fase-de-evaluacion-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-08T00:20:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "la_republica-d522ec2b49",
-      "titulo": "Ley MAPE: Senado busca votar proyecto que plantea cerrar el Reinfo antes del 15 de diciembre",
-      "url": "https://larepublica.pe/economia/2026/12/07/ley-mape-senado-promete-votar-proyecto-que-plantea-cerrar-el-reinfo-antes-del-15-de-diciembre-hnews-272013",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-12-08T00:14:16.000Z",
-      "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-397b450af0",
-      "titulo": "AlaCena apunta a duplicar el consumo per cápita de salsas envasadas hacia el 2028, ¿cuál es su estrategia?",
-      "url": "https://elcomercio.pe/economia/dia-1/alacena-apuesta-por-la-innovacion-para-sostener-su-crecimiento-a-doble-digito-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-08T00:06:18.000Z",
-      "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     }
   ]
