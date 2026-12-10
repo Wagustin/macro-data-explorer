@@ -1,12 +1,12 @@
 {
- "actualizado": "2026-12-10T09:05:36.252Z",
- "modelo": "Gemini models/gemini-2.5-flash",
+ "actualizado": "2026-12-10T09:39:00.677Z",
+ "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "La Reserva Federal incrementa la tasa de interés",
-   "nota": "La Reserva Federal de Estados Unidos decidió elevar las tasas de interés en un cuarto de punto porcentual para frenar la inflación actual. Como consecuencia de esta medida, los mercados financieros en Wall Street cerraron con resultados mixtos y sin variaciones significativas.",
-   "tema": "Dólar y BCRP",
+   "titulo": "Fed sube tasas y anticipa más alzas en 2027",
+   "nota": "La Reserva Federal aumentó la tasa de interés en un cuarto de punto porcentual y señaló que habrá nuevos incrementos el próximo año. Wall Street cerró casi sin cambios tras el anuncio y las señales de mayor endurecimiento monetario.",
+   "tema": "Mundo",
    "empresas": [],
    "fuentes": [
     {
@@ -26,6 +26,12 @@
      "fuente": "Bloomberg Línea",
      "url": "https://www.bloomberglinea.com/mercados/sp-500-retrocede-antes-de-la-decision-de-la-fed-y-en-medio-de-las-dudas-sobre-nvidia/",
      "fecha": "2026-12-09T21:42:25.000Z"
+    },
+    {
+     "titulo": "Wall Street en negativo a la espera de la Fed",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/wall-street-en-negativo-a-la-espera-de-la-fed-l-mercados-l-wall-street-l-ultimas-noticia/",
+     "fecha": "2026-12-09T16:17:13.000Z"
     }
    ],
    "revision": {
@@ -35,8 +41,8 @@
    }
   },
   {
-   "titulo": "Comisión de Economía busca archivar nuevo retiro AFP",
-   "nota": "La Comisión de Economía propuso archivar los proyectos legislativos que permitían un nuevo desembolso de los fondos de pensiones de las AFP. Esta decisión apunta a rechazar las iniciativas presentadas ante el Congreso para permitir retiros extraordinarios.",
+   "titulo": "Comisión de Economía recomienda archivar retiros de AFP",
+   "nota": "La Comisión de Economía del Congreso propuso rechazar y archivar los proyectos que permiten un nuevo desembolso de hasta 22.000 soles. La medida busca poner fin a los retiros extraordinarios de fondos de pensiones.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
@@ -53,6 +59,12 @@
      "fecha": "2026-12-10T03:34:07.000Z"
     },
     {
+     "titulo": "Comisión de Economía de la Cámara de Diputados recomienda no aprobar y archivar proyectos de retiro de AFP",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/retiro-afp-comision-de-economia-recomienda-archivar-proyectos-vinculados-al-fenomeno-el-nino-ultimas-noticia/",
+     "fecha": "2026-12-10T02:33:36.000Z"
+    },
+    {
      "titulo": "¿Fin de los retiros AFP? Comisión de Economía busca archivar proyectos de ley para nuevo desembolso",
      "fuente": "Infobae Perú",
      "url": "https://www.infobae.com/peru/2026/12/10/fin-de-los-retiros-afp-comision-de-economia-busca-archivar-proyectos-de-ley-para-nuevo-desembolso/",
@@ -66,13 +78,69 @@
    }
   },
   {
-   "titulo": "Ataques y bloqueos afectan operaciones mineras e infraestructura",
-   "nota": "Mineros informales bloquearon tramos de la Panamericana Sur en Ica y Arequipa, lo que generó pasajeros varados y restricciones en los pasajes. Asimismo, mineros ilegales atacaron con explosivos a una empresa minera en Pataz dejando varios trabajadores heridos.",
+   "titulo": "Gobierno avanza plan para reducir déficit fiscal al 1% del PBI",
+   "nota": "La propuesta oficial para que el déficit fiscal llegue al 1% del PBI en 2031 avanzó en el Congreso. El plan forma parte de la estrategia de consolidación de las finanzas públicas.",
+   "tema": "Economía y fiscal",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Avanza propuesta de Gobierno para que déficit fiscal llegue a 1% del PBI en 2031",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/avanza-propuesta-de-gobierno-para-que-deficit-fiscal-llegue-a-1-del-pbi-en-2031-noticia/",
+     "fecha": "2026-12-10T00:45:38.000Z"
+    },
+    {
+     "titulo": "Déficit fiscal: propuesta de Gobierno para que llegue a 1% del PBI en 2031 avanza en Congreso",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/deficit-fiscal-propuesta-del-gobierno-de-keiko-fujimori-para-que-llegue-al-1-del-pbi-en-2031-avanza-en-congreso-de-peru-noticia/",
+     "fecha": "2026-12-09T20:45:05.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": null,
+    "ok": null,
+    "motivo": "revisor no disponible"
+   }
+  },
+  {
+   "titulo": "El Niño golpea agroexportaciones y presupuesto de emergencia",
+   "nota": "Ocho regiones ejecutaron menos del 70% de su presupuesto de emergencia y dejaron 155 millones de soles sin gastar. Las agroexportaciones podrían caer 6,2% en 2026 y hasta 17,2% en 2027 por el fenómeno climático.",
+   "tema": "Economía y fiscal",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Fenómeno El Niño: ocho regiones ejecutaron menos del 70% de su presupuesto de emergencia y dejaron S/155 millones sin gastar",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/10/fenomeno-el-nino-ocho-regiones-ejecutaron-menos-del-70-de-su-presupuesto-de-emergencia-y-dejaron-s155-millones-sin-gastar/",
+     "fecha": "2026-12-10T03:01:17.000Z"
+    },
+    {
+     "titulo": "Fenómeno El Niño golpea al agro peruano: agroexportaciones caerían 6,2% en 2026 y hasta 17,2% en 2027",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/10/fenomeno-el-nino-golpea-al-agro-peruano-agroexportaciones-caerian-62-en-2026-y-hasta-172-en-2027/",
+     "fecha": "2026-12-10T00:12:50.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": null,
+    "ok": null,
+    "motivo": "revisor no disponible"
+   }
+  },
+  {
+   "titulo": "Mineros informales bloquean Panamericana Sur y atacan minera formal",
+   "nota": "Mineros informales bloquearon la Panamericana Sur en Arequipa e Ica, dejando vehículos varados y restringiendo la venta de pasajes. En Pataz, mineros ilegales atacaron con explosivos a Minera Poderosa e hirieron a nueve trabajadores.",
    "tema": "Minería y metales",
    "empresas": [
     "PODERC1"
    ],
    "fuentes": [
+    {
+     "titulo": "Arequipa: mineros artesanales bloquean la Panamericana Sur en el puente Ocoña y dejan decenas de vehículos varados",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/peru/arequipa/arequipa-mineros-bloquean-panamericana-sur-en-puente-ocona-noticia-1722048",
+     "fecha": "2026-12-10T00:09:24.000Z"
+    },
     {
      "titulo": "Mineros informales bloquean la Panamericana Sur en Ica y Arequipa: pasajeros y transportistas permanecen varados",
      "fuente": "Infobae Perú",
@@ -93,55 +161,16 @@
    }
   },
   {
-   "titulo": "El Banco Central advierte pérdidas económicas por El Niño",
-   "nota": "El presidente del Banco Central de Reserva estimó que las pérdidas económicas en el país se acercarán al dos por ciento del producto bruto interno debido al Fenómeno El Niño. Además, se alertó que millones de peruanos se encuentran en riesgo de inundaciones e inseguridad alimentaria.",
-   "tema": "Economía y fiscal",
-   "empresas": [
-    "MINSURI1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "El Niño: 9 millones de peruanos en riesgo por inundaciones, mientras agro aún “tiembla”",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/el-nino-9-millones-de-peruanos-en-riesgo-por-inundaciones-mientras-agro-aun-tiembla-segun-pronosticos-hasta-febrero-2027-noticia/",
-     "fecha": "2026-12-10T04:00:00.000Z"
-    },
-    {
-     "titulo": "“Ojalá Dios proteja al país”: Julio Velarde, presidente del BCR, estima pérdidas económicas cercanas al 2 % del PBI por El Niño",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/08/ojala-dios-proteja-al-pais-julio-velarde-presidente-del-bcr-estima-perdidas-economicas-cercanas-al-2-del-pbi-por-el-nino/",
-     "fecha": "2026-12-09T23:28:48.000Z"
-    },
-    {
-     "titulo": "Fenómeno El Niño: 2.7 millones de peruanos están en riesgo de inseguridad alimentaria",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/fenomeno-el-nino-27-millones-de-peruanos-estan-en-riesgo-de-inseguridad-alimentaria-l-ultimas-noticia/",
-     "fecha": "2026-12-09T17:49:43.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
-   }
-  },
-  {
-   "titulo": "Avanza en el Congreso la propuesta sobre el déficit fiscal",
-   "nota": "La propuesta impulsada por el Gobierno para lograr que el déficit fiscal llegue al uno por ciento del producto bruto interno en el año 2031 continúa avanzando en el Congreso de la República.",
-   "tema": "Economía y fiscal",
+   "titulo": "Producción de oro formal cae en siete de las diez principales minas",
+   "nota": "La producción de oro formal disminuyó en siete de las diez principales minas del Perú. La caída refleja menores leyes de ley y problemas operativos en el sector.",
+   "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Avanza propuesta de Gobierno para que déficit fiscal llegue a 1% del PBI en 2031",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/avanza-propuesta-de-gobierno-para-que-deficit-fiscal-llegue-a-1-del-pbi-en-2031-noticia/",
-     "fecha": "2026-12-10T00:45:38.000Z"
-    },
-    {
-     "titulo": "Déficit fiscal: propuesta de Gobierno para que llegue a 1% del PBI en 2031 avanza en Congreso",
+     "titulo": "Oro formal: producción cae en siete de las 10 principales minas del Perú",
      "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/deficit-fiscal-propuesta-del-gobierno-de-keiko-fujimori-para-que-llegue-al-1-del-pbi-en-2031-avanza-en-congreso-de-peru-noticia/",
-     "fecha": "2026-12-09T20:45:05.000Z"
+     "url": "https://gestion.pe/economia/oro-formal-produccion-cae-en-siete-de-las-10-principales-minas-del-peru-mientras-exportaciones-se-disparan-noticia/",
+     "fecha": "2026-12-09T20:15:00.000Z"
     }
    ],
    "revision": {

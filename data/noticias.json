@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-10T09:01:43.410Z",
+  "actualizado": "2026-12-10T09:34:38.024Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -39,7 +39,7 @@
     "la_republica": {
       "nombre": "La República Economía",
       "ok": true,
-      "items": 10
+      "items": 11
     },
     "infobae": {
       "nombre": "Infobae Perú",
@@ -48,13 +48,13 @@
     },
     "semana_economica": {
       "nombre": "Semana Económica",
-      "ok": true,
-      "items": 15
+      "ok": false,
+      "items": 0
     },
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 20
+      "items": 22
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -63,6 +63,33 @@
     }
   },
   "noticias": [
+    {
+      "id": "bloomberg_linea-276efad6cc",
+      "titulo": "El oro revierte ganancias tras señales de la Fed de nuevas alzas de tasas",
+      "url": "https://www.bloomberglinea.com/mercados/el-oro-revierte-ganancias-tras-senales-de-la-fed-de-nuevas-alzas-de-tasas/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-10T09:30:19.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-6ca7cf38c3",
+      "titulo": "Precio del dólar hoy en Perú, jueves 10 de diciembre: revisa el tipo de cambio en bancos y casas de cambio",
+      "url": "https://larepublica.pe/economia/precio-del-dolar/2026/12/10/precio-del-dolar-hoy-en-peru-jueves-10-de-diciembre-revisa-el-tipo-de-cambio-en-bancos-y-casas-de-cambio-360360",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-10T09:30:00.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-d2ce0cdc9e",
+      "titulo": "Caravanas de migrantes en México se desintegran ante presión de Trump",
+      "url": "https://www.bloomberglinea.com/latinoamerica/mexico/caravanas-de-migrantes-en-mexico-se-desintegran-ante-presion-de-trump/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-10T09:07:00.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
     {
       "id": "bloomberg_linea-66ad10607c",
       "titulo": "El cobre cae por temores sobre la demanda ante el endurecimiento monetario de la Fed",
@@ -1014,33 +1041,6 @@
       "url": "https://andina.pe/agencia/noticia-pago-onp-diciembre-2026-mira-cronograma-apellido-para-pension-bono-y-grati-1102127.aspx",
       "fuente": "Agencia Andina",
       "fecha_iso": "2026-12-09T11:37:12.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "rpp-b2b7dfb88b",
-      "titulo": "Precio del dólar Perú y tipo de cambio hoy 09 de diciembre del 2026",
-      "url": "https://rpp.pe/economia/economia/precio-del-dolar-peru-y-tipo-de-cambio-hoy-09-de-diciembre-del-2026-noticia-1721925",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-09T11:05:39.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-7abc3dca20",
-      "titulo": "Argentina: dólar blue hoy a cuánto cotiza este miércoles 09 de diciembre",
-      "url": "https://rpp.pe/mundo/argentina/argentina-dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-09-de-diciembre-noticia-1721923",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-09T10:59:39.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-5447ebb1a9",
-      "titulo": "Nueva sueldo mínimo eleva gratificación de diciembre: ¿cuánto recibirán los trabajadores?",
-      "url": "https://andina.pe/agencia/noticia-nueva-sueldo-minimo-eleva-gratificacion-diciembre-cuanto-recibiran-los-trabajadores-1102946.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-09T10:00:00.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "VERDE"
     }
