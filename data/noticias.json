@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-10T06:01:32.443Z",
+  "actualizado": "2026-12-10T09:01:43.410Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -29,7 +29,7 @@
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 37
+      "items": 38
     },
     "rpp": {
       "nombre": "RPP Noticias",
@@ -44,17 +44,17 @@
     "infobae": {
       "nombre": "Infobae Perú",
       "ok": true,
-      "items": 18
+      "items": 17
     },
     "semana_economica": {
       "nombre": "Semana Económica",
-      "ok": false,
-      "items": 0
+      "ok": true,
+      "items": 15
     },
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 22
+      "items": 20
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -63,6 +63,33 @@
     }
   },
   "noticias": [
+    {
+      "id": "bloomberg_linea-66ad10607c",
+      "titulo": "El cobre cae por temores sobre la demanda ante el endurecimiento monetario de la Fed",
+      "url": "https://www.bloomberglinea.com/mercados/el-cobre-cae-por-temores-sobre-la-demanda-ante-el-endurecimiento-monetario-de-la-fed/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-10T08:40:39.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-1019baf506",
+      "titulo": "Precio del dólar en Perú hoy, jueves 10 de diciembre: cuál es el tipo de cambio del día",
+      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-peru-hoy-jueves-10-diciembre-tipo-de-cambio-compra-venta-bcrp-sbs-cotizacion-lbposting-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-10T06:49:35.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-99be7d3769",
+      "titulo": "Comisión de Economía propone archivar proyectos de nuevo retiro de ahorros de las AFP",
+      "url": "https://gestion.pe/economia/comision-de-economia-de-diputados-propone-archivar-proyectos-de-nuevo-retiro-de-ahorros-de-las-afp-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-10T06:00:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
     {
       "id": "bloomberg_linea-d337e1d190",
       "titulo": "OpenAI prueba función para que su agente de IA realice llamadas en nombre de usuarios",
@@ -286,15 +313,6 @@
       "fuente": "Infobae Perú",
       "fecha_iso": "2026-12-09T23:48:58.000Z",
       "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-99be7d3769",
-      "titulo": "Comisión de Economía propone archivar proyectos de nuevo retiro de ahorros de las AFP",
-      "url": "https://gestion.pe/economia/comision-de-economia-de-diputados-propone-archivar-proyectos-de-nuevo-retiro-de-ahorros-de-las-afp-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-09T23:45:00.000Z",
-      "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
     {
@@ -694,15 +712,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "infobae-87ebae424e",
-      "titulo": "Estos son los cuatro bonos que entrega el Gobierno peruano en diciembre y sus beneficiarios",
-      "url": "https://www.infobae.com/peru/2026/12/09/estos-son-los-cuatro-bonos-que-entrega-el-gobierno-peruano-en-diciembre-y-sus-beneficiarios/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-09T19:08:18.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "andina-c6a7156a3e",
       "titulo": "Compras navideñas: 48% de consumidores espera confirmación de pedidos en menos de 1 minuto",
       "url": "https://andina.pe/agencia/noticia-compras-navidenas-48-consumidores-espera-confirmacion-pedidos-menos-1-minuto-1103167.aspx",
@@ -973,18 +982,18 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-a2cbdd87eb",
-      "titulo": "“Jironear” en Navidad: comercios se preparan para una de sus campañas clave",
-      "url": "https://gestion.pe/economia/empresas/jironear-en-navidad-comercios-del-jiron-de-la-union-y-el-centro-de-lima-se-preparan-para-una-de-sus-campanas-clave-del-ano-2026-noticia/",
+      "id": "gestion-b27bf1eb81",
+      "titulo": "Taxi Monterrico ‘mete otra marcha’: el giro que prepara para 2027 más allá del taxi",
+      "url": "https://gestion.pe/economia/empresas/taxi-monterrico-mas-alla-del-taxi-delivery-turismo-y-nueva-marca-en-su-plan-para-2027-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2026-12-09T13:30:00.000Z",
       "categoria": "Otros",
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-b27bf1eb81",
-      "titulo": "Taxi Monterrico ‘mete otra marcha’: el giro que prepara para 2027 más allá del taxi",
-      "url": "https://gestion.pe/economia/empresas/taxi-monterrico-mas-alla-del-taxi-delivery-turismo-y-nueva-marca-en-su-plan-para-2027-noticia/",
+      "id": "gestion-a2cbdd87eb",
+      "titulo": "“Jironear” en Navidad: comercios se preparan para una de sus campañas clave",
+      "url": "https://gestion.pe/economia/empresas/jironear-en-navidad-comercios-del-jiron-de-la-union-y-el-centro-de-lima-se-preparan-para-una-de-sus-campanas-clave-del-ano-2026-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2026-12-09T13:30:00.000Z",
       "categoria": "Otros",
@@ -998,15 +1007,6 @@
       "fecha_iso": "2026-12-09T12:00:00.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "bloomberg_linea-62ad0ca47d",
-      "titulo": "Nueva acusación vuelve a poner bajo la lupa lo que Nvidia sabía sobre el desvío de chips a China",
-      "url": "https://www.bloomberglinea.com/negocios/nueva-acusacion-vuelve-a-poner-bajo-la-lupa-lo-que-nvidia-sabia-sobre-el-desvio-de-chips-a-china/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-09T11:52:37.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
     },
     {
       "id": "andina-00cb8b85d8",
@@ -1027,15 +1027,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "bloomberg_linea-2e192395c5",
-      "titulo": "La Fed decide hoy y arranca la ola final de reuniones de bancos centrales de 2026: qué esperar",
-      "url": "https://www.bloomberglinea.com/mercados/la-fed-decide-hoy-y-arranca-la-ola-final-de-reuniones-de-bancos-centrales-de-2026-que-esperar/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-09T11:00:13.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "rpp-7abc3dca20",
       "titulo": "Argentina: dólar blue hoy a cuánto cotiza este miércoles 09 de diciembre",
       "url": "https://rpp.pe/mundo/argentina/argentina-dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-09-de-diciembre-noticia-1721923",
@@ -1043,6 +1034,15 @@
       "fecha_iso": "2026-12-09T10:59:39.000Z",
       "categoria": "Dólar y BCRP",
       "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-5447ebb1a9",
+      "titulo": "Nueva sueldo mínimo eleva gratificación de diciembre: ¿cuánto recibirán los trabajadores?",
+      "url": "https://andina.pe/agencia/noticia-nueva-sueldo-minimo-eleva-gratificacion-diciembre-cuanto-recibiran-los-trabajadores-1102946.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-09T10:00:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
     }
   ]
 }
