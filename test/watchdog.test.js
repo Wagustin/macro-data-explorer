@@ -71,7 +71,9 @@ test("procesarWatchdog: AVISO no falla, cierra incidencia abierta y no bloquea a
   const emails = [];
   const ghOpen = async (method, p) => {
     ghCalls.push([method, p]);
-    if (method === "GET") return [{ number: 42, html_url: "https://github.com/o/r/issues/42" }];
+    // La API de GitHub siempre devuelve `title`; la incidencia #42 es un fallo real («Incidencia: …»).
+    if (method === "GET" && p.startsWith("/issues?state=open")) return [{ number: 42, title: "Incidencia: Cotizaciones de Lima (SMV)", html_url: "https://github.com/o/r/issues/42" }];
+    if (method === "GET") return [];
     return {};
   };
   const resAviso = await procesarWatchdog({
@@ -89,12 +91,13 @@ test("procesarWatchdog: AVISO no falla, cierra incidencia abierta y no bloquea a
   assert.equal(resAviso.exitCode, 0);
   assert.equal(resAviso.failed.length, 0);
   assert.match(resAviso.report, /^OK     Portada: 100 ms\nAVISO  Accionistas \(SMV\): fuente externa caída \(HTTP 404\); datos del 2026-11-25T22:31:36\.307Z$/);
-  assert.deepEqual(ghCalls, [
-    ["GET", "/issues?state=open&labels=watchdog&per_page=1"],
-    ["POST", "/issues/42/comments"],
-    ["PATCH", "/issues/42"],
-  ]);
-  assert.equal(emails[0].s, "PerData: recuperado");
+  // Nuevo contrato (aviso diario de fuente externa): con un AVISO activo no se cierra la incidencia
+  // de fallo a la primera; se lee su historial y se deja el aviso diario como comentario (sin correo).
+  // El cierre con «Recuperado» ocurre cuando deja de haber avisos (ver test de recuperación).
+  assert.ok(ghCalls.some(([m, p]) => m === "GET" && p.startsWith("/issues/42/comments")));
+  assert.ok(ghCalls.some(([m, p]) => m === "POST" && p === "/issues/42/comments"));
+  assert.ok(!ghCalls.some(([m, p]) => m === "PATCH" && p === "/issues/42"));
+  assert.equal(emails.length, 0);
 
   // Con la incidencia previa cerrada, un fallo nuevo abre incidencia y envía correo sin marcar AVISO como fallo.
   const ghNewCalls = [];

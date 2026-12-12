@@ -66,7 +66,7 @@ const DUENO = {
 };
 // Bloques que dependen de una fuente externa: si siguen viejos 6 h después de relanzar, la fuente no publica o no
 // responde. Se avisa una vez al día (no cada 6 h): el boletín ya no usa factores con más de 4 días hábiles.
-const BLOQUES_EXTERNOS = new Set(["bcrp", "eia", "cobre", "regionFx"]);
+const BLOQUES_EXTERNOS = new Set(["bcrp", "eia", "cobre", "regionFx", "smv"]);
 const BOLETIN_URL = `https://raw.githubusercontent.com/${REPO}/main/data/boletin-last.json`;
 // REPARAR: reparar.yml pide un parche al modelo y, si tiene éxito, relanza el workflow afectado.
 const REPARAR_WF = "reparar.yml";
@@ -200,10 +200,22 @@ export function clasificarWatchdog(logTail) {
     const m = l.match(/FALLA\s+(.+?):\s*(.*)$/);
     if (m) procesos.push({ proceso: m[1].trim(), detalle: m[2].trim() });
   }
+  for (const l of lineas) {
+    const m = l.match(/AVISO\s+(Cotizaciones de Lima \(SMV\)):\s*(.*)$/);
+    if (m) procesos.push({ proceso: m[1].trim(), detalle: m[2].trim(), aviso: true });
+  }
   if (!procesos.length) return [{ codigo: "DESCONOCIDO", clave: "DESCONOCIDO:watchdog" }];
-  return procesos.map(({ proceso, detalle }) => {
+  return procesos.map(({ proceso, detalle, aviso }) => {
     const workflow = PROCESO_DUENO.find(([re]) => re.test(proceso))?.[1];
     const motivo = `${proceso}: ${detalle}`;
+    // Cotizaciones con la fuente sin datos: el watchdog ya sondó a la SMV y confirmó que tampoco
+    // publica. Es FUENTE_EXTERNA_CAIDA (avisa 1/día, sin relanzar), no SMV_BLOQUEO.
+    if (aviso && /Cotizaciones de Lima/.test(proceso)) {
+      return {
+        codigo: "FUENTE_EXTERNA_CAIDA", proceso, workflow, origen: "watchdog", motivo,
+        clave: `FUENTE_EXTERNA_CAIDA:watchdog:${proceso}`,
+      };
+    }
     if (/SMV/.test(proceso) && !/Accionistas/i.test(proceso)) {
       return {
         codigo: "SMV_BLOQUEO", proceso, workflow, origen: "watchdog", motivo,
@@ -866,12 +878,15 @@ export async function clasificarFallosDia(runs, ahora = new Date(), detalle = de
 }
 
 // Estado de los datos de /api/status: bloques viejos (con su edad o su error), hechos y cotizaciones, y el respaldo.
+// `smvExterna`: la SMV declaró fuente externa sin datos (api/status marca `fuenteExterna`) o la edad
+// supera el límite con la fecha ya vieja: se clasifica como aviso externo, no como bloque viejo nuestro.
 export function resumenWeb(status, hechos, ahora = new Date()) {
   if (!status) return null;
   const viejos = [];
   for (const nombre of Object.keys(DUENO)) {
     const b = status[nombre];
     if (!b) continue;
+    if (nombre === "smv" && b.fuenteExterna) continue;
     if (b.error) viejos.push(`${nombre} (error ${b.error})`);
     else if (typeof b.ageHours === "number" && typeof b.staleAfterHours === "number" && b.ageHours > b.staleAfterHours) {
       viejos.push(`${nombre} ${b.ageHours} h (límite ${b.staleAfterHours} h)`);
@@ -880,7 +895,11 @@ export function resumenWeb(status, hechos, ahora = new Date()) {
   const t = Date.parse(hechos?.actualizado);
   const hechosH = Number.isNaN(t) ? null : Math.round(((new Date(ahora) - t) / H) * 10) / 10;
   const smvH = typeof status.smv?.ageHours === "number" ? status.smv.ageHours : null;
-  return { viejos, hechosH, smvH, backupFecha: status.backup?.fecha ?? null };
+  const smvFecha = status.smv?.fecha || status.smv?.observationDate || null;
+  const smvExterna = Boolean(status.smv?.fuenteExterna)
+    || (typeof status.smv?.ageHours === "number" && typeof status.smv?.staleAfterHours === "number"
+      && status.smv.ageHours > status.smv.staleAfterHours && Boolean(smvFecha));
+  return { viejos, hechosH, smvH, smvFecha, smvExterna: smvExterna || undefined, backupFecha: status.backup?.fecha ?? null };
 }
 
 // Pagos: «en pausa» si paymentsEnabled es false y el checkout responde 503 payments_paused.
@@ -961,6 +980,9 @@ export function textoResumen({
     }
     const datos = `hechos SMV de hace ${fmt(web.hechosH)}, cotizaciones de hace ${fmt(web.smvH)}, respaldo de hoy: ${backupHoy ? "sí" : "no"}`;
     lineas.push(problemas.length ? `3. /api/status: ${problemas.join(". ")}. ${datos}.` : `3. /api/status OK: ${datos}.`);
+    if (web.smvExterna) {
+      lineas.push(`AVISO Cotizaciones SMV: fuente externa sin datos nuevos; último cierre ${web.smvFecha ?? "desconocido"}. El job diario sigue intentando solo.`);
+    }
   }
 
   // 4. Pagos

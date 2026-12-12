@@ -13,7 +13,7 @@ import { markMonthEnds } from "../api/_lib/smv.js";
 import { syncD1 } from "./d1-sync.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const URL_SMV = "https://www.smv.gob.pe/simv/Frm_EstadisticasCotizaciones?data=78BBEA2E92DD58D85BD256A49A1281F9EF5F1945C6";
+export const URL_SMV = "https://www.smv.gob.pe/simv/Frm_EstadisticasCotizaciones?data=78BBEA2E92DD58D85BD256A49A1281F9EF5F1945C6";
 const UA = "PerDataBot/1.0 (+https://perdata.site)";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -56,6 +56,78 @@ async function query(nemo, desde, hasta) {
   }
   if (rows.length >= 100) throw new Error("100 filas: rango demasiado largo");
   return rows;
+}
+
+// Función pura: filtra las filas de cotizaciones de una página de la SMV (mismo criterio que query()).
+export function extraerFilasCotizaciones(page, nemo) {
+  const rows = [];
+  for (const [, tr] of String(page ?? "").matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)) {
+    const c = [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
+    if (c.length < 11 || !/^\d{2}\/\d{2}\/\d{4}$/.test(c[0]) || c[1] !== nemo) continue;
+    const cierre = num(c[5]);
+    if (!(cierre > 0)) continue;
+    rows.push({ nemonico: nemo, fecha: iso(c[0]), cierre, apertura: num(c[6]), maximo: num(c[7]), minimo: num(c[8]), monto: num(c[10]) });
+  }
+  return rows;
+}
+
+// Sonda barata de una sola consulta a la SMV: la fecha del último cierre que publica para un
+// nemónico líquido. El watchdog la usa para distinguir «la fuente externa no publica» (sin datos
+// más nuevos que los nuestros) de «nuestro job falló» (la fuente sí tiene datos nuevos).
+// Nunca lanza ante problemas de la fuente: devuelve { ok: false, motivo } y decide el llamante.
+// Sin reintentos ni esperas entre llamadas: es una sola consulta por corrida del watchdog.
+export async function consultarUltimoCierreSmv({
+  nemo = "ALICORC1",
+  desde = null,
+  hasta = null,
+  timeoutMs = 30000,
+  fetchImpl = fetch,
+  url = URL_SMV,
+} = {}) {
+  const UA_SONDA = "PerDataBot/1.0 (+https://perdata.site)";
+  const ahora = new Date();
+  const desdeDef = desde || dmy(new Date(Date.UTC(ahora.getUTCFullYear(), ahora.getUTCMonth() - 1, 1)));
+  const hastaDef = hasta || dmy(ahora);
+  let first;
+  try {
+    first = await fetchImpl(url, { headers: { "User-Agent": UA_SONDA }, signal: AbortSignal.timeout(timeoutMs) });
+  } catch (e) {
+    return { ok: false, motivo: e.name === "TimeoutError" ? "timeout" : "error de red" };
+  }
+  if (!first.ok) return { ok: false, motivo: `HTTP ${first.status}` };
+  let html;
+  try { html = await first.text(); } catch { return { ok: false, motivo: "error de red" }; }
+  const form = new URLSearchParams();
+  for (const [, n, v] of html.matchAll(/<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"/g)) {
+    form.set(n, v.replace(/&amp;/g, "&"));
+  }
+  if (!form.has("__VIEWSTATE")) return { ok: false, motivo: "página de la SMV sin formulario" };
+  const cookie = (first.headers.getSetCookie?.() || []).map((c) => c.split(";")[0]).join("; ");
+  form.set("ctl00$MainContent$cboValor", nemo);
+  form.set("ctl00$MainContent$txtFechDesde", desdeDef);
+  form.set("ctl00$MainContent$txtFechHasta", hastaDef);
+  form.set("ctl00$MainContent$btnBuscar", "Buscar");
+  let res;
+  try {
+    res = await fetchImpl(url, {
+      method: "POST",
+      body: form,
+      headers: { "User-Agent": UA_SONDA, "Content-Type": "application/x-www-form-urlencoded", Referer: url, ...(cookie ? { Cookie: cookie } : {}) },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+  } catch (e) {
+    return { ok: false, motivo: e.name === "TimeoutError" ? "timeout" : "error de red" };
+  }
+  if (!res.ok) return { ok: false, motivo: `HTTP ${res.status}` };
+  let page;
+  try { page = await res.text(); } catch { return { ok: false, motivo: "error de red" }; }
+  if (!page.includes("MainContent_cboValor")) return { ok: false, motivo: "respuesta inesperada de la SMV" };
+  const rows = extraerFilasCotizaciones(page, nemo);
+  // La página dice explícitamente que no hay registros para el rango: la fuente no publica más.
+  if (!rows.length) {
+    return page.includes("No se encontraron registros") ? { ok: true, fecha: null } : { ok: false, motivo: "sin filas ni mensaje de sin registros" };
+  }
+  return { ok: true, fecha: rows.map((r) => r.fecha).sort().at(-1) };
 }
 
 async function upsert(base, key, rows) {

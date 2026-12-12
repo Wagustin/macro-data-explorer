@@ -7,6 +7,7 @@
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { URL_SMV } from "./fetch-smv-open.js";
+import { URL_SMV as URL_SMV_COTIZACIONES, consultarUltimoCierreSmv } from "./fetch-smv-precios.js";
 
 const args = process.argv.slice(2);
 const bi = args.indexOf("--base");
@@ -21,6 +22,10 @@ const MAX_FORECAST_AGE_H = 30; // daily model batch at 11:00 UTC
 const MAX_NEWS_AGE_H = 30; // daily news refresh at 05:00 UTC
 const MAX_FX_AGE_DAYS = 5; // BCRP daily series (weekends and holidays)
 export const MAX_SHAREHOLDERS_AGE_DAYS = 5; // SMV open dataset (scripts/fetch-smv-open.js exits 0 on error)
+export const MAX_SMV_CLOSE_AGE_DAYS = 4; // Lima closes: weekends and holidays leave up to 4 days without a session
+export { consultarUltimoCierreSmv };
+// Marker that labels the daily external-source notice comments/issues (see procesarWatchdog).
+export const AVISO_DIARIO_MARCA = "PerData aviso diario";
 
 async function getOnce(path, { json = false, timeout = 20000 } = {}) {
   const t0 = Date.now();
@@ -97,14 +102,7 @@ const checks = [
     if (b.edadHoras > 30) throw new Error(`última copia de ${b.fecha}, hace ${b.edadHoras} h`);
     return `${b.fecha}, hace ${b.edadHoras} h`;
   }],
-  ["Cotizaciones de Lima (SMV)", async () => {
-    const r = await get("/api/status", { json: true });
-    const s = r.body?.smv;
-    if (!s || s.error) throw new Error(s?.error || `HTTP ${r.status}`);
-    // Weekends and holidays: up to 4 days without a session is normal
-    if (!(s.ageDays <= 4)) throw new Error(`último cierre guardado: ${s.fecha}`);
-    return `último cierre ${s.fecha}`;
-  }],
+  ["Cotizaciones de Lima (SMV)", () => checkCotizacionesSmv()],
   ["Noticias", async () => {
     const r = await get("/api/status", { json: true });
     const n = r.body?.news;
@@ -202,6 +200,56 @@ export async function checkAccionistasSmv({
   throw new Error(`actualizado hace ${Math.round(age)} días (${d.actualizado})`);
 }
 
+// Cotizaciones de Lima: distingues «nuestro job falló» de «la SMV no publica».
+// Si el último cierre guardado es viejo, se consulta (una vez, con timeout) el último cierre que
+// la propia SMV publica para ALICORC1: si tampoco tiene datos más nuevos que los nuestros, el
+// check es AVISO («fuente externa sin datos», sin FALLA ni run en rojo); si la fuente tiene datos
+// nuevos, es FALLA de nuestro job; si la sonda falla o es ambigua, sigue en FALLA como siempre.
+export async function checkCotizacionesSmv({
+  status = null,
+  fetchImpl = fetch,
+  sondaImpl = consultarUltimoCierreSmv,
+  now = Date.now(),
+  base = BASE,
+  nemo = "ALICORC1",
+  timeoutMs = 30000,
+} = {}) {
+  let smv = status?.smv ?? null;
+  if (!smv) {
+    const r = await getOnce(`/api/status`, { json: true });
+    // getOnce usa BASE del módulo; aquí respetamos `base` si el llamante pasó otra.
+    smv = r.body?.smv ?? null;
+    if (!smv || smv.error) throw new Error(smv?.error || `HTTP ${r.status}`);
+  }
+  if (!smv || smv.error) throw new Error(smv?.error || "sin bloque smv en /api/status");
+  const fecha = smv.fecha || null;
+  const ageDays = typeof smv.ageDays === "number" ? smv.ageDays : fecha ? Math.floor((now - Date.parse(fecha)) / 864e5) : NaN;
+  if (!Number.isFinite(ageDays)) throw new Error("sin fecha del último cierre");
+  if (ageDays <= MAX_SMV_CLOSE_AGE_DAYS) return `último cierre ${fecha}`;
+
+  // Cierre viejo: sonda barata a la propia SMV para un nemónico líquido, con timeout.
+  let sonda;
+  try {
+    sonda = await sondaImpl({ nemo, fetchImpl, timeoutMs });
+  } catch (e) {
+    // La sonda nunca debería lanzar; si lo hace, se trata como ambigua (FALLA, como hoy).
+    throw new Error(`último cierre guardado: ${fecha} (sonda a la SMV falló: ${e.message})`);
+  }
+  if (!sonda?.ok) {
+    throw new Error(`último cierre guardado: ${fecha} (sonda a la SMV: ${sonda?.motivo || "sin respuesta"})`);
+  }
+  // La fuente tampoco tiene datos más nuevos que los nuestros (incluye «sin registros»).
+  if (!sonda.fecha || !fecha || sonda.fecha <= fecha) {
+    const desde = fecha || "—";
+    return {
+      aviso: true,
+      info: `fuente externa sin datos nuevos: la SMV no publica cierres posteriores al ${desde} (último guardado ${desde}); el job diario sigue intentando solo y actualizará en cuanto la SMV publique. No hace falta que hagas nada.`,
+    };
+  }
+  // La fuente SÍ tiene datos más nuevos: es fallo de nuestro job.
+  throw new Error(`último cierre guardado: ${fecha}; la SMV ya publica hasta ${sonda.fecha} para ${nemo}`);
+}
+
 export async function evaluarChecks(checksList = checks) {
   const results = [];
   for (const [name, fn] of checksList) {
@@ -223,6 +271,13 @@ export function formatearReporte(results) {
   return results.map((r) => `${r.aviso ? "AVISO" : r.ok ? "OK   " : "FALLA"}  ${r.name}: ${r.info}`).join("\n");
 }
 
+// ¿Ya avisamos hoy de avisos externos (marca + fecha de Lima de hoy) en el cuerpo o en un comentario?
+// Con 4 días de margen entre los umbrales, el aviso diario nunca pisa un fallo real recién abierto.
+export function avisoDiarioYaEnviadoHoy(textos, hoy) {
+  if (!hoy) return false;
+  return (textos || []).some((t) => String(t).includes(AVISO_DIARIO_MARCA) && String(t).includes(hoy));
+}
+
 export async function procesarWatchdog({
   checksList = checks,
   dry = DRY,
@@ -236,6 +291,7 @@ export async function procesarWatchdog({
 } = {}) {
   const results = await evaluarChecks(checksList);
   const failed = results.filter((r) => !r.ok);
+  const avisosExternos = results.filter((r) => r.aviso);
   const report = formatearReporte(results);
   log(report);
 
@@ -243,18 +299,102 @@ export async function procesarWatchdog({
 
   const open = await ghImpl("GET", `/issues?state=open&labels=${LABEL}&per_page=1`);
   const runUrl = runId ? `https://github.com/${repo}/actions/runs/${runId}` : "";
+  const hoy = new Date(now.getTime() - 5 * 36e5).toISOString().slice(0, 10); // fecha en Lima
+
+  // Fuente externa sin datos (AVISO, sin FALLA): aviso claro una vez al día como máximo.
+  // - Con incidencia abierta: comentario con marca en la misma incidencia (sin correo nuevo).
+  // - Sin incidencia ni fallos: una incidencia SOLO de aviso (sin etiqueta "watchdog", para que no
+  //   quede abierta para siempre ni la cierre un run posterior) + correo una vez al día.
+  // - Con fallos reales: el aviso va dentro del cuerpo del fallo, en vez de una incidencia aparte.
+  // Cuando la fuente vuelve (sin avisos y sin fallos), la incidencia de aviso se cierra sola.
+  const esAvisoPuro = (issue) => issue && !String(issue.title || "").startsWith("Incidencia:");
+  let avisoIssue = null;
+  if (avisosExternos.length && open.length) avisoIssue = open.find(esAvisoPuro) || null;
+
+  const textoAvisoDiario = (r) =>
+    `${AVISO_DIARIO_MARCA} ${hoy}: fuente externa sin datos nuevos.\n${r.info}\nQué hacemos solo: el job diario sigue intentando cada día; cuando la SMV publique, los datos se actualizan sin tocar nada.\nQué no hace falta que hagas: nada. No es un fallo de PerData; no abras ni cierres nada a mano.`;
 
   if (failed.length && !open.length) {
     const title = `Incidencia: ${failed.map((f) => f.name).join(", ")}`;
-    const body = `${report}\n\nDetectado: ${now.toISOString()}\n${runUrl}`;
+    const extra = avisosExternos.length
+      ? `\n\n${avisosExternos.map(textoAvisoDiario).join("\n\n")}`
+      : "";
+    const body = `${report}${extra}\n\nDetectado: ${now.toISOString()}\n${runUrl}`;
     const issue = await ghImpl("POST", "/issues", { title, body: "```\n" + body + "\n```", labels: [LABEL] });
     await emailImpl(`PerData: ${title}`, `${body}\n\nIncidencia: ${issue.html_url}\n\nSe volverá a avisar cuando se recupere.`);
   } else if (failed.length && open.length) {
     log(`Incidencia ya abierta: ${open[0].html_url} (sin correo nuevo)`);
   } else if (!failed.length && open.length) {
-    await ghImpl("POST", `/issues/${open[0].number}/comments`, { body: "Recuperado:\n```\n" + report + "\n```" });
-    await ghImpl("PATCH", `/issues/${open[0].number}`, { state: "closed" });
-    await emailImpl("PerData: recuperado", `Todo vuelve a funcionar.\n\n${report}\n\n${open[0].html_url}`);
+    const [primera, ...resto] = open;
+    const hayFalloReal = open.some((i) => !esAvisoPuro(i));
+    if (!avisosExternos.length && !hayFalloReal) {
+      await ghImpl("POST", `/issues/${primera.number}/comments`, { body: "Recuperado:\n```\n" + report + "\n```" });
+      await ghImpl("PATCH", `/issues/${primera.number}`, { state: "closed" });
+      await emailImpl("PerData: recuperado", `Todo vuelve a funcionar.\n\n${report}\n\n${primera.html_url}`);
+    } else {
+      // comments de las incidencias sin etiqueta y de la primera con etiqueta: permite detectar el
+      // aviso diario de hoy y cerrar el aviso cuando la fuente vuelva (sin tocar la incidencia de fallo).
+      const textosPorIssue = new Map();
+      for (const issue of open.filter((i) => esAvisoPuro(i) || i === primera)) {
+        try {
+          const comments = await ghImpl("GET", `/issues/${issue.number}/comments?per_page=20`);
+          textosPorIssue.set(issue.number, [...(Array.isArray(comments) ? comments : []).map((c) => c?.body || ""), issue.body || ""]);
+        } catch { textosPorIssue.set(issue.number, [issue.body || ""]); }
+      }
+      const yaAvisadoHoy = [...textosPorIssue.values()].some((textos) => avisoDiarioYaEnviadoHoy(textos, hoy));
+      const recupero = !avisosExternos.length && hayFalloReal;
+      if (recupero) {
+        await ghImpl("POST", `/issues/${primera.number}/comments`, { body: "Recuperado:\n```\n" + report + "\n```" });
+        await ghImpl("PATCH", `/issues/${primera.number}`, { state: "closed" });
+        await emailImpl("PerData: recuperado", `Todo vuelve a funcionar.\n\n${report}\n\n${primera.html_url}`);
+      }
+      if (avisosExternos.length) {
+        const cuerpo = avisosExternos.map(textoAvisoDiario).join("\n\n");
+        if (avisoIssue) {
+          if (!yaAvisadoHoy) {
+            await ghImpl("POST", `/issues/${avisoIssue.number}/comments`, { body: cuerpo });
+            log(`Aviso diario en ${avisoIssue.html_url} (sin correo nuevo)`);
+          } else {
+            log(`Aviso diario ya enviado hoy en ${avisoIssue.html_url}`);
+          }
+        } else if (!yaAvisadoHoy && !hayFalloReal) {
+          const issue = await ghImpl("POST", "/issues", {
+            title: "Aviso: fuente externa sin datos nuevos",
+            body: cuerpo + `\n\nDetectado: ${now.toISOString()}`,
+          });
+          await emailImpl("PerData: aviso de fuente externa", `${cuerpo}\n\nIncidencia: ${issue.html_url}`);
+        } else if (!yaAvisadoHoy && hayFalloReal) {
+          // Hay fallo real abierto pero no aviso de hoy: deja el aviso diario en esa incidencia (sin correo).
+          await ghImpl("POST", `/issues/${primera.number}/comments`, { body: cuerpo });
+          log(`Aviso diario en ${primera.html_url} (sin correo nuevo)`);
+        } else {
+          log("Aviso diario ya enviado hoy");
+        }
+      }
+      if (!avisosExternos.length) {
+        // La fuente volvió: cierra la incidencia solo de aviso si sigue abierta.
+        for (const issue of open.filter((i) => esAvisoPuro(i))) {
+          let yaCerrada = false;
+          try {
+            const detalle = await ghImpl("GET", `/issues/${issue.number}`);
+            yaCerrada = detalle?.state === "closed" || String(detalle?.body || "").includes("Recuperado:");
+          } catch { yaCerrada = false; }
+          if (!yaCerrada) {
+            await ghImpl("POST", `/issues/${issue.number}/comments`, { body: "Recuperado: la fuente externa volvió a publicar.\n```\n" + report + "\n```" });
+            await ghImpl("PATCH", `/issues/${issue.number}`, { state: "closed" });
+          }
+        }
+      }
+    }
+  } else if (avisosExternos.length) {
+    // Sin fallos y sin incidencias abiertas: la primera vez abre la incidencia de aviso y envía
+    // el correo del día. Las corridas siguientes la encuentran en `open` y van por comentario.
+    const cuerpo = avisosExternos.map(textoAvisoDiario).join("\n\n");
+    const issue = await ghImpl("POST", "/issues", {
+      title: "Aviso: fuente externa sin datos nuevos",
+      body: cuerpo + `\n\nDetectado: ${now.toISOString()}`,
+    });
+    await emailImpl("PerData: aviso de fuente externa", `${cuerpo}\n\nIncidencia: ${issue.html_url}`);
   }
   return { exitCode: failed.length ? 1 : 0, results, failed, report };
 }

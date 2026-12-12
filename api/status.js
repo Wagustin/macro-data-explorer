@@ -35,6 +35,9 @@ async function latestSmvClose() {
     fecha: fecha || null,
     observationDate: fecha || null,
     ageDays: fecha ? Math.max(0, Math.floor((Date.now() - Date.parse(fecha)) / 864e5)) : null,
+    // Más allá del umbral, el vigía/watchdog lo clasifican como aviso de fuente externa sin datos;
+    // la sonda a la SMV (scripts/watchdog.js) es la que confirma la causa. Aquí solo se marca la edad.
+    ...(fecha && Math.floor((Date.now() - Date.parse(fecha)) / 36e5) > 96 ? { fuenteExterna: true } : {}),
   });
   const hasFreshCache = Date.now() - smvDateCache.at < 5 * 60 * 1000;
   let fecha = hasFreshCache ? smvDateCache.fecha : null;
