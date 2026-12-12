@@ -461,7 +461,7 @@ html.dark .ui-switch {
           <!-- Projection Button or Disabled State -->
           <div id="ctaBlock">
             <a href="#" id="btnProyeccion" class="btn-primary hidden">Ver proyección en la terminal</a>
-            <p id="proyeccionDisabled" class="hidden text-xs text-ink-soft mt-2 text-center">
+            <p id="proyeccionDisabled" class="text-xs text-ink-soft mt-2 text-center">
               Sin proyección: esta acción no tiene un historial de precios continuo.
             </p>
           </div>
@@ -470,23 +470,7 @@ html.dark .ui-switch {
         <div class="section" id="issuerStatusSection" aria-live="polite"><p class="issuer-status" id="issuerStatusText">Sus acciones no se negocian activamente en bolsa</p></div>
 
         <!-- Rango esperado de PerData Engine (se rellena al compilar la ficha) -->
-        <div class="section" id="rangoSection"><h2 class="section-title">Rango esperado de PerData Engine</h2>
-<table class="rango-tabla">
-  <tbody>
-    <tr>
-      <th scope="row">Esta semana</th>
-      <td><p class="rango-motivo">Sin rango publicado: en la prueba no fue lo bastante confiable, así que preferimos no mostrarlo.</p></td>
-    </tr>
-    <tr>
-      <th scope="row">Este mes, al vie 8 ene</th>
-      <td>
-        <p class="rango-linea"><span class="mono">S/ 1.24 – 1.42</span><span class="rango-nota">· la mitad de las veces</span></p>
-        <p class="rango-linea"><span class="mono">S/ 1.11 – 1.61</span><span class="rango-nota">· 8 de cada 10 veces</span></p>
-      </td>
-    </tr>
-  </tbody>
-</table>
-<p class="rango-pie">En la prueba de 2025-2026 el rango amplio del mes contuvo el precio 79 de cada 100 veces (442 días de prueba). Calculado con el comportamiento conjunto de las acciones de la Bolsa de Lima, ajustado a esta acción. Es un rango estadístico, no una recomendación de compra o venta.</p></div>
+        <div class="section hidden" id="rangoSection"></div>
 
         <!-- 90-Day Chart Section -->
         <div class="chart-section" id="chartSection">
@@ -515,7 +499,7 @@ html.dark .ui-switch {
         <div class="section" id="shareholdersSection">
           <h2 class="section-title">Accionistas principales (más del 4 %)</h2>
           <div class="overflow-x-auto"><table class="shareholders-table"><thead><tr><th>Accionista</th><th>País</th><th>Desde</th><th class="numeric">Participación</th></tr></thead><tbody id="shareholdersRows"><tr><td>TRANSITION METALS AG</td><td>SUIZA</td><td>2024-05-23</td><td class="numeric">55.03 %</td></tr><tr><td>EMPRESA MINERA PARAGSHA S.A.C.</td><td>PERU</td><td>2024-05-23</td><td class="numeric">11.18 %</td></tr><tr><td>DE ROMAÑA LETTS, JOSE IGNACIO</td><td>PERU</td><td>2024-05-23</td><td class="numeric">10.34 %</td></tr><tr><td>LETTS COLMENARES DE DE ROMAÑA, IRENE FLORENCIA</td><td>PERU</td><td>2024-05-23</td><td class="numeric">9.90 %</td></tr><tr><td>BLUE STREAK INTERNATIONAL N.V.</td><td>PANAMA</td><td>2024-05-23</td><td class="numeric">8.38 %</td></tr></tbody></table></div>
-          <p class="shareholders-source" id="shareholdersSource">Fuente: Superintendencia del Mercado de Valores (SMV), Datos Abiertos bajo licencia ODC-BY · datos al <span class="mono tnum">11 de diciembre de 2026</span>.</p>
+          <p class="shareholders-source" id="shareholdersSource">Fuente: Superintendencia del Mercado de Valores (SMV), Datos Abiertos bajo licencia ODC-BY · datos al <span class="mono tnum">12 de diciembre de 2026</span>.</p>
         </div>
 
         <!-- Hechos de Importancia -->
