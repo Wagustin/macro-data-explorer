@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-12T14:31:32.963Z",
+  "actualizado": "2026-12-12T14:47:13.519Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,17 +24,17 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 64
+      "items": 65
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 58
+      "items": 59
     },
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 6
+      "items": 9
     },
     "la_republica": {
       "nombre": "La República Economía",
@@ -63,6 +63,51 @@
     }
   },
   "noticias": [
+    {
+      "id": "gestion-f8f36f9445",
+      "titulo": "Bien de lujo sin explotar: ¿qué frena hoy el potencial económico de la fibra de alpaca?",
+      "url": "https://gestion.pe/economia/exportacion-de-fibra-de-alpaca-que-frena-hoy-el-potencial-economico-de-la-lana-de-este-camelido-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-12T16:38:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-ad5354b11d",
+      "titulo": "Pese a reducir su presupuesto, el avance de inversión pública en el Callao es menor al 50%: ¿por qué pasa en algunas regiones?",
+      "url": "https://elcomercio.pe/economia/pese-a-reducir-su-presupuesto-el-avance-de-inversion-publica-en-el-callao-es-menor-al-50-por-que-pasa-en-algunas-regiones-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-12T14:44:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-306dc6fa24",
+      "titulo": "EE.UU. dice que su objetivo es que los cubanos sean \"libres, felices y prósperos\"",
+      "url": "https://rpp.pe/mundo/estados-unidos/eeuu-dice-que-su-objetivo-es-que-los-cubanos-sean-libres-felices-y-prosperos-noticia-1722447",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-12T14:40:23.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-76cf86dad3",
+      "titulo": "SBS amplía plazos de exigencias regulatorias para las cooperativas",
+      "url": "https://gestion.pe/economia/sbs-amplia-plazos-de-exigencias-regulatorias-para-las-cooperativas-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-12T14:37:47.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-fe92a926f1",
+      "titulo": "China confirmó que Xi Jinping viajará a Miami para asistir a la cumbre del G20",
+      "url": "https://rpp.pe/mundo/estados-unidos/china-confirmo-que-xi-jinping-viajara-a-miami-para-asistir-a-la-cumbre-del-g20-noticia-1722448",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-12T14:30:19.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
     {
       "id": "gestion-a243fcc813",
       "titulo": "Se viene boom de inversiones RER por US$ 10,000 millones, pero COES ve estos riesgos",
@@ -253,15 +298,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-f8f36f9445",
-      "titulo": "Bien de lujo sin explotar: ¿qué frena hoy el potencial económico de la fibra de alpaca?",
-      "url": "https://gestion.pe/economia/exportacion-de-fibra-de-alpaca-que-frena-hoy-el-potencial-economico-de-la-lana-de-este-camelido-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-12T10:12:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "andina-006d7d1dfd",
       "titulo": "Dólar cerró la semana con baja ante fuerte caída del petróleo y recuperación del cobre",
       "url": "https://andina.pe/agencia/noticia-dolar-cerro-semana-baja-ante-fuerte-caida-del-petroleo-y-recuperacion-del-cobre-1103457.aspx",
@@ -280,21 +316,21 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-4407736aad",
-      "titulo": "Marcas chinas ‘meten cambio’: el giro que NeoAuto, de Santander, detecta en autos seminuevos",
-      "url": "https://gestion.pe/economia/empresas/marcas-chinas-bajan-el-ticket-de-autos-usados-asi-crecio-casi-50-neoauto-de-santander-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-12T08:00:00.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-a292f91cc4",
       "titulo": "Aldo & Co. mira a Estados Unidos y España mientras prepara su expansión en Perú",
       "url": "https://gestion.pe/economia/empresas/aldo-co-alista-nueva-tienda-en-lima-y-evalua-llegar-a-estados-unidos-y-espana-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2026-12-12T08:00:00.000Z",
       "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-4407736aad",
+      "titulo": "Marcas chinas ‘meten cambio’: el giro que NeoAuto, de Santander, detecta en autos seminuevos",
+      "url": "https://gestion.pe/economia/empresas/marcas-chinas-bajan-el-ticket-de-autos-usados-asi-crecio-casi-50-neoauto-de-santander-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-12T08:00:00.000Z",
+      "categoria": "Bolsa y empresas",
       "semaforo": "AMARILLO"
     },
     {
@@ -935,51 +971,6 @@
       "fecha_iso": "2026-12-11T16:03:42.000Z",
       "categoria": "Dólar y BCRP",
       "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-344e8888db",
-      "titulo": "Terminal Portuario de Matarani: inicia ampliación y modernización del puerto",
-      "url": "https://andina.pe/agencia/noticia-terminal-portuario-matarani-inicia-ampliacion-y-modernizacion-del-puerto-1103395.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-11T15:52:17.000Z",
-      "categoria": "Otros",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "gestion-fb0e25813e",
-      "titulo": "MEF espera moderar crecimiento del gasto en remuneraciones desde 2027, ¿sería posible?",
-      "url": "https://gestion.pe/economia/mef-espera-moderar-incremento-del-gasto-del-estado-en-planillas-y-otros-desde-2027-es-posible-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-11T15:49:49.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "la_republica-84c5af3044",
-      "titulo": "ONP y AFP: aporte por consumo apenas sumaría entre S/10 y S/15 a la jubilación",
-      "url": "https://larepublica.pe/economia/2026/12/11/onp-y-afp-aporte-por-consumo-apenas-sumaria-entre-s10-y-s15-a-la-jubilacion-hnews-718392",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-12-11T15:36:13.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-2c355f6875",
-      "titulo": "Wall Street abre en verde este viernes, casi plano, tras las pérdidas del jueves",
-      "url": "https://elcomercio.pe/economia/wall-street-abre-en-verde-casi-plano-tras-las-perdidas-del-jueves-dow-jones-ultimas-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-11T15:33:34.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-86a490049d",
-      "titulo": "Sunafil: conoce las seis medidas laborales que las empresas pueden adoptar ante El Niño",
-      "url": "https://andina.pe/agencia/noticia-sunafil-conoce-las-seis-medidas-laborales-las-empresas-pueden-adoptar-ante-nino-1103390.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-11T15:22:44.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "VERDE"
     }
   ]
 }
