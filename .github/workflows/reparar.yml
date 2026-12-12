@@ -51,7 +51,7 @@ jobs:
       - name: Ejecutar reparador
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.REPARADOR_GH_TOKEN || github.token }}
           CODIGO: ${{ github.event.inputs.codigo }}
           WORKFLOW: ${{ github.event.inputs.workflow }}
           RUN_ID: ${{ github.event.inputs.run_id }}

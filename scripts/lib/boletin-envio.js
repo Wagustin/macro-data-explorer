@@ -88,30 +88,130 @@ export function esConflictoIdempotencia(status, bodyText = "") {
   return !/concurrent_idempotent_requests/i.test(bodyText);
 }
 
-export async function cargarSuscriptores({ supabaseUrl, supabaseKey, fecha, fetchImpl = fetch, warn = console.error }) {
+export function normalizarNemoSeguimiento(nemo) {
+  return String(nemo || "").trim().toUpperCase().replace(/\.LM$/i, "");
+}
+
+export function buscarEmisorYValor(emisores, nemo) {
+  const raw = String(nemo || "").trim();
+  const rawUpper = raw.toUpperCase();
+  const nemoLimpio = normalizarNemoSeguimiento(raw);
+  if (!nemoLimpio) return null;
+  for (const emisor of emisores || []) {
+    const valores = Array.isArray(emisor?.valores) ? emisor.valores : [];
+    const exacto = valores.find((v) =>
+      String(v?.nemonico || "").toUpperCase() === nemoLimpio
+      || (v?.simbolo_proyeccion && String(v.simbolo_proyeccion).toUpperCase() === rawUpper)
+    );
+    if (exacto) {
+      return { emisor, valor: exacto, nemoLimpio: exacto.nemonico || nemoLimpio };
+    }
+  }
+  return null;
+}
+
+export function seleccionarEmpresasEnvio(list = [], { limitePorPlan = { boletin: 15, pro: 20 } } = {}) {
+  const wanted = new Set();
+  for (const x of list || []) {
+    if (!x || !x.plan || x.plan === "gratis") continue;
+    const limite = limitePorPlan[x.plan] ?? 15;
+    if (Array.isArray(x.empresas)) {
+      x.empresas = x.empresas.slice(0, limite);
+    }
+    for (const nemo of x.empresas || []) {
+      if (nemo) wanted.add(nemo);
+    }
+  }
+  return [...wanted];
+}
+
+async function fetchPaginado(url, headers, { fetchImpl = fetch, timeoutMs = 15000, pageSize = 1000 } = {}) {
+  const all = [];
+  for (let offset = 0; ; offset += pageSize) {
+    const to = offset + pageSize - 1;
+    const r = await fetchImpl(url, {
+      headers: { ...headers, Range: `${offset}-${to}`, "Range-Unit": "items" },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!r.ok) {
+      if (r.status === 416) break;
+      const err = new Error(`HTTP ${r.status}`);
+      err.status = r.status;
+      throw err;
+    }
+    const page = await r.json();
+    if (!Array.isArray(page) || page.length === 0) break;
+    all.push(...page);
+    if (page.length < pageSize) break;
+  }
+  return all;
+}
+
+export async function cargarPlanesPagos({
+  supabaseUrl,
+  supabaseKey,
+  emails = [],
+  fetchImpl = fetch,
+  chunkSize = 50,
+}) {
+  const base = String(supabaseUrl || "").replace(/\/+$/, "");
+  const planes = new Map();
+  const lista = [...new Set((emails || []).map((e) => String(e || "").trim().toLowerCase()).filter(Boolean))];
+  if (!base || !supabaseKey || !lista.length) return planes;
+
+  const headers = { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` };
+  for (let i = 0; i < lista.length; i += chunkSize) {
+    const lote = lista.slice(i, i + chunkSize);
+    const filtro = lote.map((e) => `"${e.replaceAll('"', "")}"`).join(",");
+    const url = `${base}/rest/v1/users?select=email,plan&plan=in.(boletin,pro)&email=in.(${encodeURIComponent(filtro)})`;
+    const r = await fetchImpl(url, {
+      headers,
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!r.ok) {
+      const err = await r.text().catch(() => "");
+      throw new Error(`No se pudieron consultar planes de pago (HTTP ${r.status}): ${err.slice(0, 100)}`);
+    }
+    const rows = await r.json();
+    if (Array.isArray(rows)) {
+      for (const u of rows) {
+        const email = String(u?.email || "").trim().toLowerCase();
+        const plan = String(u?.plan || "").trim().toLowerCase();
+        if (email && (plan === "boletin" || plan === "pro")) {
+          planes.set(email, plan);
+        }
+      }
+    }
+  }
+  return planes;
+}
+
+export async function cargarSuscriptores({ supabaseUrl, supabaseKey, fecha, fetchImpl = fetch, warn = console.error, pageSize = 1000 }) {
   const base = String(supabaseUrl || "").replace(/\/+$/, "");
   if (!base || !supabaseKey) return [];
   const headers = { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` };
   const desdeHoy = `${fecha}T00:00:00Z`;
   const conBajasDeHoy = `${base}/rest/v1/boletin_suscriptores?or=(estado.eq.activo,and(estado.eq.baja,baja.gte.${encodeURIComponent(desdeHoy)}))&select=email,token,empresas,estado,creado,confirmado&order=confirmado.asc.nullsfirst,creado.asc,email.asc`;
   const soloActivos = `${base}/rest/v1/boletin_suscriptores?estado=eq.activo&select=email,token,empresas,estado,creado,confirmado&order=confirmado.asc.nullsfirst,creado.asc,email.asc`;
-  let r = await fetchImpl(conBajasDeHoy, { headers, signal: AbortSignal.timeout(15000) });
-  if (!r.ok) r = await fetchImpl(soloActivos, { headers, signal: AbortSignal.timeout(15000) });
-  if (!r.ok) throw new Error(`Suscriptores no disponibles (HTTP ${r.status})`);
-  return await r.json();
+  try {
+    return await fetchPaginado(conBajasDeHoy, headers, { fetchImpl, timeoutMs: 15000, pageSize });
+  } catch {
+    try {
+      return await fetchPaginado(soloActivos, headers, { fetchImpl, timeoutMs: 15000, pageSize });
+    } catch (e2) {
+      throw new Error(`Suscriptores no disponibles (${e2.message})`);
+    }
+  }
 }
 
-export async function leerYaEnviados({ supabaseUrl, supabaseKey, fecha, fetchImpl = fetch, warn = console.error }) {
+export async function leerYaEnviados({ supabaseUrl, supabaseKey, fecha, fetchImpl = fetch, warn = console.error, pageSize = 1000 }) {
   const base = String(supabaseUrl || "").replace(/\/+$/, "");
   if (!base || !supabaseKey) return new Set();
   try {
-    const r = await fetchImpl(`${base}/rest/v1/boletin_envios?fecha=eq.${encodeURIComponent(fecha)}&select=email`, {
-      headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` },
-      signal: AbortSignal.timeout(10000),
-    });
-    if (!r.ok) return new Set();
-    const rows = await r.json();
-    return new Set((Array.isArray(rows) ? rows : []).map((x) => String(x?.email || "").trim().toLowerCase()).filter(Boolean));
+    const url = `${base}/rest/v1/boletin_envios?fecha=eq.${encodeURIComponent(fecha)}&select=email&order=email.asc`;
+    const headers = { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` };
+    const rows = await fetchPaginado(url, headers, { fetchImpl, timeoutMs: 10000, pageSize });
+    return new Set(rows.map((x) => String(x?.email || "").trim().toLowerCase()).filter(Boolean));
   } catch (e) {
     warn(`No se pudo leer boletin_envios (${e.message}); se confía en Idempotency-Key`);
     return new Set();

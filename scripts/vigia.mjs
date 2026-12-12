@@ -1138,7 +1138,9 @@ export async function ejecutar(acciones, memoria, { seco, ahora = new Date(), gh
     }
     if (a.tipo === "RELANZAR") {
       try {
-        if (!seco) await gh(["workflow", "run", a.workflow, "-R", REPO]);
+        const ghArgs = ["workflow", "run", a.workflow, "-R", REPO];
+        if (a.workflow === "alertas.yml") ghArgs.push("-f", "dry=false");
+        if (!seco) await gh(ghArgs);
         exito();
         m.contadores.relanzar[a.workflow] = (m.contadores.relanzar[a.workflow] || 0) + 1;
         for (const c of a.claves) if (m.incidentes[c]) m.incidentes[c].relanzadoEn = iso;

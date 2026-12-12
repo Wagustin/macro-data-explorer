@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { dispatchDueWorkflows } from "../worker.js";
-import { runAlertas } from "../scripts/alertas.js";
+import { runAlertas, urlDeActivo, buildAlertEmail } from "../scripts/alertas.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const NOW = new Date("2026-11-27T20:00:00Z");
@@ -30,11 +30,13 @@ const ENV = {
 function makeFetchMock({
   seguimiento = [],
   enviadas = [],
+  enviadasStatus = 200,
   users = [{ id: "user-secret-uuid-1", email: "cliente@ejemplo.pe" }],
   smvLatestDate = "2026-11-26",
   smvByNemo = {}
 } = {}) {
   const sentEmails = [];
+  const sentHeaders = [];
   const recorded = [];
   const deleted = [];
   const originalFetch = globalThis.fetch;
@@ -45,6 +47,7 @@ function makeFetchMock({
 
     if (u.startsWith("https://api.resend.com/emails")) {
       sentEmails.push(JSON.parse(init.body));
+      sentHeaders.push(init.headers || {});
       return new Response(JSON.stringify({ id: "mail-1" }), { status: 200 });
     }
     if (u.includes("/rest/v1/cotizaciones_smv?select=fecha&order=fecha.desc&limit=1")) {
@@ -70,6 +73,9 @@ function makeFetchMock({
         deleted.push(u);
         return new Response(null, { status: 204 });
       }
+      if (enviadasStatus !== 200) {
+        return new Response("Service Unavailable", { status: enviadasStatus });
+      }
       return new Response(JSON.stringify(enviadas), { status: 200 });
     }
     if (u.includes("/rest/v1/users")) {
@@ -80,6 +86,7 @@ function makeFetchMock({
 
   return {
     sentEmails,
+    sentHeaders,
     recorded,
     deleted,
     restore: () => { globalThis.fetch = originalFetch; }
@@ -295,5 +302,92 @@ test("problemas de precio en símbolos sueltos registran console.warn y salen 0;
     console.log = origLog;
     console.warn = origWarn;
     console.error = origError;
+  }
+});
+
+test("HTTP 503 al leer alertas_enviadas aborta con exitCode 1 y 0 envíos", async () => {
+  const mock = makeFetchMock({
+    seguimiento: [{ user_id: "user-secret-uuid-1", simbolo: "PEN=X", alerta_arriba: 3.4 }],
+    enviadasStatus: 503
+  });
+  try {
+    const { result } = await captureLogs(() =>
+      runAlertas({ dry: false, env: ENV, now: NOW, datasets: FIXED_DATASETS })
+    );
+    assert.equal(result.exitCode, 1);
+    assert.equal(result.sent, 0);
+    assert.equal(mock.sentEmails.length, 0);
+  } finally {
+    mock.restore();
+  }
+});
+
+test("Resend recibe Idempotency-Key determinista por día, usuario, símbolo, tipo y nivel", async () => {
+  const mock1 = makeFetchMock({
+    seguimiento: [{ user_id: "user-secret-uuid-1", simbolo: "PEN=X", alerta_arriba: 3.4 }]
+  });
+  let key1;
+  try {
+    const { result } = await captureLogs(() =>
+      runAlertas({ dry: false, env: ENV, now: NOW, datasets: FIXED_DATASETS })
+    );
+    assert.equal(result.exitCode, 0);
+    assert.equal(mock1.sentHeaders.length, 1);
+    key1 = mock1.sentHeaders[0]["Idempotency-Key"];
+    assert.ok(typeof key1 === "string" && key1.length > 0 && key1.length <= 256);
+    assert.equal(key1.includes("user-secret-uuid-1"), false);
+  } finally {
+    mock1.restore();
+  }
+
+  const mock2 = makeFetchMock({
+    seguimiento: [{ user_id: "user-secret-uuid-1", simbolo: "PEN=X", alerta_arriba: 3.4 }]
+  });
+  try {
+    await captureLogs(() =>
+      runAlertas({ dry: false, env: ENV, now: NOW, datasets: FIXED_DATASETS })
+    );
+    assert.equal(mock2.sentHeaders[0]["Idempotency-Key"], key1);
+  } finally {
+    mock2.restore();
+  }
+});
+
+test("urlDeActivo y buildAlertEmail generan enlaces válidos sin 404 para PEN=X, .LM y commodities", () => {
+  assert.equal(urlDeActivo("PEN=X"), "https://perdata.site/dolar");
+  assert.equal(urlDeActivo("ALICORC1.LM"), "https://perdata.site/empresa/ALICORC1");
+  assert.equal(urlDeActivo("HG=F"), "https://perdata.site/explorer?symbol=HG%3DF");
+
+  const mailPen = buildAlertEmail({ to: "a@b.pe", simbolo: "PEN=X", tipo: "arriba", nivel: 3.4, precio: 3.45 });
+  assert.ok(mailPen.html.includes('href="https://perdata.site/dolar"'));
+  assert.ok(mailPen.text.includes("https://perdata.site/dolar"));
+
+  const mailLm = buildAlertEmail({ to: "a@b.pe", simbolo: "ALICORC1.LM", tipo: "arriba", nivel: 7.0, precio: 7.5 });
+  assert.ok(mailLm.html.includes('href="https://perdata.site/empresa/ALICORC1"'));
+  assert.ok(!mailLm.html.includes("empresa/ALICORC1.LM"));
+
+  const mailHg = buildAlertEmail({ to: "a@b.pe", simbolo: "HG=F", tipo: "arriba", nivel: 9000, precio: 9200 });
+  assert.ok(mailHg.html.includes('href="https://perdata.site/explorer?symbol=HG%3DF"'));
+});
+
+test("SMV atrasada 15 días no bloquea alertas de PEN=X y omite símbolos .LM sin error fatal", async () => {
+  const mock = makeFetchMock({
+    seguimiento: [
+      { user_id: "user-secret-uuid-1", simbolo: "PEN=X", alerta_arriba: 3.4 },
+      { user_id: "user-secret-uuid-1", simbolo: "ALICORC1.LM", alerta_arriba: 7.0 }
+    ],
+    smvLatestDate: "2026-11-12"
+  });
+  try {
+    const { result } = await captureLogs(() =>
+      runAlertas({ dry: false, env: ENV, now: NOW, datasets: FIXED_DATASETS })
+    );
+    assert.equal(result.exitCode, 0);
+    assert.equal(result.sent, 1);
+    assert.equal(mock.sentEmails.length, 1);
+    assert.match(mock.sentEmails[0].subject, /PEN=X/);
+    assert.ok(result.problemasPrecio.some((p) => p.simbolo === "ALICORC1.LM"));
+  } finally {
+    mock.restore();
   }
 });

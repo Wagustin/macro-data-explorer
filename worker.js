@@ -687,7 +687,7 @@ export function sunatNuevo(texto, visto) {
 
 // due(now): whether the job should have run by now; minGapMin: don't start it again if it ran this recently
 const JOBS = [
-  { file: "watchdog.yml", minGapMin: 55, due: () => true },
+  { file: "watchdog.yml", minGapMin: 55, due: () => true, inputs: { full: "false" } },
   { file: "news.yml", minGapMin: 170, due: () => true },
   { file: "smv.yml", minGapMin: 350, due: () => true },
   // Lima closes (SMV) overnight, Tuesday to Saturday UTC, before the daily model run at 11:00 UTC

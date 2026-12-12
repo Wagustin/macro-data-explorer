@@ -787,6 +787,14 @@ describe("reparador - modo seco y relanzado", () => {
     assert.ok(gh.llamadas.some(l => l === "workflow run smv.yml"));
   });
 
+  it("si el workflow es alertas.yml, relanza con -f dry=false", async () => {
+    const gh = ghFlujo();
+    const aplicar = async () => ({ ok: true, url: "https://github.com/x/pull/12", archivos: ["scripts/x.js"] });
+    const salida = await ejecutarReparador({ ...env, WORKFLOW: "alertas.yml" }, { gh, pedir, fetchImpl, comprobarAplica: aplicaOk, aplicar });
+    assert.ok(salida.includes("https://github.com/x/pull/12"), salida);
+    assert.ok(gh.llamadas.some(l => l === "workflow run alertas.yml -f dry=false"));
+  });
+
   it("si el workflow no admite workflow_dispatch (ci.yml), no falla tras fusionar y sí lanza deploy si toca api/", async () => {
     assert.strictEqual(workflowAdmiteDispatch("ci.yml"), false);
     assert.strictEqual(workflowAdmiteDispatch("smv.yml"), true);
@@ -887,5 +895,19 @@ describe("reparador - workflow reparar.yml", () => {
     assert.ok(yml.includes("group: reparar"));
     assert.ok(yml.includes("cancel-in-progress: false"));
     assert.ok(yml.includes("contents: write"));
+  });
+
+  it("usa REPARADOR_GH_TOKEN con respaldo a github.token para disparar ci.yml", () => {
+    assert.ok(yml.includes("secrets.REPARADOR_GH_TOKEN || github.token"));
+  });
+});
+
+describe("reparador - workflow ci.yml", () => {
+  const ciYml = fs.readFileSync(path.join(REPO_ROOT, ".github/workflows/ci.yml"), "utf-8");
+
+  it("verifica sintaxis de *.js, *.mjs, worker.js y server.js", () => {
+    assert.ok(ciYml.includes("*.mjs"));
+    assert.ok(ciYml.includes("node --check worker.js"));
+    assert.ok(ciYml.includes("node --check server.js"));
   });
 });

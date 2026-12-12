@@ -18,7 +18,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Check JavaScript syntax
-        run: find api scripts -name '*.js' -type f -print0 | xargs -0 -n1 node --check
+        run: find api scripts -type f \( -name '*.js' -o -name '*.mjs' \) -print0 | xargs -0 -n1 node --check && node --check worker.js && node --check server.js
       - run: npm test
       - name: Smoke test on main
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

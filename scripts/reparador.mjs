@@ -671,7 +671,9 @@ export function workflowAdmiteDispatch(workflow, raiz = REPO_ROOT) {
 async function relanzar(cfg, archivos, gh, { raiz = REPO_ROOT } = {}) {
   if (cfg.workflow !== "reparar.yml" && workflowAdmiteDispatch(cfg.workflow, raiz)) {
     try {
-      await gh(["workflow", "run", cfg.workflow]);
+      const args = ["workflow", "run", cfg.workflow];
+      if (cfg.workflow === "alertas.yml") args.push("-f", "dry=false");
+      await gh(args);
     } catch (e) {
       if (!/workflow_dispatch|workflow dispatch|does not have.*trigger/i.test(e?.message || "")) throw e;
     }

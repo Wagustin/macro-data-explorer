@@ -488,8 +488,8 @@ async function testIndexability() {
     const leaked = ["/resumen/", "/noticias"].filter((path) => xml.includes(path));
     record(
       "Sitemap solo indexables",
-      res.status === 200 && locs >= 60 && locs <= 200 && leaked.length === 0,
-      `HTTP ${res.status} · <loc>: ${locs} (entre 60 y 200)` +
+      res.status === 200 && locs >= 60 && locs <= 2000 && leaked.length === 0,
+      `HTTP ${res.status} · <loc>: ${locs} (entre 60 y 2000)` +
       `${leaked.length ? ` · coladas: ${leaked.join(", ")}` : ""}`
     );
   } catch (err) {

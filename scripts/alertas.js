@@ -13,6 +13,7 @@
  *   --dry: Modo simulación, no envía correos ni modifica la base de datos.
  */
 
+import crypto from "crypto";
 import path from "path";
 import { pathToFileURL } from "url";
 
@@ -41,9 +42,25 @@ function formatPrice(val, symbol = "") {
   return formatted;
 }
 
-function buildAlertEmail({ to, simbolo, tipo, nivel, precio, base }) {
+export function urlDeActivo(simbolo) {
+  const s = String(simbolo || "").trim();
+  if (s === "PEN=X") return "https://perdata.site/dolar";
+  if (/\.LM$/i.test(s)) {
+    return `https://perdata.site/empresa/${encodeURIComponent(s.replace(/\.LM$/i, ""))}`;
+  }
+  return `https://perdata.site/explorer?symbol=${encodeURIComponent(s)}`;
+}
+
+function buildIdempotencyKey({ fecha, user_id, simbolo, tipo, nivel }) {
+  const raw = `${fecha}|${user_id}|${simbolo}|${tipo}|${Number(nivel)}`;
+  const hash = crypto.createHash("sha256").update(raw).digest("hex").slice(0, 32);
+  return `alerta-${fecha}-${hash}`;
+}
+
+export function buildAlertEmail({ to, simbolo, tipo, nivel, precio, base }) {
   const isPct = tipo === "pct_arriba" || tipo === "pct_abajo";
   const priceText = formatPrice(precio, simbolo);
+  const activoUrl = urlDeActivo(simbolo);
 
   let subject;
   let actionText;
@@ -75,7 +92,7 @@ function buildAlertEmail({ to, simbolo, tipo, nivel, precio, base }) {
     <p style="font-family:Georgia,serif;font-style:italic;font-weight:600;font-size:26px;margin:0 0 20px;color:#1B1916;">PerData</p>
     <p style="margin:0 0 16px;font-size:16px;line-height:1.5;">${bodyText}</p>
     <p style="margin:0 0 24px;">
-      <a href="https://perdata.site/empresa/${encodeURIComponent(simbolo)}" style="display:inline-block;background:#1B1916;color:#F5F1E8;text-decoration:none;font-weight:600;padding:12px 20px;font-size:14px;">Ver la ficha</a>
+      <a href="${activoUrl}" style="display:inline-block;background:#1B1916;color:#F5F1E8;text-decoration:none;font-weight:600;padding:12px 20px;font-size:14px;">Ver la ficha</a>
     </p>
     <p style="margin:0;color:#5E584E;font-size:13px;line-height:1.5;">Recibes este aviso porque sigues este activo en PerData. Puedes quitarlo en tu cuenta: <a href="https://perdata.site/cuenta" style="color:#5E584E;text-decoration:underline;">/cuenta</a>.<br>Equipo de PerData</p>
   </div>
@@ -85,7 +102,7 @@ function buildAlertEmail({ to, simbolo, tipo, nivel, precio, base }) {
 
 El activo ${simbolo} cotiza a ${priceText} y ${actionText}.
 
-Ver la ficha: https://perdata.site/empresa/${encodeURIComponent(simbolo)}
+Ver la ficha: ${activoUrl}
 
 Recibes este aviso porque sigues este activo en PerData. Puedes quitarlo en tu cuenta: https://perdata.site/cuenta`;
 
@@ -154,8 +171,7 @@ async function fetchAlertasEnviadas(url, key) {
     if (!res.ok) {
       if (res.status === 416) break;
       const err = await res.text().catch(() => "");
-      console.warn(`Aviso al leer alertas_enviadas (HTTP ${res.status}): ${err.slice(0, 100)}`);
-      break;
+      throw new Error(`HTTP ${res.status} al leer alertas_enviadas: ${err.slice(0, 100)}`);
     }
     const page = await res.json();
     if (!Array.isArray(page) || page.length === 0) break;
@@ -244,13 +260,17 @@ async function insertAlertaEnviada(url, key, { user_id, simbolo, tipo, nivel, pr
   }
 }
 
-async function sendEmail({ resendKey, from, to, subject, html, text }) {
+async function sendEmail({ resendKey, from, to, subject, html, text, idempotencyKey }) {
+  const headers = {
+    Authorization: `Bearer ${resendKey}`,
+    "Content-Type": "application/json"
+  };
+  if (idempotencyKey) {
+    headers["Idempotency-Key"] = idempotencyKey;
+  }
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
-    headers: {
-      Authorization: `Bearer ${resendKey}`,
-      "Content-Type": "application/json"
-    },
+    headers,
     body: JSON.stringify({ from, to: [to], subject, html, text }),
     signal: AbortSignal.timeout(10000)
   });
@@ -332,30 +352,35 @@ async function fetchSmvLatest(nemo, desde, { url, key }) {
   return Array.isArray(rows) && rows[0] ? { fecha: rows[0].fecha, cierre: Number(rows[0].cierre) } : null;
 }
 
-async function checkBaseSources({ url, key, now, datasets }) {
-  const errores = [];
-  if (!isDatasetFresh(datasets?.bcrp, now)) {
-    errores.push("bcrp-daily desactualizado");
-  } else {
-    const pen = latestOfficialPoint("PEN=X", datasets);
-    const penAge = pen ? ageDays(pen[0], now) : Infinity;
-    if (!pen || penAge < -1 || penAge > MAX_AGE_BY_SOURCE.bcrp) {
-      errores.push("PEN=X sin precio reciente");
+async function checkBaseSources({ url, key, now, datasets, checkBcrp = true, checkSmv = true }) {
+  const bcrpErrores = [];
+  const smvErrores = [];
+  if (checkBcrp) {
+    if (!isDatasetFresh(datasets?.bcrp, now)) {
+      bcrpErrores.push("bcrp-daily desactualizado");
+    } else {
+      const pen = latestOfficialPoint("PEN=X", datasets);
+      const penAge = pen ? ageDays(pen[0], now) : Infinity;
+      if (!pen || penAge < -1 || penAge > MAX_AGE_BY_SOURCE.bcrp) {
+        bcrpErrores.push("PEN=X sin precio reciente");
+      }
     }
   }
-  try {
-    const latestSmv = await fetchLatestSmvDate(url, key);
-    const smvAge = ageDays(latestSmv, now);
-    if (!latestSmv || smvAge < -1 || smvAge > MAX_AGE_BY_SOURCE.smv) {
-      errores.push("cotizaciones_smv sin cierres recientes");
+  if (checkSmv) {
+    try {
+      const latestSmv = await fetchLatestSmvDate(url, key);
+      const smvAge = ageDays(latestSmv, now);
+      if (!latestSmv || smvAge < -1 || smvAge > MAX_AGE_BY_SOURCE.smv) {
+        smvErrores.push("cotizaciones_smv sin cierres recientes");
+      }
+    } catch (e) {
+      smvErrores.push(`cotizaciones_smv (${e.message})`);
     }
-  } catch (e) {
-    errores.push(`cotizaciones_smv (${e.message})`);
   }
-  return errores;
+  return { bcrpErrores, smvErrores };
 }
 
-async function resolvePrices(symbols, { url, key, now, datasets }) {
+async function resolvePrices(symbols, { url, key, now, datasets, smvError = null }) {
   const prices = new Map();
   const problemas = [];
   const lmSymbols = [];
@@ -381,7 +406,11 @@ async function resolvePrices(symbols, { url, key, now, datasets }) {
 
     const nemo = nemonicoOf(simbolo);
     if (nemo) {
-      lmSymbols.push({ simbolo, nemo });
+      if (smvError) {
+        problemas.push({ simbolo, motivo: smvError });
+      } else {
+        lmSymbols.push({ simbolo, nemo });
+      }
     } else {
       problemas.push({ simbolo, motivo: "sin fuente de precio" });
     }
@@ -443,12 +472,6 @@ export async function runAlertas({
     return { exitCode: 1, sent: 0, failed: 0, dry, problemasPrecio: [] };
   }
 
-  const baseErrores = await checkBaseSources({ url: supabaseUrl, key: supabaseKey, now, datasets });
-  if (baseErrores.length > 0) {
-    console.error(`Faltan precios o son viejos: ${baseErrores.join(", ")}.`);
-    return { exitCode: 1, sent: 0, failed: 0, dry, problemasPrecio: baseErrores };
-  }
-
   let seguimientoRows = [];
   try {
     seguimientoRows = await fetchSeguimiento(supabaseUrl, supabaseKey);
@@ -463,16 +486,41 @@ export async function runAlertas({
   }
 
   if (seguimientoRows.length === 0) {
+    const { bcrpErrores, smvErrores } = await checkBaseSources({ url: supabaseUrl, key: supabaseKey, now, datasets });
+    const baseErrores = [...bcrpErrores, ...smvErrores];
+    if (baseErrores.length > 0) {
+      console.error(`Faltan precios o son viejos: ${baseErrores.join(", ")}.`);
+      return { exitCode: 1, sent: 0, failed: 0, dry, problemasPrecio: baseErrores };
+    }
     console.log(dry ? "[DRY] Habría 0 avisos." : "0 avisos.");
     return { exitCode: 0, sent: 0, failed: 0, dry, problemasPrecio: [] };
   }
 
   const symbols = [...new Set(seguimientoRows.map((r) => r.simbolo).filter(Boolean))];
+  const hasSources = symbols.some((s) => Boolean(SOURCES[s]));
+  const hasSmv = symbols.some((s) => Boolean(nemonicoOf(s)));
+
+  const { bcrpErrores, smvErrores } = await checkBaseSources({
+    url: supabaseUrl,
+    key: supabaseKey,
+    now,
+    datasets,
+    checkBcrp: hasSources,
+    checkSmv: hasSmv
+  });
+  const smvBlockedOnly = bcrpErrores.length === 0 && smvErrores.length > 0 && hasSources;
+  const baseErrores = smvBlockedOnly ? [] : [...bcrpErrores, ...smvErrores];
+  if (baseErrores.length > 0) {
+    console.error(`Faltan precios o son viejos: ${baseErrores.join(", ")}.`);
+    return { exitCode: 1, sent: 0, failed: 0, dry, problemasPrecio: baseErrores };
+  }
+
   const { prices, problemas: problemasPrecio } = await resolvePrices(symbols, {
     url: supabaseUrl,
     key: supabaseKey,
     now,
-    datasets
+    datasets,
+    smvError: smvBlockedOnly ? smvErrores[0] : null
   });
 
   if (prices.size === 0) {
@@ -491,7 +539,8 @@ export async function runAlertas({
   try {
     enviadasRows = await fetchAlertasEnviadas(supabaseUrl, supabaseKey);
   } catch (e) {
-    console.warn("No se pudo cargar alertas_enviadas:", e.message);
+    console.error("Error leyendo alertas_enviadas:", e.message);
+    return { exitCode: 1, sent: 0, failed: 0, dry, problemasPrecio };
   }
 
   const enviadasSet = new Set(
@@ -592,7 +641,14 @@ export async function runAlertas({
         to: emailPayload.to,
         subject: emailPayload.subject,
         html: emailPayload.html,
-        text: emailPayload.text
+        text: emailPayload.text,
+        idempotencyKey: buildIdempotencyKey({
+          fecha: now.toISOString().slice(0, 10),
+          user_id: alert.user_id,
+          simbolo: alert.simbolo,
+          tipo: alert.tipo,
+          nivel: alert.nivel
+        })
       });
 
       await insertAlertaEnviada(supabaseUrl, supabaseKey, alert);

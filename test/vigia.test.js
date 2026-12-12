@@ -1250,3 +1250,18 @@ test("simulacro: el boletín no salió y el real quedó viejo; el vigía relanza
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("ejecutar: RELANZAR alertas.yml envía -f dry=false y otros workflows no", async () => {
+  const llamadas = [];
+  const gh = async (args) => { llamadas.push(args); return ""; };
+  const memoria = { contadores: { relanzar: {}, desplegar: 0, volverAtras: 0 }, incidentes: {}, avisos: {}, historial: [], silencio: [] };
+  const acciones = [
+    { tipo: "RELANZAR", workflow: "alertas.yml", claves: ["RED_PASAJERA:alertas.yml"] },
+    { tipo: "RELANZAR", workflow: "news.yml", claves: ["RED_PASAJERA:news.yml"] },
+  ];
+  await ejecutar(acciones, memoria, { seco: false, ahora, gh, avisar: async () => ({ canal: "telegram" }) });
+  assert.deepEqual(llamadas, [
+    ["workflow", "run", "alertas.yml", "-R", "Wagustin/macro-data-explorer", "-f", "dry=false"],
+    ["workflow", "run", "news.yml", "-R", "Wagustin/macro-data-explorer"],
+  ]);
+});

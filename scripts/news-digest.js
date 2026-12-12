@@ -92,13 +92,6 @@ function updateArchive(summary) {
   fs.writeFileSync(path.join(archiveDir, `${date}.json`), JSON.stringify({ ...summary, fecha: date }, null, 1) + "\n");
   const allDates = [...new Set([...dates, date])].sort().reverse();
   fs.writeFileSync(path.join(archiveDir, "index.json"), JSON.stringify({ fechas: allDates }, null, 1) + "\n");
-
-  const sitemapPath = path.join(ROOT, "sitemap.xml");
-  let sitemap = fs.readFileSync(sitemapPath, "utf8").replace(/\s*<url><loc>https:\/\/perdata\.site\/resumen(?:es|\/\d{4}-\d{2}-\d{2})<\/loc>[\s\S]*?<\/url>/g, "");
-  const entries = ["/resumenes", ...allDates.map((day) => `/resumen/${day}`)]
-    .map((url) => `  <url><loc>https://perdata.site${url}</loc><lastmod>${url === "/resumenes" ? date : url.slice(-10)}</lastmod><changefreq>daily</changefreq></url>`).join("\n");
-  sitemap = sitemap.replace("</urlset>", `${entries}\n</urlset>`);
-  fs.writeFileSync(sitemapPath, sitemap);
 }
 
 const bloqueValido = (titulo, nota) => textoValido(titulo, { minPalabras: MIN_PALABRAS_TITULO }) && textoValido(nota, { minPalabras: MIN_PALABRAS_NOTA });

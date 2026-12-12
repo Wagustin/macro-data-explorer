@@ -632,6 +632,18 @@ async function fetchSource(sourceConfig) {
   }
 }
 
+export function validarResultadoNoticias(noticias, fuentesResumen) {
+  const lista = Array.isArray(noticias) ? noticias : [];
+  const fuentes = fuentesResumen && typeof fuentesResumen === "object" ? Object.values(fuentesResumen) : [];
+  if (!fuentes.some((f) => Boolean(f?.ok))) {
+    return { ok: false, motivo: "ninguna fuente respondió con éxito" };
+  }
+  if (lista.length === 0) {
+    return { ok: false, motivo: "0 noticias consolidadas" };
+  }
+  return { ok: true, motivo: "" };
+}
+
 export async function main() {
   console.log("=== INICIO INGESTA DE FEEDS DE NOTICIAS PERDATA ===");
   console.log(`User-Agent: ${USER_AGENT}`);
@@ -698,6 +710,13 @@ export async function main() {
     conteoFinalPorFuente[srcId] = (conteoFinalPorFuente[srcId] || 0) + 1;
   }
 
+  const validacion = validarResultadoNoticias(noticiasFinales, fuentesResumen);
+  if (!validacion.ok) {
+    console.error(`Error: ${validacion.motivo}; se conserva ${OUTPUT_FILE} sin sobrescribir.`);
+    if (esPrincipal) process.exit(1);
+    throw new Error(validacion.motivo);
+  }
+
   const payload = {
     actualizado: new Date().toISOString(),
     fuentes: fuentesResumen,
@@ -726,7 +745,8 @@ export async function main() {
   return { payload, fuentesResumen, conteoFinalPorFuente };
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+const esPrincipal = Boolean(process.argv[1]) && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (esPrincipal) {
   main().catch((err) => {
     console.error("Error crítico ejecutando fetch-news.js:", err);
     process.exit(1);

@@ -43,9 +43,12 @@ import { lecturaDolar, hechosDolar } from "./dolar-lectura.js";
 import { lecturasEmpresas } from "./empresa-lectura.js";
 import { publicarImagenes } from "./lib/imagenes-correo.js";
 import {
+  buscarEmisorYValor,
+  cargarPlanesPagos,
   cargarSuscriptores,
   ordenarDestinatarios,
   leerYaEnviados,
+  seleccionarEmpresasEnvio,
   enviarLotes,
   esHoraDeEnviar,
   msHasta0600,
@@ -963,25 +966,25 @@ const hoyLima = new Date(Date.now() - 5 * 36e5).toISOString().slice(0, 10);
 // preview working with the same figures.
 let issuers = empresasLocal.emisores || [];
 try { const live = (await getJson(`${RAW}/empresas.json`).catch(() => null))?.emisores; if (live?.length) issuers = live; } catch {}
-const issuerOf = (nemo) => issuers.find((e) => e.valores.some((v) => v.nemonico === nemo));
+const issuerOf = (nemo) => buscarEmisorYValor(issuers, nemo)?.emisor || null;
 
 async function companyCard(nemo, smvAll, clasif, newsById) {
-  const e = issuerOf(nemo);
-  if (!e) return null;
-  const nemos = e.valores.map((v) => v.nemonico);
+  const encontrado = buscarEmisorYValor(issuers, nemo);
+  if (!encontrado) return null;
+  const { emisor: e, valor: v, nemoLimpio } = encontrado;
+  const nemos = e.valores.map((x) => x.nemonico);
   // Only the requested security's own projection symbol counts. The old
   // fallback (`|| e.valores.find(...)`) borrowed BUENAVI1.LM for BVN and
   // priced the US$ foreign share in soles with the Lima share's figure.
-  const simbolo_proyeccion = e.valores.find((v) => v.nemonico === nemo && v.simbolo_proyeccion)?.simbolo_proyeccion || null;
-  const v = e.valores.find((x) => x.nemonico === nemo) || e.valores[0];
-  const st = (Object.values(estadoLocal.emisores || {}).find((x) => x.nemonico === nemo)) || {};
+  const simbolo_proyeccion = v?.simbolo_proyeccion || null;
+  const st = (Object.values(estadoLocal.emisores || {}).find((x) => x.nemonico === nemoLimpio)) || {};
   // `lima` is true only when THE requested security itself is the Lima one.
   // BVN (US$, foreign segment) shares an issuer with BUENAVI1 (S/, .LM):
   // the old rule (`some` value is .LM) leaked BUENAVI1.LM's price into BVN,
   // a currency it never had in data/. The brief asks for BVN's own price.
   const lima = Boolean(v && /\.LM$/i.test(v.simbolo_proyeccion || ""));
   const card = {
-    nemo, name: prettyName(e.razonSocial), sector: e.sector || null, simbolo_proyeccion,
+    nemo: nemoLimpio, name: prettyName(e.razonSocial), sector: e.sector || null, simbolo_proyeccion,
     price: null, change: null, currency: st.moneda || v?.moneda || "S/", forecast: null, rangoMotivo: null,
     smv: [], news: [], serie: [],
   };
@@ -998,7 +1001,7 @@ async function companyCard(nemo, smvAll, clasif, newsById) {
   // empresa sale sin imagen (pero con precio y noticias).
   if (lima) {
     try {
-      const rows = await smvRows(nemo, "2000-01-01", { limit: 60 });
+      const rows = await smvRows(nemoLimpio, "2000-01-01", { limit: 60 });
       if (rows.length) {
         card.serie = rows.map((r) => ({ fecha: String(r.fecha).slice(0, 10), valor: Number(r.cierre) }))
           .filter((p) => p.fecha && Number.isFinite(p.valor))
@@ -1033,7 +1036,7 @@ async function companyCard(nemo, smvAll, clasif, newsById) {
   // en las acciones de Lima sustituye a la banda mensual vieja de /api/forecast
   // (ancha y sin calibrar). Los valores que NO son de Lima siguen con su
   // proyección de /api/forecast, tal como hasta ahora.
-  const valorRango = rangos ? rangos.valores?.[nemo] : undefined;
+  const valorRango = rangos ? (rangos.valores?.[nemoLimpio] ?? rangos.valores?.[nemo]) : undefined;
   const r = rangos ? rangoEmpresaCorreo(valorRango, { hoy: hoyLima }) : null;
   if (r && lima) {
     card.forecast = r.forecast;
@@ -1064,7 +1067,7 @@ async function companyCard(nemo, smvAll, clasif, newsById) {
   if (card.price == null && st.ultimo_cierre != null) { card.price = Number(st.ultimo_cierre); card.priceDate = st.ultima_fecha; }
   // Gráfico: sin proyección o con menos de 10 cierres la empresa sale sin imagen.
   card.grafico = (card.forecast && card.serie.length >= 10)
-    ? { archivo: `${nemo}.png`, ancho: 560, alto: 110, alt: `${card.name}: últimos cierres y rango proyectado a ${card.forecast.horizonte === "semana" ? "una semana" : "un mes"}` }
+    ? { archivo: `${nemoLimpio}.png`, ancho: 560, alto: 110, alt: `${card.name}: últimos cierres y rango proyectado a ${card.forecast.horizonte === "semana" ? "una semana" : "un mes"}` }
     : null;
   const since = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
   for (const n of nemos) for (const h of smvAll[n] || []) if (h.fecha >= since) card.smv.push({ ...h, titulo: sentence(h.titulo) || sentence(h.tipo) });
@@ -1416,24 +1419,23 @@ if (!DRY && !PREVIEW) {
   let totalActivos = activos.length;
 
   if (list.length) {
-    const paid = new Set();
-    if (base && serviceKey) {
-      const emails = list.map((x) => `"${x.email}"`).join(",");
-      const r = await fetch(`${base}/rest/v1/users?select=email,plan&plan=in.(boletin,pro)&email=in.(${encodeURIComponent(emails)})`, {
-        headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` },
-      });
-      if (r.ok) for (const u of await r.json()) paid.add(String(u.email).toLowerCase());
-    }
+    const planesPagos = await cargarPlanesPagos({
+      supabaseUrl: base,
+      supabaseKey: serviceKey,
+      emails: list.map((x) => x.email),
+    });
     const owners = new Set(ownersList);
-    for (const x of list) x.plan = paid.has(x.email) || owners.has(x.email) ? "boletin" : "gratis";
+    for (const x of list) {
+      x.plan = planesPagos.get(x.email) || (owners.has(x.email) ? "boletin" : "gratis");
+    }
 
     for (const x of list) {
-      if (x.plan !== "boletin") continue;
+      if (x.plan === "gratis") continue;
       const seguidos = await seguimientoDe(x.email);
       if (seguidos.length) x.empresas = seguidos;
     }
 
-    const wanted = [...new Set(list.filter((x) => x.plan === "boletin").flatMap((x) => x.empresas || []))].slice(0, 15);
+    const wanted = seleccionarEmpresasEnvio(list);
     const smvLive = (await getJson(`${RAW}/smv-hechos.json`).catch(() => null))?.hechos;
     const smvAll = smvLive || readLocal("data/smv-hechos.json", { hechos: {} }).hechos || {};
     const cards = {};
