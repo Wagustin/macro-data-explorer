@@ -32,6 +32,8 @@ const MAX_AGE_BY_SOURCE = {
 };
 const SMV_LOOKBACK_DAYS = 30;
 const SMV_BATCH_SIZE = 10;
+const SMV_STALE_MSG = "cotizaciones_smv sin cierres recientes";
+const SMV_STALE_WARN = "Cotizaciones de Lima vencidas: se omiten las alertas de acciones de Lima; fuente externa sin datos";
 
 function formatPrice(val, symbol = "") {
   const num = Number(val);
@@ -355,6 +357,7 @@ async function fetchSmvLatest(nemo, desde, { url, key }) {
 async function checkBaseSources({ url, key, now, datasets, checkBcrp = true, checkSmv = true }) {
   const bcrpErrores = [];
   const smvErrores = [];
+  let smvStale = false;
   if (checkBcrp) {
     if (!isDatasetFresh(datasets?.bcrp, now)) {
       bcrpErrores.push("bcrp-daily desactualizado");
@@ -371,13 +374,34 @@ async function checkBaseSources({ url, key, now, datasets, checkBcrp = true, che
       const latestSmv = await fetchLatestSmvDate(url, key);
       const smvAge = ageDays(latestSmv, now);
       if (!latestSmv || smvAge < -1 || smvAge > MAX_AGE_BY_SOURCE.smv) {
-        smvErrores.push("cotizaciones_smv sin cierres recientes");
+        smvStale = true;
+        smvErrores.push(SMV_STALE_MSG);
       }
     } catch (e) {
       smvErrores.push(`cotizaciones_smv (${e.message})`);
     }
   }
-  return { bcrpErrores, smvErrores };
+  return { bcrpErrores, smvErrores, smvStale };
+}
+
+/** Verifica las fuentes base y distingue si solo la SMV está vencida sin error HTTP/BCRP. */
+async function verificarFuentesBase({ url, key, now, datasets, checkSmv = true }) {
+  const { bcrpErrores, smvErrores, smvStale } = await checkBaseSources({
+    url,
+    key,
+    now,
+    datasets,
+    checkBcrp: true,
+    checkSmv
+  });
+  const smvStaleOnly = bcrpErrores.length === 0 && smvStale && smvErrores.length === 1;
+  const baseErrores = smvStaleOnly ? [] : [...bcrpErrores, ...smvErrores];
+  if (baseErrores.length > 0) {
+    console.error(`Faltan precios o son viejos: ${baseErrores.join(", ")}.`);
+  } else if (smvStaleOnly) {
+    console.warn(SMV_STALE_WARN);
+  }
+  return { baseErrores, smvStaleOnly, smvError: smvStaleOnly ? smvErrores[0] : null };
 }
 
 async function resolvePrices(symbols, { url, key, now, datasets, smvError = null }) {
@@ -486,10 +510,8 @@ export async function runAlertas({
   }
 
   if (seguimientoRows.length === 0) {
-    const { bcrpErrores, smvErrores } = await checkBaseSources({ url: supabaseUrl, key: supabaseKey, now, datasets });
-    const baseErrores = [...bcrpErrores, ...smvErrores];
+    const { baseErrores } = await verificarFuentesBase({ url: supabaseUrl, key: supabaseKey, now, datasets });
     if (baseErrores.length > 0) {
-      console.error(`Faltan precios o son viejos: ${baseErrores.join(", ")}.`);
       return { exitCode: 1, sent: 0, failed: 0, dry, problemasPrecio: baseErrores };
     }
     console.log(dry ? "[DRY] Habría 0 avisos." : "0 avisos.");
@@ -497,21 +519,16 @@ export async function runAlertas({
   }
 
   const symbols = [...new Set(seguimientoRows.map((r) => r.simbolo).filter(Boolean))];
-  const hasSources = symbols.some((s) => Boolean(SOURCES[s]));
   const hasSmv = symbols.some((s) => Boolean(nemonicoOf(s)));
 
-  const { bcrpErrores, smvErrores } = await checkBaseSources({
+  const { baseErrores, smvStaleOnly, smvError } = await verificarFuentesBase({
     url: supabaseUrl,
     key: supabaseKey,
     now,
     datasets,
-    checkBcrp: hasSources,
     checkSmv: hasSmv
   });
-  const smvBlockedOnly = bcrpErrores.length === 0 && smvErrores.length > 0 && hasSources;
-  const baseErrores = smvBlockedOnly ? [] : [...bcrpErrores, ...smvErrores];
   if (baseErrores.length > 0) {
-    console.error(`Faltan precios o son viejos: ${baseErrores.join(", ")}.`);
     return { exitCode: 1, sent: 0, failed: 0, dry, problemasPrecio: baseErrores };
   }
 
@@ -520,10 +537,19 @@ export async function runAlertas({
     key: supabaseKey,
     now,
     datasets,
-    smvError: smvBlockedOnly ? smvErrores[0] : null
+    smvError
   });
 
   if (prices.size === 0) {
+    const onlySmvStaleProblems =
+      smvStaleOnly &&
+      problemasPrecio.length > 0 &&
+      problemasPrecio.every((p) => p.motivo === SMV_STALE_MSG);
+    if (onlySmvStaleProblems) {
+      console.warn(`Aviso de precios: ${problemasPrecio.map((p) => `${p.simbolo} (${p.motivo})`).join(", ")}.`);
+      console.log(dry ? "[DRY] Habría 0 avisos." : "0 avisos.");
+      return { exitCode: 0, sent: 0, failed: 0, dry, problemasPrecio };
+    }
     const detalle = problemasPrecio.length
       ? `: ${problemasPrecio.map((p) => `${p.simbolo} (${p.motivo})`).join(", ")}`
       : "";

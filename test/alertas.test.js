@@ -33,6 +33,7 @@ function makeFetchMock({
   enviadasStatus = 200,
   users = [{ id: "user-secret-uuid-1", email: "cliente@ejemplo.pe" }],
   smvLatestDate = "2026-11-26",
+  smvLatestStatus = 200,
   smvByNemo = {}
 } = {}) {
   const sentEmails = [];
@@ -51,6 +52,9 @@ function makeFetchMock({
       return new Response(JSON.stringify({ id: "mail-1" }), { status: 200 });
     }
     if (u.includes("/rest/v1/cotizaciones_smv?select=fecha&order=fecha.desc&limit=1")) {
+      if (smvLatestStatus !== 200) {
+        return new Response("Internal Server Error", { status: smvLatestStatus });
+      }
       const rows = smvLatestDate ? [{ fecha: smvLatestDate }] : [];
       return new Response(JSON.stringify(rows), { status: 200 });
     }
@@ -379,7 +383,7 @@ test("SMV atrasada 15 días no bloquea alertas de PEN=X y omite símbolos .LM si
     smvLatestDate: "2026-11-12"
   });
   try {
-    const { result } = await captureLogs(() =>
+    const { result, output } = await captureLogs(() =>
       runAlertas({ dry: false, env: ENV, now: NOW, datasets: FIXED_DATASETS })
     );
     assert.equal(result.exitCode, 0);
@@ -387,6 +391,80 @@ test("SMV atrasada 15 días no bloquea alertas de PEN=X y omite símbolos .LM si
     assert.equal(mock.sentEmails.length, 1);
     assert.match(mock.sentEmails[0].subject, /PEN=X/);
     assert.ok(result.problemasPrecio.some((p) => p.simbolo === "ALICORC1.LM"));
+    assert.match(output, /Cotizaciones de Lima vencidas: se omiten las alertas de acciones de Lima; fuente externa sin datos/);
+  } finally {
+    mock.restore();
+  }
+});
+
+test("SMV vieja con solo símbolos .LM omite las acciones de Lima, avisa y devuelve exitCode 0 con 0 envíos", async () => {
+  const mock = makeFetchMock({
+    seguimiento: [
+      { user_id: "user-secret-uuid-1", simbolo: "ALICORC1.LM", alerta_arriba: 7.0 },
+      { user_id: "user-secret-uuid-1", simbolo: "CREDITC1.LM", alerta_abajo: 4.0 }
+    ],
+    smvLatestDate: "2026-11-12"
+  });
+  try {
+    const { result, output } = await captureLogs(() =>
+      runAlertas({ dry: false, env: ENV, now: NOW, datasets: FIXED_DATASETS })
+    );
+    assert.equal(result.exitCode, 0);
+    assert.equal(result.sent, 0);
+    assert.equal(mock.sentEmails.length, 0);
+    assert.match(output, /Cotizaciones de Lima vencidas: se omiten las alertas de acciones de Lima; fuente externa sin datos/);
+    assert.ok(result.problemasPrecio.some((p) => p.simbolo === "ALICORC1.LM"));
+    assert.ok(result.problemasPrecio.some((p) => p.simbolo === "CREDITC1.LM"));
+  } finally {
+    mock.restore();
+  }
+});
+
+test("BCRP viejo con seguimiento activo falla con exitCode 1 y 0 envíos", async () => {
+  const staleBcrpDatasets = {
+    bcrp: {
+      actualizado: "2026-11-10T18:00:00Z",
+      series: {
+        PEN: { serie: [["2026-11-10", 3.45]] }
+      }
+    }
+  };
+  const mock = makeFetchMock({
+    seguimiento: [
+      { user_id: "user-secret-uuid-1", simbolo: "PEN=X", alerta_arriba: 3.4 },
+      { user_id: "user-secret-uuid-1", simbolo: "ALICORC1.LM", alerta_arriba: 7.0 }
+    ],
+    smvLatestDate: "2026-11-12"
+  });
+  try {
+    const { result, output } = await captureLogs(() =>
+      runAlertas({ dry: false, env: ENV, now: NOW, datasets: staleBcrpDatasets })
+    );
+    assert.equal(result.exitCode, 1);
+    assert.equal(result.sent, 0);
+    assert.equal(mock.sentEmails.length, 0);
+    assert.equal(output.includes("0 avisos"), false);
+  } finally {
+    mock.restore();
+  }
+});
+
+test("error HTTP 500 en cotizaciones_smv aborta con exitCode 1 y 0 envíos incluso si hay PEN=X fresco", async () => {
+  const mock = makeFetchMock({
+    seguimiento: [
+      { user_id: "user-secret-uuid-1", simbolo: "PEN=X", alerta_arriba: 3.4 },
+      { user_id: "user-secret-uuid-1", simbolo: "ALICORC1.LM", alerta_arriba: 7.0 }
+    ],
+    smvLatestStatus: 500
+  });
+  try {
+    const { result, output } = await captureLogs(() =>
+      runAlertas({ dry: false, env: ENV, now: NOW, datasets: FIXED_DATASETS })
+    );
+    assert.equal(result.exitCode, 1);
+    assert.equal(result.sent, 0);
+    assert.equal(mock.sentEmails.length, 0);
+    assert.match(output, /HTTP 500/);
   } finally {
     mock.restore();
   }
