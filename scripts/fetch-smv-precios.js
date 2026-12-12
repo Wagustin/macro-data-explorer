@@ -15,9 +15,6 @@ import { syncD1 } from "./d1-sync.js";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const URL_SMV = "https://www.smv.gob.pe/simv/Frm_EstadisticasCotizaciones?data=78BBEA2E92DD58D85BD256A49A1281F9EF5F1945C6";
 const UA = "PerDataBot/1.0 (+https://perdata.site)";
-const base = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
-const key = process.env.SUPABASE_SERVICE_KEY || "";
-if (!base || !key) { console.error("Faltan SUPABASE_URL y SUPABASE_SERVICE_KEY"); process.exit(1); }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let lastCall = 0;
@@ -61,7 +58,7 @@ async function query(nemo, desde, hasta) {
   return rows;
 }
 
-async function upsert(rows) {
+async function upsert(base, key, rows) {
   for (let i = 0; i < rows.length; i += 1000) {
     const r = await fetch(`${base}/rest/v1/cotizaciones_smv?on_conflict=nemonico,fecha`, {
       method: "POST",
@@ -72,39 +69,90 @@ async function upsert(rows) {
   }
 }
 
-const args = process.argv.slice(2);
-if (args[0] === "--cargar") {
-  const dir = args[1];
-  let total = 0, valores = 0;
-  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json") && !x.startsWith("_"))) {
-    const d = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
-    const rows = (d.filas || []).filter((x) => x.cierre > 0).map((x) => ({
-      nemonico: d.nemonico, fecha: x.fecha, cierre: x.cierre, apertura: x.apertura ?? null, maximo: x.maximo ?? null, minimo: x.minimo ?? null, monto: x.monto ?? null,
-    }));
-    if (!rows.length) continue;
-    await upsert(markMonthEnds(rows));
-    total += rows.length; valores++;
-  }
-  console.log(`Cargadas ${total} filas de ${valores} valores`);
-  process.exit(0);
+export function esDiaHabilLima(ahora = new Date()) {
+  const lima = new Date(new Date(ahora).getTime() - 5 * 36e5);
+  const dia = lima.getUTCDay();
+  return dia >= 1 && dia <= 5;
 }
 
-const { emisores } = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "empresas.json"), "utf8"));
-const nemos = [...new Set(emisores.flatMap((e) => e.valores.map((v) => v.nemonico)))];
-const now = new Date();
-const desde = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
-let ok = 0, filas = 0;
-const toD1 = [];
-const fallos = [];
-for (const nemo of nemos) {
-  try {
-    const rows = await query(nemo, dmy(desde), dmy(now));
-    if (rows.length) { await upsert(markMonthEnds(rows)); toD1.push(...rows); filas += rows.length; }
-    ok++;
-  } catch (e) {
-    fallos.push(`${nemo} (${e.message})`);
+export function evaluarResultadoSmv({ ok, totalValores, filasGuardadas, valoresConFilas = 0, ahora = new Date() }) {
+  if (totalValores > 0 && ok < totalValores * 0.8) {
+    return {
+      ok: false,
+      motivo: `solo ${ok}/${totalValores} valores respondieron (< 80%)`,
+    };
+  }
+  if (esDiaHabilLima(ahora) && totalValores > 0) {
+    if (filasGuardadas === 0) {
+      return {
+        ok: false,
+        motivo: `0 filas guardadas en día hábil (${ok}/${totalValores} valores consultados sin filas; posible bloqueo SMV)`,
+      };
+    }
+    if (valoresConFilas < totalValores * 0.05) {
+      return {
+        ok: false,
+        motivo: `solo ${valoresConFilas}/${totalValores} valores devolvieron filas recientes (< 5%) en día hábil`,
+      };
+    }
+  }
+  return { ok: true, motivo: null };
+}
+
+export async function main() {
+  const base = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
+  const key = process.env.SUPABASE_SERVICE_KEY || "";
+  if (!base || !key) { console.error("Faltan SUPABASE_URL y SUPABASE_SERVICE_KEY"); process.exit(1); }
+
+  const args = process.argv.slice(2);
+  if (args[0] === "--cargar") {
+    const dir = args[1];
+    let total = 0, valores = 0;
+    for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json") && !x.startsWith("_"))) {
+      const d = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+      const rows = (d.filas || []).filter((x) => x.cierre > 0).map((x) => ({
+        nemonico: d.nemonico, fecha: x.fecha, cierre: x.cierre, apertura: x.apertura ?? null, maximo: x.maximo ?? null, minimo: x.minimo ?? null, monto: x.monto ?? null,
+      }));
+      if (!rows.length) continue;
+      await upsert(base, key, markMonthEnds(rows));
+      total += rows.length; valores++;
+    }
+    console.log(`Cargadas ${total} filas de ${valores} valores`);
+    process.exit(0);
+  }
+
+  const { emisores } = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "empresas.json"), "utf8"));
+  const nemos = [...new Set(emisores.flatMap((e) => e.valores.map((v) => v.nemonico)))];
+  const now = new Date();
+  const desde = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
+  let ok = 0, filas = 0, valoresConFilas = 0;
+  const toD1 = [];
+  const fallos = [];
+  for (const nemo of nemos) {
+    try {
+      const rows = await query(nemo, dmy(desde), dmy(now));
+      if (rows.length) { await upsert(base, key, markMonthEnds(rows)); toD1.push(...rows); filas += rows.length; valoresConFilas++; }
+      ok++;
+    } catch (e) {
+      fallos.push(`${nemo} (${e.message})`);
+    }
+  }
+  await syncD1("cotizaciones_smv", toD1, 500);
+  console.log(`SMV: ${ok}/${nemos.length} valores consultados, ${filas} filas guardadas, ${valoresConFilas} valores con filas${fallos.length ? ` · fallos: ${fallos.slice(0, 10).join(", ")}` : ""}`);
+  const veredicto = evaluarResultadoSmv({
+    ok,
+    totalValores: nemos.length,
+    filasGuardadas: filas,
+    valoresConFilas,
+    ahora: now,
+  });
+  if (!veredicto.ok) {
+    console.error(`SMV ERROR: ${veredicto.motivo}`);
+    process.exit(1);
   }
 }
-await syncD1("cotizaciones_smv", toD1, 500);
-console.log(`SMV: ${ok}/${nemos.length} valores consultados, ${filas} filas guardadas${fallos.length ? ` · fallos: ${fallos.slice(0, 10).join(", ")}` : ""}`);
-if (ok < nemos.length * 0.8) process.exit(1);
+
+const esPrincipal = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (esPrincipal) {
+  await main();
+}

@@ -93,6 +93,27 @@ const sumaSerie = (clave, fechas) => {
 
 // ---- 3. Semanas completas (lunes a viernes) ----
 
+const viernesDe = (lunesIso) => {
+  const d = fechaIso(lunesIso);
+  return iso(new Date(d.getTime() + 4 * 86400000));
+};
+
+function seleccionarSemanasCompletas(mapaSemanas, hoyIso) {
+  const resultado = [];
+  for (const [clave, lista] of mapaSemanas) {
+    const puntos = [...lista].sort((a, b) => (a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0));
+    if (puntos.length === 0) continue;
+    const viernes = puntos.find((p) => fechaIso(p.fecha).getUTCDay() === 5);
+    // Una semana se considera cerrada cuando tiene punto en viernes o cuando ya pasó ese viernes (feriado).
+    const completada = Boolean(viernes) || (Boolean(hoyIso) && hoyIso > viernesDe(clave));
+    if (!completada) continue;
+    const cierreSemana = viernes ? viernes.fecha : puntos[puntos.length - 1].fecha;
+    resultado.push({ lunes: clave, puntos, viernes: cierreSemana });
+  }
+  resultado.sort((a, b) => (a.viernes < b.viernes ? -1 : a.viernes > b.viernes ? 1 : 0));
+  return resultado;
+}
+
 const porSemana = new Map();
 for (const punto of seriePen) {
   const clave = lunesDe(punto.fecha);
@@ -100,14 +121,8 @@ for (const punto of seriePen) {
   porSemana.get(clave).push(punto);
 }
 
-const semanasCompletas = [];
-for (const [clave, puntos] of porSemana) {
-  // Una semana solo tiene nota cuando el BCRP publico el cierre del viernes
-  const viernes = puntos.find((p) => fechaIso(p.fecha).getUTCDay() === 5);
-  if (!viernes) continue;
-  semanasCompletas.push({ lunes: clave, puntos, viernes: viernes.fecha });
-}
-semanasCompletas.sort((a, b) => (a.viernes < b.viernes ? -1 : 1));
+const hoyLima = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima' }).format(new Date());
+const semanasCompletas = seleccionarSemanasCompletas(porSemana, hoyLima);
 
 // ---- 4. Rango publicado por el motor diario ----
 
@@ -570,6 +585,8 @@ export {
   paginaIndice,
   rangoMotor,
   semanasCompletas,
+  seleccionarSemanasCompletas,
+  viernesDe,
   lunesDe,
   notasDir,
   paginasDir,

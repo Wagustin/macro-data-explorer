@@ -528,10 +528,10 @@ function numsDe(texto) {
 
 // Control de cifras: cada cifra del texto debe aparecer en alguno de los hechos
 // citados (o en el rango publicado para el resumen, que el llamador pasa aparte).
-// Solo se eximen los días del mes (1-31 sin decimales) y el año 2026 en fechas;
+// Solo se eximen los días del mes (1-31 sin decimales) y los años calendario recientes;
 // el grounded() del digest exime <32 porque allí solo hay días de mes, pero aquí
 // una variación inventada (p. ej. 9.99 %) también es <32 y debe rechazarse.
-export function cifrasEnHechos(texto, hechosIds, hechos, rango) {
+export function cifrasEnHechos(texto, hechosIds, hechos, rango, { anio } = {}) {
   const byId = {};
   for (const h of hechos || []) byId[h.id] = h.texto || "";
   const fuente = hechosIds.map((id) => byId[id] || "").join(" ");
@@ -541,9 +541,13 @@ export function cifrasEnHechos(texto, hechosIds, hechos, rango) {
     conocidas.add(n3(v).replace(",", "."));
     conocidas.add(n2(v).replace(",", "."));
   }
+  const anioMax = (Number.isInteger(anio) ? anio : new Date().getUTCFullYear()) + 1;
   return numsDe(texto).every((n) => {
     if (conocidas.has(n) || conocidas.has(String(Number(n)))) return true;
-    if (n === "2026") return true;
+    if (/^\d{4}$/.test(n)) {
+      const y = Number(n);
+      if (y >= 2024 && y <= anioMax) return true;
+    }
     // día del mes: entero entre 1 y 31, sin decimales
     if (/^\d{1,2}$/.test(n)) {
       const v = Number(n);

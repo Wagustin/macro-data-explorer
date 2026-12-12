@@ -96,7 +96,8 @@ async function signup(req, res, body) {
         password,
         email_confirm: true,
         user_metadata: { name: name || email.split("@")[0] }
-      })
+      }),
+      signal: AbortSignal.timeout(8000)
     });
 
     const sbData = await sbRes.json();
@@ -113,7 +114,8 @@ async function signup(req, res, body) {
       const tokenRes = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
         method: "POST",
         headers: { apikey: SUPABASE_SERVICE_KEY, "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password })
+        body: JSON.stringify({ email, password }),
+        signal: AbortSignal.timeout(8000)
       });
       if (tokenRes.ok) {
         const tokenData = await tokenRes.json();
@@ -174,7 +176,8 @@ async function signin(req, res, body) {
         apikey: SUPABASE_SERVICE_KEY,
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({ email, password })
+      body: JSON.stringify({ email, password }),
+      signal: AbortSignal.timeout(8000)
     });
 
     const sbData = await sbRes.json();
@@ -286,7 +289,8 @@ async function forgot(req, res, body) {
     const gl = await fetch(`${SUPABASE_URL}/auth/v1/admin/generate_link`, {
       method: "POST",
       headers: { apikey: SUPABASE_SERVICE_KEY, Authorization: `Bearer ${SUPABASE_SERVICE_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ type: "recovery", email })
+      body: JSON.stringify({ type: "recovery", email }),
+      signal: AbortSignal.timeout(8000)
     });
     if (gl.ok) {
       const data = await gl.json();
@@ -319,7 +323,8 @@ async function setPasswordAfterVerify(session, password) {
       Authorization: `Bearer ${SUPABASE_SERVICE_KEY}`,
       "Content-Type": "application/json"
     },
-    body: JSON.stringify({ password })
+    body: JSON.stringify({ password }),
+    signal: AbortSignal.timeout(8000)
   });
   if (!sbRes.ok) {
     const data = await sbRes.json().catch(() => ({}));
@@ -358,7 +363,8 @@ async function reset(req, res, body) {
     const vr = await fetch(`${SUPABASE_URL}/auth/v1/verify`, {
       method: "POST",
       headers: { apikey: SUPABASE_SERVICE_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ type: "recovery", token_hash: token })
+      body: JSON.stringify({ type: "recovery", token_hash: token }),
+      signal: AbortSignal.timeout(8000)
     });
     const session = vr.ok ? await vr.json() : null;
     if (!session?.access_token) throw new Error(`verify HTTP ${vr.status}`);
@@ -401,7 +407,8 @@ async function signupWithConfirmation(req, res, { email, password, name }) {
     const gl = await fetch(`${SUPABASE_URL}/auth/v1/admin/generate_link`, {
       method: "POST",
       headers,
-      body: JSON.stringify({ type: "signup", email, password, data: { name: displayName } })
+      body: JSON.stringify({ type: "signup", email, password, data: { name: displayName } }),
+      signal: AbortSignal.timeout(8000)
     });
     const data = await gl.json().catch(() => ({}));
     if (!gl.ok) {
@@ -461,7 +468,8 @@ async function sendActivationLink(req, res, email, headers) {
   const gl = await fetch(`${SUPABASE_URL}/auth/v1/admin/generate_link`, {
     method: "POST",
     headers,
-    body: JSON.stringify({ type: "recovery", email })
+    body: JSON.stringify({ type: "recovery", email }),
+    signal: AbortSignal.timeout(8000)
   });
   const data = gl.ok ? await gl.json().catch(() => ({})) : {};
   const hashed = data.hashed_token || data.properties?.hashed_token;
@@ -496,7 +504,8 @@ async function confirm(req, res, body) {
     const vr = await fetch(`${SUPABASE_URL}/auth/v1/verify`, {
       method: "POST",
       headers: { apikey: SUPABASE_SERVICE_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ type: "signup", token_hash: token })
+      body: JSON.stringify({ type: "signup", token_hash: token }),
+      signal: AbortSignal.timeout(8000)
     });
     const session = vr.ok ? await vr.json() : null;
     if (!session?.access_token) return invalid();

@@ -73,7 +73,7 @@ const REPARAR_WF = "reparar.yml";
 const REPARAR_MAX_DIA = 2;
 // Workflows de datos: un fallo de código en ellos es ERROR_CODIGO (AVISAR y REPARAR).
 const WORKFLOWS_DATOS = new Set([
-  "timesfm.yml", "news.yml", "smv.yml", "smv-precios.yml", "official-data.yml", "cierre-ayer.yml",
+  "timesfm.yml", "noticias-dia.yml", "news.yml", "smv.yml", "smv-precios.yml", "official-data.yml", "cierre-ayer.yml",
   "cierre-tarde.yml", "boletin.yml", "alertas.yml", "d1-backfill.yml",
 ]);
 const CODIGO_LOG_RE = [
@@ -1848,12 +1848,28 @@ export async function pasada(ahora, { seco, cfg, memoriaFile, soloResumen = fals
   return [cabecera, ...veredictos.map(lineaVeredicto)].join("\n");
 }
 
+export function escribirLog(linea, logFile = LOG_FILE, { maxBytes = 5 * 1024 * 1024, keepBytes = 1 * 1024 * 1024 } = {}) {
+  try {
+    if (fs.existsSync(logFile)) {
+      const { size } = fs.statSync(logFile);
+      if (size > maxBytes) {
+        const buf = fs.readFileSync(logFile);
+        const cola = buf.subarray(Math.max(0, buf.length - keepBytes));
+        const salto = cola.indexOf(10);
+        const limpio = salto >= 0 && salto + 1 < cola.length ? cola.subarray(salto + 1) : cola;
+        fs.writeFileSync(logFile, limpio);
+      }
+    }
+    fs.appendFileSync(logFile, `${linea}\n`);
+  } catch { /* sin disco: queda en la consola */ }
+}
+
 // Registra un error en el log (sin secretos) y en la consola. No lanza: es el último recurso.
 function registrarError(origen, e) {
   let secretos = [];
   try { secretos = secretosDe(cargarConfig()); } catch { /* sin configuración: se registra sin redactar claves */ }
   const linea = `${new Date().toISOString()} ERROR ${origen}: ${redactar(e?.message ?? e, secretos).split("\n")[0].slice(0, 300)}`;
-  try { fs.appendFileSync(LOG_FILE, `${linea}\n`); } catch { /* sin disco: queda en la consola */ }
+  escribirLog(linea);
   console.error(linea);
 }
 
@@ -1876,13 +1892,13 @@ export async function main(argv = process.argv.slice(2)) {
     }
     const lock = adquirirLock();
     if (!lock.ok) {
-      fs.appendFileSync(LOG_FILE, `${ahora.toISOString()} omitida: otra pasada en marcha\n`);
+      escribirLog(`${ahora.toISOString()} omitida: otra pasada en marcha`);
       return 0;
     }
-    if (lock.huerfano) fs.appendFileSync(LOG_FILE, `${ahora.toISOString()} lock huérfano liberado: ${lock.huerfano}\n`);
+    if (lock.huerfano) escribirLog(`${ahora.toISOString()} lock huérfano liberado: ${lock.huerfano}`);
     try {
       const texto = await pasada(ahora, { seco, cfg, memoriaFile });
-      fs.appendFileSync(LOG_FILE, `${texto}\n`);
+      escribirLog(texto);
       console.log(texto);
       return 0;
     } finally {

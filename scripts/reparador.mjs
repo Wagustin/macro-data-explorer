@@ -457,14 +457,33 @@ export async function verificarLimiteDiario(deps = {}) {
   return (await contarReparacionesRecientes(deps)) >= LIMITE_REPARACIONES_DIA;
 }
 
+const PATRONES_MODELO_RESPALDO = ["nemotron", "qwen", "deepseek", "llama-3.3"];
+const MODELO_EXCLUIDO_RE = /(embed|rerank|vision|guard|safety|whisper|tts|ocr|parse|shield|[/-]vl(?:-|$))/i;
+
+function elegirModelosRespaldo(idsCatalogo) {
+  const elegibles = idsCatalogo.filter((id) => typeof id === "string" && !MODELO_EXCLUIDO_RE.test(id));
+  const elegidos = [];
+  for (const patron of PATRONES_MODELO_RESPALDO) {
+    for (const id of elegibles) {
+      if (id.toLowerCase().includes(patron) && !elegidos.includes(id)) {
+        elegidos.push(id);
+        if (elegidos.length >= 2) return elegidos;
+      }
+    }
+  }
+  return elegidos;
+}
+
 export async function resolverModelos(candidatos, { fetchImpl = fetch, apiKey } = {}) {
   try {
     const res = await fetchImpl(URL_MODELOS, { headers: { Authorization: `Bearer ${apiKey}` } });
     if (!res.ok) return candidatos;
     const data = await res.json();
-    const existentes = new Set((data.data || []).map(m => m.id));
+    const ids = (data.data || []).map(m => m.id);
+    const existentes = new Set(ids);
     const disponibles = candidatos.filter(c => existentes.has(c));
-    return disponibles;
+    if (disponibles.length > 0) return disponibles;
+    return elegirModelosRespaldo(ids);
   } catch {
     return candidatos;
   }

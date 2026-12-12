@@ -121,14 +121,14 @@ Cada código tiene su detección, ejemplos reales, comprobación a mano y direct
 
 ### BOLETIN_NO_SALIO
 
-- **Detección**: lunes a sábado, después de las 09:00 de Lima, no hay commit «data(boletin): enviado `<hoy Lima>`» en `origin/main`.
+- **Detección**: lunes a sábado, después de las 06:30 de Lima, no hay commit «data(boletin): enviado `<hoy Lima>`» en `origin/main`.
 - **Síntomas**: no sale el boletín de la mañana; `data/boletin-last.json` no tiene la fecha de hoy.
 - **Comprobar a mano**:
   ```bash
   gh api "repos/Wagustin/macro-data-explorer/commits?sha=main&per_page=40" --jq '.[].commit.message' | grep -F "data(boletin): enviado $(TZ=America/Lima date +%F)"
   curl -s https://raw.githubusercontent.com/Wagustin/macro-data-explorer/main/data/boletin-last.json
   ```
-  El commit usa la fecha UTC (`date -u +%F`). La comprobación vale de lunes a sábado entre las 09:00 y las 19:00 de Lima, cuando la fecha UTC coincide con la de Lima.
+  El commit usa la fecha UTC (`date -u +%F`). La comprobación vale de lunes a sábado entre las 06:30 y las 19:00 de Lima, cuando la fecha UTC coincide con la de Lima.
 - **Directiva**: RELANZAR `boletin.yml` (es seguro: el script solo envía una vez al día). Si a las 11:00 sigue sin salir, AVISAR.
 
 ### DATO_VIEJO

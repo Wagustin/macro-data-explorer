@@ -92,3 +92,30 @@ test("sync writes rows for every supported table and rejects unknown tables or o
   }
   delete globalThis.PERDATA_DB;
 });
+
+test("sync no aplica rate limit anónimo tras autenticar SYNC_SECRET", async () => {
+  const db = database();
+  globalThis.PERDATA_DB = db;
+  try {
+    for (let i = 0; i < 130; i++) {
+      const res = response();
+      await handler(
+        {
+          method: "POST",
+          headers: {
+            authorization: `Bearer ${process.env.SYNC_SECRET}`,
+            "x-forwarded-for": "203.0.113.10",
+          },
+          body: {
+            table: "forecasts",
+            rows: [{ symbol: "PEN=X", horizon: 1, model: "test", last_close: 3.7 }],
+          },
+        },
+        res,
+      );
+      assert.equal(res.statusCode, 200, `llamada ${i + 1} devolvió ${res.statusCode}`);
+    }
+  } finally {
+    delete globalThis.PERDATA_DB;
+  }
+});

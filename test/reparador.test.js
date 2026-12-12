@@ -911,3 +911,29 @@ describe("reparador - workflow ci.yml", () => {
     assert.ok(ciYml.includes("node --check server.js"));
   });
 });
+
+describe("reparador - resolverModelos respaldo dinámico", () => {
+  it("elige hasta 2 modelos de respaldo válidos y excluye embeddings/visión/guard si faltan los 3 fijos", async () => {
+    const fetchImpl = async () => ({
+      ok: true,
+      json: async () => ({
+        data: [
+          { id: "nvidia/nv-embedqa-e5-v5" },
+          { id: "qwen/qwen2.5-vl-72b-instruct" },
+          { id: "meta/llama-guard-3-8b" },
+          { id: "deepseek-ai/deepseek-r1" },
+          { id: "nvidia/llama-3.1-nemotron-70b-instruct" },
+          { id: "qwen/qwen2.5-coder-32b-instruct" },
+        ],
+      }),
+    });
+    const elegidos = await resolverModelos(["modelo/fijo-1", "modelo/fijo-2", "modelo/fijo-3"], {
+      fetchImpl,
+      apiKey: "k",
+    });
+    assert.deepStrictEqual(elegidos, [
+      "nvidia/llama-3.1-nemotron-70b-instruct",
+      "qwen/qwen2.5-coder-32b-instruct",
+    ]);
+  });
+});

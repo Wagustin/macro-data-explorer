@@ -76,6 +76,10 @@ async function smvPayload(symbol, nemo, range, interval) {
   };
 }
 
+export function worldBankIndicatorUrl(indicator, anio = new Date().getUTCFullYear()) {
+  return `https://api.worldbank.org/v2/country/PER/indicator/${indicator}?format=json&date=2014:${anio}&per_page=50`;
+}
+
 export default async function handler(req, res) {
   // Security & CORS Headers
   applyCors(req, res, "GET, OPTIONS");
@@ -147,7 +151,7 @@ export default async function handler(req, res) {
 
     try {
       const indicator = symbol === "PERU_CPI" ? "FP.CPI.TOTL.ZG" : "NY.GDP.MKTP.KD.ZG";
-      const wbUrl = `https://api.worldbank.org/v2/country/PER/indicator/${indicator}?format=json&date=2014:2026&per_page=50`;
+      const wbUrl = worldBankIndicatorUrl(indicator);
       const wbRes = await fetch(wbUrl, { 
         headers: { "User-Agent": "PerDataExplorer/2.5" },
         signal: AbortSignal.timeout(6000)

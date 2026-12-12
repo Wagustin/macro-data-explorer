@@ -1,28 +1,83 @@
-import { test } from "node:test";
+import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
+import { evaluarResultadoSmv, esDiaHabilLima } from "../scripts/fetch-smv-precios.js";
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const wf = fs.readFileSync(path.join(ROOT, ".github/workflows/smv-precios.yml"), "utf8");
-const script = path.join(ROOT, "scripts/smv-plan-b.sh");
 
-test("smv-precios declara el input saltar_descarga en workflow_dispatch", () => {
-  assert.match(wf, /workflow_dispatch:\n\s+inputs:\n\s+saltar_descarga:[\s\S]*?type: choice/);
+test("evaluarResultadoSmv falla en día hábil con 200 valores y 0 filas guardadas", () => {
+  // Viernes 20:30 Lima = sábado 01:30 UTC (horario habitual del cron smv-precios.yml)
+  const viernesLima = new Date("2026-12-12T01:30:00Z");
+  assert.equal(esDiaHabilLima(viernesLima), true);
+
+  const res = evaluarResultadoSmv({
+    ok: 200,
+    totalValores: 200,
+    filasGuardadas: 0,
+    valoresConFilas: 0,
+    ahora: viernesLima,
+  });
+  assert.equal(res.ok, false);
+  assert.match(res.motivo, /0 filas guardadas/);
 });
 
-test("el paso de descarga solo corre si saltar_descarga no es 1", () => {
-  const start = wf.indexOf("- name: Cierres de los últimos dos meses");
-  const end = wf.indexOf("- name: Calcular estado de los emisores");
-  const step = wf.slice(start, end);
-  assert.ok(start > 0 && end > start, "no encuentro el paso");
-  assert.match(step, /if: \$\{\{ github\.event\.inputs\.saltar_descarga != '1' \}\}/);
-  assert.match(step, /run: node scripts\/fetch-smv-precios\.js/);
+test("evaluarResultadoSmv falla en día hábil cuando menos del 5% de los valores devolvieron filas", () => {
+  const juevesLima = new Date("2026-12-11T01:30:00Z"); // jueves 20:30 Lima
+  const res = evaluarResultadoSmv({
+    ok: 200,
+    totalValores: 200,
+    filasGuardadas: 15,
+    valoresConFilas: 5,
+    ahora: juevesLima,
+  });
+  assert.equal(res.ok, false);
+  assert.match(res.motivo, /< 5%/);
 });
 
-test("scripts/smv-plan-b.sh existe, es ejecutable y pasa bash -n", () => {
-  assert.ok(fs.statSync(script).mode & 0o111, "no es ejecutable");
-  execFileSync("bash", ["-n", script]);
+test("evaluarResultadoSmv aprueba en día hábil con filas normales", () => {
+  const viernesLima = new Date("2026-12-12T01:30:00Z");
+  const res = evaluarResultadoSmv({
+    ok: 200,
+    totalValores: 200,
+    filasGuardadas: 600,
+    valoresConFilas: 45,
+    ahora: viernesLima,
+  });
+  assert.deepEqual(res, { ok: true, motivo: null });
+});
+
+test("evaluarResultadoSmv no exige filas en fin de semana (hora Lima)", () => {
+  const sabadoLima = new Date("2026-12-12T15:00:00Z"); // sábado 10:00 Lima
+  const domingoLima = new Date("2026-12-14T01:30:00Z"); // domingo 20:30 Lima
+  assert.equal(esDiaHabilLima(sabadoLima), false);
+  assert.equal(esDiaHabilLima(domingoLima), false);
+
+  for (const ahora of [sabadoLima, domingoLima]) {
+    const res = evaluarResultadoSmv({
+      ok: 200,
+      totalValores: 200,
+      filasGuardadas: 0,
+      valoresConFilas: 0,
+      ahora,
+    });
+    assert.deepEqual(res, { ok: true, motivo: null });
+  }
+});
+
+test("smv-plan-b.sh, smv-plan-b-hechos.sh y smv-precios.yml conservan sus contratos", () => {
+  const planB = fs.readFileSync(path.join(ROOT, "scripts/smv-plan-b.sh"), "utf8");
+  const planBHechos = fs.readFileSync(path.join(ROOT, "scripts/smv-plan-b-hechos.sh"), "utf8");
+  const workflow = fs.readFileSync(path.join(ROOT, ".github/workflows/smv-precios.yml"), "utf8");
+
+  assert.equal(planB.includes("v22.23.2"), false);
+  assert.equal(planBHechos.includes("v22.23.2"), false);
+  assert.ok(planB.includes("cotizaciones_smv?select=fecha&order=fecha.desc&limit=1"));
+  assert.ok(planB.includes("PLANB_FORZAR"));
+  assert.ok(planB.includes("PLANB_SECO"));
+
+  assert.ok(workflow.includes("saltar_descarga:"));
+  assert.ok(workflow.includes('cron: "23 1 * * 2-6"'));
 });

@@ -52,3 +52,36 @@ test("smoke.js acepta hasta 2000 URLs indexables en sitemap.xml", () => {
   assert.ok(smokeJs.includes("locs <= 2000"));
   assert.ok(!smokeJs.includes("locs <= 200 &&"));
 });
+
+test("dispatchDueWorkflows pasa signal de timeout a fetch y corta el bucle ante 401 de GitHub", async () => {
+  const ghCalls = [];
+  const allSignals = [];
+  const originalFetch = globalThis.fetch;
+  const origLog = console.log;
+  const origError = console.error;
+  const errors = [];
+  console.log = () => {};
+  console.error = (...args) => errors.push(args.join(" "));
+
+  globalThis.fetch = async (url, init = {}) => {
+    const u = String(url);
+    allSignals.push({ url: u, hasSignal: Boolean(init.signal) });
+    if (u.startsWith("https://api.github.com/")) {
+      ghCalls.push(u);
+      return new Response(JSON.stringify({ message: "Bad credentials" }), { status: 401 });
+    }
+    return new Response("", { status: 200 });
+  };
+
+  try {
+    await dispatchDueWorkflows({ GH_DISPATCH_TOKEN: "expired-tok" });
+  } finally {
+    globalThis.fetch = originalFetch;
+    console.log = origLog;
+    console.error = origError;
+  }
+
+  assert.equal(ghCalls.length, 1, "debe detenerse en el primer job tras HTTP 401");
+  assert.ok(allSignals.length > 0 && allSignals.every((c) => c.hasSignal), "todos los fetch deben llevar signal");
+  assert.ok(errors.some((e) => e.includes("GH_DISPATCH_TOKEN rechazado")), "debe registrar error claro");
+});

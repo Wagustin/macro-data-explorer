@@ -14,6 +14,9 @@ const EXPECTED_WORKER_TABLES = [
   "trial_tarjetas",
   "alertas_enviadas",
   "etiquetas_noticias",
+  "boletin_envios",
+  "sentimiento_diario",
+  "forecast_history",
 ];
 
 test("backup encryption round-trips with the configured backup key", async () => {
@@ -106,6 +109,9 @@ test("runBackup tolerates missing tables but aborts on real Supabase errors", as
       "boletin_suscriptores",
       "seguimiento",
       "alertas_enviadas",
+      "boletin_envios",
+      "sentimiento_diario",
+      "forecast_history",
     ]);
 
     objects.clear();
@@ -201,4 +207,81 @@ exit 0
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("runBackup incluye d1_interes_funciones cuando env.DB está disponible y tolera tabla ausente en D1", async () => {
+  const objects = new Map();
+  const bucket = {
+    async head(key) { return objects.has(key) ? { key } : null; },
+    async put(key, value) { objects.set(key, { key, value, size: value.length }); },
+    async list() { return { objects: [], truncated: false }; },
+    async delete() {},
+  };
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const table = new URL(url).pathname.split("/").at(-1);
+    return new Response(JSON.stringify([{ table }]), { status: 200 });
+  };
+  try {
+    const dbOk = {
+      prepare(sql) {
+        assert.match(sql, /interes_funciones/);
+        return {
+          async all() {
+            return { results: [{ email: "ana@example.com", funcion: "alertas", creado: "2026-10-28T00:00:00Z" }] };
+          },
+        };
+      },
+    };
+    const env = {
+      BACKUPS: bucket,
+      DB: dbOk,
+      SUPABASE_URL: "https://db.example",
+      SUPABASE_SERVICE_KEY: "service-key",
+      BACKUP_KEY: TEST_BACKUP_KEY,
+    };
+    await runBackup(env, new Date("2026-10-28T12:00:00Z"));
+    assert.equal(objects.size, 1);
+    const decrypted = await decryptBackup([...objects.values()][0].value, TEST_BACKUP_KEY);
+    assert.deepEqual(decrypted.tablas.d1_interes_funciones, [
+      { email: "ana@example.com", funcion: "alertas", creado: "2026-10-28T00:00:00Z" },
+    ]);
+
+    objects.clear();
+    const dbMissing = {
+      prepare() {
+        return {
+          async all() {
+            throw new Error("no such table: interes_funciones");
+          },
+        };
+      },
+    };
+    await runBackup({ ...env, DB: dbMissing }, new Date("2026-10-29T12:00:00Z"));
+    assert.equal(objects.size, 1);
+    const decryptedMissing = await decryptBackup([...objects.values()][0].value, TEST_BACKUP_KEY);
+    assert.equal("d1_interes_funciones" in decryptedMissing.tablas, false);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("backupStatus usa latest.uploaded para calcular edadHoras con precisión", async () => {
+  const bucket = {
+    async list() {
+      return {
+        objects: [
+          {
+            key: "backups/2026-10-28.json.enc",
+            size: 1234,
+            uploaded: "2026-10-28T18:30:00Z",
+          },
+        ],
+        truncated: false,
+      };
+    },
+  };
+  const now = new Date("2026-10-29T00:00:00Z");
+  const status = await backupStatus({ BACKUPS: bucket, BACKUP_KEY: TEST_BACKUP_KEY }, now);
+  assert.deepEqual(status, { fecha: "2026-10-28", bytes: 1234, edadHoras: 5.5 });
 });

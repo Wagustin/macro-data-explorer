@@ -6,9 +6,13 @@ const TABLES = [
   "trial_tarjetas",
   "alertas_enviadas",
   "etiquetas_noticias",
+  "boletin_envios",
+  "sentimiento_diario",
+  "forecast_history",
 ];
 const MISSING_TABLE_RE = /relation .* does not exist|could not find the table|PGRST205/i;
 const PAGE_SIZE = 1000;
+const MAX_PAGES_PER_TABLE = 20;
 const BACKUP_INFO = "perdata-backup-v2";
 const MIN_BACKUP_KEY_LENGTH = 32;
 const encoder = new TextEncoder();
@@ -41,7 +45,7 @@ export async function fetchTable(env, table) {
   const key = env.SUPABASE_SERVICE_KEY;
   if (!base || !key) throw new Error("Supabase backup credentials are unavailable");
   const rows = [];
-  for (let offset = 0; ; offset += PAGE_SIZE) {
+  for (let offset = 0, pageCount = 0; pageCount < MAX_PAGES_PER_TABLE; offset += PAGE_SIZE, pageCount++) {
     const url = `${base}/rest/v1/${table}?select=*`;
     const response = await fetch(url, {
       headers: { apikey: key, Authorization: `Bearer ${key}`, Range: `${offset}-${offset + PAGE_SIZE - 1}`, Prefer: "count=none" },
@@ -57,6 +61,8 @@ export async function fetchTable(env, table) {
     rows.push(...page);
     if (page.length < PAGE_SIZE) return rows;
   }
+  console.warn(`Supabase ${table}: reached ${MAX_PAGES_PER_TABLE} page cap (${rows.length} rows)`);
+  return rows;
 }
 
 async function listAll(bucket, prefix) {
@@ -86,6 +92,17 @@ export async function runBackup(env, now = new Date()) {
       const rows = await fetchTable(env, table);
       if (rows !== null) tablas[table] = rows;
     }
+    const db = env?.DB || env?.PERDATA_DB;
+    if (db && typeof db.prepare === "function") {
+      try {
+        const res = await db.prepare("SELECT * FROM interes_funciones").all();
+        tablas.d1_interes_funciones = Array.isArray(res?.results) ? res.results : [];
+      } catch (error) {
+        if (!/no such table/i.test(String(error?.message || error || ""))) {
+          console.error("D1 interes_funciones backup failed:", error);
+        }
+      }
+    }
     const encrypted = await encryptBackup({ fecha: date, tablas }, env.BACKUP_KEY);
     await bucket.put(key, encrypted, { httpMetadata: { contentType: "application/json" } });
 
@@ -100,7 +117,7 @@ export async function runBackup(env, now = new Date()) {
   }
 }
 
-export async function backupStatus(env) {
+export async function backupStatus(env, now = new Date()) {
   try {
     if (typeof env?.BACKUP_KEY !== "string" || env.BACKUP_KEY.length < MIN_BACKUP_KEY_LENGTH) return { error: "falta_BACKUP_KEY" };
     const bucket = env?.BACKUPS || globalThis.PERDATA_BACKUPS;
@@ -110,7 +127,14 @@ export async function backupStatus(env) {
       .sort((a, b) => b.key.localeCompare(a.key))[0];
     if (!latest) return { error: "backup_missing" };
     const fecha = latest.key.slice(PREFIX.length, PREFIX.length + 10);
-    return { fecha, bytes: latest.size, edadHoras: Math.max(0, Math.round((Date.now() - Date.parse(`${fecha}T00:00:00Z`)) / 36000) / 100) };
+    const uploadedMs = latest.uploaded instanceof Date
+      ? latest.uploaded.getTime()
+      : latest.uploaded
+        ? Date.parse(latest.uploaded)
+        : NaN;
+    const refMs = Number.isFinite(uploadedMs) ? uploadedMs : Date.parse(`${fecha}T00:00:00Z`);
+    const nowMs = now instanceof Date ? now.getTime() : Number(now);
+    return { fecha, bytes: latest.size, edadHoras: Math.max(0, Math.round((nowMs - refMs) / 36000) / 100) };
   } catch {
     return { error: "backup_unavailable" };
   }

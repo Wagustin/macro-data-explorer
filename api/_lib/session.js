@@ -24,8 +24,15 @@ const SUPABASE_JWK = {
   y: "0OCHs6mV11zvG-42Oc4BEHlxj-UBKaIoCHWocrbKtvc"
 };
 
+const JWKS_CACHE_TTL_MS = 60 * 60 * 1000;
 let _ecdsaKey = null;
-async function getEcdsaVerifyKey() {
+let _jwksCache = { keys: new Map(), fetchedAt: 0 };
+
+export function resetJwksCacheForTests() {
+  _jwksCache = { keys: new Map(), fetchedAt: 0 };
+}
+
+async function getStaticEcdsaVerifyKey() {
   if (_ecdsaKey) return _ecdsaKey;
   try {
     _ecdsaKey = await crypto.subtle.importKey(
@@ -40,6 +47,48 @@ async function getEcdsaVerifyKey() {
     console.warn("[session] Failed to import static ECDSA key:", err.message);
     return null;
   }
+}
+
+async function refreshJwksCache() {
+  try {
+    const res = await fetch(`${SUPABASE_ISSUER}/.well-known/jwks.json`, {
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return;
+    const body = await res.json();
+    const list = Array.isArray(body?.keys) ? body.keys : [];
+    const nextKeys = new Map();
+    for (const jwk of list) {
+      if (!jwk || jwk.kty !== "EC" || jwk.crv !== "P-256") continue;
+      try {
+        const key = await crypto.subtle.importKey(
+          "jwk",
+          jwk,
+          { name: "ECDSA", namedCurve: "P-256" },
+          false,
+          ["verify"]
+        );
+        nextKeys.set(jwk.kid || "__default__", key);
+      } catch {
+        // Ignore unparseable JWK entries while importing remaining keys.
+      }
+    }
+    _jwksCache = { keys: nextKeys, fetchedAt: Date.now() };
+  } catch (err) {
+    console.warn("[session] Failed to refresh JWKS:", err.message);
+  }
+}
+
+async function getJwksVerifyKeys(kid) {
+  const expired = !_jwksCache.fetchedAt || (Date.now() - _jwksCache.fetchedAt) >= JWKS_CACHE_TTL_MS;
+  if (expired || (kid && !_jwksCache.keys.has(kid) && !_jwksCache.fetchedAt)) {
+    await refreshJwksCache();
+  }
+  if (kid) {
+    const k = _jwksCache.keys.get(kid);
+    return k ? [k] : [];
+  }
+  return [..._jwksCache.keys.values()];
 }
 
 // Fallback HMAC secret for local dev or HS256 tokens
@@ -149,15 +198,29 @@ export async function verifySession(token) {
     // 1. Supabase Auth ES256 (ECDSA P-256 + SHA-256)
     if (header.alg === "ES256") {
       if (!isSupabaseToken || claims.iss !== SUPABASE_ISSUER) return null;
-      const key = await getEcdsaVerifyKey();
-      if (!key) return null;
-      const valid = await crypto.subtle.verify(
-        { name: "ECDSA", hash: { name: "SHA-256" } },
-        key,
-        sig,
-        data
-      );
-      return valid ? claims : null;
+      if (!header.kid || header.kid === SUPABASE_JWK.kid) {
+        const staticKey = await getStaticEcdsaVerifyKey();
+        if (staticKey) {
+          const validStatic = await crypto.subtle.verify(
+            { name: "ECDSA", hash: { name: "SHA-256" } },
+            staticKey,
+            sig,
+            data
+          );
+          if (validStatic) return claims;
+        }
+      }
+      const jwksKeys = await getJwksVerifyKeys(header.kid);
+      for (const key of jwksKeys) {
+        const valid = await crypto.subtle.verify(
+          { name: "ECDSA", hash: { name: "SHA-256" } },
+          key,
+          sig,
+          data
+        );
+        if (valid) return claims;
+      }
+      return null;
     }
 
     // 2. Legacy HS256 (HMAC-SHA256)

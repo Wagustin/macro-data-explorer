@@ -699,8 +699,8 @@ const JOBS = [
   // Yesterday's dollar close: SUNAT publishes it overnight. Run as soon as its date changes (GitHub's own cron can be hours late)
   { file: "cierre-ayer.yml", minGapMin: 25, due: () => true, check: async (d) => {
       const [visto, texto] = await Promise.all([
-        fetch(`https://raw.githubusercontent.com/${REPO}/main/data/official/cierre-visto.json?t=${d.getTime()}`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-        fetch("https://www.sunat.gob.pe/a/txt/tipoCambio.txt", { headers: { "User-Agent": "PerDataBot/1.0 (+https://perdata.site)" } }).then((r) => (r.ok ? r.text() : "")).catch(() => ""),
+        fetch(`https://raw.githubusercontent.com/${REPO}/main/data/official/cierre-visto.json?t=${d.getTime()}`, { signal: AbortSignal.timeout(8000) }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+        fetch("https://www.sunat.gob.pe/a/txt/tipoCambio.txt", { headers: { "User-Agent": "PerDataBot/1.0 (+https://perdata.site)" }, signal: AbortSignal.timeout(8000) }).then((r) => (r.ok ? r.text() : "")).catch(() => ""),
       ]);
       return sunatNuevo(texto, visto);
     } },
@@ -712,7 +712,7 @@ const JOBS = [
       return lima.getUTCDay() >= 1 && lima.getUTCDay() <= 6 && mins >= 350 && mins <= 720;
     }, check: async (d) => {
       const today = new Date(d.getTime() - 5 * 36e5).toISOString().slice(0, 10);
-      const r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/data/boletin-last.json?t=${d.getTime()}`);
+      const r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/data/boletin-last.json?t=${d.getTime()}`, { signal: AbortSignal.timeout(8000) });
       return !(r.ok && (await r.json()).date === today);
     } },
   // Afternoon capture of the 1:30 p. m. close: weekdays 14:15–18:30 Lima, only while today's provisional is missing
@@ -722,7 +722,7 @@ const JOBS = [
     return lima.getUTCDay() >= 1 && lima.getUTCDay() <= 5 && mins >= 855 && mins <= 1110;
   }, check: async (d) => {
     const today = new Date(d.getTime() - 5 * 36e5).toISOString().slice(0, 10);
-    const r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/data/official/cierre-1330.json?t=${d.getTime()}`);
+    const r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/data/official/cierre-1330.json?t=${d.getTime()}`, { signal: AbortSignal.timeout(8000) });
     return !(r.ok && ((await r.json()).provisional || {}).fecha === today);
   } },
 ];
@@ -731,6 +731,7 @@ async function dispatchDueWorkflows(env) {
   const token = env && env.GH_DISPATCH_TOKEN;
   if (!token) return;
   const gh = (path, init = {}) => fetch(`https://api.github.com/repos/${REPO}${path}`, {
+    signal: AbortSignal.timeout(8000),
     ...init,
     headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "User-Agent": "perdata-worker", ...(init.headers || {}) },
   });
@@ -739,12 +740,21 @@ async function dispatchDueWorkflows(env) {
     try {
       if (!job.due(now)) continue;
       if (job.check && !(await job.check(now))) continue;
-      const runs = await (await gh(`/actions/workflows/${job.file}/runs?per_page=1`)).json();
+      const runsRes = await gh(`/actions/workflows/${job.file}/runs?per_page=1`);
+      if (runsRes.status === 401 || runsRes.status === 403) {
+        console.error(`[cron] GH_DISPATCH_TOKEN rechazado (HTTP ${runsRes.status})`);
+        break;
+      }
+      const runs = await runsRes.json();
       const last = runs.workflow_runs && runs.workflow_runs[0];
       const ageMin = last ? (now - Date.parse(last.created_at)) / 60000 : Infinity;
       if (ageMin < job.minGapMin) continue;
       const payload = job.inputs ? { ref: "main", inputs: job.inputs } : { ref: "main" };
       const r = await gh(`/actions/workflows/${job.file}/dispatches`, { method: "POST", body: JSON.stringify(payload) });
+      if (r.status === 401 || r.status === 403) {
+        console.error(`[cron] GH_DISPATCH_TOKEN rechazado (HTTP ${r.status})`);
+        break;
+      }
       console.log(`[cron] ${job.file}: last run ${Math.round(ageMin)} min ago -> dispatch ${r.status}`);
     } catch (e) {
       console.error(`[cron] ${job.file}: ${e.message}`);

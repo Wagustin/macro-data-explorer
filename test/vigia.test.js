@@ -14,7 +14,7 @@ import {
   adquirirLock, liberarLock, cargarMemoria, guardarMemoria,
   aceptarCodigoNemotron, fuenteCambio, motivoFuente, formatearDuracion, resolverAbiertos, registrarAbiertos,
   claveSeguimiento, permisoBloquea, accionistasViejos, pasada,
-  extractoLog, recortarExtracto, incidenteBoletin,
+  extractoLog, recortarExtracto, incidenteBoletin, escribirLog,
 } from "../scripts/vigia.mjs";
 import { checkAccionistasSmv } from "../scripts/watchdog.js";
 
@@ -1264,4 +1264,31 @@ test("ejecutar: RELANZAR alertas.yml envía -f dry=false y otros workflows no", 
     ["workflow", "run", "alertas.yml", "-R", "Wagustin/macro-data-explorer", "-f", "dry=false"],
     ["workflow", "run", "news.yml", "-R", "Wagustin/macro-data-explorer"],
   ]);
+});
+
+test("clasificarFallo clasifica fallos de código en noticias-dia.yml como ERROR_CODIGO", () => {
+  assert.equal(
+    clasificarFallo({
+      workflowPath: ".github/workflows/noticias-dia.yml",
+      stepName: "Contar noticias",
+      logTail: "TypeError: Cannot read properties of undefined",
+    }),
+    "ERROR_CODIGO",
+  );
+});
+
+test("escribirLog recorta el archivo cuando supera maxBytes conservando las últimas líneas", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "vigia-log-"));
+  const logFile = path.join(dir, "perdata-vigia.log");
+  try {
+    const lineas = Array.from({ length: 40 }, (_, i) => `linea-${String(i).padStart(2, "0")}-xxxxxxxxxx`);
+    fs.writeFileSync(logFile, `${lineas.join("\n")}\n`, "utf8");
+    escribirLog("linea-final", logFile, { maxBytes: 200, keepBytes: 120 });
+    const contenido = fs.readFileSync(logFile, "utf8");
+    assert.ok(Buffer.byteLength(contenido, "utf8") < 200);
+    assert.ok(!contenido.includes("linea-00-"));
+    assert.ok(contenido.endsWith("linea-final\n"));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

@@ -12,6 +12,107 @@ const rootDir = path.resolve(__dirname, '..');
 const publicDir = path.join(rootDir, 'public');
 const dataDir = path.join(rootDir, 'data');
 
+function normalizarPronosticoLocal(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  if (raw.quantiles && typeof raw.quantiles.p50 === 'number') {
+    return raw;
+  }
+  let entry = null;
+  if (Array.isArray(raw)) {
+    entry = raw.find((r) => r && r.symbol === 'PEN=X' && Number(r.horizon) === 1) || null;
+  } else {
+    entry = raw.horizons?.['1'] || raw.horizons?.[1] || raw.h1 || raw;
+  }
+  if (!entry || typeof entry !== 'object') return null;
+  if (entry.quantiles && typeof entry.quantiles.p50 === 'number') {
+    return {
+      quantiles: entry.quantiles,
+      horizonDate: entry.horizonDate || entry.date || entry.path?.at(-1)?.date || null,
+      calibration: entry.calibration || raw.calibration || {},
+    };
+  }
+  if (typeof entry.p10 === 'number' && typeof entry.p50 === 'number' && typeof entry.p90 === 'number') {
+    return {
+      quantiles: {
+        p10: entry.p10,
+        p25: entry.p25,
+        p50: entry.p50,
+        p75: entry.p75,
+        p90: entry.p90,
+      },
+      horizonDate: entry.horizonDate || entry.date || entry.path?.at(-1)?.date || null,
+      calibration: entry.calibration || raw.calibration || {},
+    };
+  }
+  return null;
+}
+
+export async function cargarPronosticoMensual({
+  fetchImpl = fetch,
+  forecastPath = path.join(dataDir, 'forecasts', 'pen-x.json'),
+} = {}) {
+  try {
+    const r = await fetchImpl('https://perdata.site/api/forecast?symbol=PEN=X&horizon=1', {
+      signal: AbortSignal.timeout(15000),
+    });
+    if (r && r.ok) {
+      const json = await r.json();
+      if (json && json.quantiles) return json;
+    }
+  } catch (error) {
+    console.warn(`Aviso: no se pudo leer el pronóstico mensual (${error.message}).`);
+  }
+
+  if (forecastPath && fs.existsSync(forecastPath)) {
+    try {
+      const localRaw = JSON.parse(fs.readFileSync(forecastPath, 'utf8'));
+      const localForecast = normalizarPronosticoLocal(localRaw);
+      if (localForecast && localForecast.quantiles) return localForecast;
+    } catch (error) {
+      console.warn(`Aviso: no se pudo leer el pronóstico local ${forecastPath} (${error.message}).`);
+    }
+  }
+  return null;
+}
+
+export function seleccionarResumenAnual(penSeries) {
+  if (!Array.isArray(penSeries) || penSeries.length === 0) {
+    throw new Error('penSeries vacío');
+  }
+  const ultimoAnio = String(penSeries[penSeries.length - 1][0]).slice(0, 4);
+  let serieAnual = penSeries.filter(([fecha]) => fecha.startsWith(ultimoAnio));
+  let anio = ultimoAnio;
+  if (serieAnual.length < 2) {
+    const anteriorAnio = String(Number(ultimoAnio) - 1);
+    const serieAnterior = penSeries.filter(([fecha]) => fecha.startsWith(anteriorAnio));
+    if (serieAnterior.length > 0) {
+      anio = anteriorAnio;
+      serieAnual = serieAnterior;
+    }
+  }
+  const primerCierre = serieAnual[0][1];
+  const fechaPrimerCierre = serieAnual[0][0];
+  const ultimoCierre = serieAnual[serieAnual.length - 1][1];
+  const fechaUltimoCierre = serieAnual[serieAnual.length - 1][0];
+  const minimo = serieAnual.reduce((acc, [f, v]) => (v < acc.valor ? { fecha: f, valor: v } : acc), { fecha: serieAnual[0][0], valor: serieAnual[0][1] });
+  const maximo = serieAnual.reduce((acc, [f, v]) => (v > acc.valor ? { fecha: f, valor: v } : acc), { fecha: serieAnual[0][0], valor: serieAnual[0][1] });
+  const variacionAnualSol = ultimoCierre - primerCierre;
+  const variacionAnualPct = (variacionAnualSol / primerCierre) * 100;
+  return {
+    anio,
+    ruedas: serieAnual.length,
+    primerCierre,
+    fechaPrimerCierre,
+    ultimoCierre,
+    fechaUltimoCierre,
+    minimo,
+    maximo,
+    variacionAnualSol,
+    variacionAnualPct,
+  };
+}
+
+export async function main() {
 // ---- 1. Lectura de datos ----
 
 // 1a. daily-forecasts.json -> simbolos.PEN
@@ -49,14 +150,8 @@ const semanaAnchoPct = semana.ancho_banda_pct;
 const semanaCoberturaFuera = semana.backtest.cobertura_80_fuera_muestra;
 const semanaCortes = semana.backtest.cortes_evaluados;
 
-// 1b. Pronóstico mensual: el mismo que sirve la web (endpoint público), nunca cifras escritas a mano
-let forecastMensual = null;
-try {
-  const r = await fetch('https://perdata.site/api/forecast?symbol=PEN=X&horizon=1', { signal: AbortSignal.timeout(15000) });
-  if (r.ok) forecastMensual = await r.json();
-} catch (error) {
-  console.warn(`Aviso: no se pudo leer el pronóstico mensual (${error.message}).`);
-}
+// 1b. Pronóstico mensual: el mismo que sirve la web (endpoint público), con respaldo local si está disponible
+const forecastMensual = await cargarPronosticoMensual();
 if (!forecastMensual || !forecastMensual.quantiles) {
   console.error('Sin pronóstico mensual: no se genera dolar.html (mejor la versión anterior que cifras inventadas).');
   process.exit(1);
@@ -82,7 +177,7 @@ if (fs.existsSync(aciertosPath)) {
   console.warn('Aviso: aciertos-dolar.json no encontrado, historial no se incluirá.');
 }
 
-// 1d. bcrp-daily.json -> ultimos 20 cierres oficiales y resumen 2026
+// 1d. bcrp-daily.json -> ultimos 20 cierres oficiales y resumen anual
 const bcrpDaily = JSON.parse(
   fs.readFileSync(path.join(dataDir, 'official', 'bcrp-daily.json'), 'utf8')
 );
@@ -99,16 +194,7 @@ for (let i = 1; i < ultimos20.length; i++) {
 ultimos20[0].variacion = null;
 ultimos20[0].variacionPct = null;
 
-const serie2026 = penSeries.filter(([fecha]) => fecha.startsWith('2026'));
-const ruedas2026 = serie2026.length;
-const primerCierre2026 = serie2026[0][1];
-const fechaPrimerCierre2026 = serie2026[0][0];
-const ultimoCierreSerie2026 = serie2026[serie2026.length - 1][1];
-const fechaUltimoCierreSerie2026 = serie2026[serie2026.length - 1][0];
-const minimo2026 = serie2026.reduce((acc, [f, v]) => (v < acc.valor ? { fecha: f, valor: v } : acc), { fecha: serie2026[0][0], valor: serie2026[0][1] });
-const maximo2026 = serie2026.reduce((acc, [f, v]) => (v > acc.valor ? { fecha: f, valor: v } : acc), { fecha: serie2026[0][0], valor: serie2026[0][1] });
-const variacionAnualSol = ultimoCierreSerie2026 - primerCierre2026;
-const variacionAnualPct = (variacionAnualSol / primerCierre2026) * 100;
+const resumenAnual = seleccionarResumenAnual(penSeries);
 
 // 1d. bcrp-contexto.json -> series oficiales macro y monetarias
 const bcrpContexto = JSON.parse(
@@ -662,14 +748,14 @@ let htmlGenerado = `<!DOCTYPE html>
     </section>
 
     <section class="mt-12">
-      <h2 class="pd-section-title">Resumen de 2026</h2>
+      <h2 class="pd-section-title">Resumen de ${escapeHtml(resumenAnual.anio)}</h2>
       <dl class="pd-dl">
-        <div><dt>Ruedas cotizadas</dt><dd>${num(ruedas2026, 0)}</dd></div>
-        <div><dt>Primer cierre</dt><dd>${num(primerCierre2026, 3)} S/ · ${escapeHtml(fechaPrimerCierre2026)}</dd></div>
-        <div><dt>Ultimo cierre</dt><dd>${num(ultimoCierreSerie2026, 3)} S/ · ${escapeHtml(fechaUltimoCierreSerie2026)}</dd></div>
-        <div><dt>Minimo del ano</dt><dd>${num(minimo2026.valor, 3)} S/ · ${escapeHtml(minimo2026.fecha)}</dd></div>
-        <div><dt>Maximo del ano</dt><dd>${num(maximo2026.valor, 3)} S/ · ${escapeHtml(maximo2026.fecha)}</dd></div>
-        <div><dt>Variacion acumulada</dt><dd>${variacionAnualPct >= 0 ? '+' : ''}${pct(variacionAnualPct, 2)} · ${variacionAnualSol >= 0 ? '+' : ''}${num(variacionAnualSol, 3)} S/</dd></div>
+        <div><dt>Ruedas cotizadas</dt><dd>${num(resumenAnual.ruedas, 0)}</dd></div>
+        <div><dt>Primer cierre</dt><dd>${num(resumenAnual.primerCierre, 3)} S/ · ${escapeHtml(resumenAnual.fechaPrimerCierre)}</dd></div>
+        <div><dt>Ultimo cierre</dt><dd>${num(resumenAnual.ultimoCierre, 3)} S/ · ${escapeHtml(resumenAnual.fechaUltimoCierre)}</dd></div>
+        <div><dt>Minimo del ano</dt><dd>${num(resumenAnual.minimo.valor, 3)} S/ · ${escapeHtml(resumenAnual.minimo.fecha)}</dd></div>
+        <div><dt>Maximo del ano</dt><dd>${num(resumenAnual.maximo.valor, 3)} S/ · ${escapeHtml(resumenAnual.maximo.fecha)}</dd></div>
+        <div><dt>Variacion acumulada</dt><dd>${resumenAnual.variacionAnualPct >= 0 ? '+' : ''}${pct(resumenAnual.variacionAnualPct, 2)} · ${resumenAnual.variacionAnualSol >= 0 ? '+' : ''}${num(resumenAnual.variacionAnualSol, 3)} S/</dd></div>
       </dl>
     </section>
 
@@ -886,3 +972,9 @@ if (fs.existsSync(publicDir)) {
 }
 
 console.log('build-dolar-html.js finished successfully');
+}
+
+const esEjecucionDirecta = process.argv[1] && path.resolve(process.argv[1]) === __filename;
+if (esEjecucionDirecta) {
+  await main();
+}

@@ -7,7 +7,12 @@
 # pero no hace commit ni push; PLANB_FORZAR=1 salta el chequeo de las 20 h.
 set -euo pipefail
 
-export PATH=/home/wagustin/.nvm/versions/node/v22.23.2/bin:$PATH
+if ! command -v node >/dev/null 2>&1; then
+  NODE_BIN=$(ls -d "$HOME"/.nvm/versions/node/*/bin 2>/dev/null | sort -V | tail -n 1 || true)
+  if [ -n "${NODE_BIN:-}" ]; then
+    export PATH="$NODE_BIN:$PATH"
+  fi
+fi
 REPO="${REPO:-/home/wagustin/macro-data-explorer}"
 DATA_WT="${DATA_WT:-/home/wagustin/kathy_workspace/wt-planb-data}"
 FICHERO="data/smv-hechos.json"
@@ -15,6 +20,10 @@ STATE="$HOME/.local/state"
 LOG="$STATE/smv-plan-b.log"
 LOCK="$STATE/smv-plan-b-hechos.lock"
 mkdir -p "$STATE"
+
+if [ -f "$LOG" ] && [ "$(wc -c < "$LOG")" -gt 5242880 ]; then
+  tail -c 1048576 "$LOG" > "$LOG.tmp" && mv "$LOG.tmp" "$LOG"
+fi
 
 log() { echo "$(date -u +%FT%TZ) hechos: $*" | tee -a "$LOG"; }
 

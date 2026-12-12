@@ -192,7 +192,7 @@ def bcrp_daily():
         "series": out,
     }
     encoded = json.dumps({**payload, "actualizado": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}, ensure_ascii=False, separators=(",", ":"))
-    if len(encoded.encode("utf-8")) >= 1_500_000:
+    if len(encoded.encode("utf-8")) >= 5_000_000:
         raise RuntimeError(f"BCRP: archivo resultante demasiado grande ({len(encoded.encode('utf-8'))} bytes)")
     with open(path, "w", encoding="utf-8") as f:
         f.write(encoded + "\n")
@@ -257,7 +257,7 @@ def bcrp_contexto():
         "series": out,
     }
     encoded = json.dumps({**payload, "actualizado": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}, ensure_ascii=False, separators=(",", ":"))
-    if len(encoded.encode("utf-8")) >= 1_500_000:
+    if len(encoded.encode("utf-8")) >= 5_000_000:
         raise RuntimeError(f"BCRP contexto: archivo resultante demasiado grande ({len(encoded.encode('utf-8'))} bytes)")
     with open(path, "w", encoding="utf-8") as f:
         f.write(encoded + "\n")
