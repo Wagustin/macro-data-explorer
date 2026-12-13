@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-12T21:01:27.879Z",
+  "actualizado": "2026-12-13T00:01:40.463Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,32 +24,32 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 52
+      "items": 48
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 61
+      "items": 58
     },
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 5
+      "items": 10
     },
     "la_republica": {
       "nombre": "La República Economía",
       "ok": true,
-      "items": 10
+      "items": 12
     },
     "infobae": {
       "nombre": "Infobae Perú",
       "ok": true,
-      "items": 23
+      "items": 24
     },
     "semana_economica": {
       "nombre": "Semana Económica",
-      "ok": false,
-      "items": 0
+      "ok": true,
+      "items": 15
     },
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
@@ -64,12 +64,129 @@
   },
   "noticias": [
     {
+      "id": "andina-efc2c8dcdc",
+      "titulo": "¿Comprar una vivienda en el 2027? 3 datos a tomar en cuenta antes de decidir",
+      "url": "https://andina.pe/agencia/noticia-comprar-una-vivienda-el-2027-3-datos-a-tomar-cuenta-antes-decidir-1103533.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-13T00:00:01.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "rpp-96e22fc143",
+      "titulo": "Ica: mineros liberan los tres tramos de la Panamericana Sur que estaban bloqueados",
+      "url": "https://rpp.pe/peru/ica/ica-mineros-liberan-los-tres-tramos-de-la-panamericana-sur-que-estaban-bloqueados-noticia-1722522",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-12T23:52:09.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-3cd5bd1c27",
+      "titulo": "Ley MAPE: Senado aprueba texto que cierra el Reinfo y extiende la formalización hasta diciembre de 2027",
+      "url": "https://larepublica.pe/economia/2026/12/12/ley-mape-senado-aprueba-texto-que-cierra-el-reinfo-y-extiende-la-formalizacion-hasta-diciembre-de-2027-hnews-540348",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-12T23:33:21.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-f3507cc40a",
+      "titulo": "Gobierno dice que usará la fuerza pública si mineros informales no levantan bloqueos tras aprobación de la Ley MAPE",
+      "url": "https://rpp.pe/politica/gobierno/gobierno-dice-que-usara-la-fuerza-publica-si-mineros-informales-no-levantan-bloqueos-tras-aprobacion-de-la-ley-mape-noticia-1722521",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-12T23:30:42.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-f9135f1bc0",
+      "titulo": "Gasoducto de Cusco sigue sin licitarse: Minem admite que Proinversión aún evalúa su viabilidad",
+      "url": "https://larepublica.pe/economia/2026/12/12/gasoducto-de-cusco-sigue-sin-licitarse-minem-admite-que-proinversion-aun-evalua-su-viabilidad-hnews-495816",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-12T23:27:19.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-f12ad85c2e",
+      "titulo": "Ejército de los Estados Unidos ingresará al Perú con armas de guerra para entrenar con FF.AA. y PNP",
+      "url": "https://www.infobae.com/peru/2026/12/12/ejercito-de-los-estados-unidos-ingresara-al-peru-con-armas-de-guerra-para-entrenar-con-ffaa-y-pnp/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-12T23:04:15.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-4c66cd8c28",
+      "titulo": "El plan de Jensen Huang para controlar los chips podría convertir a Nvidia en el guardián de la IA",
+      "url": "https://www.bloomberglinea.com/negocios/el-plan-de-jensen-huang-para-controlar-los-chips-podria-convertir-a-nvidia-en-el-guardian-de-la-ia/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-12T22:14:31.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-de9dcc224f",
+      "titulo": "Perú obtiene seis reconocimientos mundiales en los World Travel Awards 2026",
+      "url": "https://andina.pe/agencia/noticia-peru-obtiene-seis-reconocimientos-mundiales-los-world-travel-awards-2026-1103555.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-12T22:04:23.000Z",
+      "categoria": "Otros",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "andina-2aed9c1b77",
+      "titulo": "¿Preventa o entrega inmediata? 5 aspectos que debes evaluar antes de comprar una vivienda",
+      "url": "https://andina.pe/agencia/noticia-preventa-o-entrega-inmediata-5-aspectos-debes-evaluar-antes-comprar-una-vivienda-1103531.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-12T22:00:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "rpp-bc6186af4c",
+      "titulo": "Ecuador captura al padre del narcotraficante Fito, líder criminal encarcelado en EE.UU.",
+      "url": "https://rpp.pe/mundo/latinoamerica/ecuador-captura-al-padre-del-narcotraficante-fito-lider-criminal-encarcelado-en-eeuu-noticia-1722512",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-12T21:45:27.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "infobae-adc7f95cd7",
-      "titulo": "Senadora se descompensa durante debate de ley MAPE: iniciativa terminó aprobándose, poniendo fin al REINFO",
+      "titulo": "¿Qué se sabe de la salud de la senadora que se descompensó durante debate de ley MAPE? Iniciativa terminó aprobándose, poniendo fin al REINFO",
       "url": "https://www.infobae.com/peru/2026/12/12/senadora-se-descompensa-durante-debate-de-ley-mape-iniciativa-termino-aprobandose-poniendo-fin-al-reinfo/",
       "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-12T20:43:23.000Z",
+      "fecha_iso": "2026-12-12T21:35:53.000Z",
       "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-33090e1249",
+      "titulo": "Shinno precisa que alza de 2% a 3% del gas aún no tiene aprobación de Osinergmin",
+      "url": "https://larepublica.pe/economia/2026/12/12/shinno-precisa-que-alza-de-2-a-3-del-gas-aun-no-tiene-aprobacion-de-osinergmin-hnews-158352",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-12T21:31:10.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-18184b8ad4",
+      "titulo": "Miguel Torres sobre cierre del Reinfo: \"Después de casi diez años de prórrogas, le ponemos fin\"",
+      "url": "https://rpp.pe/politica/congreso/reinfo-presidente-del-senado-miguel-torres-destaca-que-despues-de-casi-10-anos-de-prorrogas-le-ponen-fin-noticia-1722505",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-12T21:10:30.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-069fd912b3",
+      "titulo": "Donald Trump responde a invitación de Volodímir Zelenski a Ucrania: \"En cuanto haya paz, iré\"",
+      "url": "https://rpp.pe/mundo/actualidad/donald-trump-responde-a-invitacion-de-volodimir-zelenski-a-ucrania-en-cuanto-haya-paz-ire-noticia-1722506",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-12T21:00:28.000Z",
+      "categoria": "Mundo",
       "semaforo": "AMARILLO"
     },
     {
@@ -98,15 +215,6 @@
       "fecha_iso": "2026-12-12T20:00:00.000Z",
       "categoria": "Dólar y BCRP",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "la_republica-3cd5bd1c27",
-      "titulo": "Ley MAPE: Senado aprueba texto que cierra el Reinfo y extiende la formalización hasta diciembre de 2027",
-      "url": "https://larepublica.pe/economia/2026/12/12/ley-mape-senado-aprueba-texto-que-cierra-el-reinfo-y-extiende-la-formalizacion-hasta-diciembre-de-2027-hnews-540348",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-12-12T19:55:13.000Z",
-      "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
     },
     {
       "id": "el_comercio-95cb578587",
@@ -404,6 +512,15 @@
       "fecha_iso": "2026-12-12T15:00:00.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "VERDE"
+    },
+    {
+      "id": "gestion-dc2967423a",
+      "titulo": "Mercados e indicadores – viernes 11 de diciembre",
+      "url": "https://gestion.pe/economia/mercados/mercados-e-indicadores-viernes-11-de-diciembre-2026-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-12T15:00:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
     },
     {
       "id": "la_republica-197a6e46c4",
@@ -730,15 +847,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "infobae-a7c5caf3d3",
-      "titulo": "Fenómeno El Niño golpea el bolsillo: alimentos ya subieron 7,4% y BCRP advierte que seguirán encareciéndose",
-      "url": "https://www.infobae.com/peru/2026/12/11/fenomeno-el-nino-golpea-el-bolsillo-alimentos-ya-subieron-74-y-bcrp-advierte-que-seguiran-encareciendose/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-11T23:35:42.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "el_comercio-2470e2dfd2",
       "titulo": "BCR advierte que la inflación tardará más en volver al rango meta, ¿qué pasa con el precio de los alimentos?",
       "url": "https://elcomercio.pe/economia/bcr-advierte-que-la-inflacion-tardara-mas-en-volver-al-rango-meta-que-pasa-con-el-precio-de-los-alimentos-julio-velarde-fen-fenomeno-de-el-nino-noticia/",
@@ -790,6 +898,15 @@
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-11T22:36:00.000Z",
       "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "semana_economica-b79a496528",
+      "titulo": "Sedapal: Julio César de la Rocha fue designado como nuevo presidente de la empresa estatal",
+      "url": "https://www.semanaeconomica.com/legal-politica/sector-publico/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-12-11T22:10:03.000Z",
+      "categoria": "Bolsa y empresas",
       "semaforo": "AMARILLO"
     },
     {
@@ -874,6 +991,15 @@
       "semaforo": "AMARILLO"
     },
     {
+      "id": "semana_economica-f23d155063",
+      "titulo": "COFIDE proyecta una cartera de hasta US$644 millones para 2027",
+      "url": "https://www.semanaeconomica.com/economia-finanzas/banca/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-12-11T21:14:57.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "el_comercio-72f99255a8",
       "titulo": "Seguro de bienes: todo lo que debes saber antes de contratar uno",
       "url": "https://elcomercio.pe/economia/peru/seguro-de-bienes-todo-lo-que-debes-saber-antes-de-contratar-uno-l-ultimas-noticia/",
@@ -890,114 +1016,6 @@
       "fecha_iso": "2026-12-11T20:43:12.000Z",
       "categoria": "Mundo",
       "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-ff764d6743",
-      "titulo": "Ministerio de Trabajo: aún no se registran solicitudes de suspensión perfecta de labores",
-      "url": "https://andina.pe/agencia/noticia-ministerio-trabajo-aun-no-se-registran-solicitudes-suspension-perfecta-labores-1103439.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-11T20:38:32.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "el_comercio-0f84562d51",
-      "titulo": "Alza de precios de alimentos por el FEN: ¿Cómo y en dónde ha retrocedido la producción agraria?",
-      "url": "https://elcomercio.pe/ecdata/fenomeno-el-nino-en-que-regiones-ha-disminuido-la-produccion-agropecuaria-en-lo-que-va-del-ano-inflacion-canasta-basica-midagri-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-11T20:38:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-055506df47",
-      "titulo": "Fenómeno El Niño: más de 120 alimentos subieron de precio entre octubre y noviembre, ¿qué productos encabezan la lista?",
-      "url": "https://elcomercio.pe/ecdata/canasta-basica-alza-de-precio-de-alimentos-haba-verde-lechuga-americana-y-zanahoria-fueron-sufrieron-las-mayores-subidas-observatorio-keiko-fujimori-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-11T20:37:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-d15accac7c",
-      "titulo": "Fenómeno El Niño: ¿qué hay detrás del alza del cacao, el café y el azúcar y a quién afecta?",
-      "url": "https://elcomercio.pe/ecdata/canasta-basica-precios-del-cacao-cafe-y-azucar-en-alza-los-factores-detras-de-la-subida-quien-gana-y-quien-pierde-bcr-keiko-fujimori-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-11T20:36:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-ff257efcd5",
-      "titulo": "¿Un fondo soberano de riqueza en Perú? Su creación se abre paso en el Congreso y esto implica",
-      "url": "https://gestion.pe/economia/fondo-soberano-de-riqueza-en-peru-creacion-da-paso-en-comision-de-economia-del-congreso-que-implica-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-11T20:34:58.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-84df508fb6",
-      "titulo": "Indecopi realizará remate de 14 inmuebles: conoce los requisitos para participar",
-      "url": "https://gestion.pe/economia/indecopi-realizara-remate-de-14-inmuebles-conoce-los-requisitos-para-participar-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-11T20:19:53.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "la_republica-a3abba85f4",
-      "titulo": "Inflación alcanzaría un pico de 7,2% en enero de 2027 y alimentos seguirían subiendo durante el verano",
-      "url": "https://larepublica.pe/economia/2026/12/11/inflacion-alcanzaria-un-pico-de-72-en-enero-de-2027-y-alimentos-seguirian-subiendo-durante-el-verano-hnews-819555",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-12-11T20:05:56.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-e9fabb66fd",
-      "titulo": "Perú: terminales portuarios no reportan afectaciones y adoptan acciones ante El Niño",
-      "url": "https://andina.pe/agencia/noticia-peru-terminales-portuarios-no-reportan-afectaciones-y-adoptan-acciones-ante-nino-1103425.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-11T19:37:43.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "la_republica-0b91687667",
-      "titulo": "BCRP mantiene su tasa en 4,50% pese al repunte de la inflación y al alza de la Fed",
-      "url": "https://larepublica.pe/economia/2026/12/11/bcrp-mantiene-su-tasa-en-450-pese-al-repunte-de-la-inflacion-y-al-alza-de-la-fed-hnews-1072907",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-12-11T19:22:21.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "la_republica-891344c25e",
-      "titulo": "Retiro AFP: Comisión de Economía volverá a evaluar proyectos para liberar hasta S/22.000 por El Niño",
-      "url": "https://larepublica.pe/economia/2026/12/10/retiro-afp-comision-de-economia-devuelve-a-revision-dictamen-que-proponia-archivar-proyectos-de-hasta-s22000-por-el-nino-494750",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-12-11T19:15:56.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-bf5e4ce837",
-      "titulo": "El Tesoro de Estados Unidos ayuda a Venezuela a saldar su deuda con el BID",
-      "url": "https://www.bloomberglinea.com/latinoamerica/venezuela/el-tesoro-de-estados-unidos-ayuda-a-venezuela-a-saldar-su-deuda-con-el-bid/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-11T19:11:20.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-b67ec2723f",
-      "titulo": "Indecopi rematará inmuebles en Lima y Junín este lunes 14 de diciembre",
-      "url": "https://andina.pe/agencia/noticia-indecopi-rematara-inmuebles-lima-y-junin-este-lunes-14-diciembre-1103420.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-11T19:05:50.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
     }
   ]
 }
