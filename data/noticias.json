@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-13T00:01:40.463Z",
+  "actualizado": "2026-12-13T03:01:30.571Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,32 +24,32 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 48
+      "items": 42
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 58
+      "items": 39
     },
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 10
+      "items": 8
     },
     "la_republica": {
       "nombre": "La República Economía",
       "ok": true,
-      "items": 12
+      "items": 11
     },
     "infobae": {
       "nombre": "Infobae Perú",
       "ok": true,
-      "items": 24
+      "items": 22
     },
     "semana_economica": {
       "nombre": "Semana Económica",
-      "ok": true,
-      "items": 15
+      "ok": false,
+      "items": 0
     },
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
@@ -63,6 +63,60 @@
     }
   },
   "noticias": [
+    {
+      "id": "el_comercio-2ffc5df417",
+      "titulo": "Precio del dólar en Perú: revisa el tipo de cambio del domingo 13 de diciembre de 2026",
+      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-hoy-domingo-13-de-diciembre-de-2026-tipo-de-cambio-sunat-compra-y-venta-segun-el-bcrp-sbs-cotizacion-lbposting-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-13T02:59:16.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-a292f91cc4",
+      "titulo": "Aldo & Co. mira a Estados Unidos y España mientras prepara su expansión en Perú",
+      "url": "https://gestion.pe/economia/empresas/aldo-co-alista-nueva-tienda-en-lima-y-evalua-llegar-a-estados-unidos-y-espana-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-13T02:07:00.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-5b0c5b4388",
+      "titulo": "Empresas familiares: cinco claves para profesionalizar el negocio y crecer en 2027",
+      "url": "https://andina.pe/agencia/noticia-empresas-familiares-cinco-claves-para-profesionalizar-negocio-y-crecer-2027-1103535.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-13T02:00:00.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "infobae-bd96d34e39",
+      "titulo": "Consulta en este link el precio de la gasolina más barata y cara en Lima, hoy, 12 de diciembre",
+      "url": "https://www.infobae.com/peru/2026/12/12/consulta-en-este-link-el-precio-de-la-gasolina-mas-barata-y-cara-en-lima-hoy-12-de-diciembre/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-13T01:55:16.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-7ec12b704e",
+      "titulo": "¿Los trabajadores que ingresaron en noviembre o diciembre reciben gratificación?",
+      "url": "https://www.infobae.com/peru/2026/12/13/los-trabajadores-que-ingresaron-en-noviembre-o-diciembre-reciben-gratificacion/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-13T00:27:23.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-f40efab72c",
+      "titulo": "Mineros liberan avenida Abancay y carreteras ante aprobación de Ley MAPE en el Congreso",
+      "url": "https://www.infobae.com/peru/2026/12/13/mineros-liberan-avenida-abancay-y-carreteras-ante-aprobacion-de-ley-mape-en-el-congreso/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-13T00:25:20.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
     {
       "id": "andina-efc2c8dcdc",
       "titulo": "¿Comprar una vivienda en el 2027? 3 datos a tomar en cuenta antes de decidir",
@@ -289,15 +343,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "rpp-8203de5c57",
-      "titulo": "ComexPerú: adhesión a la OCDE debe responder a la realidad económica del país",
-      "url": "https://rpp.pe/economia/economia/comexperu-adhesion-a-la-ocde-debe-responder-a-la-realidad-economica-del-pais-noticia-1722487",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-12T18:35:55.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "infobae-afaf277a99",
       "titulo": "Senadora de Obras sufre descompensación en pleno debate sobre el cierre del Reinfo",
       "url": "https://www.infobae.com/peru/2026/12/12/senadora-de-obras-sufre-descompensacion-en-pleno-debate-sobre-el-cierre-del-reinfo/",
@@ -343,30 +388,12 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "rpp-78056ef528",
-      "titulo": "Donald Trump y Xi Jinping tendrán una cena privada el martes tras el G20 de Miami",
-      "url": "https://rpp.pe/mundo/actualidad/donald-trump-y-xi-jinping-tendran-una-cena-privada-el-martes-tras-el-g20-de-miami-noticia-1722477",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-12T17:30:13.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-0ff151365a",
       "titulo": "Minerales críticos están “fuera” de la OCDE: Perú es pieza clave",
       "url": "https://gestion.pe/economia/minerales-criticos-estan-fuera-de-la-ocde-peru-que-aun-no-esta-dentro-de-este-grupo-es-pieza-clave-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2026-12-12T17:18:00.000Z",
       "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-feee75b622",
-      "titulo": "Ley MAPE: especialistas analizan los desafíos de la formalización minera y el futuro del Reinfo",
-      "url": "https://rpp.pe/politica/congreso/ley-mape-especialistas-en-mineria-analizan-el-proyecto-antes-de-su-debate-en-el-senado-noticia-1722458",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-12T17:15:45.000Z",
-      "categoria": "Minería y metales",
       "semaforo": "AMARILLO"
     },
     {
@@ -622,15 +649,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "infobae-bd96d34e39",
-      "titulo": "Consulta en este link el precio de la gasolina más barata y cara en Lima, hoy, 12 de diciembre",
-      "url": "https://www.infobae.com/peru/2026/12/12/consulta-en-este-link-el-precio-de-la-gasolina-mas-barata-y-cara-en-lima-hoy-12-de-diciembre/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-12T12:01:16.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-b27bf1eb81",
       "titulo": "Taxi Monterrico ‘mete otra marcha’: el giro que prepara para 2027 más allá del taxi",
       "url": "https://gestion.pe/economia/empresas/taxi-monterrico-mas-alla-del-taxi-delivery-turismo-y-nueva-marca-en-su-plan-para-2027-noticia/",
@@ -685,15 +703,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-a292f91cc4",
-      "titulo": "Aldo & Co. mira a Estados Unidos y España mientras prepara su expansión en Perú",
-      "url": "https://gestion.pe/economia/empresas/aldo-co-alista-nueva-tienda-en-lima-y-evalua-llegar-a-estados-unidos-y-espana-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-12T08:00:00.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "andina-8a9142a7ca",
       "titulo": "MTC: Primer Grupo de Aeropuertos cumple 20 años con inversiones por US$ 439 millones",
       "url": "https://andina.pe/agencia/noticia-mtc-primer-grupo-aeropuertos-cumple-20-anos-inversiones-439-millones-1103484.aspx",
@@ -701,15 +710,6 @@
       "fecha_iso": "2026-12-12T02:59:09.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "infobae-fbf419f320",
-      "titulo": "Bono fenómeno El Niño: entrega de S/ 500 a familias afectadas empezaría el 21 de diciembre",
-      "url": "https://www.infobae.com/peru/2026/12/12/bono-fenomeno-el-nino-entrega-de-s-500-a-familias-afectadas-empezaria-el-21-de-diciembre/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-12T02:49:27.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
     },
     {
       "id": "gestion-ddf782e2ea",
@@ -721,48 +721,12 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "infobae-f471195ee4",
-      "titulo": "Paro minero en Arequipa: manifestantes advierten que el bloqueo de la Panamericana Sur podría extenderse hasta Navidad",
-      "url": "https://www.infobae.com/peru/2026/12/11/paro-minero-en-arequipa-escala-manifestantes-advierten-que-podrian-pasar-navidad-en-protesta/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-12T02:28:35.000Z",
-      "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-7488b3c6e7",
-      "titulo": "Del Cañón de los Perdidos a los petroglifos de Chichictara: buscan impulsar el turismo en tres localidades de Ica",
-      "url": "https://www.infobae.com/peru/2026/12/12/del-canon-de-los-perdidos-a-los-petroglifos-de-chichictara-buscan-impulsar-el-turismo-en-tres-localidades-de-ica/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-12T01:58:58.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-8acdd6fa04",
       "titulo": "Gobierno estima entregar bonos a damnificados por El Niño desde el 21 de diciembre",
       "url": "https://gestion.pe/economia/gobierno-estima-entregar-bonos-a-damnificados-por-el-nino-desde-el-21-de-diciembre-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2026-12-12T01:58:10.000Z",
       "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-6d341285c5",
-      "titulo": "Paro minero EN VIVO: bloqueos en la Panamericana Sur y otras carreteras del Perú, protestas y últimas noticias del Reinfo",
-      "url": "https://www.infobae.com/peru/2026/12/10/paro-minero-en-vivo-bloqueos-en-la-panamericana-sur-y-otras-carreteras-del-peru-protestas-y-ultimas-noticias-del-reinfo/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-12T01:33:39.000Z",
-      "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-8ae424495f",
-      "titulo": "Luis Galarreta advierte que el Gobierno no permitirá bloqueos permanentes por el paro minero: “Eso es inaceptable”",
-      "url": "https://www.infobae.com/peru/2026/12/12/luis-galarreta-advierte-que-el-gobierno-no-permitira-bloqueos-permanentes-por-el-paro-minero-eso-es-inaceptable/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-12T01:32:21.000Z",
-      "categoria": "Minería y metales",
       "semaforo": "AMARILLO"
     },
     {
@@ -901,15 +865,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "semana_economica-b79a496528",
-      "titulo": "Sedapal: Julio César de la Rocha fue designado como nuevo presidente de la empresa estatal",
-      "url": "https://www.semanaeconomica.com/legal-politica/sector-publico/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-11T22:10:03.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-673277f224",
       "titulo": "El Niño: precios de alimentos subieron 7.4%, ¿continuarían al alza? Esto dice el BCRP",
       "url": "https://gestion.pe/economia/el-nino-precios-de-alimentos-subieron-74-en-noviembre-continuaria-alza-esto-dice-el-bcrp-noticia/",
@@ -991,15 +946,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "semana_economica-f23d155063",
-      "titulo": "COFIDE proyecta una cartera de hasta US$644 millones para 2027",
-      "url": "https://www.semanaeconomica.com/economia-finanzas/banca/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-11T21:14:57.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "el_comercio-72f99255a8",
       "titulo": "Seguro de bienes: todo lo que debes saber antes de contratar uno",
       "url": "https://elcomercio.pe/economia/peru/seguro-de-bienes-todo-lo-que-debes-saber-antes-de-contratar-uno-l-ultimas-noticia/",
@@ -1015,6 +961,42 @@
       "fuente": "Bloomberg Línea",
       "fecha_iso": "2026-12-11T20:43:12.000Z",
       "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-ff764d6743",
+      "titulo": "Ministerio de Trabajo: aún no se registran solicitudes de suspensión perfecta de labores",
+      "url": "https://andina.pe/agencia/noticia-ministerio-trabajo-aun-no-se-registran-solicitudes-suspension-perfecta-labores-1103439.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-11T20:38:32.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "el_comercio-0f84562d51",
+      "titulo": "Alza de precios de alimentos por el FEN: ¿Cómo y en dónde ha retrocedido la producción agraria?",
+      "url": "https://elcomercio.pe/ecdata/fenomeno-el-nino-en-que-regiones-ha-disminuido-la-produccion-agropecuaria-en-lo-que-va-del-ano-inflacion-canasta-basica-midagri-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-11T20:38:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-055506df47",
+      "titulo": "Fenómeno El Niño: más de 120 alimentos subieron de precio entre octubre y noviembre, ¿qué productos encabezan la lista?",
+      "url": "https://elcomercio.pe/ecdata/canasta-basica-alza-de-precio-de-alimentos-haba-verde-lechuga-americana-y-zanahoria-fueron-sufrieron-las-mayores-subidas-observatorio-keiko-fujimori-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-11T20:37:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-d15accac7c",
+      "titulo": "Fenómeno El Niño: ¿qué hay detrás del alza del cacao, el café y el azúcar y a quién afecta?",
+      "url": "https://elcomercio.pe/ecdata/canasta-basica-precios-del-cacao-cafe-y-azucar-en-alza-los-factores-detras-de-la-subida-quien-gana-y-quien-pierde-bcr-keiko-fujimori-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-11T20:36:00.000Z",
+      "categoria": "Otros",
       "semaforo": "AMARILLO"
     }
   ]
