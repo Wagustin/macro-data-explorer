@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-13T03:01:30.571Z",
+  "actualizado": "2026-12-13T05:57:33.867Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,7 +24,7 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 42
+      "items": 39
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
@@ -34,7 +34,7 @@
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 8
+      "items": 9
     },
     "la_republica": {
       "nombre": "La República Economía",
@@ -44,7 +44,7 @@
     "infobae": {
       "nombre": "Infobae Perú",
       "ok": true,
-      "items": 22
+      "items": 19
     },
     "semana_economica": {
       "nombre": "Semana Económica",
@@ -64,11 +64,38 @@
   },
   "noticias": [
     {
+      "id": "rpp-753d7b739f",
+      "titulo": "Javier Milei viaja a EE. UU. para participar en la cumbre del G20 y reencontrarse con Trump",
+      "url": "https://rpp.pe/mundo/actualidad/javier-milei-viaja-a-ee-uu-para-participar-en-la-cumbre-del-g20-y-reencontrarse-con-trump-noticia-1722541",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-13T04:59:58.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-5acdcabbc7",
+      "titulo": "Arequipa: mineros artesanales desbloquearon la Panamericana Sur en Ocoña [VIDEO]",
+      "url": "https://rpp.pe/peru/arequipa/arequipa-mineros-artesanales-desbloquearon-la-panamericana-sur-en-ocona-noticia-1722537",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-13T03:10:34.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-50cf6b77dc",
+      "titulo": "Glencore busca habilitar 1.6 hectáreas de su terminal del Callao para operaciones aduaneras",
+      "url": "https://gestion.pe/economia/empresas/perubar-plantea-cinco-mejoras-en-su-unidad-logistica-del-callao-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-13T03:07:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "el_comercio-2ffc5df417",
       "titulo": "Precio del dólar en Perú: revisa el tipo de cambio del domingo 13 de diciembre de 2026",
       "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-hoy-domingo-13-de-diciembre-de-2026-tipo-de-cambio-sunat-compra-y-venta-segun-el-bcrp-sbs-cotizacion-lbposting-noticia/",
       "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-13T02:59:16.000Z",
+      "fecha_iso": "2026-12-13T03:03:34.000Z",
       "categoria": "Dólar y BCRP",
       "semaforo": "AMARILLO"
     },
@@ -622,33 +649,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "infobae-0b849a0bc1",
-      "titulo": "Tras evitar la censura, canciller Carlos Espá viaja a Estados Unidos: Esta es su agenda de actividades",
-      "url": "https://www.infobae.com/peru/2026/12/12/tras-evitar-la-censura-canciller-carlos-espa-viaja-a-estados-unidos-esta-es-su-agenda-de-actividades/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-12T12:46:19.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-94f9c0e901",
-      "titulo": "Lluvias en Piura: varias ciudades amanecieron el viernes con graves aniegos por precipitaciones y tormentas eléctricas por fenómeno El Niño",
-      "url": "https://www.infobae.com/peru/2026/12/11/lluvias-en-piura-en-vivo-hoy-precipitaciones-y-tormentas-electricas-afectan-sullana-olmos-y-otras-ciudades-del-norte-del-peru-por-el-fenomeno-el-nino/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-12T12:33:40.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-3b34aaea0e",
-      "titulo": "SBS interviene a El Dorado, cooperativa de ahorro y crédito que celebraba 59 años de constituida",
-      "url": "https://www.infobae.com/peru/2026/12/12/sbs-interviene-a-el-dorado-cooperativa-de-ahorro-y-credito-que-celebraba-59-anos-de-constituida/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-12T12:16:06.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-b27bf1eb81",
       "titulo": "Taxi Monterrico ‘mete otra marcha’: el giro que prepara para 2027 más allá del taxi",
       "url": "https://gestion.pe/economia/empresas/taxi-monterrico-mas-alla-del-taxi-delivery-turismo-y-nueva-marca-en-su-plan-para-2027-noticia/",
@@ -692,15 +692,6 @@
       "fecha_iso": "2026-12-12T10:00:00.000Z",
       "categoria": "Dólar y BCRP",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "gestion-50cf6b77dc",
-      "titulo": "Glencore busca habilitar 1.6 hectáreas de su terminal del Callao para operaciones aduaneras",
-      "url": "https://gestion.pe/economia/empresas/perubar-plantea-cinco-mejoras-en-su-unidad-logistica-del-callao-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-12T08:30:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
     },
     {
       "id": "andina-8a9142a7ca",
@@ -964,15 +955,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "andina-ff764d6743",
-      "titulo": "Ministerio de Trabajo: aún no se registran solicitudes de suspensión perfecta de labores",
-      "url": "https://andina.pe/agencia/noticia-ministerio-trabajo-aun-no-se-registran-solicitudes-suspension-perfecta-labores-1103439.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-11T20:38:32.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
       "id": "el_comercio-0f84562d51",
       "titulo": "Alza de precios de alimentos por el FEN: ¿Cómo y en dónde ha retrocedido la producción agraria?",
       "url": "https://elcomercio.pe/ecdata/fenomeno-el-nino-en-que-regiones-ha-disminuido-la-produccion-agropecuaria-en-lo-que-va-del-ano-inflacion-canasta-basica-midagri-noticia/",
@@ -997,6 +979,33 @@
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-11T20:36:00.000Z",
       "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-ff257efcd5",
+      "titulo": "¿Un fondo soberano de riqueza en Perú? Su creación se abre paso en el Congreso y esto implica",
+      "url": "https://gestion.pe/economia/fondo-soberano-de-riqueza-en-peru-creacion-da-paso-en-comision-de-economia-del-congreso-que-implica-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-11T20:34:58.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-84df508fb6",
+      "titulo": "Indecopi realizará remate de 14 inmuebles: conoce los requisitos para participar",
+      "url": "https://gestion.pe/economia/indecopi-realizara-remate-de-14-inmuebles-conoce-los-requisitos-para-participar-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-11T20:19:53.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-a3abba85f4",
+      "titulo": "Inflación alcanzaría un pico de 7,2% en enero de 2027 y alimentos seguirían subiendo durante el verano",
+      "url": "https://larepublica.pe/economia/2026/12/11/inflacion-alcanzaria-un-pico-de-72-en-enero-de-2027-y-alimentos-seguirian-subiendo-durante-el-verano-hnews-819555",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-11T20:05:56.000Z",
+      "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     }
   ]
