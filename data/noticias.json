@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-14T03:31:30.736Z",
+  "actualizado": "2026-12-14T06:31:30.409Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,27 +24,27 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 32
+      "items": 33
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 15
+      "items": 16
     },
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 4
+      "items": 5
     },
     "la_republica": {
       "nombre": "La República Economía",
       "ok": true,
-      "items": 8
+      "items": 9
     },
     "infobae": {
       "nombre": "Infobae Perú",
       "ok": true,
-      "items": 15
+      "items": 16
     },
     "semana_economica": {
       "nombre": "Semana Económica",
@@ -54,7 +54,7 @@
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 20
+      "items": 21
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -64,11 +64,92 @@
   },
   "noticias": [
     {
+      "id": "el_comercio-46ae77a310",
+      "titulo": "Precio del dólar en Perú hoy, lunes 14 de diciembre: cuál es el tipo de cambio del día",
+      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-peru-hoy-lunes-14-de-diciembre-tipo-de-cambio-compra-y-venta-bcrp-sbs-cotizacion-lbposting-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-14T06:25:54.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-6c3cedcaeb",
+      "titulo": "Caso del suero chino: Fiscalía recibe denuncia por 12 lotes defectuosos y cuestionan millonaria compra",
+      "url": "https://www.infobae.com/peru/2026/12/14/caso-del-suero-chino-fiscalia-recibe-denuncia-por-12-lotes-defectuosos-y-cuestionan-millonaria-compra/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-14T06:07:33.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-6807457483",
+      "titulo": "Irán dice haber destruido un centro de mando de Estados Unidos en un ataque contra Kuwait",
+      "url": "https://rpp.pe/mundo/actualidad/iran-dice-haber-destruido-un-centro-de-mando-de-estados-unidos-en-un-ataque-contra-kuwait-noticia-1722686",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-14T05:40:23.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-dc21fe3af6",
+      "titulo": "Sismo en China deja al menos 39 muertos y decenas de atrapados en Gansu",
+      "url": "https://www.bloomberglinea.com/actualidad/terremoto-en-china-deja-al-menos-39-muertos-y-decenas-de-atrapados-en-gansu/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-14T05:22:06.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-ca3f8e1ad4",
+      "titulo": "Gobierno Regional de Piura otorgó dos obras por S/93.7 millones a consorcios integrados por empresa de vocalista de Corazón Serrano, según reportaje",
+      "url": "https://rpp.pe/peru/actualidad/gobierno-regional-de-piura-otorgo-dos-obras-por-s-937-millones-a-consorcios-integrados-por-empresa-de-vocalista-de-corazon-serrano-segun-reportaje-noticia-1722685",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-14T05:21:33.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "gestion-c51a8bbe99",
       "titulo": "Gobierno otorga bono de S/200 a mototaxistas y motociclistas: ¿quiénes pueden acceder?",
       "url": "https://gestion.pe/economia/gobierno-otorgara-bono-extraordinario-a-motociclistas-y-mototaxistas-quienes-se-beneficiaran-noticia/",
       "fuente": "Gestión",
-      "fecha_iso": "2026-12-14T03:00:00.000Z",
+      "fecha_iso": "2026-12-14T05:04:50.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-7cbded8cfc",
+      "titulo": "Precio del dólar hoy en Perú, lunes 14 de diciembre: revisa el tipo de cambio en bancos y casas de cambio",
+      "url": "https://larepublica.pe/economia/precio-del-dolar/2026/12/14/precio-del-dolar-hoy-en-peru-lunes-14-de-diciembre-revisa-el-tipo-de-cambio-en-bancos-y-casas-de-cambio-287118",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-14T05:00:00.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-b27bf1eb81",
+      "titulo": "Taxi Monterrico ‘mete otra marcha’: el giro que prepara para 2027 más allá del taxi",
+      "url": "https://gestion.pe/economia/empresas/taxi-monterrico-mas-alla-del-taxi-delivery-turismo-y-nueva-marca-en-su-plan-para-2027-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-14T04:15:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-177b8ac725",
+      "titulo": "La adhesión a la OTAN sería la opción menos costosa para garantizar la seguridad de Ucrania",
+      "url": "https://www.bloomberglinea.com/mundo/la-adhesion-a-la-otan-seria-la-opcion-menos-costosa-para-garantizar-la-seguridad-de-ucrania/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-14T03:55:56.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-df67b5cd55",
+      "titulo": "Navidad: Cosméticos y productos de higiene personal moverían S/ 1,200 millones en diciembre",
+      "url": "https://gestion.pe/economia/empresas/navidad-cosmeticos-y-productos-de-higiene-personal-moverian-s-1200-millones-en-diciembre-por-campana-navidena-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-14T03:45:00.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
@@ -271,15 +352,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "rpp-bb536a50e2",
-      "titulo": "Donald Trump expresó su satisfacción por la llegada de Xi Jinping a Miami para la cumbre del G20",
-      "url": "https://rpp.pe/mundo/actualidad/donald-trump-expreso-su-satisfaccion-por-la-llegada-de-xi-jinping-a-miami-para-la-cumbre-del-g20-noticia-1722618",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-13T20:55:59.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "bloomberg_linea-d211f726b9",
       "titulo": "Microsoft urge a EE.UU. a acelerar la regulación de la IA ante el aumento de los ciberataques",
       "url": "https://www.bloomberglinea.com/negocios/microsoft-urge-a-eeuu-a-acelerar-la-regulacion-de-la-ia-ante-el-aumento-de-los-ciberataques/",
@@ -307,18 +379,18 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-f8f36f9445",
-      "titulo": "Bien de lujo sin explotar: ¿qué frena hoy el potencial económico de la fibra de alpaca?",
-      "url": "https://gestion.pe/economia/exportacion-de-fibra-de-alpaca-que-frena-hoy-el-potencial-economico-de-la-lana-de-este-camelido-noticia/",
+      "id": "gestion-a243fcc813",
+      "titulo": "Se viene boom de inversiones RER por US$ 10,000 millones, pero COES ve estos riesgos",
+      "url": "https://gestion.pe/economia/solares-y-eolicas-se-viene-boom-de-inversiones-por-energias-renovables-por-us-10000-millones-pero-coes-ve-riesgos-para-sistema-electrico-interconectado-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2026-12-13T19:41:00.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-a243fcc813",
-      "titulo": "Se viene boom de inversiones RER por US$ 10,000 millones, pero COES ve estos riesgos",
-      "url": "https://gestion.pe/economia/solares-y-eolicas-se-viene-boom-de-inversiones-por-energias-renovables-por-us-10000-millones-pero-coes-ve-riesgos-para-sistema-electrico-interconectado-noticia/",
+      "id": "gestion-f8f36f9445",
+      "titulo": "Bien de lujo sin explotar: ¿qué frena hoy el potencial económico de la fibra de alpaca?",
+      "url": "https://gestion.pe/economia/exportacion-de-fibra-de-alpaca-que-frena-hoy-el-potencial-economico-de-la-lana-de-este-camelido-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2026-12-13T19:41:00.000Z",
       "categoria": "Economía y fiscal",
@@ -484,15 +556,6 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-12-13T15:41:57.000Z",
       "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-177b8ac725",
-      "titulo": "La adhesión a la OTAN sería la opción menos costosa para garantizar la seguridad de Ucrania",
-      "url": "https://www.bloomberglinea.com/mundo/la-adhesion-a-la-otan-seria-la-opcion-menos-costosa-para-garantizar-la-seguridad-de-ucrania/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-13T15:39:46.000Z",
-      "categoria": "Mundo",
       "semaforo": "AMARILLO"
     },
     {
@@ -883,15 +946,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-b27bf1eb81",
-      "titulo": "Taxi Monterrico ‘mete otra marcha’: el giro que prepara para 2027 más allá del taxi",
-      "url": "https://gestion.pe/economia/empresas/taxi-monterrico-mas-alla-del-taxi-delivery-turismo-y-nueva-marca-en-su-plan-para-2027-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-12T12:00:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "el_comercio-6e5e057f37",
       "titulo": "LAP: Las dos aerolíneas chinas que llegarán al Perú, la TUUA de transferencia, El Niño y el plan comercial en el antiguo terminal",
       "url": "https://elcomercio.pe/economia/lap-las-dos-aerolineas-chinas-que-llegaran-al-peru-la-tuua-de-transferencia-el-nino-y-el-plan-comercial-en-el-antiguo-terminal-noticia/",
@@ -944,42 +998,6 @@
       "fecha_iso": "2026-12-11T21:43:03.000Z",
       "categoria": "Mundo",
       "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-c8935618d8",
-      "titulo": "Netflix gana la puja por derechos de transmisión de los Mundiales masculinos de 2030 y 2034 en EE.UU.",
-      "url": "https://www.bloomberglinea.com/negocios/netflix-gana-la-puja-por-derechos-de-transmision-de-los-mundiales-masculinos-de-2030-y-2034-en-eeuu/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-11T17:40:40.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "inei-a5d949995d",
-      "titulo": "Más de 90 mil empresas fueron creadas o reactivadas en el Perú entre julio y setiembre de 2026",
-      "url": "https://www.gob.pe/institucion/inei/noticias/1486844-mas-de-90-mil-empresas-fueron-creadas-o-reactivadas-en-el-peru-entre-julio-y-setiembre-de-2026",
-      "fuente": "Instituto Nacional de Estadística e Informática",
-      "fecha_iso": "2026-12-11T16:37:00.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "gestion-6f6b3e5504",
-      "titulo": "¿San Jorge sale del molde? La nueva propuesta que asoma en su negocio de alimentos",
-      "url": "https://gestion.pe/economia/empresas/san-jorge-gloria-y-beso-frances-las-nuevas-marcas-que-podrian-llegar-al-mercado-peruano-con-estas-empresas-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-11T10:15:00.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "mef-9292ac162a",
-      "titulo": "Perú fortalece su agenda de inversiones y reformas económicas en encuentro de alto nivel de la OCDE en París",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1485750-peru-fortalece-su-agenda-de-inversiones-y-reformas-economicas-en-encuentro-de-alto-nivel-de-la-ocde-en-paris",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-08T19:33:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
     }
   ]
 }
