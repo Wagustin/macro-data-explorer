@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-14T00:31:32.705Z",
+  "actualizado": "2026-12-14T03:31:30.736Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,17 +24,17 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 35
+      "items": 32
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 30
+      "items": 15
     },
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 8
+      "items": 4
     },
     "la_republica": {
       "nombre": "La República Economía",
@@ -44,7 +44,7 @@
     "infobae": {
       "nombre": "Infobae Perú",
       "ok": true,
-      "items": 11
+      "items": 15
     },
     "semana_economica": {
       "nombre": "Semana Económica",
@@ -64,20 +64,83 @@
   },
   "noticias": [
     {
+      "id": "gestion-c51a8bbe99",
+      "titulo": "Gobierno otorga bono de S/200 a mototaxistas y motociclistas: ¿quiénes pueden acceder?",
+      "url": "https://gestion.pe/economia/gobierno-otorgara-bono-extraordinario-a-motociclistas-y-mototaxistas-quienes-se-beneficiaran-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-14T03:00:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-84a086ac5f",
+      "titulo": "Minería ilegal avanza en el río Pachitea: dragas artesanales invaden Huánuco y la Marina pide declarar en emergencia Puerto Inca",
+      "url": "https://www.infobae.com/peru/2026/12/14/mineria-ilegal-avanza-en-el-rio-pachitea-dragas-artesanales-invaden-huanuco-y-la-marina-pide-declarar-en-emergencia-puerto-inca/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-14T02:16:07.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-6fce986299",
+      "titulo": "Autorizan bono extraordinario de S/ 200 para mototaxistas por el fenómeno El Niño en estas regiones del Perú",
+      "url": "https://www.infobae.com/peru/2026/12/14/autorizan-bono-extraordinario-de-s-200-para-mototaxistas-por-el-fenomeno-el-nino-en-estas-regiones-del-peru/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-14T02:06:10.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-6b3ec0debd",
+      "titulo": "InRetail alista compra de acciones de Intercorp en Oechsle y Promart por US$ 355 millones",
+      "url": "https://gestion.pe/economia/empresas/oechsle-y-promart-pasarian-a-inretail-directorio-aprueba-compra-de-acciones-por-us-355-millones-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-14T02:00:00.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-2ffc5df417",
+      "titulo": "Precio del dólar en Perú: cuál fue el tipo de cambio del domingo 13 de diciembre",
+      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-hoy-domingo-13-de-diciembre-de-2026-tipo-de-cambio-sunat-compra-y-venta-segun-el-bcrp-sbs-cotizacion-lbposting-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-14T01:46:43.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-4b95caf916",
+      "titulo": "OCDE recomienda al Perú otra estrategia para enfrentar a El Niño: no bastará ser “reactivos”",
+      "url": "https://gestion.pe/economia/el-nino-ocde-recomienda-al-peru-otra-estrategia-para-enfrentar-al-fenomeno-no-bastara-ser-reactivos-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-14T01:30:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-113f1427ba",
+      "titulo": "Agroexportaciones peruanas crecen solo 0.5% hasta octubre por Fenómeno El Niño",
+      "url": "https://gestion.pe/economia/agroexportaciones-peruanas-crecen-solo-05-hasta-octubre-por-fenomeno-el-nino-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-14T00:45:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-81a7d47d40",
+      "titulo": "Agroexportaciones pierden impulso: envíos apenas crecen 0,5% hasta octubre por efectos de El Niño",
+      "url": "https://larepublica.pe/economia/2026/12/13/agroexportaciones-pierden-impulso-envios-apenas-crecen-05-hasta-octubre-por-efectos-de-el-nino-hnews-1273012",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-14T00:30:06.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "rpp-8ba1d3874f",
       "titulo": "Decreto de urgencia autoriza otorgar bono de 200 soles a conductores de motos y mototaxis en tres regiones amazónicas",
       "url": "https://rpp.pe/politica/gobierno/bono-de-200-soles-para-mototaxistas-de-loreto-ucayali-y-madre-de-dios-noticia-1722654",
       "fuente": "RPP Noticias",
       "fecha_iso": "2026-12-14T00:15:20.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-c51a8bbe99",
-      "titulo": "Gobierno otorga bono extraordinario de S/200 a mototaxistas y motociclistas: ¿quiénes se beneficiarán?",
-      "url": "https://gestion.pe/economia/gobierno-otorgara-bono-extraordinario-a-motociclistas-y-mototaxistas-quienes-se-beneficiaran-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-14T00:11:14.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
@@ -91,30 +154,12 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-113f1427ba",
-      "titulo": "Agroexportaciones peruanas crecen solo 0.5% hasta octubre por Fenómeno El Niño",
-      "url": "https://gestion.pe/economia/agroexportaciones-peruanas-crecen-solo-05-hasta-octubre-por-fenomeno-el-nino-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-13T23:38:55.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "bloomberg_linea-9fc72db6be",
       "titulo": "Los mercados inician la semana entre dudas sobre el auge de la IA y nuevas alzas de tasas",
       "url": "https://www.bloomberglinea.com/mercados/los-mercados-inician-la-semana-entre-dudas-sobre-el-auge-de-la-ia-y-nuevas-alzas-de-tasas/",
       "fuente": "Bloomberg Línea",
       "fecha_iso": "2026-12-13T23:13:22.000Z",
       "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-2ffc5df417",
-      "titulo": "Precio del dólar hoy en Perú, domingo 13 de diciembre: tipo de cambio en Sunat, BCRP y casas de cambio",
-      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-hoy-domingo-13-de-diciembre-de-2026-tipo-de-cambio-sunat-compra-y-venta-segun-el-bcrp-sbs-cotizacion-lbposting-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-13T23:12:23.000Z",
-      "categoria": "Dólar y BCRP",
       "semaforo": "AMARILLO"
     },
     {
@@ -244,15 +289,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "rpp-2ee5312e1a",
-      "titulo": "Donald Trump se reunirá con el nuevo primer ministro de Israel en EE.UU. la semana próxima",
-      "url": "https://rpp.pe/mundo/actualidad/donald-trump-se-reunira-con-el-nuevo-primer-ministro-de-israel-en-eeuu-la-semana-proxima-noticia-1722619",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-13T20:30:38.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "bloomberg_linea-2cf3c870dd",
       "titulo": "La inteligencia artificial marcará el rumbo de Wall Street en 2027 entre calma y picos de volatilidad",
       "url": "https://www.bloomberglinea.com/mundo/estados-unidos/la-inteligencia-artificial-marcara-el-rumbo-de-wall-street-en-2027-entre-calma-y-picos-de-volatilidad/",
@@ -271,15 +307,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-a243fcc813",
-      "titulo": "Se viene boom de inversiones RER por US$ 10,000 millones, pero COES ve estos riesgos",
-      "url": "https://gestion.pe/economia/solares-y-eolicas-se-viene-boom-de-inversiones-por-energias-renovables-por-us-10000-millones-pero-coes-ve-riesgos-para-sistema-electrico-interconectado-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-13T19:41:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-f8f36f9445",
       "titulo": "Bien de lujo sin explotar: ¿qué frena hoy el potencial económico de la fibra de alpaca?",
       "url": "https://gestion.pe/economia/exportacion-de-fibra-de-alpaca-que-frena-hoy-el-potencial-economico-de-la-lana-de-este-camelido-noticia/",
@@ -289,11 +316,11 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "rpp-13b71c4dff",
-      "titulo": "Frida Delgado: \"El país se saca adelante con un trabajo articulado entre empresarios, Gobierno y ciudadanos\"",
-      "url": "https://rpp.pe/economia/economia/frida-delgado-el-pais-se-saca-adelante-con-un-trabajo-articulado-entre-empresarios-gobierno-y-ciudadanos-noticia-1722585",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-13T19:30:54.000Z",
+      "id": "gestion-a243fcc813",
+      "titulo": "Se viene boom de inversiones RER por US$ 10,000 millones, pero COES ve estos riesgos",
+      "url": "https://gestion.pe/economia/solares-y-eolicas-se-viene-boom-de-inversiones-por-energias-renovables-por-us-10000-millones-pero-coes-ve-riesgos-para-sistema-electrico-interconectado-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-13T19:41:00.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
@@ -313,15 +340,6 @@
       "fuente": "Infobae Perú",
       "fecha_iso": "2026-12-13T19:08:37.000Z",
       "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-4b95caf916",
-      "titulo": "OCDE recomienda al Perú otra estrategia para enfrentar a El Niño: no bastará ser “reactivos”",
-      "url": "https://gestion.pe/economia/el-nino-ocde-recomienda-al-peru-otra-estrategia-para-enfrentar-al-fenomeno-no-bastara-ser-reactivos-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-13T19:06:05.000Z",
-      "categoria": "Otros",
       "semaforo": "AMARILLO"
     },
     {
@@ -370,15 +388,6 @@
       "semaforo": "VERDE"
     },
     {
-      "id": "la_republica-81a7d47d40",
-      "titulo": "Agroexportaciones pierden impulso: envíos apenas crecen 0,5% hasta octubre por efectos de El Niño",
-      "url": "https://larepublica.pe/economia/2026/12/13/agroexportaciones-pierden-impulso-envios-apenas-crecen-05-hasta-octubre-por-efectos-de-el-nino-hnews-1273012",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-12-13T17:33:48.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "andina-4a475f4c12",
       "titulo": "Exportaciones agroindustriales del Perú crecen 0.5% en periodo enero-octubre 2026",
       "url": "https://andina.pe/agencia/noticia-exportaciones-agroindustriales-del-peru-crecen-05-periodo-enerooctubre-2026-1103598.aspx",
@@ -413,15 +422,6 @@
       "fecha_iso": "2026-12-13T16:56:48.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "gestion-6b3ec0debd",
-      "titulo": "InRetail alista compra de acciones de Intercorp en Oechsle y Promart por US$ 355 millones",
-      "url": "https://gestion.pe/economia/empresas/oechsle-y-promart-pasarian-a-inretail-directorio-aprueba-compra-de-acciones-por-us-355-millones-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-13T16:52:18.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
     },
     {
       "id": "gestion-624445ca66",
@@ -919,48 +919,12 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-ddf782e2ea",
-      "titulo": "Petroperú: nueva estructura organizacional contempla siete bloques clave, ¿cuáles son?",
-      "url": "https://gestion.pe/economia/petroperu-nueva-estructura-organizacional-contempla-siete-bloques-clave-cuales-son-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-12T02:48:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-8acdd6fa04",
-      "titulo": "Gobierno estima entregar bonos a damnificados por El Niño desde el 21 de diciembre",
-      "url": "https://gestion.pe/economia/gobierno-estima-entregar-bonos-a-damnificados-por-el-nino-desde-el-21-de-diciembre-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-12T01:58:10.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "bloomberg_linea-551fb0b763",
       "titulo": "Wall Street busca nuevas ganancias con derivados cripto vinculados a acciones, petróleo y oro",
       "url": "https://www.bloomberglinea.com/cripto/wall-street-busca-nuevas-ganancias-con-derivados-cripto-vinculados-a-acciones-petroleo-y-oro/",
       "fuente": "Bloomberg Línea",
       "fecha_iso": "2026-12-12T01:09:54.000Z",
       "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-4faac963cc",
-      "titulo": "Midis confirma que el bono preventivo de S/200 se pagará entre Navidad y Año Nuevo",
-      "url": "https://elcomercio.pe/economia/peru/midis-confirma-que-el-bono-preventivo-de-s200-se-pagara-entre-navidad-y-ano-nuevo-fenomeno-el-nino-ultimas-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-12T01:03:21.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-755fb62269",
-      "titulo": "Reino Unido y Perú: fin de doble tributación facilitaría inversiones en estos 4 sectores",
-      "url": "https://gestion.pe/economia/reino-unido-y-peru-fin-de-doble-tributacion-entre-ambas-economias-facilitaria-inversiones-en-estos-4-sectores-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-12T00:40:00.000Z",
-      "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
     {
@@ -973,40 +937,49 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "el_comercio-da67a3ec6a",
-      "titulo": "Guillermo Shinno, ministro de Energía y Minas: El proyecto Siete Regiones se ampliaría a más ciudades y provincias",
-      "url": "https://elcomercio.pe/economia/gas-natural-guillermo-shinno-ministro-de-energia-y-minas-el-proyecto-siete-regiones-se-ampliaria-a-mas-ciudades-y-provincias-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-12T00:13:47.000Z",
-      "categoria": "Energía",
+      "id": "bloomberg_linea-20868224bb",
+      "titulo": "¿Qué hacer ahora que EE.UU. eliminó el Permiso de Reunificación Familiar?",
+      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/que-hacer-ahora-que-eeuu-elimino-el-permiso-de-reunificacion-familiar/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-11T21:43:03.000Z",
+      "categoria": "Mundo",
       "semaforo": "AMARILLO"
     },
     {
-      "id": "el_comercio-2470e2dfd2",
-      "titulo": "BCR advierte que la inflación tardará más en volver al rango meta, ¿qué pasa con el precio de los alimentos?",
-      "url": "https://elcomercio.pe/economia/bcr-advierte-que-la-inflacion-tardara-mas-en-volver-al-rango-meta-que-pasa-con-el-precio-de-los-alimentos-julio-velarde-fen-fenomeno-de-el-nino-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-11T23:03:12.000Z",
-      "categoria": "Dólar y BCRP",
+      "id": "bloomberg_linea-c8935618d8",
+      "titulo": "Netflix gana la puja por derechos de transmisión de los Mundiales masculinos de 2030 y 2034 en EE.UU.",
+      "url": "https://www.bloomberglinea.com/negocios/netflix-gana-la-puja-por-derechos-de-transmision-de-los-mundiales-masculinos-de-2030-y-2034-en-eeuu/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-11T17:40:40.000Z",
+      "categoria": "Mundo",
       "semaforo": "AMARILLO"
     },
     {
-      "id": "el_comercio-955ca81c1b",
-      "titulo": "Unos 92 productos alimenticios subieron de precio la última semana: ¿Cuáles tuvieron mayor variación?",
-      "url": "https://elcomercio.pe/economia/unos-92-productos-alimenticios-subieron-de-precio-la-ultima-semana-cuales-tuvieron-mayor-variacion-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-11T22:57:48.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
+      "id": "inei-a5d949995d",
+      "titulo": "Más de 90 mil empresas fueron creadas o reactivadas en el Perú entre julio y setiembre de 2026",
+      "url": "https://www.gob.pe/institucion/inei/noticias/1486844-mas-de-90-mil-empresas-fueron-creadas-o-reactivadas-en-el-peru-entre-julio-y-setiembre-de-2026",
+      "fuente": "Instituto Nacional de Estadística e Informática",
+      "fecha_iso": "2026-12-11T16:37:00.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "VERDE"
     },
     {
-      "id": "el_comercio-528e5973f9",
-      "titulo": "Gratificación de diciembre: Supermercados, compras online y viajes lideran las preferencias de consumo de los peruanos",
-      "url": "https://elcomercio.pe/economia/peru/gratificacion-de-diciembre-supermercados-compras-online-y-viajes-lideran-las-preferencias-de-consumo-de-los-peruanos-l-ultimas-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-11T22:08:38.000Z",
+      "id": "gestion-6f6b3e5504",
+      "titulo": "¿San Jorge sale del molde? La nueva propuesta que asoma en su negocio de alimentos",
+      "url": "https://gestion.pe/economia/empresas/san-jorge-gloria-y-beso-frances-las-nuevas-marcas-que-podrian-llegar-al-mercado-peruano-con-estas-empresas-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-11T10:15:00.000Z",
       "categoria": "Bolsa y empresas",
       "semaforo": "AMARILLO"
+    },
+    {
+      "id": "mef-9292ac162a",
+      "titulo": "Perú fortalece su agenda de inversiones y reformas económicas en encuentro de alto nivel de la OCDE en París",
+      "url": "https://www.gob.pe/institucion/mef/noticias/1485750-peru-fortalece-su-agenda-de-inversiones-y-reformas-economicas-en-encuentro-de-alto-nivel-de-la-ocde-en-paris",
+      "fuente": "Ministerio de Economía y Finanzas",
+      "fecha_iso": "2026-12-08T19:33:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
     }
   ]
 }
