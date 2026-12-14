@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-14T06:31:30.409Z",
+  "actualizado": "2026-12-14T09:31:30.727Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -44,7 +44,7 @@
     "infobae": {
       "nombre": "Infobae Perú",
       "ok": true,
-      "items": 16
+      "items": 15
     },
     "semana_economica": {
       "nombre": "Semana Económica",
@@ -54,7 +54,7 @@
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 21
+      "items": 24
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -64,11 +64,65 @@
   },
   "noticias": [
     {
+      "id": "bloomberg_linea-a5cad98dc6",
+      "titulo": "Bitcoin cae ante señales de débil demanda en EE.UU. y dudas sobre su recuperación",
+      "url": "https://www.bloomberglinea.com/cripto/bitcoin-cae-ante-senales-de-debil-demanda-en-eeuu-y-dudas-sobre-su-recuperacion/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-14T09:21:53.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-b0ce5dbf7b",
+      "titulo": "Reparto de utilidades a trabajadores podría cambiar, ¿qué se debatirá en el Congreso?",
+      "url": "https://gestion.pe/economia/management-empleo/reparto-de-utilidades-a-trabajadores-podria-cambiar-que-se-debatira-en-el-congreso-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-14T09:00:00.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-b4105acea3",
+      "titulo": "México se suma a Estados Unidos y rebaja expectativas de un acuerdo comercial en el G20",
+      "url": "https://www.bloomberglinea.com/latinoamerica/mexico/mexico-se-suma-a-estados-unidos-y-rebaja-expectativas-de-un-acuerdo-comercial-en-el-g20/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-14T08:54:06.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-ce81626eb9",
+      "titulo": "Trump contempla a su hija Ivanka como próxima embajadora de EE.UU. ante la ONU",
+      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/trump-contempla-a-su-hija-ivanka-como-proxima-embajadora-de-eeuu-ante-la-onu/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-14T08:45:38.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-4b95caf916",
+      "titulo": "OCDE recomienda al Perú otra estrategia para enfrentar a El Niño: no bastará ser “reactivos”",
+      "url": "https://gestion.pe/economia/el-nino-ocde-recomienda-al-peru-otra-estrategia-para-enfrentar-al-fenomeno-no-bastara-ser-reactivos-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-14T08:00:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-9fc72db6be",
+      "titulo": "Bolsas asiáticas suben mientras inversores esperan resultados de tecnológicas y decisiones de bancos centrales",
+      "url": "https://www.bloomberglinea.com/mercados/los-mercados-inician-la-semana-entre-dudas-sobre-el-auge-de-la-ia-y-nuevas-alzas-de-tasas/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-14T06:51:54.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "el_comercio-46ae77a310",
       "titulo": "Precio del dólar en Perú hoy, lunes 14 de diciembre: cuál es el tipo de cambio del día",
       "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-peru-hoy-lunes-14-de-diciembre-tipo-de-cambio-compra-y-venta-bcrp-sbs-cotizacion-lbposting-noticia/",
       "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-14T06:25:54.000Z",
+      "fecha_iso": "2026-12-14T06:30:57.000Z",
       "categoria": "Dólar y BCRP",
       "semaforo": "AMARILLO"
     },
@@ -190,15 +244,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-4b95caf916",
-      "titulo": "OCDE recomienda al Perú otra estrategia para enfrentar a El Niño: no bastará ser “reactivos”",
-      "url": "https://gestion.pe/economia/el-nino-ocde-recomienda-al-peru-otra-estrategia-para-enfrentar-al-fenomeno-no-bastara-ser-reactivos-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-14T01:30:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-113f1427ba",
       "titulo": "Agroexportaciones peruanas crecen solo 0.5% hasta octubre por Fenómeno El Niño",
       "url": "https://gestion.pe/economia/agroexportaciones-peruanas-crecen-solo-05-hasta-octubre-por-fenomeno-el-nino-noticia/",
@@ -231,15 +276,6 @@
       "url": "https://www.bloomberglinea.com/mundo/trump-enfrenta-una-cumbre-del-g-20-marcada-por-las-divisiones-y-las-escasas-perspectivas-de-acuerdos/",
       "fuente": "Bloomberg Línea",
       "fecha_iso": "2026-12-14T00:00:01.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-9fc72db6be",
-      "titulo": "Los mercados inician la semana entre dudas sobre el auge de la IA y nuevas alzas de tasas",
-      "url": "https://www.bloomberglinea.com/mercados/los-mercados-inician-la-semana-entre-dudas-sobre-el-auge-de-la-ia-y-nuevas-alzas-de-tasas/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-13T23:13:22.000Z",
       "categoria": "Mundo",
       "semaforo": "AMARILLO"
     },
@@ -667,15 +703,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "infobae-1ba9ed31b5",
-      "titulo": "Aguinaldo en Perú por navidad 2026: Conoce la fecha exacta del depósito según tu institución laboral",
-      "url": "https://www.infobae.com/peru/2026/12/13/aguinaldo-en-peru-por-navidad-2026-conoce-la-fecha-exacta-del-deposito-segun-tu-institucion-laboral/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-13T12:04:39.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "el_comercio-04d2f9c2a1",
       "titulo": "Al menos 107 alimentos subieron de precio",
       "url": "https://elcomercio.pe/economia/al-menos-107-alimentos-subieron-de-precio-noticia/",
@@ -856,15 +883,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-b0ce5dbf7b",
-      "titulo": "Reparto de utilidades a trabajadores podría cambiar, ¿qué se debatirá en el Congreso?",
-      "url": "https://gestion.pe/economia/management-empleo/reparto-de-utilidades-a-trabajadores-podria-cambiar-que-se-debatira-en-el-congreso-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-12T17:44:24.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-6bd8296e0e",
       "titulo": "Mercado cosmético movería S/ 1,200 millones en Navidad: fragancias lideraría ventas",
       "url": "https://gestion.pe/economia/empresas/mercado-cosmetico-moveria-s-1200-millones-en-navidad-fragancias-lidera-ventas-noticia/",
@@ -880,15 +898,6 @@
       "fuente": "Agencia Andina",
       "fecha_iso": "2026-12-12T17:00:00.000Z",
       "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "andina-41a7e32ace",
-      "titulo": "Mincetur y Devida fortalecen la seguridad de la cadena logística del comercio exterior",
-      "url": "https://andina.pe/agencia/noticia-mincetur-y-devida-fortalecen-seguridad-de-cadena-logistica-del-comercio-exterior-1103519.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-12T16:26:21.000Z",
-      "categoria": "Bolsa y empresas",
       "semaforo": "VERDE"
     },
     {
@@ -987,15 +996,6 @@
       "url": "https://www.bloomberglinea.com/tecnologia/openai-presenta-gpt-63-astra-con-mejoras-en-programacion-diseno-visual-y-generacion-de-video/",
       "fuente": "Bloomberg Línea",
       "fecha_iso": "2026-12-12T00:29:56.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-20868224bb",
-      "titulo": "¿Qué hacer ahora que EE.UU. eliminó el Permiso de Reunificación Familiar?",
-      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/que-hacer-ahora-que-eeuu-elimino-el-permiso-de-reunificacion-familiar/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-11T21:43:03.000Z",
       "categoria": "Mundo",
       "semaforo": "AMARILLO"
     }
