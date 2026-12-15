@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-15T05:01:32.693Z",
+  "actualizado": "2026-12-15T08:01:37.632Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -34,7 +34,7 @@
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 12
+      "items": 13
     },
     "la_republica": {
       "nombre": "La República Economía",
@@ -44,17 +44,17 @@
     "infobae": {
       "nombre": "Infobae Perú",
       "ok": true,
-      "items": 20
+      "items": 19
     },
     "semana_economica": {
       "nombre": "Semana Económica",
-      "ok": false,
-      "items": 0
+      "ok": true,
+      "items": 15
     },
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 23
+      "items": 22
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -64,12 +64,39 @@
   },
   "noticias": [
     {
+      "id": "andina-967cde5abe",
+      "titulo": "Identidad digital: más de 7 millones de peruanos podrían acceder a economía digital",
+      "url": "https://andina.pe/agencia/noticia-identidad-digital-mas-7-millones-peruanos-podrian-acceder-a-economia-digital-1103740.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-15T08:00:01.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "bloomberg_linea-729ed875fe",
+      "titulo": "¿Momento de invertir en Nvidia? Bank Of America recorta optimismo, pero mantiene la recomendación",
+      "url": "https://www.bloomberglinea.com/mercados/momento-de-invertir-en-nvidia-bank-of-america-recorta-optimismo-pero-mantiene-la-recomendacion/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-15T05:02:10.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "la_republica-4fc24aab75",
       "titulo": "Precio del dólar hoy en Perú, martes 15 de diciembre: revisa el tipo de cambio en bancos y casas de cambio",
       "url": "https://larepublica.pe/economia/precio-del-dolar/2026/12/15/precio-del-dolar-hoy-en-peru-martes-15-de-diciembre-revisa-el-tipo-de-cambio-en-bancos-y-casas-de-cambio-874020",
       "fuente": "La República Economía",
       "fecha_iso": "2026-12-15T05:00:00.000Z",
       "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-e6e5e31453",
+      "titulo": "Tensión en el G20 de Miami: Putin niega invasión a Ucrania por videollamada y desata condena de líderes europeos",
+      "url": "https://rpp.pe/mundo/actualidad/cumbre-del-g20-en-miami-putin-niega-invasion-y-choca-con-europa-noticia-1722827",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-15T04:55:01.000Z",
+      "categoria": "Mundo",
       "semaforo": "AMARILLO"
     },
     {
@@ -88,6 +115,15 @@
       "fuente": "Bloomberg Línea",
       "fecha_iso": "2026-12-15T04:34:47.000Z",
       "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "semana_economica-f3ca496bcd",
+      "titulo": "Rappi: trasciende presunta búsqueda de compradores y su CEO lo niega",
+      "url": "https://www.semanaeconomica.com/sectores-empresas/tecnologia/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-12-15T04:34:01.000Z",
+      "categoria": "Bolsa y empresas",
       "semaforo": "AMARILLO"
     },
     {
@@ -172,6 +208,15 @@
       "semaforo": "AMARILLO"
     },
     {
+      "id": "semana_economica-af332ad42d",
+      "titulo": "Caja Los Andes: directorio aprobó la conversión de la entidad en banco",
+      "url": "https://www.semanaeconomica.com/economia-finanzas/microfinanzas/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-12-15T01:34:11.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "el_comercio-ff8d02bfb9",
       "titulo": "Precio del dólar según BCRP, hoy 15 de diciembre: consulta el tipo de cambio en Perú",
       "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-hoy-martes-15-de-diciembre-2026-y-tipo-de-cambio-segun-el-bcrp-sunat-sbs-ocona-cotizacion-compra-y-venta-lbposting-noticia/",
@@ -214,15 +259,6 @@
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-15T01:00:00.000Z",
       "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-98df894596",
-      "titulo": "Bolsas asiáticas caen pese a resultados de Oracle y persisten dudas sobre el auge de la IA",
-      "url": "https://www.bloomberglinea.com/mercados/bolsas-asiaticas-caen-pese-a-resultados-de-oracle-y-persisten-dudas-sobre-el-auge-de-la-ia/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-15T00:50:46.000Z",
-      "categoria": "Mundo",
       "semaforo": "AMARILLO"
     },
     {
@@ -820,6 +856,15 @@
       "semaforo": "VERDE"
     },
     {
+      "id": "semana_economica-d431737502",
+      "titulo": "Parque Arauco invertirá US$125 millones en multifamily y apunta a más de 2,400 departamentos en 2029",
+      "url": "https://www.semanaeconomica.com/sectores-empresas/comercio/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-12-14T17:57:13.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "la_republica-e7dfbb1d18",
       "titulo": "Petroperú reorganiza sus gerencias, pero sindicato exige conocer cuánto costarán los cambios",
       "url": "https://larepublica.pe/economia/2026/12/14/petroperu-cuestionan-nuevas-gerencias-en-plena-recuperacion-financiera-y-exigen-transparentar-sus-costos-hnews-1352092",
@@ -901,15 +946,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "andina-f9646f00e7",
-      "titulo": "Perú destinará US$ 122 millones a innovación con apoyo del BID",
-      "url": "https://andina.pe/agencia/noticia-peru-destinara-122-millones-a-innovacion-apoyo-del-bid-1103638.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-14T17:00:01.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
       "id": "infobae-4095e74f9e",
       "titulo": "Campaña navideña y gratificaciones también presionan liquidez empresarial en el Perú: operaciones financieras subirían 30%",
       "url": "https://www.infobae.com/peru/2026/12/14/campana-navidena-y-gratificaciones-tambien-presionan-liquidez-empresarial-en-el-peru-operaciones-financieras-subirian-30/",
@@ -943,60 +979,6 @@
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-14T16:30:02.000Z",
       "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-86ca6c9f02",
-      "titulo": "Rio Tinto duplica apuesta por el cobre argentino en un proyecto estratégico para la Unión Europea",
-      "url": "https://www.bloomberglinea.com/latinoamerica/argentina/rio-tinto-duplica-apuesta-por-el-cobre-argentino-en-un-proyecto-estrategico-para-la-union-europea/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-14T16:28:20.000Z",
-      "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-ae270ae090",
-      "titulo": "Afiliados a las AFP pueden migrar de comisión por remuneración a saldo desde hoy lunes 14 de diciembre: los pasos a seguir",
-      "url": "https://www.infobae.com/peru/2026/12/14/afiliados-a-las-afp-pueden-migrar-de-comision-por-remuneracion-a-saldo-desde-hoy-lunes-14-de-diciembre-los-pasos-a-seguir/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-14T16:15:45.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-453a42b924",
-      "titulo": "AFP: Así podrás migrar de comisión por remuneración a comisión por saldo desde HOY 14 de diciembre",
-      "url": "https://www.infobae.com/peru/2026/10/22/afp-asi-podras-migrar-de-comision-por-remuneracion-a-comision-por-saldo-desde-el-14-de-diciembre/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-14T15:52:21.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-420ead8940",
-      "titulo": "Ejecutivo promulgará la Ley MAPE: reglamento que alarga formalización minera hasta 2027 estaría listo en 30 días",
-      "url": "https://www.infobae.com/peru/2026/12/14/ejecutivo-promulgara-la-ley-mape-reglamento-que-alarga-formalizacion-minera-hasta-2027-estaria-listo-en-30-dias/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-14T15:49:26.000Z",
-      "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-b6637cdf57",
-      "titulo": "Atención productores agrarios: Seguro Agrícola Catastrófico cubre S/1,000 por hectárea",
-      "url": "https://andina.pe/agencia/noticia-atencion-productores-agrarios-seguro-agricola-catastrofico-cubre-s1000-hectarea-1066126.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-14T15:46:36.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "el_comercio-033994aff6",
-      "titulo": "Wall Street abre en verde y se recupera de las pérdidas",
-      "url": "https://elcomercio.pe/economia/mercados/wall-street-abre-en-verde-y-se-recupera-de-las-perdidas-l-mercados-l-wall-street-l-ultimas-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-14T15:42:19.000Z",
-      "categoria": "Mundo",
       "semaforo": "AMARILLO"
     }
   ]
