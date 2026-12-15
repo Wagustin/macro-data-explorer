@@ -1,11 +1,36 @@
 {
- "actualizado": "2026-12-15T11:04:52.965Z",
- "modelo": "Gemini models/gemini-3-flash-preview",
+ "actualizado": "2026-12-15T12:04:33.227Z",
+ "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "InRetail planea adquirir acciones de Oechsle y Promart por millonaria suma",
-   "nota": "La empresa InRetail alista la compra de participaciones de Intercorp en las cadenas retail Oechsle y Promart. La operación financiera proyectada asciende a un valor de 355 millones de dólares.",
+   "titulo": "Dólar cierra en 3,47 soles por retroceso del cobre",
+   "nota": "El tipo de cambio revirtió su caída inicial y cerró en 3,477 soles por dólar, impulsado por el descenso del precio del cobre. El BCRP reportó el nivel de cierre para la jornada del 15 de diciembre.",
+   "tema": "Dólar y BCRP",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Dólar revierte caída inicial y cierra en S/ 3.477 ante retroceso del cobre",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-dolar-revierte-caida-inicial-y-cierra-s-3477-ante-retroceso-del-cobre-1103734.aspx",
+     "fecha": "2026-12-14T20:21:32.000Z"
+    },
+    {
+     "titulo": "El dólar revierte su caída inicial y cierra en S/3,47 ante el retroceso del cobre",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/el-dolar-revierte-su-caida-inicial-y-cierra-en-s347-ante-el-retroceso-del-cobre-l-ultimas-noticia/",
+     "fecha": "2026-12-14T19:45:48.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": null,
+    "ok": null,
+    "motivo": "revisor no disponible"
+   }
+  },
+  {
+   "titulo": "InRetail compra participación de Intercorp en Oechsle y Promart",
+   "nota": "InRetail alista la adquisición de las acciones que Intercorp mantiene en Oechsle y Promart por 355 millones de dólares. La operación consolida el control de InRetail sobre ambas cadenas.",
    "tema": "Bolsa y empresas",
    "empresas": [
     "INRETC1",
@@ -26,8 +51,8 @@
    }
   },
   {
-   "titulo": "Gobierno simplifica formalización minera mediante aprobaciones automáticas en Ley MAPE",
-   "nota": "El Ministerio de Energía y Minas aplicará mecanismos de aprobación casi automática para agilizar los procesos de formalización en el sector. Los ajustes normativos incluyen cambios clave sobre las concesiones mineras y las plantas de beneficio.",
+   "titulo": "Ley MAPE agiliza formalización minera con aprobaciones casi automáticas",
+   "nota": "El Minem aplicará aprobaciones casi automáticas para simplificar la formalización de la pequeña minería y la minería artesanal. Los ajustes incluyen cambios en concesiones y plantas de beneficio.",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
@@ -51,39 +76,8 @@
    }
   },
   {
-   "titulo": "El precio del dólar sube y cierra en tres soles con 477",
-   "nota": "El tipo de cambio en el mercado peruano revirtió su tendencia inicial a la baja durante la jornada del 14 de diciembre. Este incremento se produjo ante el retroceso en la cotización internacional del cobre.",
-   "tema": "Dólar y BCRP",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Dólar revierte caída inicial y cierra en S/ 3.477 ante retroceso del cobre",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-dolar-revierte-caida-inicial-y-cierra-s-3477-ante-retroceso-del-cobre-1103734.aspx",
-     "fecha": "2026-12-14T20:21:32.000Z"
-    },
-    {
-     "titulo": "El dólar revierte su caída inicial y cierra en S/3,47 ante el retroceso del cobre",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/el-dolar-revierte-su-caida-inicial-y-cierra-en-s347-ante-el-retroceso-del-cobre-l-ultimas-noticia/",
-     "fecha": "2026-12-14T19:45:48.000Z"
-    },
-    {
-     "titulo": "Precio del dólar subió hoy en Perú: Así cerró el tipo de cambio este 14 de diciembre",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/14/dolar-hoy-en-peru-cotizacion-de-apertura-del-14-de-diciembre/",
-     "fecha": "2026-12-14T19:20:44.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
-   }
-  },
-  {
-   "titulo": "ProInversión inicia asesoría para las Líneas 3 y 4 del Metro",
-   "nota": "La agencia estatal comenzó el proceso de contratación para recibir asesoría especializada en el desarrollo de los nuevos tramos del sistema de transporte. Este proyecto busca expandir la red ferroviaria urbana en la capital peruana.",
+   "titulo": "ProInversión inicia asesoría para Líneas 3 y 4 del Metro de Lima",
+   "nota": "ProInversión comenzó la contratación de asesoría para el desarrollo de las Líneas 3 y 4 del Metro de Lima. El proyecto busca expandir la red de transporte masivo en la capital.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
@@ -101,16 +95,18 @@
    }
   },
   {
-   "titulo": "Adjudicaciones por Obras por Impuestos alcanzan récord histórico de inversión pública",
-   "nota": "El mecanismo de Obras por Impuestos superó los 13 mil millones de soles en adjudicaciones durante el año 2026. Esta cifra representa más del doble de lo registrado durante el año pasado.",
-   "tema": "Economía y fiscal",
-   "empresas": [],
+   "titulo": "Importaciones de combustibles crecen 35% en octubre",
+   "nota": "Las importaciones de combustibles aumentaron 35% en octubre, con las compras de diésel B2 casi triplicándose. El incremento refleja mayor demanda interna y precios internacionales.",
+   "tema": "Energía",
+   "empresas": [
+    "PETROBC1"
+   ],
    "fuentes": [
     {
-     "titulo": "Obras por Impuestos marcan récord en 2026: adjudicaciones superan los S/13.000 millones, más del doble que el año pasado",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/economia/economia/obras-por-impuestos-superan-los-s-13000-millones-en-adjudicaciones-durante-2026-mas-del-doble-que-el-ano-pasado-noticia-1722809",
-     "fecha": "2026-12-15T00:19:47.000Z"
+     "titulo": "Importaciones de combustibles crecen 35% en octubre y compras de diésel B2 casi se triplican",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/14/importaciones-de-combustibles-crecen-35-en-octubre-y-compras-de-diesel-b2-casi-se-triplican-hnews-378784",
+     "fecha": "2026-12-14T20:29:24.000Z"
     }
    ],
    "revision": {
@@ -120,16 +116,22 @@
    }
   },
   {
-   "titulo": "Donald Trump anuncia firma de un nuevo acuerdo comercial con India",
-   "nota": "El mandatario estadounidense confirmó que su país suscribirá un pacto de intercambio comercial con la nación asiática. El anuncio se realizó en el marco de las recientes reuniones internacionales de líderes globales.",
+   "titulo": "Wall Street cierra en rojo por temor a la Fed y caída tecnológica",
+   "nota": "Los índices estadounidenses terminaron la jornada en terreno negativo, arrastrados por bancos y acciones tecnológicas. Los operadores evalúan el impacto de posibles alzas de tasas en el repunte de fin de año.",
    "tema": "Mundo",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Donald Trump anuncia que Estados Unidos firmará un acuerdo comercial con la India",
+     "titulo": "Wall Street teme que la Fed y la caída tecnológica frenen el repunte de fin de año",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mercados/wall-street-teme-que-la-fed-y-la-caida-tecnologica-frenen-el-repunte-de-fin-de-ano/",
+     "fecha": "2026-12-15T00:30:46.000Z"
+    },
+    {
+     "titulo": "Wall Street cierra en rojo arrastrado por los bancos y el sector tecnológico",
      "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/mundo/donald-trump-anuncia-que-estados-unidos-firmara-un-acuerdo-comercial-con-la-india-l-ultimas-noticia/",
-     "fecha": "2026-12-14T21:17:00.000Z"
+     "url": "https://elcomercio.pe/economia/mercados/wall-street-cierra-en-rojo-arrastrado-por-los-bancos-y-el-sector-tecnologico-l-mercados-l-wall-street-l-ultimas-noticia/",
+     "fecha": "2026-12-14T22:04:42.000Z"
     }
    ],
    "revision": {
