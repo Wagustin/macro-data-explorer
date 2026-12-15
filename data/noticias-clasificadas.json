@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-14T23:01:56.238Z",
+ "actualizado": "2026-12-15T02:01:53.271Z",
  "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
  "items": {
   "gestion-6b3ec0debd": {
@@ -177,12 +177,6 @@
    "sentimiento": "NEUTRO",
    "empresas": []
   },
-  "rpp-16f62d552a": {
-   "relevancia": "MEDIA",
-   "tema": "Minería y metales",
-   "sentimiento": "NEGATIVO",
-   "empresas": []
-  },
   "el_comercio-ad5354b11d": {
    "relevancia": "MEDIA",
    "tema": "Economía y fiscal",
@@ -267,26 +261,6 @@
    "sentimiento": "NEUTRO",
    "empresas": []
   },
-  "andina-42c2e29d97": {
-   "relevancia": "ALTA",
-   "tema": "Bolsa y empresas",
-   "sentimiento": "NEGATIVO",
-   "empresas": [
-    "BVLC1"
-   ]
-  },
-  "el_comercio-f871c10304": {
-   "relevancia": "ALTA",
-   "tema": "Dólar y BCRP",
-   "sentimiento": "POSITIVO",
-   "empresas": []
-  },
-  "andina-fa9828257a": {
-   "relevancia": "ALTA",
-   "tema": "Dólar y BCRP",
-   "sentimiento": "NEUTRO",
-   "empresas": []
-  },
   "bloomberg_linea-e6b7d1d734": {
    "relevancia": "BAJA",
    "tema": "Mundo",
@@ -335,12 +309,6 @@
    "sentimiento": "NEGATIVO",
    "empresas": []
   },
-  "rpp-3a36863c8c": {
-   "relevancia": "MEDIA",
-   "tema": "Mundo",
-   "sentimiento": "NEGATIVO",
-   "empresas": []
-  },
   "infobae-6257a572e2": {
    "relevancia": "ALTA",
    "tema": "Bolsa y empresas",
@@ -378,12 +346,6 @@
    "relevancia": "BAJA",
    "tema": "Economía y fiscal",
    "sentimiento": "NEUTRO",
-   "empresas": []
-  },
-  "rpp-bf3eadeb06": {
-   "relevancia": "BAJA",
-   "tema": "Economía y fiscal",
-   "sentimiento": "NEGATIVO",
    "empresas": []
   },
   "el_comercio-aac3725be6": {
@@ -463,12 +425,6 @@
    "relevancia": "BAJA",
    "tema": "Economía y fiscal",
    "sentimiento": "NEUTRO",
-   "empresas": []
-  },
-  "rpp-06aba9f368": {
-   "relevancia": "ALTA",
-   "tema": "Mundo",
-   "sentimiento": "POSITIVO",
    "empresas": []
   },
   "andina-4ee9b9e047": {
@@ -643,22 +599,78 @@
    "sentimiento": "NEGATIVO",
    "empresas": []
   },
-  "semana_economica-d431737502": {
+  "la_republica-ed155a47a2": {
+   "relevancia": "MEDIA",
+   "tema": "Economía y fiscal",
+   "sentimiento": "NEGATIVO",
+   "empresas": []
+  },
+  "el_comercio-ff8d02bfb9": {
    "relevancia": "ALTA",
-   "tema": "Bolsa y empresas",
+   "tema": "Dólar y BCRP",
+   "sentimiento": "NEUTRO",
+   "empresas": []
+  },
+  "gestion-60dba3b9a8": {
+   "relevancia": "ALTA",
+   "tema": "Minería y metales",
+   "sentimiento": "NEUTRO",
+   "empresas": []
+  },
+  "andina-2117ef792f": {
+   "relevancia": "MEDIA",
+   "tema": "Minería y metales",
+   "sentimiento": "NEUTRO",
+   "empresas": []
+  },
+  "bloomberg_linea-98df894596": {
+   "relevancia": "BAJA",
+   "tema": "Economía y fiscal",
+   "sentimiento": "NEUTRO",
+   "empresas": []
+  },
+  "infobae-ecc674a6d3": {
+   "relevancia": "ALTA",
+   "tema": "Mundo",
+   "sentimiento": "NEGATIVO",
+   "empresas": []
+  },
+  "bloomberg_linea-9b16e24fb5": {
+   "relevancia": "ALTA",
+   "tema": "Economía y fiscal",
    "sentimiento": "POSITIVO",
    "empresas": []
   },
-  "semana_economica-184b3e6e3e": {
-   "relevancia": "ALTA",
-   "tema": "Energía",
-   "sentimiento": "POSITIVO",
-   "empresas": []
-  },
-  "semana_economica-230d9e5afb": {
+  "rpp-1825355a2b": {
    "relevancia": "MEDIA",
    "tema": "Bolsa y empresas",
-   "sentimiento": "POSITIVO",
+   "sentimiento": "NEUTRO",
+   "empresas": []
+  },
+  "la_republica-1e32b7bb4c": {
+   "relevancia": "BAJA",
+   "tema": "Mundo",
+   "sentimiento": "NEUTRO",
+   "empresas": []
+  },
+  "bloomberg_linea-0a2dea38cf": {
+   "relevancia": "MEDIA",
+   "tema": "Minería y metales",
+   "sentimiento": "NEGATIVO",
+   "empresas": []
+  },
+  "rpp-91ce621b11": {
+   "relevancia": "MEDIA",
+   "tema": "Energía",
+   "sentimiento": "NEUTRO",
+   "empresas": [
+    "PETROBC1"
+   ]
+  },
+  "andina-70d4acd14a": {
+   "relevancia": "BAJA",
+   "tema": "Mundo",
+   "sentimiento": "NEUTRO",
    "empresas": []
   }
  },
@@ -1448,6 +1460,10 @@
   "andina-4b6d6b640f",
   "infobae-d7d51ab12a",
   "rpp-2b46fc964e",
-  "rpp-581dd98adc"
+  "rpp-581dd98adc",
+  "infobae-15d1124ee0",
+  "rpp-cdb3af1b56",
+  "rpp-4138c1a684",
+  "bloomberg_linea-77bbabfa8a"
  ]
 }
