@@ -1,8 +1,8 @@
-// Shared LLM call for the daily jobs: NVIDIA NIM models that answered fast in the probe of
-// 25-Oct-2026, then Google Gemini (2.5/2.0 flash first) as fallback. Returns parsed JSON or null.
+// Shared LLM call for the daily jobs: NVIDIA NIM models. Qwen4 35B A3B goes first since the
+// 16-Dec-2026 eval (35/48 guards at ~2.5 s median vs 30/48 and timeouts for Nemotron Ultra); the rest are fallbacks, then Google Gemini (2.5/2.0 flash first) as fallback. Returns parsed JSON or null.
 // askNIM() is the single-model NIM call (no fallback) used by the digest's second-opinion review.
 // Env: NVIDIA_API_KEY, GEMINI_API_KEY (either is enough).
-const NIM = ["nvidia/nemotron-3-ultra-550b-a55b", "minimaxai/minimax-m3.1-flash", "openai/gpt-oss-20b", "z-ai/glm-5.3"];
+const NIM = ["qwen/qwen4-35b-a3b", "nvidia/nemotron-3-ultra-550b-a55b", "minimaxai/minimax-m3.1-flash", "openai/gpt-oss-20b", "z-ai/glm-5.3"];
 const GEMINI_FIRST = ["models/gemini-2.5-flash", "models/gemini-2.5-flash-lite", "models/gemini-2.0-flash", "models/gemini-2.0-flash-lite"];
 
 function parseJson(text) {
