@@ -25,6 +25,8 @@ import {
   resolverModelos,
   leerConfig,
   ejecutarReparador,
+  revisarConAsesor,
+  ASESOR_UMBRAL_SEGURO,
   redactar,
   registrarSecretos,
   coincideGlob,
@@ -78,6 +80,7 @@ describe("reparador - rutaPermitida", () => {
   it("permite scripts/sub/bar.mjs", () => assert.strictEqual(rutaPermitida("scripts/sub/bar.mjs"), true));
   it("deniega scripts/vigia.mjs", () => assert.strictEqual(rutaPermitida("scripts/vigia.mjs"), false));
   it("deniega scripts/reparador.mjs", () => assert.strictEqual(rutaPermitida("scripts/reparador.mjs"), false));
+  it("deniega scripts/nim-decision.mjs", () => assert.strictEqual(rutaPermitida("scripts/nim-decision.mjs"), false));
   it("deniega scripts/smv-plan-b.sh", () => assert.strictEqual(rutaPermitida("scripts/smv-plan-b.sh"), false));
   it("deniega scripts/smv-plan-b-hechos.sh", () => assert.strictEqual(rutaPermitida("scripts/smv-plan-b-hechos.sh"), false));
   it("deniega scripts/build-cf.js", () => assert.strictEqual(rutaPermitida("scripts/build-cf.js"), false));
@@ -452,6 +455,16 @@ describe("reparador - pedirParche (HTTP simulado)", () => {
     assert.strictEqual(cuerpos[0].max_tokens, 4000);
     assert.deepStrictEqual(cuerpos[0].chat_template_kwargs, { enable_thinking: false });
     assert.strictEqual(cuerpos[1].chat_template_kwargs, undefined);
+  });
+
+  it("envía enable_thinking=false también para Qwen", async () => {
+    let cuerpo;
+    const fetchImpl = async (url, opts) => {
+      cuerpo = JSON.parse(opts.body);
+      return { ok: true, json: async () => ({ choices: [{ message: { content: "NO_REPARAR\nx" } }] }) };
+    };
+    await pedirParche("qwen/qwen4-35b-a3b", contexto, { fetchImpl, apiKey: "k" });
+    assert.deepStrictEqual(cuerpo.chat_template_kwargs, { enable_thinking: false });
   });
 
   it("incluye el error previo en el mensaje de usuario cuando se reintenta", async () => {
@@ -935,5 +948,122 @@ describe("reparador - resolverModelos respaldo dinámico", () => {
       "nvidia/llama-3.1-nemotron-70b-instruct",
       "qwen/qwen2.5-coder-32b-instruct",
     ]);
+  });
+});
+
+describe("reparador - asesor de decisiones", () => {
+  const env = { CODIGO: "SMV_BLOQUEO", WORKFLOW: "smv.yml", RUN_ID: "88", NVIDIA_API_KEY: "nvapi-claveprueba123", GH_TOKEN: "ghp_tokenprueba123" };
+  const ghFlujo = () => ghFalso([
+    ["per_page=100", "[]"],
+    ["per_page=1", JSON.stringify([COMMIT_NORMAL])],
+    ["run view", "error en scripts/x.js:1: fallo " + "q".repeat(120)],
+    ["workflow run", ""]
+  ]);
+  const fetchImpl = async () => ({ ok: true, json: async () => ({ data: [{ id: "nvidia/nemotron-3-ultra-550b-a55b" }] }) });
+  const diff = diffArchivo("scripts/x.js", { añadir: ["// arreglo"] });
+  const pedir = async (modelo) => ({ modelo, respuesta: diff + "---MOTIVO---\nArreglo de prueba" });
+  const aplicarOk = () => {
+    const llamadas = [];
+    const aplicar = async (p) => { llamadas.push(p); return { ok: true, url: "https://github.com/x/pull/20", archivos: ["scripts/x.js"] }; };
+    aplicar.llamadas = llamadas;
+    return aplicar;
+  };
+
+  it("si el asesor no ve seguro el parche (p < umbral), no aplica y lo dice en la salida", async () => {
+    const aplicar = aplicarOk();
+    const asesor = async () => ({ p: 0.1, ms: 1 });
+    const salida = await ejecutarReparador(env, { gh: ghFlujo(), pedir, fetchImpl, comprobarAplica: aplicaOk, aplicar, asesor });
+    assert.strictEqual(aplicar.llamadas.length, 0);
+    assert.ok(salida.includes("asesor de decisiones"), salida);
+  });
+
+  it("si el asesor no responde (null), aplica como siempre", async () => {
+    const aplicar = aplicarOk();
+    const salida = await ejecutarReparador(env, { gh: ghFlujo(), pedir, fetchImpl, comprobarAplica: aplicaOk, aplicar, asesor: async () => null });
+    assert.strictEqual(aplicar.llamadas.length, 1);
+    assert.ok(salida.includes("https://github.com/x/pull/20"), salida);
+  });
+
+  it("si el asesor ve seguro el parche (p alto), aplica", async () => {
+    const aplicar = aplicarOk();
+    const salida = await ejecutarReparador(env, { gh: ghFlujo(), pedir, fetchImpl, comprobarAplica: aplicaOk, aplicar, asesor: async () => ({ p: 0.99, ms: 1 }) });
+    assert.strictEqual(aplicar.llamadas.length, 1);
+    assert.ok(salida.includes("https://github.com/x/pull/20"), salida);
+  });
+
+  it("el umbral de veto es 0.5", () => {
+    assert.strictEqual(ASESOR_UMBRAL_SEGURO, 0.5);
+  });
+
+  const propuesta = { motivo: "Arreglo", diff: diff };
+  const contexto = { codigo: "CI_ROJO", workflow: "ci.yml", log: "fallo" };
+  const respuestaOk = (body) => ({ ok: true, status: 200, json: async () => body });
+
+  const NEMOTRON = "nvidia/nemotron-3.5-decision-8b";
+  const PPLX = "perplexity-ai/pplx-decider-v1.3";
+  // Fetch simulado que responde según el modelo del cuerpo y guarda todos los cuerpos enviados.
+  const asesorFalso = (respuestasPorModelo, cuerpos) => async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    cuerpos.push(body);
+    return respuestasPorModelo[body.model];
+  };
+  const nemotronOk = { ok: true, status: 200, json: async () => ({ answers: [{ type: "predicate", probability: 0.9 }] }) };
+  const pplxOk = { ok: true, status: 200, json: async () => ({ answers: { q0: { type: "noul", noul: 0.2 } } }) };
+  const error500 = { ok: false, status: 500, json: async () => ({}) };
+
+  it("revisarConAsesor pregunta a Nemotron y a pplx en paralelo y devuelve el voto con menor p", async () => {
+    const cuerpos = [];
+    const fetchSim = asesorFalso({ [NEMOTRON]: nemotronOk, [PPLX]: pplxOk }, cuerpos);
+    const r = await revisarConAsesor(propuesta, contexto, { apiKey: "k", fetchImpl: fetchSim });
+    assert.strictEqual(r.p, 0.2);
+    assert.strictEqual(r.modelo, PPLX);
+    assert.strictEqual(typeof r.ms, "number");
+    assert.strictEqual(cuerpos.length, 2);
+    const cuerpoNemotron = cuerpos.find(b => b.model === NEMOTRON);
+    const cuerpoPplx = cuerpos.find(b => b.model === PPLX);
+    assert.ok(cuerpoNemotron.input);
+    assert.strictEqual(cuerpoNemotron.questions[0].type, "predicate");
+    assert.strictEqual(cuerpoNemotron.messages, undefined);
+    assert.ok(cuerpoPplx.state);
+    assert.strictEqual(cuerpoPplx.questions.q0.type, "noul");
+    assert.strictEqual(cuerpoPplx.input, undefined);
+  });
+
+  it("si pplx responde 500, el voto es el de Nemotron", async () => {
+    const fetchSim = asesorFalso({ [NEMOTRON]: nemotronOk, [PPLX]: error500 }, []);
+    const r = await revisarConAsesor(propuesta, contexto, { apiKey: "k", fetchImpl: fetchSim });
+    assert.strictEqual(r.p, 0.9);
+    assert.strictEqual(r.modelo, NEMOTRON);
+  });
+
+  it("con modelos: solo Nemotron hace una única llamada", async () => {
+    const cuerpos = [];
+    const fetchSim = asesorFalso({ [NEMOTRON]: nemotronOk, [PPLX]: pplxOk }, cuerpos);
+    const r = await revisarConAsesor(propuesta, contexto, { apiKey: "k", fetchImpl: fetchSim, modelos: [NEMOTRON] });
+    assert.strictEqual(cuerpos.length, 1);
+    assert.strictEqual(cuerpos[0].model, NEMOTRON);
+    assert.strictEqual(r.modelo, NEMOTRON);
+  });
+
+  it("si ambos modelos fallan con 500, devuelve null", async () => {
+    const fetchSim = asesorFalso({ [NEMOTRON]: error500, [PPLX]: error500 }, []);
+    assert.strictEqual(await revisarConAsesor(propuesta, contexto, { apiKey: "k", fetchImpl: fetchSim }), null);
+  });
+
+  it("revisarConAsesor devuelve null con HTTP 500", async () => {
+    const fetchSim = async () => ({ ok: false, status: 500, json: async () => ({}) });
+    assert.strictEqual(await revisarConAsesor(propuesta, contexto, { apiKey: "k", fetchImpl: fetchSim }), null);
+  });
+
+  it("revisarConAsesor devuelve null si el fetch lanza", async () => {
+    const fetchSim = async () => { throw new Error("red"); };
+    assert.strictEqual(await revisarConAsesor(propuesta, contexto, { apiKey: "k", fetchImpl: fetchSim }), null);
+  });
+
+  it("revisarConAsesor devuelve null sin apiKey", async () => {
+    let llamado = false;
+    const fetchSim = async () => { llamado = true; return respuestaOk({ answers: [] }); };
+    assert.strictEqual(await revisarConAsesor(propuesta, contexto, { fetchImpl: fetchSim }), null);
+    assert.strictEqual(llamado, false);
   });
 });

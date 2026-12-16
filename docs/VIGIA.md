@@ -4,8 +4,10 @@ Script que se ejecuta por cron cada 30 minutos (`scripts/vigia.mjs`). Mira el si
 los runs de GitHub Actions de las últimas 24 h, el commit del boletín, los hechos de la SMV y el servidor
 de casa; clasifica los incidentes con el catálogo (`handoff/vigia-catalogo.md`, fuera de este repo) y aplica
 solo las acciones de ese catálogo: RELANZAR un workflow, DESPLEGAR, VOLVER_ATRAS o AVISAR. Nunca edita
-archivos del repo, no hace commits y no toca variables, DNS ni cuentas. Nemotron (NVIDIA NIM) solo devuelve
-un código para los fallos que las reglas no reconocen; nunca decide acciones.
+archivos del repo, no hace commits y no toca variables, DNS ni cuentas. El clasificador LLM (NVIDIA NIM: Qwen4
+`qwen/qwen4-35b-a3b`, de respaldo un Nemotron pequeño) solo devuelve un código para los fallos que las reglas no
+reconocen, y el asesor de decisiones (`nvidia/nemotron-3.5-decision-8b`) solo puede vetar ese código (pasa a
+DESCONOCIDO, que avisa); nunca decide acciones.
 
 El vigía corre en una máquina de Google Cloud (Debian 13, 1 GB de RAM). Esa máquina no tiene copia
 del repo ni credenciales de Cloudflare. Todo lo hace por la API de GitHub con `gh`, y el único
@@ -24,12 +26,14 @@ retroceso posible es disparar `rollback.yml` (ver RUNBOOK). El script no lee nin
    Si el `nodejs` de Debian sale por debajo de la 20, instalar Node 20 o 22 por otra vía (NodeSource o nvm)
    y usar esa ruta en el cron.
 
-2. Carpeta y script. Desde el repo, copiar solo el script (el único archivo que hace falta):
+2. Carpeta y script. Desde el repo, copiar el script y su módulo del asesor (los dos únicos archivos que hacen falta):
 
    ```
    mkdir -p ~/perdata-vigia && chmod 700 ~/perdata-vigia
-   scp scripts/vigia.mjs <usuario>@<maquina>:~/perdata-vigia/vigia.mjs
+   scp scripts/vigia.mjs scripts/nim-decision.mjs <usuario>@<maquina>:~/perdata-vigia/
    ```
+
+   Si falta `nim-decision.mjs`, el vigía no arranca: copiar siempre los dos.
 
 3. Archivo de entorno `~/perdata-vigia/env` con permisos 600. Formato `CLAVE=valor`, una por línea;
    se admiten comentarios (`#`), líneas vacías y valores entre comillas:
@@ -120,11 +124,20 @@ está definida; si no, `~/perdata-vigia/env`; si no existe, `~/.config/perdata-v
 | `GH_TOKEN` | Token fine-grained de GitHub para `gh`. Se pasa solo al proceso `gh`, nunca por argumentos. |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Avisos y resumen diario por Telegram. |
 | `VIGIA_EMAIL`, `RESEND_API_KEY`, `EMAIL_FROM` | Avisos por correo con Resend, si Telegram no está configurado o falla. |
-| `VIGIA_NVIDIA_API_KEY` | Clave de NVIDIA NIM, solo para clasificar fallos DESCONOCIDOS. |
-| `VIGIA_MODELO` | Id exacto del modelo Nemotron. Si no existe, el vigía elige uno pequeño (lightning/nano) de `GET /v1/models`. |
+| `VIGIA_NVIDIA_API_KEY` | Clave de NVIDIA NIM, solo para clasificar fallos DESCONOCIDOS (clasificador y asesor de decisiones). |
+| `VIGIA_MODELO` | Id exacto del modelo del clasificador. Si no se define, el vigía usa `qwen/qwen4-35b-a3b` si aparece en `GET /v1/models` y, si no, uno Nemotron pequeño (lightning/nano). |
 | `VIGIA_ENV_FILE` | Ruta alternativa del archivo de entorno. |
 
 `VIGIA_RESUMEN` ya no existe: el resumen diario sale siempre que haya Telegram configurado, actúe o no.
+
+## Asesor de decisiones
+
+Cuando el clasificador LLM da un código distinto de DESCONOCIDO, el vigía pregunta a `nvidia/nemotron-3.5-decision-8b`
+(`POST /v1/decisions`, timeout 5 s) cuál es la causa entre SMV_BLOQUEO, CHOQUE_PUSH, RED_PASAJERA, ERROR_CODIGO,
+FUENTE_CAMBIO y DESCONOCIDO. Si elige otra causa concreta con confianza ≥ 0,8, el código pasa a DESCONOCIDO (se avisa
+en vez de actuar). Si elige la misma, DESCONOCIDO, duda o no responde, se queda el código del clasificador.
+Nunca pone un código ni decide acciones. El log muestra «asesor <código> <confianza>[, vetado]» en la vía de
+clasificación. Medición en `eval/decisiones/README.md`.
 
 ## Avisos
 

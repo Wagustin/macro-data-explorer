@@ -14,7 +14,7 @@ import {
   adquirirLock, liberarLock, cargarMemoria, guardarMemoria,
   aceptarCodigoNemotron, fuenteCambio, motivoFuente, formatearDuracion, resolverAbiertos, registrarAbiertos,
   claveSeguimiento, permisoBloquea, accionistasViejos, pasada,
-  extractoLog, recortarExtracto, incidenteBoletin, escribirLog,
+  extractoLog, recortarExtracto, incidenteBoletin, escribirLog, consultarAsesor,
 } from "../scripts/vigia.mjs";
 import { checkAccionistasSmv } from "../scripts/watchdog.js";
 
@@ -1291,4 +1291,101 @@ test("escribirLog recorta el archivo cuando supera maxBytes conservando las últ
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+// ---------- Asesor de decisiones (/v1/decisions) y modelo principal Qwen4 ----------
+
+const respuestaHttp = (status, body) => ({ ok: status < 300, status, json: async () => body });
+const asesorDice = (choice, confidence) => respuestaHttp(200, { answers: [{ type: "choice", choice, confidence, probabilities: [] }] });
+const LOG_RED = "read ECONNRESET";
+
+// decisiones: respuesta del asesor (objeto de respuestaHttp) o Error para que /decisions lance.
+function fetchSimulado({ decisiones = asesorDice("RED_PASAJERA", 0.9), chat = "RED_PASAJERA" } = {}) {
+  const llamadas = { decisiones: [], chat: 0 };
+  const fetchImpl = async (url, opts) => {
+    if (url.endsWith("/decisions")) {
+      llamadas.decisiones.push(JSON.parse(opts.body));
+      if (decisiones instanceof Error) throw decisiones;
+      return decisiones;
+    }
+    if (url.endsWith("/chat/completions")) {
+      llamadas.chat++;
+      return respuestaHttp(200, { choices: [{ message: { content: JSON.stringify({ codigo: chat, confianza: 0.9, motivo: "red" }) } }] });
+    }
+    throw new Error(`url no esperada: ${url}`);
+  };
+  return { fetchImpl, llamadas };
+}
+const clasificar = (fetchImpl) =>
+  clasificarConNemotron({ workflow: "news.yml", paso: "x", logTail: LOG_RED }, { apiKey: "k", modelo: "m", fetchImpl });
+
+test("elegirModelo prefiere Qwen4 cuando está disponible", () => {
+  assert.equal(elegirModelo(["nvidia/nemotron-3.5-lightning-30b-a3b", "qwen/qwen4-35b-a3b"]), "qwen/qwen4-35b-a3b");
+  assert.equal(elegirModelo(["nvidia/nemotron-3.5-lightning-30b-a3b"]), "nvidia/nemotron-3.5-lightning-30b-a3b");
+});
+
+test("asesor: elige ERROR_CODIGO con confianza alta y veta el código del clasificador", async () => {
+  const { fetchImpl } = fetchSimulado({ decisiones: asesorDice("ERROR_CODIGO", 0.9) });
+  const r = await clasificar(fetchImpl);
+  assert.equal(r.codigo, "DESCONOCIDO");
+  assert.equal(r.vetado, true);
+  assert.equal(r.asesor.valor, "ERROR_CODIGO");
+});
+
+test("asesor: confirma la causa del clasificador si coincide con confianza alta", async () => {
+  const { fetchImpl } = fetchSimulado({ decisiones: asesorDice("RED_PASAJERA", 0.95) });
+  const r = await clasificar(fetchImpl);
+  assert.equal(r.codigo, "RED_PASAJERA");
+  assert.equal(r.vetado, false);
+});
+
+test("asesor: bajo el umbral (0,8) no veta ni cuenta como opinión", async () => {
+  const { fetchImpl } = fetchSimulado({ decisiones: asesorDice("ERROR_CODIGO", 0.6) });
+  const r = await clasificar(fetchImpl);
+  assert.equal(r.codigo, "RED_PASAJERA");
+  assert.equal(r.asesor, null);
+});
+
+test("asesor: DESCONOCIDO con confianza alta no veta", async () => {
+  const { fetchImpl } = fetchSimulado({ decisiones: asesorDice("DESCONOCIDO", 0.99) });
+  const r = await clasificar(fetchImpl);
+  assert.equal(r.codigo, "RED_PASAJERA");
+  assert.equal(r.vetado, false);
+});
+
+test("asesor: error HTTP 500 o fetch que lanza no cambia el código del clasificador", async () => {
+  const conHttp = fetchSimulado({ decisiones: respuestaHttp(500, {}) });
+  const rHttp = await clasificar(conHttp.fetchImpl);
+  assert.equal(rHttp.codigo, "RED_PASAJERA");
+  assert.equal(rHttp.asesor, null);
+  const conThrow = fetchSimulado({ decisiones: new Error("socket hang up") });
+  const rThrow = await clasificar(conThrow.fetchImpl);
+  assert.equal(rThrow.codigo, "RED_PASAJERA");
+  assert.equal(rThrow.asesor, null);
+});
+
+test("asesor: si el clasificador dice DESCONOCIDO no se consulta", async () => {
+  const { fetchImpl, llamadas } = fetchSimulado({ chat: "DESCONOCIDO" });
+  const r = await clasificar(fetchImpl);
+  assert.equal(r.codigo, "DESCONOCIDO");
+  assert.equal(llamadas.decisiones.length, 0);
+});
+
+test("asesor: el cuerpo va a /decisions con el modelo de decisión y sin messages", async () => {
+  const { fetchImpl, llamadas } = fetchSimulado();
+  await clasificar(fetchImpl);
+  assert.equal(llamadas.decisiones.length, 1);
+  const cuerpo = llamadas.decisiones[0];
+  assert.equal(cuerpo.model, "nvidia/nemotron-3.5-decision-8b");
+  assert.match(cuerpo.input, /news\.yml/);
+  assert.equal(cuerpo.questions.length, 1);
+  assert.equal(cuerpo.questions[0].type, "choice");
+  assert.equal("messages" in cuerpo, false);
+});
+
+test("consultarAsesor sin apiKey devuelve null sin llamar al fetch", async () => {
+  const { fetchImpl, llamadas } = fetchSimulado();
+  const r = await consultarAsesor({ workflow: "news.yml", paso: "x", logTail: LOG_RED }, { apiKey: undefined, fetchImpl });
+  assert.equal(r, null);
+  assert.equal(llamadas.decisiones.length, 0);
 });

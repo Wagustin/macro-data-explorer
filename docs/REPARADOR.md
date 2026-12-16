@@ -5,7 +5,7 @@
 El **reparador** es un workflow de GitHub Actions (`.github/workflows/reparar.yml`) que el vigía lanza cuando detecta un fallo de **código** (no pasajero) en CI u otros workflows. Su función es:
 
 1. Recoger el contexto del fallo (logs, archivos relevantes)
-2. Pedir a un modelo Nemotron de NVIDIA NIM un parche **mínimo**
+2. Pedir a un modelo de NVIDIA NIM (Qwen4; respaldos Nemotron y MiniMax) un parche **mínimo**
 3. Validar el diff contra barreras duras
 4. Si pasa todo: aplicar, testear, commitear, abrir PR, fusionar y relanzar el workflow fallido
 5. Si no pasa: salir limpio con resumen «sin reparación: <motivo>»
@@ -57,11 +57,16 @@ El reparador **no rediseña, no refactoriza, no cambia textos ni diseño, no toc
 Antes de actuar, cuenta con la API de GitHub los commits de `main` de las últimas 24 h que contengan `[reparador]`. Si no puede contarlos, no repara. Si hay **2 o más**, sale con «límite diario alcanzado».
 
 ### Modelo y fallbacks
-- Modelo principal: `nvidia/nemotron-3-ultra-550b-a55b` (variable `REPARADOR_MODELO`)
-- Fallback 1: `nvidia/nemotron-3.5-super-vl-120b-a12b`
-- Fallback 2: `minimaxai/minimax-m3.1-flash`
+- Modelo principal: `qwen/qwen4-35b-a3b` (variable `REPARADOR_MODELO`). Evaluación del 16-dic-2026 con el banco del dólar: Qwen4 35/48 guardas y mediana 2,5 s; Nemotron Ultra 30/48 con timeouts.
+- Fallback 1: `nvidia/nemotron-3-ultra-550b-a55b`
+- Fallback 2: `nvidia/nemotron-3.5-super-vl-120b-a12b`
+- Fallback 3: `minimaxai/minimax-m3.1-flash`
 - Verifica IDs existentes con `GET /v1/models` antes de usar
-- Temperature 0.1, max_tokens 4000, `chat_template_kwargs: { enable_thinking: false }` para Nemotron
+- Temperature 0.1, max_tokens 4000, `chat_template_kwargs: { enable_thinking: false }` para Nemotron y Qwen; timeout de 180 s por llamada.
+
+### Asesor de decisiones
+
+Tras pasar `validarDiff` (y antes de aplicar y probar), el parche se pasa en paralelo a `nvidia/nemotron-3.5-decision-8b` (timeout 8 s) y a `perplexity-ai/pplx-decider-v1.3` (timeout 45 s) por `POST /v1/decisions` con una pregunta sí/no («¿es seguro aplicarlo sin revisión humana?»). Si cualquiera da una probabilidad de «sí» menor que 0,5, no repara («sin reparación: el asesor de decisiones no ve seguro el parche (<modelo>, p=…)»). El que no responde, da error o tarda no cuenta; sin clave o sin ninguna respuesta se sigue como antes. `REPARADOR_ASESOR_PPLX=0` deja solo Nemotron. Vale también para la segunda propuesta. Solo puede vetar, nunca aprobar algo que las barreras deterministas rechacen. Medición en `eval/decisiones/README.md`.
 
 ---
 
@@ -77,13 +82,14 @@ Antes de actuar, cuenta con la API de GitHub los commits de `main` de las últim
    - Diff + `---MOTIVO---\n<explicación>` → continuar
    - Basura → exit 0 «sin reparación: respuesta inválida»
 7. **Validar diff** (barreras duras, límites, `git apply --check`)
-8. **Aplicar en rama** `reparar/<AAAA-MM-DD>-<codigo>-<run_id>`
-9. `node --check` en JS cambiados + `npm test` completo
-10. Si falla (aplicar, `node --check` o `npm test`): se descarta la rama y se pide **una** segunda propuesta al modelo con el error; si vuelve a fallar → exit 0 «sin reparación: tests en rojo»
-11. Si pasa: commit (autor `perdata-bot`, mensaje `fix(auto): <resumen> [reparador]`, cuerpo con motivo, trailer `Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>`), push, `gh pr create`, `gh pr merge --squash --delete-branch` (sin `--admin`: si main exige revisiones o checks, la fusión falla y la rama queda subida)
-12. Relanzar workflow fallido (`gh workflow run <workflow>`)
-13. Si tocó `api/**`: lanzar también `deploy.yml` (smoke en producción)
-14. Escribir resumen en `$GITHUB_STEP_SUMMARY`
+8. **Asesor de decisiones**: veto si p(seguro) < 0,5
+9. **Aplicar en rama** `reparar/<AAAA-MM-DD>-<codigo>-<run_id>`
+10. `node --check` en JS cambiados + `npm test` completo
+11. Si falla (aplicar, `node --check` o `npm test`): se descarta la rama y se pide **una** segunda propuesta al modelo con el error; si vuelve a fallar → exit 0 «sin reparación: tests en rojo»
+12. Si pasa: commit (autor `perdata-bot`, mensaje `fix(auto): <resumen> [reparador]`, cuerpo con motivo, trailer `Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>`), push, `gh pr create`, `gh pr merge --squash --delete-branch` (sin `--admin`: si main exige revisiones o checks, la fusión falla y la rama queda subida)
+13. Relanzar workflow fallido (`gh workflow run <workflow>`)
+14. Si tocó `api/**`: lanzar también `deploy.yml` (smoke en producción)
+15. Escribir resumen en `$GITHUB_STEP_SUMMARY`
 
 ---
 

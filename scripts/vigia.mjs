@@ -14,6 +14,7 @@ import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { preguntarAsesor, opcionSegura } from "./nim-decision.mjs";
 
 const execFileAsync = promisify(execFile);
 
@@ -28,6 +29,9 @@ const MEMORIA_SECO_FILE = path.join(ESTADO, "perdata-vigia.seco.json");
 const LOG_FILE = path.join(ESTADO, "perdata-vigia.log");
 const LOCK_FILE = path.join(ESTADO, "perdata-vigia.lock");
 const NIM = "https://integrate.api.nvidia.com/v1";
+// Modelo principal del clasificador (eval 16-dic: Qwen4 35/48, mediana 2,5 s). Respaldo: un Nemotron pequeño.
+const MODELO_CHAT = "qwen/qwen4-35b-a3b";
+const ASESOR_UMBRAL = 0.8;
 // Servidor de casa: los planes B de la SMV corren ahí. Se mira por Tailscale y, de respaldo, por TCP.
 const CASA = { nombre: "wagus-server", ip: "100.120.75.115", puerto: 22, ms: 5000 };
 
@@ -391,9 +395,10 @@ export function incidenteHechos(json, ahora = new Date(), previos = []) {
   };
 }
 
-// ---------- Nemotron (solo para DESCONOCIDO; nunca decide acciones) ----------
+// ---------- Clasificador LLM (Qwen4, respaldo Nemotron pequeño) y asesor de decisiones: solo para DESCONOCIDO; nunca deciden acciones ----------
 
 export function elegirModelo(ids) {
+  if ((ids || []).includes(MODELO_CHAT)) return MODELO_CHAT;
   const nem = (ids || []).filter((id) => /nemotron/i.test(id) && !/embed|rerank|reward|guard|vision|\bvl\b/i.test(id));
   for (const re of [/lightning/i, /nano/i, /mini/i, /\b[48]b\b/i]) {
     const hit = nem.find((id) => re.test(id));
@@ -411,6 +416,30 @@ export function interpretarRespuesta(texto) {
   const codigo = CODIGOS_NEMOTRON.includes(obj?.codigo) ? obj.codigo : "DESCONOCIDO";
   if (codigo === "DESCONOCIDO" || !(confianza >= 0.7)) return { codigo: "DESCONOCIDO", confianza: confianza || 0, motivo };
   return { codigo, confianza, motivo };
+}
+
+// Causas que el asesor de decisiones (nemotron-3.5-decision-8b, /v1/decisions) puede elegir. Medidas en eval/decisiones.
+const OPCIONES_CAUSA = [
+  { value: "SMV_BLOQUEO", description: "la SMV (smv.gob.pe) bloquea o rechaza la descarga: HTTP 418 o 403, fetch failed o respuesta inesperada de la SMV" },
+  { value: "CHOQUE_PUSH", description: "al guardar con git hay conflicto o el push es rechazado (CONFLICT, rejected, non-fast-forward)" },
+  { value: "RED_PASAJERA", description: "error de red transitorio: ECONNRESET, ETIMEDOUT, timeout, 502, 503, 504, rate limit" },
+  { value: "ERROR_CODIGO", description: "error de programación en un script del repo: TypeError, ReferenceError, SyntaxError, stack trace" },
+  { value: "FUENTE_CAMBIO", description: "una fuente externa responde HTTP 404 o 410: cambió su URL" },
+  { value: "DESCONOCIDO", description: "no encaja con claridad en ninguno de los anteriores" },
+];
+const PREGUNTA_CAUSA = {
+  type: "choice",
+  instructions: "Clasifica el fallo de GitHub Actions descrito en el contexto según la causa que muestra el log.",
+  choices: OPCIONES_CAUSA,
+};
+
+// Segunda opinión del asesor de decisiones sobre la causa. Solo sirve para vetar un código del clasificador
+// (pasa a DESCONOCIDO, que avisa); nunca pone uno. Null si no hay clave, no responde, tarda o duda (< ASESOR_UMBRAL).
+export async function consultarAsesor({ workflow, paso, logTail }, { apiKey, fetchImpl = fetch } = {}) {
+  const input = `Workflow: ${workflow}. Paso que falló: ${paso || "desconocido"}.\nLog (errores y final):\n${redactar(recortarExtracto(logTail, { errores: 20, final: 40, maxChars: 3000 }))}`;
+  const r = await preguntarAsesor(input, [PREGUNTA_CAUSA], { apiKey, fetchImpl, timeoutMs: 5000 });
+  const op = r && opcionSegura(r.answers[0], OPCIONES_CAUSA.map((o) => o.value), ASESOR_UMBRAL);
+  return op ? { ...op, ms: r.ms } : null;
 }
 
 export async function clasificarConNemotron({ workflow, paso, logTail }, { apiKey, modelo, fetchImpl = fetch, senales: registro = null } = {}) {
@@ -444,7 +473,12 @@ export async function clasificarConNemotron({ workflow, paso, logTail }, { apiKe
     if (!r.ok) { if (r.status === 401) registro?.add("nvidia-401"); return null; }
     const data = await r.json();
     const res = interpretarRespuesta(data.choices?.[0]?.message?.content);
-    return { ...res, codigo: aceptarCodigoNemotron(res.codigo, { workflow, logTail }), modelo: id, ms: Date.now() - t0 };
+    const codigo = aceptarCodigoNemotron(res.codigo, { workflow, logTail });
+    const ms = Date.now() - t0;
+    // Veto: si el asesor elige con confianza otra causa concreta, no se actúa con la del clasificador.
+    const asesor = codigo === "DESCONOCIDO" ? null : await consultarAsesor({ workflow, paso, logTail }, { apiKey, fetchImpl });
+    const vetado = Boolean(asesor) && asesor.valor !== "DESCONOCIDO" && asesor.valor !== codigo;
+    return { ...res, codigo: vetado ? "DESCONOCIDO" : codigo, modelo: id, ms, asesor, vetado };
   } catch {
     return null;
   }
@@ -1771,7 +1805,11 @@ export async function pasada(ahora, { seco, cfg, memoriaFile, soloResumen = fals
     let via = "reglas";
     if (codigo === "DESCONOCIDO" && cfg.apiKey) {
       const r = await clasificarConNemotron({ workflow: wf, paso: detalle.paso, logTail: detalle.logTail }, { apiKey: cfg.apiKey, modelo: cfg.modelo, senales, fetchImpl: io.nvidia });
-      if (r) { codigo = r.codigo; via = `Nemotron ${r.modelo} (${r.ms} ms, confianza ${r.confianza ?? 0})`; }
+      if (r) {
+        codigo = r.codigo;
+        const asesor = r.asesor ? `; asesor ${r.asesor.valor} ${r.asesor.confianza.toFixed(2)}${r.vetado ? ", vetado" : ""}` : "";
+        via = `modelo ${r.modelo} (${r.ms} ms, confianza ${r.confianza ?? 0}${asesor})`;
+      }
     }
     const clave = `${codigo}:${wf}:${run.databaseId}`;
     const fuente = codigo === "FUENTE_CAMBIO" ? motivoFuente(detalle.logTail) : null;

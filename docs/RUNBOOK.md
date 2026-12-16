@@ -18,7 +18,7 @@ Acciones permitidas:
 - **ESPERAR**: no hacer nada en esta pasada y volver a mirar en la siguiente (cada 30 min).
 - **DESPLEGAR**: `gh workflow run deploy.yml` (despliega origin/main, que ya pasó CI) y comprobar el smoke en la siguiente pasada.
 - **VOLVER_ATRAS**: `gh workflow run rollback.yml -f motivo=<código>`, que ejecuta `npx wrangler rollback` a la versión anterior del Worker dentro de GitHub Actions. Solo si el smoke de producción falla dos pasadas seguidas DESPUÉS de un DESPLEGAR.
-- **REPARAR**: `gh workflow run reparar.yml -R Wagustin/macro-data-explorer -f codigo=<código> -f workflow=<archivo> -f run_id=<id>`. Pide a un modelo un parche mínimo con barreras y tests; si tiene éxito, el propio `reparar.yml` relanza el workflow afectado (el vigía no lo relanza). Se usa con CI_ROJO (además de AVISAR) y con ERROR_CODIGO (además de AVISAR).
+- **REPARAR**: `gh workflow run reparar.yml -R Wagustin/macro-data-explorer -f codigo=<código> -f workflow=<archivo> -f run_id=<id>`. Pide a un modelo un parche mínimo con barreras y tests; si tiene éxito, el propio `reparar.yml` relanza el workflow afectado (el vigía no lo relanza). Se usa con CI_ROJO (además de AVISAR) y con ERROR_CODIGO (además de AVISAR). El asesor de decisiones puede vetar un parche (ver docs/REPARADOR.md).
 - **AVISAR**: Telegram a Agustín con el diagnóstico, la acción y la línea «Qué hacer a mano:» (y nada más); si Telegram no está configurado o falla, correo con Resend. De 23:00 a 07:00 (hora de Lima) solo salen de noche los críticos; ver «Horas de silencio y resumen diario» en la sección 3.
 
 Límites: como mucho 2 RELANZAR por workflow y día; 1 DESPLEGAR y 1 VOLVER_ATRAS por día; REPARAR, como mucho 1 por workflow y día y 2 al día en total, y nunca con `reparar.yml` en curso. Un gh que falla (red, rate limit, timeout) no gasta ningún límite. Al pasar el límite, AVISAR. Nunca actuar si el mismo workflow está en curso (status `in_progress` o `queued`).
@@ -59,7 +59,7 @@ Cada código tiene su detección, ejemplos reales, comprobación a mano y direct
 
 ### SMV_BLOQUEO
 
-- **Detección**: fallo de `smv.yml` o `smv-precios.yml` con «HTTP 418», «HTTP 403», «fetch failed» o «respuesta inesperada de la SMV» en el log. Solo ese patrón da SMV_BLOQUEO: Nemotron nunca lo asigna por sí solo (si lo propone sin el patrón, el fallo es DESCONOCIDO). Un «HTTP 404» o «HTTP 410» de la SMV es FUENTE_CAMBIO (abajo), no SMV_BLOQUEO.
+- **Detección**: fallo de `smv.yml` o `smv-precios.yml` con «HTTP 418», «HTTP 403», «fetch failed» o «respuesta inesperada de la SMV» en el log. Solo ese patrón da SMV_BLOQUEO: el clasificador LLM nunca lo asigna por sí solo (si lo propone sin el patrón, el fallo es DESCONOCIDO). Un «HTTP 404» o «HTTP 410» de la SMV es FUENTE_CAMBIO (abajo), no SMV_BLOQUEO.
 - **Síntomas**: el 20-nov-2026, 08:51 UTC, «Cotizaciones de Lima (SMV)» (run 44704396184) terminó con `SMV: 0/221 valores consultados, 0 filas guardadas · fallos: INTEGRC1 (SMV HTTP 418), AIPC1 (SMV HTTP 418), ...`. Ese mismo día fallaron varias ejecuciones de «Hechos de importancia (SMV)» (08:31, 08:43 y 14:25 UTC).
 - **Comprobar a mano**:
   ```bash
@@ -184,7 +184,7 @@ Cada código tiene su detección, ejemplos reales, comprobación a mano y direct
 ### DESCONOCIDO
 
 - **Detección**: cualquier fallo que no encaje en los códigos anteriores.
-- **Clasificación**: el clasificador (Nemotron) vive en el vigía, fuera de este repo. Intenta encajar el fallo en uno de los códigos de este catálogo.
+- **Clasificación**: el clasificador (Qwen4, respaldo Nemotron pequeño, con el asesor de decisiones que solo puede vetar) vive en el vigía, fuera de este repo. Intenta encajar el fallo en uno de los códigos de este catálogo.
 - **Comprobar a mano**: leer el final del log del job:
   ```bash
   gh api repos/Wagustin/macro-data-explorer/actions/jobs/<job-id>/logs | tail -n 100
