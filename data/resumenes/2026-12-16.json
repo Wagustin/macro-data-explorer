@@ -1,36 +1,11 @@
 {
- "actualizado": "2026-12-16T12:09:40.315Z",
- "modelo": "Gemini models/gemini-flash-latest",
+ "actualizado": "2026-12-16T15:02:29.831Z",
+ "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "La economía peruana creció solo 1,58% en octubre",
-   "nota": "La actividad productiva nacional acumuló tres meses consecutivos de desaceleración y anotó un avance moderado durante octubre. Cuatro sectores clave cerraron con resultados negativos, arrastrados por los retrocesos en minería, pesca y agricultura.",
-   "tema": "Economía y fiscal",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Economía peruana pierde impulso por tercer mes consecutivo: creció solo 1,58% en octubre, con minería, pesca y agro en caída",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/15/economia-peruana-pierde-impulso-por-tercer-mes-consecutivo-crecio-solo-158-en-octubre-con-mineria-pesca-y-agro-en-caida-402825",
-     "fecha": "2026-12-16T01:47:03.000Z"
-    },
-    {
-     "titulo": "Economía peruana creció 1.58% en octubre: profundiza desaceleración con 4 sectores “en rojo”",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/economia-peruana-crecio-158-en-octubre-profundiza-desaceleracion-con-cuatro-sectores-en-rojo-noticia/",
-     "fecha": "2026-12-15T22:28:21.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
-   }
-  },
-  {
-   "titulo": "El Banco Central advierte riesgos por créditos corporativos en moneda extranjera",
-   "nota": "La autoridad monetaria alertó sobre el elevado peligro que representan los préstamos otorgados en dólares a grandes empresas del país. La entidad analiza medidas de vigilancia para contener posibles vulnerabilidades en el sistema crediticio.",
+   "titulo": "BCRP advierte riesgo alto en créditos en dólares a grandes empresas",
+   "nota": "El Banco Central de Reserva del Perú alertó sobre el alto riesgo que representan los créditos en dólares otorgados a grandes empresas. La entidad evalúa establecer mecanismos de vigilancia para monitorear esta exposición cambiaria.",
    "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
@@ -38,7 +13,7 @@
      "titulo": "BCRP advierte alto riesgo de créditos en dólares a grandes empresas: ¿habrá vigilancia?",
      "fuente": "Gestión",
      "url": "https://gestion.pe/economia/empresas/bcrp-advierte-alto-riesgo-de-creditos-en-dolares-a-grandes-empresas-habra-vigilancia-noticia/",
-     "fecha": "2026-12-16T10:10:00.000Z"
+     "fecha": "2026-12-16T12:43:12.000Z"
     }
    ],
    "revision": {
@@ -48,16 +23,55 @@
    }
   },
   {
-   "titulo": "PetroTal proyecta elevar en sesenta por ciento su producción petrolera",
-   "nota": "La compañía operadora de hidrocarburos planea un fuerte incremento de su volumen de extracción hacia el año 2027. Para alcanzar esta meta de crecimiento, la firma evalúa el monto de capital que destinará al desarrollo de sus operaciones.",
-   "tema": "Energía",
+   "titulo": "Economía peruana crece 1,58% en octubre y profundiza desaceleración",
+   "nota": "El PBI peruano se expandió 1,58% en octubre, marcando el cuarto mes consecutivo de desaceleración. Cuatro sectores productivos registraron caídas, entre ellos minería, pesca y agro.",
+   "tema": "Economía y fiscal",
+   "empresas": [
+    "HABITAC1",
+    "INTEGRC1",
+    "PRIMAC1",
+    "PROFUTC1",
+    "IFS",
+    "INTERBC1",
+    "CREDITC1"
+   ],
+   "fuentes": [
+    {
+     "titulo": "Economía peruana creció 1.58% en octubre: profundiza desaceleración con 4 sectores “en rojo”",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/economia-peruana-crecio-158-en-octubre-profundiza-desaceleracion-con-cuatro-sectores-en-rojo-noticia/",
+     "fecha": "2026-12-16T13:59:31.000Z"
+    },
+    {
+     "titulo": "La economía de Perú se desacelera por cuarto mes consecutivo y acumula un crecimiento de 3,01% hasta octubre de 2026",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/15/la-economia-de-peru-acumula-un-crecimiento-de-301-hasta-octubre-de-2026/",
+     "fecha": "2026-12-16T11:51:49.000Z"
+    },
+    {
+     "titulo": "Economía peruana pierde impulso por tercer mes consecutivo: creció solo 1,58% en octubre, con minería, pesca y agro en caída",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/15/economia-peruana-pierde-impulso-por-tercer-mes-consecutivo-crecio-solo-158-en-octubre-con-mineria-pesca-y-agro-en-caida-402825",
+     "fecha": "2026-12-16T01:47:03.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": null,
+    "ok": null,
+    "motivo": "revisor no disponible"
+   }
+  },
+  {
+   "titulo": "Producción minera cae pero recaudación rompe récord histórico",
+   "nota": "La producción de cobre y oro disminuyó durante el período analizado, sin embargo la recaudación fiscal del sector minero alcanzó un nivel récord. Esta paradoja refleja el impacto de los precios internacionales en las arcas públicas.",
+   "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "PetroTal prevé aumentar en 60% su producción de petróleo en 2027: ¿cuánto invertirá?",
+     "titulo": "¿Cobre y oro ante “paradoja”? Producción minera en caída, pero recaudación rompe récord",
      "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/empresas/petrotal-invertira-hasta-us-185-millones-en-2027-para-elevar-su-produccion-de-petroleo-en-60-noticia/",
-     "fecha": "2026-12-15T23:07:02.000Z"
+     "url": "https://gestion.pe/economia/cobre-y-oro-ante-paradoja-produccion-minera-en-caida-pero-recaudacion-rompe-record-en-peru-noticia/",
+     "fecha": "2026-12-16T13:15:41.000Z"
     }
    ],
    "revision": {
@@ -67,16 +81,35 @@
    }
   },
   {
-   "titulo": "Proinversión asume el proyecto Chinecas para impulsar obras de irrigación agrícola",
-   "nota": "El megaproyecto pasó a manos de la agencia de inversiones del Estado para reactivar su desarrollo tras décadas de paralización. El plan contempla incorporar al sistema de riego más de ciento veinte mil hectáreas destinadas al cultivo.",
+   "titulo": "Cobre rebota tras tocar mínimo de un año por riesgos en importaciones chinas",
+   "nota": "El precio del cobre se recuperó después de alcanzar su nivel más bajo en un año. La volatilidad responde a las preocupaciones macroeconómicas que podrían afectar la demanda de importaciones de China.",
+   "tema": "Minería y metales",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Cobre rebota tras tocar mínimo de un año ante riesgos para las importaciones de China",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mercados/cobre-rebota-tras-tocar-minimo-de-un-ano-ante-riesgos-para-las-importaciones-de-china/",
+     "fecha": "2026-12-16T09:26:47.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": null,
+    "ok": null,
+    "motivo": "revisor no disponible"
+   }
+  },
+  {
+   "titulo": "Gobierno evalúa facilidades crediticias para empresas afectadas por El Niño",
+   "nota": "El Ejecutivo analiza otorgar facilidades de crédito a las empresas que resulten damnificadas por el fenómeno El Niño. La medida busca mitigar el impacto económico en los sectores productivos más vulnerables.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Chinecas pasa a manos de Proinversión para impulsar su ejecución tras décadas de espera: megaproyecto busca irrigar 121 mil hectáreas agrícolas",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/economia/economia/chinecas-pasa-a-manos-de-proinversion-para-impulsar-su-ejecucion-tras-decadas-de-espera-megaproyecto-busca-irrigar-121-mil-hectareas-agricolas-noticia-1722942",
-     "fecha": "2026-12-15T21:20:49.000Z"
+     "titulo": "Gobierno evaluaría facilidades de crédito para empresas afectadas por El Niño: qué considera",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/el-nino-gobierno-de-peru-evaluaria-facilidades-de-credito-para-empresas-afectadas-por-el-fenomeno-que-evalua-noticia/",
+     "fecha": "2026-12-16T00:44:46.000Z"
     }
    ],
    "revision": {
@@ -86,16 +119,16 @@
    }
   },
   {
-   "titulo": "Autoridades financieras crean comité conjunto para enfrentar incidentes cibernéticos",
-   "nota": "Diversas entidades del sector monetario y supervisor coordinaron esfuerzos para resguardar la infraestructura financiera nacional. La iniciativa conjunta permitirá articular respuestas inmediatas ante eventuales amenazas digitales contra las instituciones reguladas.",
-   "tema": "Dólar y BCRP",
+   "titulo": "Perú impone derechos antidumping a cierres de Indonesia y Tailandia",
+   "nota": "El gobierno peruano aplicó derechos antidumping a las importaciones de cierres provenientes de Indonesia y Tailandia. La medida se fundamenta en la sospecha de que estos productos tendrían origen chino real.",
+   "tema": "Mundo",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "SBS, MEF, SMV y el BCR anuncian la creación de un comité para enfrentar ataques cibernéticos en el sistema financiero",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/sbs-mef-smv-y-el-bcr-anuncian-la-creacion-de-un-comite-para-enfrentar-ataques-ciberneticos-en-el-sistema-financiero-l-ultimas-noticia/",
-     "fecha": "2026-12-15T21:37:02.000Z"
+     "titulo": "Perú impone derechos antidumping a cierres de Indonesia y Tailandia tras sospechar que en realidad eran chinos",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/16/peru-impone-derechos-antidumping-a-cierres-de-indonesia-y-tailandia-tras-sospechar-que-en-realidad-eran-chinos/",
+     "fecha": "2026-12-16T13:30:47.000Z"
     }
    ],
    "revision": {
