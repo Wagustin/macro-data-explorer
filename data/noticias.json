@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-16T00:01:37.581Z",
+  "actualizado": "2026-12-16T03:01:33.118Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,22 +24,22 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 59
+      "items": 57
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 55
+      "items": 56
     },
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 11
+      "items": 9
     },
     "la_republica": {
       "nombre": "La República Economía",
       "ok": true,
-      "items": 18
+      "items": 19
     },
     "infobae": {
       "nombre": "Infobae Perú",
@@ -48,13 +48,13 @@
     },
     "semana_economica": {
       "nombre": "Semana Económica",
-      "ok": true,
-      "items": 15
+      "ok": false,
+      "items": 0
     },
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 16
+      "items": 21
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -64,12 +64,165 @@
   },
   "noticias": [
     {
-      "id": "gestion-d8ca9eb4b8",
-      "titulo": "Latam: el mercado aerocomercial de Lima tendría margen para crecer, ¿qué peso tiene su operación?",
-      "url": "https://gestion.pe/economia/empresas/latam-airlines-proyecta-cerrar-2027-con-426-aviones-y-afirma-que-lima-tiene-espacio-para-crecer-noticia/",
+      "id": "gestion-06371fa930",
+      "titulo": "¿Buses y mototaxis eléctricos en Perú? Lo que el Gobierno alista hacia 2027",
+      "url": "https://gestion.pe/economia/buses-y-mototaxis-electricos-en-peru-lo-que-el-gobierno-alista-hacia-2027-segun-el-minam-noticia/",
       "fuente": "Gestión",
-      "fecha_iso": "2026-12-15T23:52:29.000Z",
+      "fecha_iso": "2026-12-16T02:53:00.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-4039066eef",
+      "titulo": "“Enchufados” al cambio: esta es la ruta de 5 empresas para impulsar la electromovilidad",
+      "url": "https://gestion.pe/economia/electromovilidad-en-peru-enchufados-al-cambio-esta-es-la-ruta-de-4-empresas-para-impulsarla-en-el-pais-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-16T02:53:00.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-8bfb569f5d",
+      "titulo": "Renting vehicular crecería hasta 7% en 2027: ¿qué riesgos enfrenta el negocio por El Niño?",
+      "url": "https://gestion.pe/economia/empresas/renting-vehicular-creceria-hasta-7-en-2027-que-riesgos-enfrenta-el-negocio-por-el-nino-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-16T02:38:00.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-f40aa0c257",
+      "titulo": "Trump convierte la cumbre del G-20 en un espectáculo televisado y expone la diplomacia mundial",
+      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/trump-convierte-la-cumbre-del-g-20-en-un-espectaculo-televisado-y-expone-la-diplomacia-mundial/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-16T01:59:45.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-1590e1f4f6",
+      "titulo": "Ministerio de la Producción articula con Vainsa para fortalecer la industria nacional",
+      "url": "https://andina.pe/agencia/noticia-ministerio-de-produccion-articula-vainsa-para-fortalecer-industria-nacional-1103933.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-16T01:55:13.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "la_republica-5444cf24b0",
+      "titulo": "Economía peruana pierde impulso por tercer mes consecutivo: creció solo 1,58% en octubre, con minería, pesca y agro en caída",
+      "url": "https://larepublica.pe/economia/2026/12/15/economia-peruana-pierde-impulso-por-tercer-mes-consecutivo-crecio-solo-158-en-octubre-con-mineria-pesca-y-agro-en-caida-402825",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-16T01:47:03.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-3510a9ba24",
+      "titulo": "Precios del cobre y el oro subirían gradualmente el 2027 y favorecerán al Perú",
+      "url": "https://andina.pe/agencia/noticia-precios-del-cobre-y-oro-subirian-gradualmente-2027-y-favoreceran-al-peru-1103930.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-16T01:44:49.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "el_comercio-a713e8e987",
+      "titulo": "SNI: Lima y Callao reúnen cerca del 60% de las industrias en el país",
+      "url": "https://elcomercio.pe/economia/sni-lima-y-callao-reunen-cerca-del-60-de-las-industrias-en-el-pais-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-16T01:40:38.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-97d5b1a6d1",
+      "titulo": "Latina mira nuevos targets comerciales y revela los contenidos que impulsarán el 2027",
+      "url": "https://gestion.pe/economia/empresas/latina-y-una-nueva-estrategia-comercial-pasara-de-uno-a-cuatro-targets-para-captar-anunciantes-en-2027-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-16T01:30:00.000Z",
       "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-16e4e37295",
+      "titulo": "Trump recibe a Xi Jinping en una cena privada tras un G20 con diferencias comerciales",
+      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/trump-recibe-a-xi-jinping-en-una-cena-privada-tras-un-g20-con-diferencias-comerciales/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-16T01:21:23.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-07013d868d",
+      "titulo": "Se alista proyecto de ley para simplificar trámites y evitar que municipios paralicen empresas",
+      "url": "https://gestion.pe/economia/municipalidades-y-empresas-se-alista-proyecto-de-ley-para-simplificar-tramites-y-evitar-que-gobiernos-locales-paralicen-negocios-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-16T01:17:25.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-dedf44ad8e",
+      "titulo": "Gobierno de Kast propone una regulación más flexible de IA para atraer inversiones a Chile",
+      "url": "https://www.bloomberglinea.com/latinoamerica/chile/gobierno-de-kast-propone-una-regulacion-mas-flexible-de-ia-para-atraer-inversiones-a-chile/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-16T00:59:40.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-406ed96f3d",
+      "titulo": "MTC busca asumir el mantenimiento de la Panamericana Sur, ¿volverían los peajes?",
+      "url": "https://gestion.pe/economia/panamericana-sur-mtc-busca-asumir-su-mantenimiento-volverian-los-peajes-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-16T00:47:39.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-c51a8bbe99",
+      "titulo": "Gobierno otorga bono de S/200 a mototaxistas y motociclistas: ¿quiénes pueden acceder?",
+      "url": "https://gestion.pe/economia/gobierno-otorgara-bono-extraordinario-a-motociclistas-y-mototaxistas-quienes-se-beneficiaran-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-16T00:45:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-becef0c5cb",
+      "titulo": "Subempleo por ingresos aumenta 7,3% y afecta a 1,77 millones de trabajadores en Lima",
+      "url": "https://larepublica.pe/economia/2026/12/15/subempleo-por-ingresos-aumenta-73-y-afecta-a-177-millones-de-trabajadores-en-lima-hnews-345135",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-16T00:44:50.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-8ec2cb3586",
+      "titulo": "Gobierno evaluaría facilidades de crédito para empresas afectadas por El Niño: qué considera",
+      "url": "https://gestion.pe/economia/el-nino-gobierno-de-peru-evaluaria-facilidades-de-credito-para-empresas-afectadas-por-el-fenomeno-que-evalua-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-16T00:44:46.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-5a27f8228a",
+      "titulo": "Bolsas asiáticas caen por temor a más alzas de tasas en EE.UU. y dudas sobre la IA",
+      "url": "https://www.bloomberglinea.com/mercados/bolsas-asiaticas-caen-por-temor-a-mas-alzas-de-tasas-en-eeuu-y-dudas-sobre-la-ia/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-16T00:44:23.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-72973b46ca",
+      "titulo": "Cajamarca: tres policías investigados por presuntos robo de oro y dinero serán pasados al retiro",
+      "url": "https://rpp.pe/peru/actualidad/cajamarca-tres-policias-investigados-por-presuntos-robo-de-oro-y-dinero-seran-pasados-al-retiro-noticia-1722979",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-16T00:44:03.000Z",
+      "categoria": "Minería y metales",
       "semaforo": "AMARILLO"
     },
     {
@@ -77,8 +230,71 @@
       "titulo": "Precio del dólar en Perú: cuál fue el tipo de cambio del martes 15 de diciembre",
       "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-hoy-martes-15-de-diciembre-2026-y-tipo-de-cambio-segun-el-bcrp-sunat-sbs-ocona-cotizacion-compra-y-venta-lbposting-noticia/",
       "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-15T23:51:04.000Z",
+      "fecha_iso": "2026-12-16T00:30:00.000Z",
       "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-201828abec",
+      "titulo": "Tras reunirse con Caputo, Bessent anuncia la renovación de la línea de swap entre EE.UU. y Argentina",
+      "url": "https://www.bloomberglinea.com/latinoamerica/argentina/tras-reunirse-con-caputo-bessent-anuncia-la-renovacion-de-la-linea-de-swap-entre-eeuu-y-argentina/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-16T00:27:14.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-500fe6328e",
+      "titulo": "Sunafil capacitó a más de 7,000 alumnos de 50 colegios sobre derechos laborales",
+      "url": "https://andina.pe/agencia/noticia-sunafil-capacito-a-mas-7000-alumnos-50-colegios-sobre-derechos-laborales-1103924.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-16T00:22:01.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "gestion-9b5fde419a",
+      "titulo": "El Niño: sequía pone en riesgo a 7.6 millones de hectáreas, ¿qué cultivo “tiembla”?",
+      "url": "https://gestion.pe/economia/el-nino-sequia-en-peru-pone-en-riesgo-a-76-millones-de-hectareas-agricolas-este-verano-que-cultivo-tiembla-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-16T00:18:23.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-150c54b535",
+      "titulo": "Utilidades, licencias y feriados, los cambios laborales que podrían aprobarse el 2027",
+      "url": "https://gestion.pe/economia/management-empleo/utilidades-licencias-y-feriados-los-cambios-laborales-que-podrian-aprobarse-el-2027-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-16T00:17:16.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-90862f44c7",
+      "titulo": "Feriados en Perú: Gobierno plantea trasladar seis descansos al lunes y modificar cuatro de ellos cada año",
+      "url": "https://larepublica.pe/economia/2026/12/15/feriados-en-peru-gobierno-plantea-trasladar-seis-descansos-al-lunes-y-modificar-cuatro-de-ellos-cada-ano-hnews-1023765",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-16T00:13:48.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-370c37fe36",
+      "titulo": "Gobierno propone cambiar fechas de seis feriados del 2027: conoce cuáles serían los nuevos días de descanso",
+      "url": "https://elcomercio.pe/economia/gobierno-propone-cambiar-fechas-de-seis-feriados-del-2027-conoce-cuales-serian-los-nuevos-dias-de-descanso-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-16T00:11:34.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-d8ca9eb4b8",
+      "titulo": "Latam: el mercado aerocomercial de Lima tendría margen para crecer, ¿qué peso tiene su operación?",
+      "url": "https://gestion.pe/economia/empresas/latam-airlines-proyecta-cerrar-2027-con-426-aviones-y-afirma-que-lima-tiene-espacio-para-crecer-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-15T23:52:29.000Z",
+      "categoria": "Otros",
       "semaforo": "AMARILLO"
     },
     {
@@ -154,15 +370,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-4039066eef",
-      "titulo": "“Enchufados” al cambio: esta es la ruta de 5 empresas para impulsar la electromovilidad",
-      "url": "https://gestion.pe/economia/electromovilidad-en-peru-enchufados-al-cambio-esta-es-la-ruta-de-4-empresas-para-impulsarla-en-el-pais-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-15T23:07:56.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "bloomberg_linea-2590e4cdba",
       "titulo": "Nvidia cae 50% desde su máximo y su volatilidad alcanza niveles no vistos desde 2008",
       "url": "https://www.bloomberglinea.com/mercados/nvidia-cae-50-desde-su-maximo-y-su-volatilidad-alcanza-niveles-no-vistos-desde-2008/",
@@ -181,38 +388,11 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-97d5b1a6d1",
-      "titulo": "Latina mira nuevos targets comerciales y revela los contenidos que impulsarán el 2027",
-      "url": "https://gestion.pe/economia/empresas/latina-y-una-nueva-estrategia-comercial-pasara-de-uno-a-cuatro-targets-para-captar-anunciantes-en-2027-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-15T23:05:50.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-9b5fde419a",
-      "titulo": "El Niño: sequía pone en riesgo a 7.6 millones de hectáreas, ¿qué cultivo “tiembla”?",
-      "url": "https://gestion.pe/economia/el-nino-sequia-en-peru-pone-en-riesgo-a-76-millones-de-hectareas-agricolas-este-verano-que-cultivo-tiembla-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-15T23:00:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-2b51cad789",
       "titulo": "Ingreso del Perú a la OCDE: Suiza aportará más de US$ 3 millones para impulsarlo",
       "url": "https://gestion.pe/economia/ingreso-del-peru-a-la-ocde-suiza-aportara-mas-de-us-3-millones-para-impulsarlo-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2026-12-15T22:55:07.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-c51a8bbe99",
-      "titulo": "Gobierno otorga bono de S/200 a mototaxistas y motociclistas: ¿quiénes pueden acceder?",
-      "url": "https://gestion.pe/economia/gobierno-otorgara-bono-extraordinario-a-motociclistas-y-mototaxistas-quienes-se-beneficiaran-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-15T22:52:00.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
@@ -325,39 +505,12 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "semana_economica-46ffb89a21",
-      "titulo": "Abusos y fraudes financieros a la orden del día",
-      "url": "https://www.semanaeconomica.com/economia-finanzas/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-15T21:51:32.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "la_republica-5444cf24b0",
-      "titulo": "Economía peruana pierde impulso por tercer mes consecutivo: creció solo 1,58% en octubre, con minería, pesca y agro en caída",
-      "url": "https://larepublica.pe/economia/2026/12/15/economia-peruana-pierde-impulso-por-tercer-mes-consecutivo-crecio-solo-158-en-octubre-con-mineria-pesca-y-agro-en-caida-402825",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-12-15T21:49:02.000Z",
-      "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "el_comercio-2844929ded",
       "titulo": "La Positiva Seguros prevé pagar hasta tres veces más en indemnizaciones agrícolas por el fenómeno de El Niño",
       "url": "https://elcomercio.pe/economia/peru/alberto-vasquez-ceo-de-la-positiva-con-el-impacto-de-el-nino-estimamos-indemnizaciones-entre-2-a-3-veces-mas-cade-ejecutivos-2026-cade-ejecutivos-cade-apuesplan-noticia/",
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-15T21:37:36.000Z",
       "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-8bfb569f5d",
-      "titulo": "Renting vehicular crecería hasta 7% en 2027: ¿qué riesgos enfrenta el negocio por El Niño?",
-      "url": "https://gestion.pe/economia/empresas/renting-vehicular-creceria-hasta-7-en-2027-que-riesgos-enfrenta-el-negocio-por-el-nino-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-15T21:37:16.000Z",
-      "categoria": "Bolsa y empresas",
       "semaforo": "AMARILLO"
     },
     {
@@ -388,29 +541,11 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-150c54b535",
-      "titulo": "Utilidades, licencias y feriados, los cambios laborales que podrían aprobarse el 2027",
-      "url": "https://gestion.pe/economia/management-empleo/utilidades-licencias-y-feriados-los-cambios-laborales-que-podrian-aprobarse-el-2027-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-15T21:27:00.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "rpp-8e35c4ab17",
       "titulo": "Chinecas pasa a manos de Proinversión para impulsar su ejecución tras décadas de espera: megaproyecto busca irrigar 121 mil hectáreas agrícolas",
       "url": "https://rpp.pe/economia/economia/chinecas-pasa-a-manos-de-proinversion-para-impulsar-su-ejecucion-tras-decadas-de-espera-megaproyecto-busca-irrigar-121-mil-hectareas-agricolas-noticia-1722942",
       "fuente": "RPP Noticias",
       "fecha_iso": "2026-12-15T21:20:49.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "semana_economica-f90c0488ac",
-      "titulo": "El PBI se desaceleró por tercer mes consecutivo y creció apenas 1.58% en octubre",
-      "url": "https://www.semanaeconomica.com/economia-finanzas/macroeconomia/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-15T21:13:22.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
@@ -478,15 +613,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "semana_economica-ac167b5d7f",
-      "titulo": "Caso Medifarma: demanda de la farmacéutica para anular sanción por suero defectuoso ya fue notificada al Indecopi",
-      "url": "https://www.semanaeconomica.com/sectores-empresas/salud/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-15T20:40:55.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-3ac28ea181",
       "titulo": "Chinecas: ProInversión asumirá desarrollo del proyecto de irrigación, ¿cuál será su futuro?",
       "url": "https://gestion.pe/economia/chinecas-proinversion-asumira-desarrollo-del-proyecto-de-irrigacion-cual-sera-su-futuro-noticia/",
@@ -521,15 +647,6 @@
       "fecha_iso": "2026-12-15T20:17:21.000Z",
       "categoria": "Dólar y BCRP",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "gestion-07013d868d",
-      "titulo": "Se alista proyecto de ley para simplificar trámites y evitar que municipios paralicen empresas",
-      "url": "https://gestion.pe/economia/municipalidades-y-empresas-se-alista-proyecto-de-ley-para-simplificar-tramites-y-evitar-que-gobiernos-locales-paralicen-negocios-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-15T20:15:00.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
     },
     {
       "id": "bloomberg_linea-7aee6208b8",
@@ -619,24 +736,6 @@
       "fuente": "Infobae Perú",
       "fecha_iso": "2026-12-15T19:12:10.000Z",
       "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "semana_economica-2dfadef8f7",
-      "titulo": "Así se vivió Perú en el 2027: El nuevo mapa de negocios",
-      "url": "https://www.semanaeconomica.com/management/liderazgo/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-15T18:50:33.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-06371fa930",
-      "titulo": "¿Buses y mototaxis eléctricos en Perú? Lo que el Gobierno alista hacia 2027",
-      "url": "https://gestion.pe/economia/buses-y-mototaxis-electricos-en-peru-lo-que-el-gobierno-alista-hacia-2027-segun-el-minam-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-15T18:43:49.000Z",
-      "categoria": "Energía",
       "semaforo": "AMARILLO"
     },
     {
@@ -847,15 +946,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "andina-0512f5b704",
-      "titulo": "Empleo formal creció 3.1% anual en octubre: se crearon 195,000 nuevos puestos de trabajo",
-      "url": "https://andina.pe/agencia/noticia-empleo-formal-crecio-31-anual-octubre-se-crearon-195000-nuevos-puestos-trabajo-1103836.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-15T16:27:39.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
       "id": "infobae-2cbe715b89",
       "titulo": "Convocatoria laboral con más de 350 vacantes: conoce el punto de atención y la hora",
       "url": "https://www.infobae.com/peru/2026/12/15/convocatoria-laboral-con-mas-de-350-vacantes-conoce-el-punto-de-atencion-y-la-hora/",
@@ -910,24 +1000,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "andina-cc1e10c586",
-      "titulo": "Ministerio de Trabajo impulsa acuerdos con gobernadores regionales electos",
-      "url": "https://andina.pe/agencia/noticia-ministerio-trabajo-impulsa-acuerdos-gobernadores-regionales-electos-1103822.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-15T15:48:40.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "andina-258eb481e8",
-      "titulo": "Bolsa de Valores de Lima presenta ganancias pese a volatilidad de Wall Street",
-      "url": "https://andina.pe/agencia/noticia-bolsa-valores-lima-presenta-ganancias-pese-a-volatilidad-wall-street-1103824.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-15T15:19:47.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "VERDE"
-    },
-    {
       "id": "la_republica-ed155a47a2",
       "titulo": "Precio de la papa subió hasta 91,9% en un mes y problemas de abastecimiento seguirían en 2027",
       "url": "https://larepublica.pe/economia/2026/12/14/precio-de-la-papa-subio-hasta-919-en-un-mes-y-problemas-de-abastecimiento-seguirian-en-2027-hnews-514668",
@@ -952,96 +1024,6 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-12-15T15:06:37.000Z",
       "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "inei-7d8f03684a",
-      "titulo": "Población ocupada aumentó 6,7% en Lima Metropolitana entre los meses de setiembre a noviembre de 2026",
-      "url": "https://www.gob.pe/institucion/inei/noticias/1488247-poblacion-ocupada-aumento-6-7-en-lima-metropolitana-entre-los-meses-de-setiembre-a-noviembre-de-2026",
-      "fuente": "Instituto Nacional de Estadística e Informática",
-      "fecha_iso": "2026-12-15T15:01:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "gestion-7741379664",
-      "titulo": "MTPE sobre suspensión perfecta de labores: “No hay ninguna solicitud”",
-      "url": "https://gestion.pe/economia/mtpe-sobre-suspension-perfecta-de-labores-no-hay-ninguna-solicitud-dice-juan-sheput-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-15T15:00:22.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "inei-ccb65ac2b1",
-      "titulo": "Producción nacional creció 1,58% en octubre de 2026",
-      "url": "https://www.gob.pe/institucion/inei/noticias/1488245-produccion-nacional-crecio-1-58-en-octubre-de-2026",
-      "fuente": "Instituto Nacional de Estadística e Informática",
-      "fecha_iso": "2026-12-15T14:50:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "el_comercio-8053c22be7",
-      "titulo": "El dólar abre en S/3,478 con la atención puesta en las negociaciones comerciales entre Estados Unidos y China",
-      "url": "https://elcomercio.pe/economia/peru/el-dolar-abre-en-s3478-con-la-atencion-puesta-en-las-negociaciones-comerciales-entre-estados-unidos-y-china-l-ultimas-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-15T14:44:08.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-02d8ff45ed",
-      "titulo": "Ventas minoristas sumarían S/58.000 millones y alcanzarían récord al cierre del 2026",
-      "url": "https://elcomercio.pe/economia/peru/ventas-minoristas-sumarian-s58000-millones-y-alcanzarian-record-al-cierre-del-2026-l-ultimas-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-15T14:16:08.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-8976ae805d",
-      "titulo": "Pepe Palma, director general de inmobiliaria Illusione “Nuestra apuesta está en tickets altos, donde vemos demanda insatisfecha”",
-      "url": "https://elcomercio.pe/economia/dia-1/pepe-palma-director-general-de-illusione-nuestra-apuesta-esta-por-tickets-altos-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-15T14:10:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-d2f0e52795",
-      "titulo": "Cosméticos ilegales mueven S/ 1,600 millones al año: las modalidades que alertan a la CCL",
-      "url": "https://gestion.pe/economia/empresas/cosmeticos-falsificados-ya-equivalen-al-15-del-mercado-formal-la-alerta-de-la-ccl-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-15T14:05:27.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-32be655f34",
-      "titulo": "Midea alista fusión con Teka en Perú: la estrategia del gigante chino para crecer en 2027",
-      "url": "https://gestion.pe/economia/empresas/marca-china-midea-superaria-us-24-millones-en-peru-y-alista-su-fusion-con-teka-lo-que-viene-en-2027-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-15T13:53:11.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-9cff179d1c",
-      "titulo": "Grupo Centenario ‘estrena suelo’: la plaza a la que llegará por primera vez con sus lotes",
-      "url": "https://gestion.pe/economia/empresas/grupo-centenario-lleva-sus-lotes-a-tarapoto-sullana-y-huancayo-su-plan-de-expansion-en-2027-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-15T13:52:46.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-7a695c29bb",
-      "titulo": "Gobierno oficializa declarar el estado de emergencia en 24 horas ante desastres",
-      "url": "https://gestion.pe/peru/gobierno-oficializa-decreto-supremo-para-declarar-el-estado-de-emergencia-en-24-horas-ante-desastres-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-15T13:47:06.000Z",
-      "categoria": "Otros",
       "semaforo": "AMARILLO"
     }
   ]
