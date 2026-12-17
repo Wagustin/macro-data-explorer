@@ -76,3 +76,73 @@ test("verifySession refresca JWKS cuando el kid cambia y cachea la clave en memo
     resetJwksCacheForTests();
   }
 });
+
+test("verifySession limita y comparte refrescos forzados por kids desconocidos", async () => {
+  resetJwksCacheForTests();
+  const originalFetch = globalThis.fetch;
+  const originalDateNow = Date.now;
+  let now = FIXED_NOW_SEC * 1000;
+  let jwksPayload;
+  let jwksFetchCount = 0;
+  Date.now = () => now;
+  globalThis.fetch = async (url) => {
+    if (!String(url).endsWith("/auth/v1/.well-known/jwks.json")) throw new Error(`Unexpected fetch: ${url}`);
+    jwksFetchCount++;
+    return new Response(JSON.stringify(jwksPayload), { status: 200 });
+  };
+
+  async function makeSigningKey(kid) {
+    const pair = await crypto.webcrypto.subtle.generateKey(
+      { name: "ECDSA", namedCurve: "P-256" },
+      true,
+      ["sign", "verify"],
+    );
+    const jwk = await crypto.webcrypto.subtle.exportKey("jwk", pair.publicKey);
+    return {
+      pair,
+      jwk: { ...jwk, kid, alg: "ES256", use: "sig" },
+    };
+  }
+  async function tokenFor(kid, privateKey) {
+    return signEs256Jwt({
+      kid,
+      privateKey,
+      claims: { sub: `user-${kid}`, iss: SUPABASE_ISSUER, aud: "authenticated", exp: FIXED_NOW_SEC + 3600 },
+    });
+  }
+
+  try {
+    const a = await makeSigningKey("kid-a");
+    const b = await makeSigningKey("kid-b");
+    const c = await makeSigningKey("kid-c");
+    const d = await makeSigningKey("kid-d");
+    jwksPayload = { keys: [a.jwk] };
+    assert.equal((await verifySession(await tokenFor("kid-a", a.pair.privateKey)))?.sub, "user-kid-a");
+    assert.equal(jwksFetchCount, 1);
+
+    jwksPayload = { keys: [a.jwk, b.jwk] };
+    assert.equal((await verifySession(await tokenFor("kid-b", b.pair.privateKey)))?.sub, "user-kid-b");
+    assert.equal(jwksFetchCount, 2);
+
+    assert.equal(await verifySession(await tokenFor("kid-c", c.pair.privateKey)), null);
+    assert.equal(jwksFetchCount, 2);
+
+    now += 5 * 60 * 1000;
+    assert.equal(await verifySession(await tokenFor("kid-c", c.pair.privateKey)), null);
+    assert.equal(jwksFetchCount, 3);
+
+    now += 5 * 60 * 1000;
+    jwksPayload = { keys: [a.jwk, b.jwk, d.jwk] };
+    const [first, second] = await Promise.all([
+      verifySession(await tokenFor("kid-d", d.pair.privateKey)),
+      verifySession(await tokenFor("kid-d", d.pair.privateKey)),
+    ]);
+    assert.equal(first?.sub, "user-kid-d");
+    assert.equal(second?.sub, "user-kid-d");
+    assert.equal(jwksFetchCount, 4);
+  } finally {
+    globalThis.fetch = originalFetch;
+    Date.now = originalDateNow;
+    resetJwksCacheForTests();
+  }
+});
