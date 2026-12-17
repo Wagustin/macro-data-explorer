@@ -458,7 +458,7 @@ html.dark .ui-switch {
           <!-- Projection Button or Disabled State -->
           <div id="ctaBlock">
             <a href="#" id="btnProyeccion" class="btn-primary hidden">Ver proyección en la terminal</a>
-            <p id="proyeccionDisabled" class="text-xs text-ink-soft mt-2 text-center">
+            <p id="proyeccionDisabled" class="hidden text-xs text-ink-soft mt-2 text-center">
               Sin proyección: esta acción no tiene un historial de precios continuo.
             </p>
           </div>
@@ -467,7 +467,26 @@ html.dark .ui-switch {
         <div class="section" id="issuerStatusSection" aria-live="polite"><p class="issuer-status" id="issuerStatusText">Sus acciones no se negocian activamente en bolsa</p></div>
 
         <!-- Rango esperado de PerData Engine (se rellena al compilar la ficha) -->
-        <div class="section hidden" id="rangoSection"></div>
+        <div class="section" id="rangoSection"><h2 class="section-title">Rango esperado de PerData Engine</h2>
+<table class="rango-tabla">
+  <tbody>
+    <tr>
+      <th scope="row">Esta semana, al mié 23 dic</th>
+      <td>
+        <p class="rango-linea"><span class="mono">US$ 124.65 – 142.94</span><span class="rango-nota">· la mitad de las veces</span></p>
+        <p class="rango-linea"><span class="mono">US$ 118.00 – 151.57</span><span class="rango-nota">· 8 de cada 10 veces</span></p>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Este mes, al lun 18 ene</th>
+      <td>
+        <p class="rango-linea"><span class="mono">US$ 121.07 – 150.39</span><span class="rango-nota">· la mitad de las veces</span></p>
+        <p class="rango-linea"><span class="mono">US$ 108.78 – 173.56</span><span class="rango-nota">· 8 de cada 10 veces</span></p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p class="rango-pie">En la prueba de 2025-2026 el rango amplio de la semana contuvo el precio 79 de cada 100 veces (459 días de prueba). Es un rango estadístico, no una recomendación de compra o venta.</p></div>
 
         <!-- 90-Day Chart Section -->
         <div class="chart-section" id="chartSection">
