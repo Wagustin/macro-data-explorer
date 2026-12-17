@@ -261,10 +261,12 @@ const parteEtiqueta = (etiqueta) => {
 };
 
 // Filas de la tabla de rangos del dólar (central p25–p75, amplio p10–p90).
+// Un rango diario cuya fecha objetivo ya pasó (ninguna corrida desde entonces) no se muestra.
+const rangoVigente = (fecha, hoy) => !hoy || String(fecha || "").slice(0, 10) >= String(hoy).slice(0, 10);
 function filasRangosDolar(f) {
   const filas = [];
   const manana = f.daily?.manana;
-  if (manana) {
+  if (manana && rangoVigente(manana.fecha_objetivo, f.todayLima)) {
     const etiqueta = etiquetaHoy(manana.fecha_objetivo, f.todayLima);
     filas.push({
       clave: "manana", etiqueta, ...parteEtiqueta(etiqueta),
@@ -272,7 +274,7 @@ function filasRangosDolar(f) {
     });
   }
   const semana = f.daily?.semana;
-  if (semana) {
+  if (semana && rangoVigente(semana.fecha_objetivo, f.todayLima)) {
     const etiqueta = `Semana, ${diaCorta(semana.fecha_objetivo)}`;
     filas.push({
       clave: "semana", etiqueta, ...parteEtiqueta(etiqueta),
@@ -288,6 +290,13 @@ function filasRangosDolar(f) {
     });
   }
   return filas;
+}
+
+// « Datos al 15 dic.» o « Datos del 12 al 15 dic.» (las series no siempre cierran el mismo día).
+function fechasMercados(filas) {
+  const fechas = [...new Set(filas.map((m) => String(m.date || "").slice(0, 10)).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)))].sort();
+  if (!fechas.length) return "";
+  return fechas.length === 1 ? ` Datos al ${fechaCorta(fechas[0])}.` : ` Datos del ${fechaCorta(fechas[0])} al ${fechaCorta(fechas.at(-1))}.`;
 }
 
 // Tabla compacta de rangos: cabe a 390 px (letra 13 px, cifras tabulares).
@@ -559,11 +568,11 @@ async function facts() {
   const penSerie30 = (s.PEN?.serie || []).slice(-30);
   const basePasos = cierre?.fecha || todayLima;
   const bandasDolar = [];
-  if (penDaily?.manana) bandasDolar.push({
+  if (penDaily?.manana && rangoVigente(penDaily.manana.fecha_objetivo, todayLima)) bandasDolar.push({
     clave: "manana", pasos: diasHabilesHasta(basePasos, penDaily.manana.fecha_objetivo),
     p10: penDaily.manana.p10, p25: penDaily.manana.p25, p75: penDaily.manana.p75, p90: penDaily.manana.p90,
   });
-  if (penDaily?.semana) bandasDolar.push({
+  if (penDaily?.semana && rangoVigente(penDaily.semana.fecha_objetivo, todayLima)) bandasDolar.push({
     clave: "semana", pasos: diasHabilesHasta(basePasos, penDaily.semana.fecha_objetivo),
     p10: penDaily.semana.p10, p25: penDaily.semana.p25, p75: penDaily.semana.p75, p90: penDaily.semana.p90,
   });
@@ -842,7 +851,7 @@ function render(f, ai, dateLabel, lectura, img) {
   
   ${tituloSeccion("Mercados", 0)}
   ${metales.length ? `<tr><td style="padding:8px 0"><table role="presentation" cellpadding="0" cellspacing="0" style="width:100%" width="100%">${mercadoCards}</table></td></tr>` : ""}
-  <tr><td style="padding:12px 0 0"><div style="font-family:${UI_F};font-size:11px;color:${C.soft}">Fuente: BCRP${f.markets.some((m) => m.name.includes("Brent")) ? " y EIA" : ""}. Variación frente al dato anterior.</div></td></tr>
+  <tr><td style="padding:12px 0 0"><div style="font-family:${UI_F};font-size:11px;color:${C.soft}">Fuente: BCRP${f.markets.some((m) => m.name.includes("Brent")) ? " y EIA" : ""}.${fechasMercados(metales)} Variación frente al dato anterior.</div></td></tr>
   
   ${f.smvFacts.length ? tituloSeccion("Hechos de importancia", 0) + `<tr><td><table role="presentation" cellpadding="0" cellspacing="0" style="width:100%" width="100%">${smv}</table><div style="font-family:${UI_F};font-size:11px;color:${C.soft};margin-top:12px">Fuente: Superintendencia del Mercado de Valores (SMV).</div></td></tr>` : ""}
   
@@ -1168,7 +1177,7 @@ function renderPersonal(cards, lecturas, img) {
     return `<tr><td style="padding:18px 0">
       <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%" width="100%"><tr>
         <td style="font-family:${UI_F};font-size:15px;font-weight:600;color:${C.ink};vertical-align:top">${esc(c.name)} <span style="font-family:${MONO_F};font-variant-numeric:tabular-nums;font-size:11px;font-weight:400;color:${C.soft}">${esc(c.nemo)}</span></td>
-        <td align="right" style="font-family:${MONO_F};font-variant-numeric:tabular-nums;font-size:15px;color:${C.ink};white-space:nowrap;vertical-align:top">${c.price != null ? `${esc(c.currency)} ${fmt(c.price)}` : ""}${ch ? `<br><span style="font-size:13px">${ch}</span>` : ""}</td>
+        <td align="right" style="font-family:${MONO_F};font-variant-numeric:tabular-nums;font-size:15px;color:${C.ink};white-space:nowrap;vertical-align:top">${c.price != null ? `${esc(c.currency)} ${fmt(c.price)}` : ""}${ch ? `<br><span style="font-size:13px">${ch}</span>` : ""}${c.price != null && /^\d{4}-\d{2}-\d{2}/.test(String(c.priceDate || "")) ? `<br><span style="font-size:11px;color:${C.soft}">al ${esc(fechaCorta(c.priceDate))}</span>` : ""}</td>
       </tr></table>
       ${graficoHtml}
       ${rangoHtml}
@@ -1529,5 +1538,6 @@ export function renderForTests(f, dateLabel, opts = {}) {
   return {
     gratis: renderGratis(f, dateLabel, opts.lecturaDolar, opts.img),
     pagado: render(f, null, dateLabel, opts.lecturaDolar, opts.img),
+    ...(opts.cards ? { personal: renderPersonal(opts.cards, opts.lecturas || {}, opts.img) } : {}),
   };
 }
