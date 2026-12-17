@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-17T05:51:01.034Z",
+  "actualizado": "2026-12-17T09:01:31.975Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -34,12 +34,12 @@
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 8
+      "items": 10
     },
     "la_republica": {
       "nombre": "La República Economía",
       "ok": true,
-      "items": 12
+      "items": 13
     },
     "infobae": {
       "nombre": "Infobae Perú",
@@ -48,8 +48,8 @@
     },
     "semana_economica": {
       "nombre": "Semana Económica",
-      "ok": true,
-      "items": 15
+      "ok": false,
+      "items": 0
     },
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
@@ -63,6 +63,78 @@
     }
   },
   "noticias": [
+    {
+      "id": "bloomberg_linea-a4bee06634",
+      "titulo": "El oro sube mientras repunte de tecnológicas modera las apuestas por alzas de tasas de la Fed",
+      "url": "https://www.bloomberglinea.com/mercados/el-oro-sube-mientras-repunte-de-tecnologicas-modera-las-apuestas-por-alzas-de-tasas-de-la-fed/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-17T08:53:55.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-65b30811dc",
+      "titulo": "\"No es cierto\": Elon Musk desmiente que SpaceX desarrolle un chip de IA junto a Broadcom",
+      "url": "https://www.bloomberglinea.com/negocios/no-es-cierto-elon-musk-desmiente-que-spacex-desarrolle-un-chip-de-ia-junto-a-broadcom/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-17T08:20:13.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-1ddf68d109",
+      "titulo": "Regalos de Rolex y oro para Trump provocan críticas de legisladores suizos",
+      "url": "https://www.bloomberglinea.com/mundo/regalos-de-rolex-y-oro-para-trump-provocan-criticas-de-legisladores-suizos/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-17T08:08:07.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-f217076868",
+      "titulo": "Inversión minera crece 39,4% en Perú, pero exploración y equipamiento todavía registran caídas",
+      "url": "https://larepublica.pe/economia/2026/12/16/inversion-minera-crece-394-en-peru-pero-exploracion-y-equipamiento-todavia-registran-caidas-hnews-1410864",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-17T07:38:56.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-90862f44c7",
+      "titulo": "Feriados en Perú: Gobierno plantea trasladar seis descansos al lunes y modificar cuatro de ellos cada año",
+      "url": "https://larepublica.pe/economia/2026/12/15/feriados-en-peru-gobierno-plantea-trasladar-seis-descansos-al-lunes-y-modificar-cuatro-de-ellos-cada-ano-hnews-1023765",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-17T07:34:28.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-fd040f76f8",
+      "titulo": "El ranking de la IA en Perú: ¿Qué empresas dominan las respuestas en banca, telecomunicaciones y educación?",
+      "url": "https://larepublica.pe/economia/2026/12/17/el-ranking-de-la-ia-en-peru-que-empresas-dominan-las-respuestas-en-banca-telecomunicaciones-y-educacion-1243720",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-17T07:33:20.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-b1230903d7",
+      "titulo": "Choferes de la empresa Nuevo Perú paralizarán sus labores este jueves tras asesinato de conductor en Pachacámac",
+      "url": "https://rpp.pe/lima/policiales/choferes-de-la-empresa-nuevo-peru-paralizaran-sus-labores-este-jueves-tras-asesinato-de-conductor-en-pachacamac-noticia-1723139",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-17T05:45:35.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-8f156ad127",
+      "titulo": "Banco de la Nación suspende temporalmente Págalo.pe tras detectar un incidente de ciberseguridad",
+      "url": "https://rpp.pe/peru/actualidad/banco-de-la-nacion-suspende-pagalope-por-incidente-de-seguridad-noticia-1723146",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-17T05:40:51.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
     {
       "id": "el_comercio-fbe8baa400",
       "titulo": "Precio del dólar en Perú: tipo de cambio del jueves 17 de diciembre",
@@ -280,24 +352,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "bloomberg_linea-02a01eae0f",
-      "titulo": "El repunte de los chips impulsa a las bolsas asiáticas pese al temor a más alzas de tasas",
-      "url": "https://www.bloomberglinea.com/mercados/el-repunte-de-los-chips-impulsa-a-las-bolsas-asiaticas-pese-al-temor-a-mas-alzas-de-tasas/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-17T00:49:02.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "semana_economica-9660a77f83",
-      "titulo": "Canadiense First Majestic ingresa a Perú con la adquisición de Endeavour Silver por US$2,600 millones",
-      "url": "https://www.semanaeconomica.com/sectores-empresas/mineria/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-17T00:42:06.000Z",
-      "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "andina-30dd62b212",
       "titulo": "Minem inicia proceso de masificación de gas natural en tres ciudades de Ucayali",
       "url": "https://andina.pe/agencia/noticia-minem-inicia-proceso-masificacion-gas-natural-tres-ciudades-ucayali-1104043.aspx",
@@ -487,15 +541,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "semana_economica-7b42671bb5",
-      "titulo": "L’Oréal comprará el 10% de Armani en una operación que valora la firma en más de US$5,000 millones",
-      "url": "https://www.semanaeconomica.com/management/estrategia/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-16T22:06:57.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-150c54b535",
       "titulo": "Utilidades, licencias y feriados, los cambios laborales que podrían aprobarse el 2027",
       "url": "https://gestion.pe/economia/management-empleo/utilidades-licencias-y-feriados-los-cambios-laborales-que-podrian-aprobarse-el-2027-noticia/",
@@ -574,15 +619,6 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-12-16T21:30:00.000Z",
       "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "la_republica-f217076868",
-      "titulo": "Inversión minera crece 39,4% en Perú, pero exploración y equipamiento todavía registran caídas",
-      "url": "https://larepublica.pe/economia/2026/12/16/inversion-minera-crece-394-en-peru-pero-exploracion-y-equipamiento-todavia-registran-caidas-hnews-1410864",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-12-16T21:27:39.000Z",
-      "categoria": "Minería y metales",
       "semaforo": "AMARILLO"
     },
     {
@@ -709,15 +745,6 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-12-16T20:18:46.000Z",
       "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "la_republica-90862f44c7",
-      "titulo": "Feriados en Perú: Gobierno plantea trasladar seis descansos al lunes y modificar cuatro de ellos cada año",
-      "url": "https://larepublica.pe/economia/2026/12/15/feriados-en-peru-gobierno-plantea-trasladar-seis-descansos-al-lunes-y-modificar-cuatro-de-ellos-cada-ano-hnews-1023765",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-12-16T20:05:27.000Z",
-      "categoria": "Otros",
       "semaforo": "AMARILLO"
     },
     {
@@ -955,15 +982,6 @@
       "semaforo": "VERDE"
     },
     {
-      "id": "bloomberg_linea-ebba4b24a9",
-      "titulo": "Ventas minoristas de EE.UU. se estancan en noviembre por la caída de las ventas en gasolineras",
-      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/ventas-minoristas-de-eeuu-se-estancan-en-noviembre-por-la-caida-de-las-ventas-en-gasolineras/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-16T14:50:31.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-02548f67f1",
       "titulo": "Cemento: ventas crecerían en 10% al cierre de 2026, proyecta Scotiabank",
       "url": "https://gestion.pe/economia/cemento-ventas-crecerian-en-10-al-cierre-de-2026-proyecta-scotiabank-noticia/",
@@ -991,20 +1009,29 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "bloomberg_linea-77ed461e03",
-      "titulo": "Nasdaq 100 acaba de formar la cruz de la muerte: ¿qué pasó las 25 veces anteriores?",
-      "url": "https://www.bloomberglinea.com/mercados/nasdaq-100-acaba-de-formar-la-cruz-de-la-muerte-que-paso-las-25-veces-anteriores/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-16T13:53:35.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-cceee664db",
       "titulo": "Grupo Santa María alista el terreno para 2027: la inversión en Lima y un giro a oficinas",
       "url": "https://gestion.pe/economia/empresas/grupo-santa-maria-busca-suelo-en-lima-moderna-con-un-pie-en-oficinas-en-que-distritos-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2026-12-16T12:00:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-a035a148e0",
+      "titulo": "La biodiversidad como ventaja competitiva del Perú",
+      "url": "https://elcomercio.pe/economia/opinion/la-biodiversidad-como-ventaja-competitiva-del-peru-por-sebastian-pell-stephan-otto-aje-peru-opinion-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-16T12:00:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-9b5fde419a",
+      "titulo": "El Niño: sequía pone en riesgo a 7.6 millones de hectáreas, ¿qué cultivo “tiembla”?",
+      "url": "https://gestion.pe/economia/el-nino-sequia-en-peru-pone-en-riesgo-a-76-millones-de-hectareas-agricolas-este-verano-que-cultivo-tiembla-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-16T11:58:00.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     }
