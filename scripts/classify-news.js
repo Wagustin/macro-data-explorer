@@ -7,15 +7,13 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { askJSON } from "./llm.js";
-import { classifyBatch } from "./news-classification.js";
+import { classifyBatch, TEMAS, SENT } from "./news-classification.js";
 import { mencionaEmpresa } from "./empresa-mencion.js";
 import { fetchT } from "./http.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FEED = path.join(ROOT, "data", "noticias.json");
 const OUT = path.join(ROOT, "data", "noticias-clasificadas.json");
-const TEMAS = ["Dólar y BCRP", "Economía y fiscal", "Minería y metales", "Bolsa y empresas", "Energía", "Mundo"];
-const SENT = ["POSITIVO", "NEGATIVO", "NEUTRO"];
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY;
 // Headlines with these words are never dropped, whatever the model says
