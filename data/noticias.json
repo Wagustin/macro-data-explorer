@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-17T03:01:50.979Z",
+  "actualizado": "2026-12-17T05:51:01.034Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -8,8 +8,8 @@
     },
     "mef": {
       "nombre": "Ministerio de Economía y Finanzas",
-      "ok": false,
-      "items": 0
+      "ok": true,
+      "items": 25
     },
     "inei": {
       "nombre": "Instituto Nacional de Estadística e Informática",
@@ -29,12 +29,12 @@
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 41
+      "items": 42
     },
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 7
+      "items": 8
     },
     "la_republica": {
       "nombre": "La República Economía",
@@ -48,13 +48,13 @@
     },
     "semana_economica": {
       "nombre": "Semana Económica",
-      "ok": false,
-      "items": 0
+      "ok": true,
+      "items": 15
     },
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 28
+      "items": 27
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -63,6 +63,78 @@
     }
   },
   "noticias": [
+    {
+      "id": "el_comercio-fbe8baa400",
+      "titulo": "Precio del dólar en Perú: tipo de cambio del jueves 17 de diciembre",
+      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-peru-hoy-jueves-17-de-diciembre-cual-es-el-tipo-de-cambio-segun-reporte-del-bcrp-compra-y-venta-segun-el-bcr-sbs-cotizacion-lbposting-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-17T04:40:33.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-58bced41be",
+      "titulo": "Lula gana protagonismo en el G20 como contrapeso a Trump en América",
+      "url": "https://www.bloomberglinea.com/latinoamerica/brasil/lula-gana-protagonismo-en-el-g20-como-contrapeso-a-trump-en-america/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-17T04:26:46.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-3391063468",
+      "titulo": "Ley MAPE: advierten cuellos de botella para concretar formalización minera",
+      "url": "https://gestion.pe/economia/ley-mape-advierten-cuellos-de-botella-para-concretar-formalizacion-minera-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-17T04:15:00.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-1e80ee3904",
+      "titulo": "Precios de papa y arroz, estrellas del Perú, al alza: riesgo por El Niño preocupa en estas zonas",
+      "url": "https://gestion.pe/economia/precios-de-papa-y-arroz-los-cultivos-estrella-del-peru-para-consumo-interno-al-alza-riesgo-por-el-nino-preocupa-en-estas-zonas-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-17T04:05:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-6162515d49",
+      "titulo": "Petroperú: se concreta acuerdo para recibir US$ 2,000 millones, ¿para qué se usarán?",
+      "url": "https://gestion.pe/economia/petroperu-se-concreta-acuerdo-para-recibir-financiamiento-hasta-por-us-2000-millones-para-que-se-usaran-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-17T03:40:33.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-6c7d272509",
+      "titulo": "Minem reúne a jóvenes promotores para impulsar diálogo sobre minería sostenible",
+      "url": "https://andina.pe/agencia/noticia-minem-reune-a-jovenes-promotores-para-impulsar-dialogo-sobre-mineria-sostenible-1104046.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-17T03:30:00.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "andina-7bf9016401",
+      "titulo": "Impulsan 10 proyectos de generación eléctrica en Arequipa por más de US$ 1,779 millones",
+      "url": "https://andina.pe/agencia/noticia-impulsan-10-proyectos-generacion-electrica-arequipa-mas-1779-millones-1104073.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-17T03:14:37.000Z",
+      "categoria": "Energía",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "gestion-f2d9e7c688",
+      "titulo": "Gestores de bonos se blindan ante un El Niño sin precedentes, ¿qué pasa en Perú?",
+      "url": "https://gestion.pe/mundo/internacional/gestores-de-bonos-se-blindan-ante-los-riesgos-de-un-el-nino-sin-precedentes-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-17T03:00:00.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
     {
       "id": "el_comercio-9f32541de6",
       "titulo": "Freddo, la cadena argentina que va por sabores peruanos: ¿dónde abrirá nuevas gelaterías y por qué crece más de 30%?",
@@ -217,6 +289,15 @@
       "semaforo": "AMARILLO"
     },
     {
+      "id": "semana_economica-9660a77f83",
+      "titulo": "Canadiense First Majestic ingresa a Perú con la adquisición de Endeavour Silver por US$2,600 millones",
+      "url": "https://www.semanaeconomica.com/sectores-empresas/mineria/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-12-17T00:42:06.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "andina-30dd62b212",
       "titulo": "Minem inicia proceso de masificación de gas natural en tres ciudades de Ucayali",
       "url": "https://andina.pe/agencia/noticia-minem-inicia-proceso-masificacion-gas-natural-tres-ciudades-ucayali-1104043.aspx",
@@ -244,6 +325,15 @@
       "semaforo": "AMARILLO"
     },
     {
+      "id": "bloomberg_linea-d65be7f30e",
+      "titulo": "Del iPhone plegable a lentes con IA: los 12 dispositivos que marcaron el 2026 y sus precios",
+      "url": "https://www.bloomberglinea.com/tecnologia/del-iphone-plegable-a-lentes-con-ia-los-12-dispositivos-que-marcaron-el-2026-y-sus-precios/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-17T00:04:34.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "andina-cc52d6a010",
       "titulo": "MTPE: Gobierno propone reordenar feriados del 2027 sin reducir días de descanso",
       "url": "https://andina.pe/agencia/noticia-mtpe-gobierno-propone-reordenar-feriados-del-2027-sin-reducir-dias-descanso-1104048.aspx",
@@ -260,6 +350,15 @@
       "fecha_iso": "2026-12-16T23:57:21.000Z",
       "categoria": "Mundo",
       "semaforo": "AMARILLO"
+    },
+    {
+      "id": "mef-ec9ef01da2",
+      "titulo": "Gobierno aprueba Plan Estratégico Multisectorial que contiene 23 medidas para impulsar la inclusión financiera al 2030",
+      "url": "https://www.gob.pe/institucion/mef/noticias/1489364-gobierno-aprueba-plan-estrategico-multisectorial-que-contiene-23-medidas-para-impulsar-la-inclusion-financiera-al-2030",
+      "fuente": "Ministerio de Economía y Finanzas",
+      "fecha_iso": "2026-12-16T23:35:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
     },
     {
       "id": "gestion-b0ce5dbf7b",
@@ -388,6 +487,15 @@
       "semaforo": "AMARILLO"
     },
     {
+      "id": "semana_economica-7b42671bb5",
+      "titulo": "L’Oréal comprará el 10% de Armani en una operación que valora la firma en más de US$5,000 millones",
+      "url": "https://www.semanaeconomica.com/management/estrategia/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-12-16T22:06:57.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "gestion-150c54b535",
       "titulo": "Utilidades, licencias y feriados, los cambios laborales que podrían aprobarse el 2027",
       "url": "https://gestion.pe/economia/management-empleo/utilidades-licencias-y-feriados-los-cambios-laborales-que-podrian-aprobarse-el-2027-noticia/",
@@ -466,15 +574,6 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-12-16T21:30:00.000Z",
       "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-f2d9e7c688",
-      "titulo": "Gestores de bonos se blindan ante un El Niño sin precedentes, ¿qué pasa en Perú?",
-      "url": "https://gestion.pe/mundo/internacional/gestores-de-bonos-se-blindan-ante-los-riesgos-de-un-el-nino-sin-precedentes-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-16T21:28:49.000Z",
-      "categoria": "Bolsa y empresas",
       "semaforo": "AMARILLO"
     },
     {
@@ -730,15 +829,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-3391063468",
-      "titulo": "Ley MAPE: advierten cuellos de botella para concretar formalización minera",
-      "url": "https://gestion.pe/economia/ley-mape-advierten-cuellos-de-botella-para-concretar-formalizacion-minera-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-16T17:08:23.000Z",
-      "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "andina-561190e41e",
       "titulo": "Inversión minera suma US$ 6,295 millones a octubre y supera todo lo ejecutado en el 2025",
       "url": "https://andina.pe/agencia/noticia-inversion-minera-suma-6295-millones-a-octubre-y-supera-todo-ejecutado-el-2025-1103993.aspx",
@@ -754,15 +844,6 @@
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-16T16:37:15.000Z",
       "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-1e80ee3904",
-      "titulo": "Precios de papa y arroz, estrellas del Perú, al alza: riesgo por El Niño preocupa en estas zonas",
-      "url": "https://gestion.pe/economia/precios-de-papa-y-arroz-los-cultivos-estrella-del-peru-para-consumo-interno-al-alza-riesgo-por-el-nino-preocupa-en-estas-zonas-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-16T16:30:22.000Z",
-      "categoria": "Otros",
       "semaforo": "AMARILLO"
     },
     {
@@ -883,15 +964,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "andina-c699ae96a7",
-      "titulo": "¿Cuál es la cotización del dólar hoy miércoles 16 de diciembre del 2026?",
-      "url": "https://andina.pe/agencia/noticia-cual-es-cotizacion-del-dolar-hoy-miercoles-16-diciembre-del-2026-1103971.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-16T14:43:08.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "VERDE"
-    },
-    {
       "id": "gestion-02548f67f1",
       "titulo": "Cemento: ventas crecerían en 10% al cierre de 2026, proyecta Scotiabank",
       "url": "https://gestion.pe/economia/cemento-ventas-crecerian-en-10-al-cierre-de-2026-proyecta-scotiabank-noticia/",
@@ -908,15 +980,6 @@
       "fecha_iso": "2026-12-16T14:27:24.000Z",
       "categoria": "Dólar y BCRP",
       "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-6c7e48fe45",
-      "titulo": "El Niño: MTPE aprueba cambios a la Política Nacional de Seguridad y Salud en el Trabajo",
-      "url": "https://andina.pe/agencia/noticia-el-nino-mtpe-aprueba-cambios-a-politica-nacional-seguridad-y-salud-el-trabajo-1103965.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-16T14:04:25.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
     },
     {
       "id": "gestion-51b678460d",
@@ -937,101 +1000,11 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "bloomberg_linea-664289eb38",
-      "titulo": "China dice que Trump prometió cooperar en chips durante una cena con Xi Jinping",
-      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/china-dice-que-trump-prometio-cooperar-en-chips-durante-una-cena-con-xi-jinping/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-16T13:17:50.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-201828abec",
-      "titulo": "Tras reunirse con Caputo, Bessent anuncia la renovación de la línea de swap entre EE.UU. y Argentina",
-      "url": "https://www.bloomberglinea.com/latinoamerica/argentina/tras-reunirse-con-caputo-bessent-anuncia-la-renovacion-de-la-linea-de-swap-entre-eeuu-y-argentina/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-16T13:01:31.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-cceee664db",
       "titulo": "Grupo Santa María alista el terreno para 2027: la inversión en Lima y un giro a oficinas",
       "url": "https://gestion.pe/economia/empresas/grupo-santa-maria-busca-suelo-en-lima-moderna-con-un-pie-en-oficinas-en-que-distritos-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2026-12-16T12:00:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-a035a148e0",
-      "titulo": "La biodiversidad como ventaja competitiva del Perú",
-      "url": "https://elcomercio.pe/economia/opinion/la-biodiversidad-como-ventaja-competitiva-del-peru-por-sebastian-pell-stephan-otto-aje-peru-opinion-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-16T12:00:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-9b5fde419a",
-      "titulo": "El Niño: sequía pone en riesgo a 7.6 millones de hectáreas, ¿qué cultivo “tiembla”?",
-      "url": "https://gestion.pe/economia/el-nino-sequia-en-peru-pone-en-riesgo-a-76-millones-de-hectareas-agricolas-este-verano-que-cultivo-tiembla-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-16T11:58:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-d82e67756f",
-      "titulo": "Precio del dólar Perú y tipo de cambio hoy 16 de diciembre del 2026",
-      "url": "https://rpp.pe/economia/economia/precio-del-dolar-peru-y-tipo-de-cambio-hoy-16-de-diciembre-del-2026-noticia-1723006",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-16T11:05:39.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-a4fc3bdb4c",
-      "titulo": "Argentina: dólar blue hoy a cuánto cotiza este miércoles 16 de diciembre",
-      "url": "https://rpp.pe/mundo/argentina/argentina-dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-16-de-diciembre-noticia-1723004",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-16T10:59:39.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-06371fa930",
-      "titulo": "¿Buses y mototaxis eléctricos en Perú? Lo que el Gobierno alista hacia 2027",
-      "url": "https://gestion.pe/economia/buses-y-mototaxis-electricos-en-peru-lo-que-el-gobierno-alista-hacia-2027-segun-el-minam-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-16T09:00:00.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-fab235f10d",
-      "titulo": "Ministro de Trabajo: Se han identificado 58 feriados en regiones",
-      "url": "https://gestion.pe/economia/management-empleo/ministro-de-trabajo-juan-sheput-se-han-identificado-58-feriados-en-regiones-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-16T04:45:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-d8ca9eb4b8",
-      "titulo": "Latam: el mercado aerocomercial de Lima tendría margen para crecer, ¿qué peso tiene su operación?",
-      "url": "https://gestion.pe/economia/empresas/latam-airlines-proyecta-cerrar-2027-con-426-aviones-y-afirma-que-lima-tiene-espacio-para-crecer-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-16T04:30:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-cf2311878e",
-      "titulo": "INEI: ingreso promedio mensual en Lima Metropolitana subió a S/2,328 entre setiembre y noviembre",
-      "url": "https://gestion.pe/economia/inei-ingreso-promedio-mensual-en-lima-metropolitana-subio-a-s2328-entre-setiembre-y-noviembre-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-16T03:48:00.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     }
