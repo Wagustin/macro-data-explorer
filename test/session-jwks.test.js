@@ -133,10 +133,8 @@ test("verifySession limita y comparte refrescos forzados por kids desconocidos",
 
     now += 5 * 60 * 1000;
     jwksPayload = { keys: [a.jwk, b.jwk, d.jwk] };
-    const [first, second] = await Promise.all([
-      verifySession(await tokenFor("kid-d", d.pair.privateKey)),
-      verifySession(await tokenFor("kid-d", d.pair.privateKey)),
-    ]);
+    const tokenD = await tokenFor("kid-d", d.pair.privateKey);
+    const [first, second] = await Promise.all([verifySession(tokenD), verifySession(tokenD)]);
     assert.equal(first?.sub, "user-kid-d");
     assert.equal(second?.sub, "user-kid-d");
     assert.equal(jwksFetchCount, 4);

@@ -88,14 +88,15 @@ async function getJwksVerifyKeys(kid) {
   const expired = !_jwksCache.fetchedAt || (Date.now() - _jwksCache.fetchedAt) >= JWKS_CACHE_TTL_MS;
   if (expired) {
     await refreshJwksCache();
-  } else if (kid && !_jwksCache.keys.has(kid) && Date.now() - _lastForcedJwksRefreshAt >= JWKS_FORCED_REFRESH_MIN_MS) {
-    if (!_forcedJwksRefreshPromise) {
+  } else if (kid && !_jwksCache.keys.has(kid)) {
+    // Unknown kid (key rotation): at most one forced refresh every 5 min, shared by concurrent requests
+    if (!_forcedJwksRefreshPromise && Date.now() - _lastForcedJwksRefreshAt >= JWKS_FORCED_REFRESH_MIN_MS) {
       _lastForcedJwksRefreshAt = Date.now();
       _forcedJwksRefreshPromise = refreshJwksCache().finally(() => {
         _forcedJwksRefreshPromise = null;
       });
     }
-    await _forcedJwksRefreshPromise;
+    if (_forcedJwksRefreshPromise) await _forcedJwksRefreshPromise;
   }
   if (kid) {
     const k = _jwksCache.keys.get(kid);
