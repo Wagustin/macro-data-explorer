@@ -3,6 +3,7 @@ import params from "./engine-params.json" with { type: "json" };
 
 export const ENGINE = { id: "perdata-engine-v6", label: "PerData Engine v6" };
 export const ENGINE_FALLBACKS = ["perdata-engine-v5"];
+export const K_SOMBRA_LIMA = params.K_sombra.lima;
 export const w = (h, symbol = "") => symbol.endsWith(".LM") ? 0 : Math.min(1, h / 36);
 
 export function interpK(table, h) {
@@ -14,12 +15,12 @@ export function interpK(table, h) {
   }
   return pts.at(-1)[1];
 }
-export const K = (h, symbol = "") => interpK(symbol.endsWith(".LM") ? params.K.lima : params.K.resto, h);
+export const K = (h, symbol = "", table) => interpK(table ?? (symbol.endsWith(".LM") ? params.K.lima : params.K.resto), h);
 
 const positive = (x, fallback = 0.0001) => Number.isFinite(x) && x > 0 ? Math.max(0.0001, x) : fallback;
 const roundPositive = (x) => positive(Number(positive(x).toFixed(x < 10 ? 4 : 2)));
 
-export function blendEngine(modelPath, v3Points, H, { calibrate = true, timesfmPath = modelPath?.timesfm, symbol = modelPath?.symbol || "" } = {}) {
+export function blendEngine(modelPath, v3Points, H, { calibrate = true, timesfmPath = modelPath?.timesfm, symbol = modelPath?.symbol || "", kTable } = {}) {
   const out = [];
   const last = Number(modelPath?.last_close) || Number(timesfmPath?.last_close);
   if (!(last > 0)) return null;
@@ -31,7 +32,7 @@ export function blendEngine(modelPath, v3Points, H, { calibrate = true, timesfmP
     const src = hasTf ? tf : ch;
     const weight = hasTf ? w(step, symbol) : 0;
     const center = positive(hasTf ? Math.pow(last, 1 - weight) * Math.pow(src.p50, weight) : last);
-    const kVal = calibrate ? K(step, symbol) : 1;
+    const kVal = calibrate ? K(step, symbol, kTable) : 1;
     const q = (key) => positive(center * Math.exp(Math.max(-700, Math.min(700, kVal * Math.log(positive(src[key], src.p50) / src.p50)))));
     const p10 = Math.min(q("p10"), q("p25"), center), p25 = Math.min(center, Math.max(p10, q("p25")));
     const p50 = center, p75 = Math.max(p50, q("p75")), p90 = Math.max(p75, q("p90"));

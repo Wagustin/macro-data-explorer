@@ -30,3 +30,7 @@ Evaluado en el backtest guardado (`bt_data/`, 61 activos). La regla simplificada
   - **Resto:** 1: 0.89, 3: 1.20, 6: 1.50, 12: 1.70, 24: 1.92, 36: 1.92, 48: 2.25.
 - **Política de contingencia y fallbacks:**
   Si un día no hay TimesFM para un símbolo, el centro P50 adopta el último cierre y los cuantiles se obtienen de Chronos-2 aplicando el mismo factor K. Si tampoco hay Chronos-2, la serie no se publica.
+
+## Sombra del K de Lima (interruptor apagado)
+
+Calcula para símbolos `.LM` las bandas con la tabla propuesta y las compara con las bandas publicadas, sin alterar estas últimas. Se activa con `ENGINE_SOMBRA_K_LIMA=1` y escribe `data/sombra/k-lima.json`; por defecto queda apagada. `data/sombra/` no se copia al sitio, según la lista blanca de `scripts/build-cf.js`. Para publicar el recalibrado habría que reemplazar `K.lima` por `K_sombra.lima`, decisión que corresponde a Agustín.
