@@ -19,10 +19,16 @@ const HS = [1, 3, 6, 12, 24, 36, 48];
 const history = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "history-120.json"), "utf8"));
 
 const models = {};
-for (const name of ["timesfm", "chronos2", "chronos2_epu", "chronos2_news", "tirex"]) {
+// tirex (TiRex 1.0) is a reference only: its licence rules it out of production. The rest after it come
+// from research/gpu (Kaggle); fine-tuned files cover only the cuts after their first fold ("parcial")
+// and are scored by scripts/backtest-oos.js on the cuts they share with their base model.
+for (const name of ["timesfm", "chronos2", "chronos2_epu", "chronos2_news", "tirex", "chronos_bolt_base", "tirex2", "toto2_22m", "toto2_313m",
+  "chronos2_ft_lora", "chronos2_ft_full", "timesfm_ft_lora"]) {
   const f = path.join(DIR, `${name}.json`);
-  if (fs.existsSync(f)) models[name] = JSON.parse(fs.readFileSync(f, "utf8")).forecasts;
-  else console.log(`Sin resultados de ${name}`);
+  if (!fs.existsSync(f)) { console.log(`Sin resultados de ${name}`); continue; }
+  const data = JSON.parse(fs.readFileSync(f, "utf8"));
+  if (data.parcial) console.log(`${name}: solo cubre parte de los cortes; se puntúa con scripts/backtest-oos.js`);
+  else models[name] = data.forecasts;
 }
 // Ensembles: each quantile is the geometric mean of the members' quantiles
 function ensemble(names) {
