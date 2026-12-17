@@ -1,8 +1,5 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "fs";
-import path from "path";
-import { fileURLToPath } from "url";
 import {
   parsearSunat,
   diaHabilAnterior,
@@ -12,7 +9,39 @@ import {
 } from "../scripts/cierre-sunat.js";
 import { generateDailyForecasts, addBusinessDays } from "../scripts/engine-daily.js";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+function mulberry32(seed) {
+  return () => {
+    let value = (seed += 0x6d2b79f5);
+    value = Math.imul(value ^ (value >>> 15), value | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function crearFixtureBcrp() {
+  const random = mulberry32(0x50454e);
+  const fechas = [];
+  let fecha = "2015-12-01";
+  while (fecha <= "2026-11-09") {
+    fechas.push(fecha);
+    fecha = addBusinessDays(fecha, 1);
+  }
+  const serie = fechas.map((dia, indice) => {
+    const variacion = (random() - 0.5) * 0.012;
+    return [dia, Number((3.4 + variacion + indice * 0.000001).toFixed(6))];
+  });
+  return {
+    series: {
+      PEN: {
+        codigo: "PD04640PD",
+        unidad: "S/ por US$",
+        serie,
+      },
+    },
+  };
+}
+
+const FIXTURE_BCRP = crearFixtureBcrp();
 
 test("parsearSunat: formato válido devuelve objeto correcto", () => {
   const res = parsearSunat("10/11/2026|3.409|3.418|");
@@ -170,8 +199,7 @@ test("aplicarCierre: no muta el objeto de entrada", () => {
 });
 
 test("generateDailyForecasts: con provisional en última fecha da fuente_ultimo_cierre: SUNAT", () => {
-  const bcrpPath = path.join(ROOT, "data", "official", "bcrp-daily.json");
-  const bcrp = JSON.parse(fs.readFileSync(bcrpPath, "utf8"));
+  const bcrp = structuredClone(FIXTURE_BCRP);
   // Añadir provisional en la última fecha de la serie
   const lastDate = bcrp.series.PEN.serie[bcrp.series.PEN.serie.length - 1][0];
   bcrp.series.PEN.provisional = {
@@ -183,13 +211,14 @@ test("generateDailyForecasts: con provisional en última fecha da fuente_ultimo_
   };
   const forecasts = generateDailyForecasts(bcrp, { todayInLima: "2026-11-10" });
   assert.equal(forecasts.simbolos.PEN.fuente_ultimo_cierre, "SUNAT");
+  assert.equal(forecasts.simbolos.PEN.ultimo_cierre, bcrp.series.PEN.serie.at(-1)[1]);
 });
 
 test("generateDailyForecasts: sin provisional da fuente_ultimo_cierre: BCRP", () => {
-  const bcrpPath = path.join(ROOT, "data", "official", "bcrp-daily.json");
-  const bcrp = JSON.parse(fs.readFileSync(bcrpPath, "utf8"));
+  const bcrp = structuredClone(FIXTURE_BCRP);
   // Asegurar que no hay provisional
   delete bcrp.series.PEN.provisional;
   const forecasts = generateDailyForecasts(bcrp, { todayInLima: "2026-11-10" });
   assert.equal(forecasts.simbolos.PEN.fuente_ultimo_cierre, "BCRP");
+  assert.equal(forecasts.simbolos.PEN.ultimo_cierre, bcrp.series.PEN.serie.at(-1)[1]);
 });
