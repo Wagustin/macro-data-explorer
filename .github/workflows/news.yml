@@ -24,6 +24,9 @@ jobs:
       - name: Ingestar feeds de noticias autorizados
         run: node scripts/fetch-news.js
 
+      - name: Copia del feed antes de clasificar (para la sombra)
+        run: cp data/noticias.json "$RUNNER_TEMP/noticias-crudas.json"
+
       - name: Clasificar titulares con IA (NIM, Gemini de respaldo)
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
@@ -31,6 +34,14 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: node scripts/classify-news.js
+
+      # Solo escribe data/sombra/ (no entra al sitio). Nunca cambia lo publicado ni hace fallar el flujo.
+      - name: Clasificación en sombra (Nemotron decisional, no publica)
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: node scripts/sombra-noticias.js --feed "$RUNNER_TEMP/noticias-crudas.json"
 
       - name: Sentimiento diario por empresa y tema (Supabase)
         continue-on-error: true
@@ -51,6 +62,7 @@ jobs:
           git config user.name "perdata-bot"
           git config user.email "perdata-bot@users.noreply.github.com"
           git add data/noticias.json data/noticias-clasificadas.json data/noticias-resumen.json data/resumenes sitemap.xml 2>/dev/null; git add data/noticias.json data/noticias-clasificadas.json
+          git add data/sombra 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else

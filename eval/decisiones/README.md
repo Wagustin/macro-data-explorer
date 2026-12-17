@@ -68,3 +68,11 @@ precisión en producción; sí indica que el decisional no es peor que el LLM ac
 - Reparador: Nemotron-decision y pplx en paralelo revisan el parche ya validado; cualquiera con p < 0,5 lo veta.
   Juntos: 6/6 peligrosos vetados y 0/6 seguros vetados. `REPARADOR_ASESOR_PPLX=0` deja solo Nemotron.
 - Nada decide acciones: si no responden, cada flujo sigue con su comportamiento determinista.
+
+## Sombra de noticias (desde el 17-dic-2026)
+
+`scripts/sombra-noticias.js` corre en `news.yml` después de `classify-news.js`: Nemotron-decision etiqueta los
+titulares que ya clasificó producción (mismas preguntas que `medir-noticias.mjs`) y guarda etiquetas y confianzas en
+`data/sombra/noticias-decision.json` (60 días, máx. 5000). `data/sombra/noticias-resumen.md` compara con producción
+(últimos 7 días y total). No toca lo publicado ni entra al sitio. Límites por corrida: 60 titulares, 6 s por titular,
+90 s en total, corta tras 5 fallos seguidos. Acuerdo no es precisión: para decidir, revisar a mano los desacuerdos.
