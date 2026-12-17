@@ -25,11 +25,16 @@ const SUPABASE_JWK = {
 };
 
 const JWKS_CACHE_TTL_MS = 60 * 60 * 1000;
+const JWKS_FORCED_REFRESH_MIN_MS = 5 * 60 * 1000;
 let _ecdsaKey = null;
 let _jwksCache = { keys: new Map(), fetchedAt: 0 };
+let _lastForcedJwksRefreshAt = 0;
+let _forcedJwksRefreshPromise = null;
 
 export function resetJwksCacheForTests() {
   _jwksCache = { keys: new Map(), fetchedAt: 0 };
+  _lastForcedJwksRefreshAt = 0;
+  _forcedJwksRefreshPromise = null;
 }
 
 async function getStaticEcdsaVerifyKey() {
@@ -81,8 +86,17 @@ async function refreshJwksCache() {
 
 async function getJwksVerifyKeys(kid) {
   const expired = !_jwksCache.fetchedAt || (Date.now() - _jwksCache.fetchedAt) >= JWKS_CACHE_TTL_MS;
-  if (expired || (kid && !_jwksCache.keys.has(kid) && !_jwksCache.fetchedAt)) {
+  if (expired) {
     await refreshJwksCache();
+  } else if (kid && !_jwksCache.keys.has(kid)) {
+    // Unknown kid (key rotation): at most one forced refresh every 5 min, shared by concurrent requests
+    if (!_forcedJwksRefreshPromise && Date.now() - _lastForcedJwksRefreshAt >= JWKS_FORCED_REFRESH_MIN_MS) {
+      _lastForcedJwksRefreshAt = Date.now();
+      _forcedJwksRefreshPromise = refreshJwksCache().finally(() => {
+        _forcedJwksRefreshPromise = null;
+      });
+    }
+    if (_forcedJwksRefreshPromise) await _forcedJwksRefreshPromise;
   }
   if (kid) {
     const k = _jwksCache.keys.get(kid);
