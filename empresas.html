@@ -357,8 +357,8 @@ html.dark .ui-switch {
       <div class="finder-tabs" role="tablist" aria-label="Qué empresas mostrar" id="actTabs">
         <button type="button" role="tab" data-act="" aria-selected="true">Todas <span>182</span></button>
         <button type="button" role="tab" data-act="proyeccion" aria-selected="false">Con proyección <span>29</span></button>
-        <button type="button" role="tab" data-act="activo" aria-selected="false" title="Con negociación en los últimos 12 meses">Activas <span>55</span></button>
-        <button type="button" role="tab" data-act="inactiva" aria-selected="false">Sin operaciones recientes <span>127</span></button>
+        <button type="button" role="tab" data-act="activo" aria-selected="false" title="Con negociación en los últimos 12 meses">Activas <span>53</span></button>
+        <button type="button" role="tab" data-act="inactiva" aria-selected="false">Sin operaciones recientes <span>129</span></button>
       </div>
       <div class="finder-tabs finder-sectors" role="tablist" aria-label="Sector" id="secTabs">
         <button type="button" role="tab" data-sec="" aria-selected="true">Todos los sectores</button>
@@ -780,18 +780,6 @@ html.dark .ui-switch {
           <div class="mono var-cell text-right" data-cell="var">—</div>
         </div>
       </a>
-      <a href="/empresa/BPICHC1" class="row-link" data-nemo="BPICHC1" data-name="banco pichincha" data-sector="BANCOS Y FINANCIERAS" data-tier="activo" data-status="poca_liquidez" data-simbolo-proyeccion="BPICHC1.LM">
-        <div class="row-inner ">
-          <div class="mono nemo">BPICHC1</div>
-          <div class="name-col">
-            <div class="company-name font-medium">Banco Pichincha</div>
-            <div class="company-sub text-ink-soft">Cotiza poco · último cierre S/ 0.200 (6 de noviembre)</div>
-          </div>
-          <div class="sector-col sector-label">Bancos</div>
-          <div class="mono price-cell text-right" data-cell="price"><span class="price-none">—</span></div>
-          <div class="mono var-cell text-right" data-cell="var">—</div>
-        </div>
-      </a>
       <a href="/empresa/BUENAVI1" class="row-link" data-nemo="BUENAVI1" data-name="compañía de minas buenaventura s.a.a." data-sector="MINERAS" data-tier="activo" data-status="poca_liquidez" data-simbolo-proyeccion="BUENAVI1.LM">
         <div class="row-inner ">
           <div class="mono nemo">BUENAVI1</div>
@@ -834,18 +822,6 @@ html.dark .ui-switch {
           <div class="name-col">
             <div class="company-name font-medium">Cumbra Holding S.A.A.</div>
             <div class="company-sub text-ink-soft">Cotiza poco · último cierre S/ 0.050 (24 de noviembre)</div>
-          </div>
-          <div class="sector-col sector-label">Diversas</div>
-          <div class="mono price-cell text-right" data-cell="price"><span class="price-none">—</span></div>
-          <div class="mono var-cell text-right" data-cell="var">—</div>
-        </div>
-      </a>
-      <a href="/empresa/ENPACIC1" class="row-link" data-nemo="ENPACIC1" data-name="energía del pacífico s.a." data-sector="DIVERSAS" data-tier="activo" data-status="poca_liquidez" >
-        <div class="row-inner ">
-          <div class="mono nemo">ENPACIC1</div>
-          <div class="name-col">
-            <div class="company-name font-medium">Energía del Pacífico S.A.</div>
-            <div class="company-sub text-ink-soft">Cotiza poco · último cierre S/ 0.300 (6 de noviembre)</div>
           </div>
           <div class="sector-col sector-label">Diversas</div>
           <div class="mono price-cell text-right" data-cell="price"><span class="price-none">—</span></div>
@@ -1236,6 +1212,18 @@ html.dark .ui-switch {
           <div class="mono var-cell text-right" data-cell="var">—</div>
         </div>
       </a>
+      <a href="/empresa/BPICHC1" class="row-link" data-nemo="BPICHC1" data-name="banco pichincha" data-sector="BANCOS Y FINANCIERAS" data-tier="sin" data-status="parada" data-simbolo-proyeccion="BPICHC1.LM">
+        <div class="row-inner muted">
+          <div class="mono nemo">BPICHC1</div>
+          <div class="name-col">
+            <div class="company-name font-medium">Banco Pichincha</div>
+            <div class="company-sub text-ink-soft">Sin operaciones desde noviembre de 2026 · último precio S/ 0.200</div>
+          </div>
+          <div class="sector-col sector-label">Bancos</div>
+          <div class="mono price-cell text-right" data-cell="price"><span class="price-none">—</span></div>
+          <div class="mono var-cell text-right" data-cell="var">—</div>
+        </div>
+      </a>
       <a href="/empresa/BRIPLEC1" class="row-link" data-nemo="BRIPLEC1" data-name="banco ripley perú s.a." data-sector="BANCOS Y FINANCIERAS" data-tier="sin" data-status="sin_negociacion" >
         <div class="row-inner muted">
           <div class="mono nemo">BRIPLEC1</div>
@@ -1580,6 +1568,18 @@ html.dark .ui-switch {
             <div class="company-sub text-ink-soft">Sus acciones no se negocian en bolsa</div>
           </div>
           <div class="sector-col sector-label">Servicios Públicos</div>
+          <div class="mono price-cell text-right" data-cell="price"><span class="price-none">—</span></div>
+          <div class="mono var-cell text-right" data-cell="var">—</div>
+        </div>
+      </a>
+      <a href="/empresa/ENPACIC1" class="row-link" data-nemo="ENPACIC1" data-name="energía del pacífico s.a." data-sector="DIVERSAS" data-tier="sin" data-status="parada" >
+        <div class="row-inner muted">
+          <div class="mono nemo">ENPACIC1</div>
+          <div class="name-col">
+            <div class="company-name font-medium">Energía del Pacífico S.A.</div>
+            <div class="company-sub text-ink-soft">Sin operaciones desde noviembre de 2026 · último precio S/ 0.300</div>
+          </div>
+          <div class="sector-col sector-label">Diversas</div>
           <div class="mono price-cell text-right" data-cell="price"><span class="price-none">—</span></div>
           <div class="mono var-cell text-right" data-cell="var">—</div>
         </div>
