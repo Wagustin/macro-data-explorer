@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-16T23:31:31.919Z",
+  "actualizado": "2026-12-17T00:04:11.053Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -34,12 +34,12 @@
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 8
+      "items": 9
     },
     "la_republica": {
       "nombre": "La República Economía",
       "ok": true,
-      "items": 12
+      "items": 11
     },
     "infobae": {
       "nombre": "Infobae Perú",
@@ -48,8 +48,8 @@
     },
     "semana_economica": {
       "nombre": "Semana Económica",
-      "ok": false,
-      "items": 0
+      "ok": true,
+      "items": 15
     },
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
@@ -64,6 +64,42 @@
   },
   "noticias": [
     {
+      "id": "andina-cc52d6a010",
+      "titulo": "MTPE: Gobierno propone reordenar feriados del 2027 sin reducir días de descanso",
+      "url": "https://andina.pe/agencia/noticia-mtpe-gobierno-propone-reordenar-feriados-del-2027-sin-reducir-dias-descanso-1104048.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-16T23:59:10.000Z",
+      "categoria": "Otros",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "bloomberg_linea-b6083aead9",
+      "titulo": "Los mayores ganadores del acuerdo comercial que De La Espriella cerró con Estados Unidos",
+      "url": "https://www.bloomberglinea.com/latinoamerica/colombia/los-mayores-ganadores-del-acuerdo-comercial-que-de-la-espriella-cerro-con-estados-unidos/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-16T23:57:21.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "mef-ec9ef01da2",
+      "titulo": "Gobierno aprueba Plan Estratégico Multisectorial que contiene 23 medidas para impulsar la inclusión financiera al 2030",
+      "url": "https://www.gob.pe/institucion/mef/noticias/1489364-gobierno-aprueba-plan-estrategico-multisectorial-que-contiene-23-medidas-para-impulsar-la-inclusion-financiera-al-2030",
+      "fuente": "Ministerio de Economía y Finanzas",
+      "fecha_iso": "2026-12-16T23:35:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "gestion-b0ce5dbf7b",
+      "titulo": "Reparto de utilidades a trabajadores podría cambiar, ¿qué se debatirá en el Congreso?",
+      "url": "https://gestion.pe/economia/management-empleo/reparto-de-utilidades-a-trabajadores-podria-cambiar-que-se-debatira-en-el-congreso-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-16T23:32:07.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "andina-238af79e0d",
       "titulo": "Mincetur anuncia S/ 1,3 millones para impulsar la innovación turística en 2027",
       "url": "https://andina.pe/agencia/noticia-mincetur-anuncia-s-13-millones-para-impulsar-innovacion-turistica-2027-1104041.aspx",
@@ -71,6 +107,15 @@
       "fecha_iso": "2026-12-16T23:30:00.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "VERDE"
+    },
+    {
+      "id": "bloomberg_linea-ff606f2e56",
+      "titulo": "EE.UU. contempla invertir US$300 millones en infraestructura energética de Honduras",
+      "url": "https://www.bloomberglinea.com/latinoamerica/honduras/eeuu-contempla-invertir-us300-millones-en-infraestructura-energetica-de-honduras/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-16T23:28:38.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
     },
     {
       "id": "gestion-08be0fb9ab",
@@ -213,6 +258,15 @@
       "url": "https://elcomercio.pe/economia/mercados/wall-street-cierra-en-verde-impulsado-por-la-subida-de-las-acciones-tecnologicas-l-mercados-l-wall-street-l-ultimas-noticia/",
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-16T22:07:28.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "semana_economica-7b42671bb5",
+      "titulo": "L’Oréal comprará el 10% de Armani en una operación que valora la firma en más de US$5,000 millones",
+      "url": "https://www.semanaeconomica.com/management/estrategia/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-12-16T22:06:57.000Z",
       "categoria": "Bolsa y empresas",
       "semaforo": "AMARILLO"
     },
@@ -971,87 +1025,6 @@
       "fecha_iso": "2026-12-16T14:04:25.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "gestion-51b678460d",
-      "titulo": "Economía peruana creció 1.58% en octubre: profundiza desaceleración con 4 sectores “en rojo”",
-      "url": "https://gestion.pe/economia/economia-peruana-crecio-158-en-octubre-profundiza-desaceleracion-con-cuatro-sectores-en-rojo-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-16T13:59:31.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-77ed461e03",
-      "titulo": "Nasdaq 100 acaba de formar la cruz de la muerte: ¿qué pasó las 25 veces anteriores?",
-      "url": "https://www.bloomberglinea.com/mercados/nasdaq-100-acaba-de-formar-la-cruz-de-la-muerte-que-paso-las-25-veces-anteriores/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-16T13:53:35.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-19376808c9",
-      "titulo": "Ministerio de Energía y Minas destina S/ 24.3 millones para remediación ambiental",
-      "url": "https://andina.pe/agencia/noticia-ministerio-energia-y-minas-destina-s-243-millones-para-remediacion-ambiental-1103959.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-16T13:32:12.000Z",
-      "categoria": "Energía",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "bloomberg_linea-664289eb38",
-      "titulo": "China dice que Trump prometió cooperar en chips durante una cena con Xi Jinping",
-      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/china-dice-que-trump-prometio-cooperar-en-chips-durante-una-cena-con-xi-jinping/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-16T13:17:50.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-201828abec",
-      "titulo": "Tras reunirse con Caputo, Bessent anuncia la renovación de la línea de swap entre EE.UU. y Argentina",
-      "url": "https://www.bloomberglinea.com/latinoamerica/argentina/tras-reunirse-con-caputo-bessent-anuncia-la-renovacion-de-la-linea-de-swap-entre-eeuu-y-argentina/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-16T13:01:31.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-3c0a19b343",
-      "titulo": "MEF aprobó plan multisectorial 2026-2030 de la Política Nacional de Inclusión Financiera",
-      "url": "https://andina.pe/agencia/noticia-mef-aprobo-plan-multisectorial-20262030-de-politica-nacional-inclusion-financiera-1103955.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-16T12:55:50.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "andina-251b07543c",
-      "titulo": "Despacho de cemento sumó 1.25 millones de toneladas y creció 7.18% en noviembre 2026",
-      "url": "https://andina.pe/agencia/noticia-despacho-cemento-sumo-125-millones-toneladas-y-crecio-718-noviembre-2026-1103882.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-16T12:02:13.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "gestion-cceee664db",
-      "titulo": "Grupo Santa María alista el terreno para 2027: la inversión en Lima y un giro a oficinas",
-      "url": "https://gestion.pe/economia/empresas/grupo-santa-maria-busca-suelo-en-lima-moderna-con-un-pie-en-oficinas-en-que-distritos-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-16T12:00:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-a035a148e0",
-      "titulo": "La biodiversidad como ventaja competitiva del Perú",
-      "url": "https://elcomercio.pe/economia/opinion/la-biodiversidad-como-ventaja-competitiva-del-peru-por-sebastian-pell-stephan-otto-aje-peru-opinion-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-16T12:00:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
     }
   ]
 }
