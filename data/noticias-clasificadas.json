@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18T03:32:00.315Z",
+ "actualizado": "2026-12-18T06:32:08.811Z",
  "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
  "items": {
   "gestion-9fa04b1146": {
@@ -72,12 +72,6 @@
    "sentimiento": "NEUTRO",
    "empresas": []
   },
-  "infobae-7d928ca33d": {
-   "relevancia": "BAJA",
-   "tema": "Mundo",
-   "sentimiento": "NEUTRO",
-   "empresas": []
-  },
   "andina-2d2b4be6cf": {
    "relevancia": "ALTA",
    "tema": "Economía y fiscal",
@@ -88,12 +82,6 @@
    "relevancia": "BAJA",
    "tema": "Mundo",
    "sentimiento": "NEUTRO",
-   "empresas": []
-  },
-  "andina-d36a5f0df2": {
-   "relevancia": "ALTA",
-   "tema": "Minería y metales",
-   "sentimiento": "POSITIVO",
    "empresas": []
   },
   "bloomberg_linea-1cc95d2275": {
@@ -374,12 +362,6 @@
    "sentimiento": "NEGATIVO",
    "empresas": []
   },
-  "rpp-23d6f7e9ca": {
-   "relevancia": "ALTA",
-   "tema": "Mundo",
-   "sentimiento": "NEGATIVO",
-   "empresas": []
-  },
   "bloomberg_linea-5aace60083": {
    "relevancia": "BAJA",
    "tema": "Bolsa y empresas",
@@ -542,12 +524,6 @@
    "sentimiento": "NEUTRO",
    "empresas": []
   },
-  "bloomberg_linea-356b869ede": {
-   "relevancia": "BAJA",
-   "tema": "Mundo",
-   "sentimiento": "NEUTRO",
-   "empresas": []
-  },
   "gestion-d0f135bfdf": {
    "relevancia": "BAJA",
    "tema": "Economía y fiscal",
@@ -572,12 +548,6 @@
    "sentimiento": "NEUTRO",
    "empresas": []
   },
-  "rpp-51e0e5ed3e": {
-   "relevancia": "ALTA",
-   "tema": "Dólar y BCRP",
-   "sentimiento": "NEUTRO",
-   "empresas": []
-  },
   "la_republica-1fa9760c24": {
    "relevancia": "ALTA",
    "tema": "Dólar y BCRP",
@@ -596,12 +566,6 @@
    "relevancia": "ALTA",
    "tema": "Economía y fiscal",
    "sentimiento": "NEGATIVO",
-   "empresas": []
-  },
-  "rpp-2c47925275": {
-   "relevancia": "BAJA",
-   "tema": "Mundo",
-   "sentimiento": "NEUTRO",
    "empresas": []
   },
   "gestion-51d94a5d66": {
@@ -642,41 +606,83 @@
    "sentimiento": "NEGATIVO",
    "empresas": []
   },
-  "gestion-1e80ee3904": {
-   "relevancia": "MEDIA",
-   "tema": "Economía y fiscal",
-   "sentimiento": "NEGATIVO",
-   "empresas": []
-  },
-  "gestion-f2d9e7c688": {
-   "relevancia": "ALTA",
-   "tema": "Economía y fiscal",
-   "sentimiento": "NEGATIVO",
-   "empresas": []
-  },
-  "el_comercio-9f32541de6": {
+  "rpp-207530b632": {
    "relevancia": "BAJA",
-   "tema": "Bolsa y empresas",
+   "tema": "Mundo",
+   "sentimiento": "NEUTRO",
+   "empresas": []
+  },
+  "bloomberg_linea-109b23d9ca": {
+   "relevancia": "ALTA",
+   "tema": "Minería y metales",
    "sentimiento": "POSITIVO",
    "empresas": []
   },
-  "el_comercio-77859a376e": {
-   "relevancia": "MEDIA",
-   "tema": "Bolsa y empresas",
-   "sentimiento": "POSITIVO",
+  "la_republica-86a7b461b5": {
+   "relevancia": "ALTA",
+   "tema": "Dólar y BCRP",
+   "sentimiento": "NEUTRO",
    "empresas": []
   },
-  "el_comercio-a1dca71875": {
+  "bloomberg_linea-58c0706ee5": {
+   "relevancia": "NINGUNA",
+   "tema": "Mundo",
+   "sentimiento": "NEUTRO",
+   "empresas": []
+  },
+  "semana_economica-9660a77f83": {
+   "relevancia": "ALTA",
+   "tema": "Minería y metales",
+   "sentimiento": "NEGATIVO",
+   "empresas": []
+  },
+  "andina-985499ce14": {
    "relevancia": "ALTA",
    "tema": "Economía y fiscal",
    "sentimiento": "NEGATIVO",
    "empresas": []
   },
-  "el_comercio-04347b586e": {
+  "semana_economica-5b4bf45b74": {
    "relevancia": "MEDIA",
-   "tema": "Economía y fiscal",
-   "sentimiento": "NEGATIVO",
+   "tema": "Bolsa y empresas",
+   "sentimiento": "POSITIVO",
    "empresas": []
+  },
+  "semana_economica-5bf32fa68d": {
+   "relevancia": "BAJA",
+   "tema": "Mundo",
+   "sentimiento": "NEUTRO",
+   "empresas": []
+  },
+  "semana_economica-f3ca496bcd": {
+   "relevancia": "MEDIA",
+   "tema": "Energía",
+   "sentimiento": "POSITIVO",
+   "empresas": []
+  },
+  "semana_economica-184b3e6e3e": {
+   "relevancia": "BAJA",
+   "tema": "Mundo",
+   "sentimiento": "NEUTRO",
+   "empresas": []
+  },
+  "semana_economica-d9500b94d9": {
+   "relevancia": "ALTA",
+   "tema": "Bolsa y empresas",
+   "sentimiento": "NEUTRO",
+   "empresas": [
+    "BAP",
+    "CRECAPC1",
+    "FIBCCAP",
+    "IFS",
+    "INVFALC1",
+    "INVERPC1",
+    "INVCENC1",
+    "INVCO2C1",
+    "INVERTC1",
+    "PRIMAC1",
+    "PROFUTC1"
+   ]
   }
  },
  "descartados": [

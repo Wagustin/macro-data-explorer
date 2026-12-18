@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-18T03:31:29.600Z",
+  "actualizado": "2026-12-18T06:31:48.168Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,7 +24,7 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 63
+      "items": 58
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
@@ -34,27 +34,27 @@
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 7
+      "items": 9
     },
     "la_republica": {
       "nombre": "La República Economía",
       "ok": true,
-      "items": 10
+      "items": 11
     },
     "infobae": {
       "nombre": "Infobae Perú",
       "ok": true,
-      "items": 15
+      "items": 14
     },
     "semana_economica": {
       "nombre": "Semana Económica",
-      "ok": false,
-      "items": 0
+      "ok": true,
+      "items": 15
     },
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 16
+      "items": 17
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -63,6 +63,69 @@
     }
   },
   "noticias": [
+    {
+      "id": "rpp-207530b632",
+      "titulo": "EE.UU. afirma que China citó de forma \"inexacta\" a Trump sobre Taiwán tras su cena con Xi Jinping",
+      "url": "https://rpp.pe/mundo/actualidad/eeuu-afirma-que-china-cito-de-forma-inexacta-a-trump-sobre-taiwan-tras-su-cena-con-xi-jinping-noticia-1723331",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-18T05:38:53.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-109b23d9ca",
+      "titulo": "El cobre apunta a cerrar la semana al alza tras repunte de acciones de IA y toma de ganancias",
+      "url": "https://www.bloomberglinea.com/mercados/el-cobre-apunta-a-cerrar-la-semana-al-alza-tras-repunte-de-acciones-de-ia-y-toma-de-ganancias/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-18T05:26:13.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-86a7b461b5",
+      "titulo": "Precio del dólar hoy en Perú, viernes 18 de diciembre: revisa el tipo de cambio en bancos y casas de cambio",
+      "url": "https://larepublica.pe/economia/precio-del-dolar/2026/12/18/precio-del-dolar-hoy-en-peru-viernes-18-de-diciembre-revisa-el-tipo-de-cambio-en-bancos-y-casas-de-cambio-1485171",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-18T05:00:00.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-58c0706ee5",
+      "titulo": "Netflix ofrecerá acceso gratuito al Mundial 2030 y 2034 en bares y restaurantes de EE.UU.",
+      "url": "https://www.bloomberglinea.com/negocios/netflix-ofrecera-acceso-gratuito-al-mundial-2030-y-2034-en-bares-y-restaurantes-de-eeuu/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-18T04:55:40.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "semana_economica-9660a77f83",
+      "titulo": "Minem: producción de oro cayó 7.7% hasta octubre y la de cobre retrocedió 0.9%",
+      "url": "https://www.semanaeconomica.com/sectores-empresas/mineria/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-12-18T04:44:58.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-34b98b1f04",
+      "titulo": "Proyecto “7 regiones” de Cálidda: primeras conexiones de gas saldrán entre 18 y 24 meses",
+      "url": "https://gestion.pe/economia/proyecto-7-regiones-primeras-conexiones-del-gas-natural-saldran-entre-18-a-24-meses-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-18T04:40:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-985499ce14",
+      "titulo": "ProInversión firma concesión de PTAR Cajamarca para recuperar sus ríos",
+      "url": "https://andina.pe/agencia/noticia-proinversion-firma-concesion-ptar-cajamarca-para-recuperar-sus-rios-1104223.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-18T03:45:50.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "VERDE"
+    },
     {
       "id": "gestion-03ff4d72d2",
       "titulo": "El Niño “acorrala” a Lima: lo que recibirán los nuevos alcaldes en plena emergencia",
@@ -91,15 +154,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-34b98b1f04",
-      "titulo": "Proyecto “7 regiones” de Cálidda: primeras conexiones de gas saldrán entre 18 y 24 meses",
-      "url": "https://gestion.pe/economia/proyecto-7-regiones-primeras-conexiones-del-gas-natural-saldran-entre-18-a-24-meses-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-18T02:40:14.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "rpp-0f07b6e53d",
       "titulo": "Defensoría del Pueblo alerta deficiencias en concesión del Metropolitano que afectan a pasajeros",
       "url": "https://rpp.pe/lima/actualidad/metropolitano-defensoria-del-pueblo-advierte-que-contrato-perjudica-a-los-usuarios-y-cuestiona-falta-de-supervision-durante-mas-de-16-anos-noticia-1723322",
@@ -116,6 +170,15 @@
       "fecha_iso": "2026-12-18T02:30:00.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "VERDE"
+    },
+    {
+      "id": "semana_economica-5b4bf45b74",
+      "titulo": "Consejo Fiscal alerta sobre riesgos para la consolidación fiscal y cuestiona la credibilidad de las proyecciones del MEF al 2031",
+      "url": "https://www.semanaeconomica.com/economia-finanzas/politica-fiscal/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-12-18T01:54:02.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
     },
     {
       "id": "infobae-83cf21e1bf",
@@ -205,6 +268,15 @@
       "fuente": "Bloomberg Línea",
       "fecha_iso": "2026-12-18T00:02:49.000Z",
       "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "semana_economica-5bf32fa68d",
+      "titulo": "Global66: “El primer año tendremos 25,000 clientes transaccionando en la bolsa de Nueva York”",
+      "url": "https://www.semanaeconomica.com/economia-finanzas/mercado-de-valores/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-12-18T00:02:30.000Z",
+      "categoria": "Bolsa y empresas",
       "semaforo": "AMARILLO"
     },
     {
@@ -370,6 +442,15 @@
       "semaforo": "AMARILLO"
     },
     {
+      "id": "semana_economica-f3ca496bcd",
+      "titulo": "III AI &amp; Tech Sessions 2026: La nueva fase de la IA",
+      "url": "https://www.semanaeconomica.com/sectores-empresas/tecnologia/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-12-17T22:03:16.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "andina-1d910ef643",
       "titulo": "El 52% de las empresas en Perú prevé aumentar personal entre enero y marzo",
       "url": "https://andina.pe/agencia/noticia-el-52-las-empresas-peru-preve-aumentar-personal-entre-enero-y-marzo-1104186.aspx",
@@ -386,6 +467,15 @@
       "fecha_iso": "2026-12-17T21:47:17.000Z",
       "categoria": "Otros",
       "semaforo": "VERDE"
+    },
+    {
+      "id": "semana_economica-184b3e6e3e",
+      "titulo": "Energía renovable 24/7: el nuevo estándar en la descarbonización industrial",
+      "url": "https://www.semanaeconomica.com/sectores-empresas/energia/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-12-17T21:44:56.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
     },
     {
       "id": "andina-f89b103272",
@@ -442,15 +532,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "rpp-23d6f7e9ca",
-      "titulo": "Donald Trump dice que la ley debe \"fortalecerse\" para que EE.UU. preserve el control de los chips",
-      "url": "https://rpp.pe/mundo/actualidad/donald-trump-dice-que-la-ley-debe-fortalecerse-para-que-eeuu-preserve-el-control-de-los-chips-noticia-1723273",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-17T21:08:54.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "bloomberg_linea-5aace60083",
       "titulo": "Wall Street prolonga su recuperación y Nvidia se dispara casi 12% tras anuncios sobre IA",
       "url": "https://www.bloomberglinea.com/mercados/sp-500-extiende-su-recuperacion-de-la-mano-de-nvidia-y-a-la-espera-de-los-resultados-de-micron/",
@@ -493,6 +574,15 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-12-17T20:36:11.000Z",
       "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "semana_economica-d9500b94d9",
+      "titulo": "III Club del Talento: El nuevo orden del trabajo hacia el 2027",
+      "url": "https://www.semanaeconomica.com/management/talento-y-cultura/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-12-17T20:12:56.000Z",
+      "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
     {
@@ -757,15 +847,6 @@
       "semaforo": "VERDE"
     },
     {
-      "id": "infobae-7d928ca33d",
-      "titulo": "Precio del GNV, GLP, diésel y gasolina en Perú para hoy, jueves 17 de diciembre de 2026",
-      "url": "https://www.infobae.com/peru/2026/12/17/precio-del-gnv-glp-diesel-y-gasolina-en-peru-para-hoy-jueves-17-de-diciembre-de-2026/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-17T15:25:12.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-e8c861c63d",
       "titulo": "Advierten alto riesgo de créditos en dólares a grandes empresas: ¿habrá vigilancia?",
       "url": "https://gestion.pe/economia/empresas/bcrp-advierte-alto-riesgo-de-creditos-en-dolares-a-grandes-empresas-habra-vigilancia-noticia/",
@@ -791,15 +872,6 @@
       "fecha_iso": "2026-12-17T15:18:56.000Z",
       "categoria": "Mundo",
       "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-d36a5f0df2",
-      "titulo": "Perú: exportaciones mineras rompen récord histórico a setiembre y crecen 47.9%",
-      "url": "https://andina.pe/agencia/noticia-peru-exportaciones-mineras-rompen-record-historico-a-setiembre-y-crecen-479-1104118.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-17T15:18:22.000Z",
-      "categoria": "Minería y metales",
-      "semaforo": "VERDE"
     },
     {
       "id": "bloomberg_linea-1cc95d2275",
@@ -856,15 +928,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "bloomberg_linea-356b869ede",
-      "titulo": "Micron prevé un fuerte crecimiento de sus resultados, pero persisten dudas sobre el futuro de la IA",
-      "url": "https://www.bloomberglinea.com/mercados/micron-preve-un-fuerte-crecimiento-de-sus-resultados-pero-persisten-dudas-sobre-el-futuro-de-la-ia/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-17T12:41:25.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-d0f135bfdf",
       "titulo": "BIM en construcción conquista a 7 de cada 10 empresas, pero su uso aún tiene 4 desafíos",
       "url": "https://gestion.pe/economia/bim-tecnologia-clave-en-peru-conquista-a-7-de-cada-10-empresas-de-la-construccion-pero-su-uso-aun-tiene-4-desafios-noticia/",
@@ -901,15 +964,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "rpp-51e0e5ed3e",
-      "titulo": "Precio del dólar Perú y tipo de cambio hoy 17 de diciembre del 2026",
-      "url": "https://rpp.pe/economia/economia/precio-del-dolar-peru-y-tipo-de-cambio-hoy-17-de-diciembre-del-2026-noticia-1723156",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-17T11:05:39.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "la_republica-1fa9760c24",
       "titulo": "Precio del dólar hoy en Perú, jueves 17 de diciembre: revisa el tipo de cambio en bancos y casas de cambio",
       "url": "https://larepublica.pe/economia/precio-del-dolar/2026/12/17/precio-del-dolar-hoy-en-peru-jueves-17-de-diciembre-revisa-el-tipo-de-cambio-en-bancos-y-casas-de-cambio-1324096",
@@ -934,15 +988,6 @@
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-17T11:00:01.000Z",
       "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-2c47925275",
-      "titulo": "Argentina: dólar blue hoy a cuánto cotiza este jueves 17 de diciembre",
-      "url": "https://rpp.pe/mundo/argentina/argentina-dolar-blue-hoy-a-cuanto-cotiza-este-jueves-17-de-diciembre-noticia-1723153",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-17T10:59:39.000Z",
-      "categoria": "Dólar y BCRP",
       "semaforo": "AMARILLO"
     },
     {
@@ -997,60 +1042,6 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-12-17T04:15:00.000Z",
       "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-1e80ee3904",
-      "titulo": "Precios de papa y arroz, estrellas del Perú, al alza: riesgo por El Niño preocupa en estas zonas",
-      "url": "https://gestion.pe/economia/precios-de-papa-y-arroz-los-cultivos-estrella-del-peru-para-consumo-interno-al-alza-riesgo-por-el-nino-preocupa-en-estas-zonas-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-17T04:05:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-f2d9e7c688",
-      "titulo": "Gestores de bonos se blindan ante un El Niño sin precedentes, ¿qué pasa en Perú?",
-      "url": "https://gestion.pe/mundo/internacional/gestores-de-bonos-se-blindan-ante-los-riesgos-de-un-el-nino-sin-precedentes-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-17T03:00:00.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-9f32541de6",
-      "titulo": "Freddo, la cadena argentina que va por sabores peruanos: ¿dónde abrirá nuevas gelaterías y por qué crece más de 30%?",
-      "url": "https://elcomercio.pe/economia/dia-1/freddo-la-cadena-argentina-que-va-por-sabores-peruanos-donde-abrira-nuevas-gelaterias-y-por-que-crece-mas-de-30-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-17T02:52:03.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-77859a376e",
-      "titulo": "De Miraflores a Lima Norte: la oferta de Multifamily, los edificios construidos para alquilar, crece en la capital, ¿qué proyectos vienen?",
-      "url": "https://elcomercio.pe/economia/dia-1/de-miraflores-a-lima-norte-la-oferta-de-multifamily-los-edificios-construidos-para-alquilar-crece-en-la-capital-que-proyectos-vienen-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-17T02:47:19.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-a1dca71875",
-      "titulo": "El Niño pone a prueba a la economía peruana: ¿Por qué pierde fuerza y qué se espera para los primeros meses del 2027? Expertos lo explican",
-      "url": "https://elcomercio.pe/economia/el-nino-pone-a-prueba-a-la-economia-peruana-por-que-pierde-fuerza-y-que-se-espera-para-los-primeros-meses-del-2027-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-17T02:46:56.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-04347b586e",
-      "titulo": "La construcción podría caer en el primer trimestre de 2027 por El Niño costero, ¿qué pasará con la compra de viviendas?",
-      "url": "https://elcomercio.pe/economia/la-construccion-podria-caer-en-el-primer-trimestre-de-2027-por-el-nino-costero-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-17T02:45:16.000Z",
-      "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     }
   ]
