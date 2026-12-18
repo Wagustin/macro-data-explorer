@@ -1,52 +1,60 @@
 # Sombra de clasificación de noticias
 
-Generado 2026-12-18 21:01 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
+Generado 2026-12-18 21:58 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
 Acuerdo con producción, no precisión: producción no es la verdad. Para decidir, revisar a mano una muestra de los desacuerdos.
 
 ## Últimos 7 días
 
-Titulares comparados: 391. Corridas: 15 (preguntas 391, fallos 0). Latencia mediana 110 ms, p90 221 ms.
+Titulares comparados: 402. Corridas: 16 (preguntas 402, fallos 0). Latencia mediana 111 ms, p90 225 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 125/391 (32 %) | 94/274 (34 %) | 6 | 111 | 121 | 153 |
-| tema | 219/338 (65 %) | 206/295 (70 %) | 4 | 39 | 53 | 242 |
-| sentimiento | 207/338 (61 %) | 171/273 (63 %) | 1 | 64 | 67 | 206 |
-| relevante sí/no | 350/391 (90 %) | | | | | |
+| relevancia | 129/402 (32 %) | 98/279 (35 %) | 6 | 117 | 123 | 156 |
+| tema | 227/348 (65 %) | 214/305 (70 %) | 4 | 39 | 54 | 251 |
+| sentimiento | 212/348 (61 %) | 174/279 (62 %) | 1 | 68 | 69 | 210 |
+| relevante sí/no | 361/402 (90 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
-| ALTA | 6 | 23 | 110 | 4 |
-| MEDIA | 2 | 9 | 82 | 2 |
-| BAJA | 0 | 8 | 79 | 3 |
-| NINGUNA | 0 | 1 | 31 | 31 |
+| ALTA | 7 | 24 | 115 | 4 |
+| MEDIA | 2 | 9 | 83 | 2 |
+| BAJA | 0 | 8 | 81 | 3 |
+| NINGUNA | 0 | 1 | 31 | 32 |
 
 ## Desde el inicio
 
-Titulares comparados: 391. Corridas: 15 (preguntas 391, fallos 0). Latencia mediana 110 ms, p90 221 ms.
+Titulares comparados: 402. Corridas: 16 (preguntas 402, fallos 0). Latencia mediana 111 ms, p90 225 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 125/391 (32 %) | 94/274 (34 %) | 6 | 111 | 121 | 153 |
-| tema | 219/338 (65 %) | 206/295 (70 %) | 4 | 39 | 53 | 242 |
-| sentimiento | 207/338 (61 %) | 171/273 (63 %) | 1 | 64 | 67 | 206 |
-| relevante sí/no | 350/391 (90 %) | | | | | |
+| relevancia | 129/402 (32 %) | 98/279 (35 %) | 6 | 117 | 123 | 156 |
+| tema | 227/348 (65 %) | 214/305 (70 %) | 4 | 39 | 54 | 251 |
+| sentimiento | 212/348 (61 %) | 174/279 (62 %) | 1 | 68 | 69 | 210 |
+| relevante sí/no | 361/402 (90 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
-| ALTA | 6 | 23 | 110 | 4 |
-| MEDIA | 2 | 9 | 82 | 2 |
-| BAJA | 0 | 8 | 79 | 3 |
-| NINGUNA | 0 | 1 | 31 | 31 |
+| ALTA | 7 | 24 | 115 | 4 |
+| MEDIA | 2 | 9 | 83 | 2 |
+| BAJA | 0 | 8 | 81 | 3 |
+| NINGUNA | 0 | 1 | 31 | 32 |
 
 ## Desacuerdos recientes (máx. 25)
 
 | Fecha | Titular | Producción (rel / tema / sent.) | Sombra (rel / tema / sent.) | Confianza |
 |---|---|---|---|---|
+| 2026-12-18 | El primer empleo es cada vez más difícil: 4 de cada 10 ofertas laborales exigen al menos … | BAJA / Economía y fiscal / NEGATIVO | BAJA / Economía y fiscal / NEUTRO | 0.99 / 1.00 / 0.93 |
+| 2026-12-18 | ProInversión adjudica cuatro proyectos eléctricos en La Libertad y Piura | ALTA / Energía / POSITIVO | BAJA / Energía / NEUTRO | 0.73 / 1.00 / 0.69 |
+| 2026-12-18 | Wall Street supera la decepción de Micron y prolonga ganancias en un ‘triple witching’ ré… | ALTA / Mundo / NEUTRO | BAJA / Bolsa y empresas / NEUTRO | 0.92 / 1.00 / 0.99 |
+| 2026-12-18 | Keiko Fujimori promulga la Ley MAPE que pone fin al Reinfo este 31 de diciembre del 2026 … | ALTA / Economía y fiscal / POSITIVO | BAJA / Economía y fiscal / NEUTRO | 0.59 / 0.99 / 0.85 |
+| 2026-12-18 | Electroperú impulsa la modernización del Complejo Hidroeléctrico del Mantaro con una inve… | ALTA / Energía / POSITIVO | BAJA / Energía / NEUTRO | 0.56 / 1.00 / 0.61 |
+| 2026-12-18 | Cambian al presidente del Banco de la Nación | MEDIA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.72 / 0.98 / 1.00 |
+| 2026-12-18 | Gobierno de Fujimori promulga Ley MAPE y dice “adiós” al Reinfo | ALTA / Economía y fiscal / POSITIVO | BAJA / Economía y fiscal / NEUTRO | 0.73 / 0.97 / 0.98 |
+| 2026-12-18 | Julio Velarde sobre inflación: “No vacilaremos en subir la tasa de interés si fuera neces… | ALTA / Dólar y BCRP / NEUTRO | MEDIA / Economía y fiscal / NEUTRO | 0.56 / 0.90 / 0.74 |
 | 2026-12-18 | Julio Velarde recomienda a las amas de casa que apuesten por este alimento que no ha subi… | ALTA / Dólar y BCRP / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.99 / 1.00 / 0.99 |
 | 2026-12-18 | Julio Velarde prevé que la inflación superará el doble de la meta del BCR al cierre de 20… | MEDIA / Dólar y BCRP / NEUTRO | BAJA / Economía y fiscal / NEGATIVO | 0.69 / 1.00 / 0.96 |
 | 2026-12-18 | Piura: niño de 12 años muere por dengue cuando era trasladado de Talara a Sullana | ALTA / Dólar y BCRP / NEGATIVO | NINGUNA / Mundo / NEUTRO | 0.99 / 0.98 / 0.99 |
@@ -64,11 +72,3 @@ Relevancia (filas: producción; columnas: sombra)
 | 2026-12-18 | Centros comerciales esperan ventas por más de S/8.000 millones en Navidad, pese a consumo… | MEDIA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / POSITIVO | 0.70 / 0.99 / 0.72 |
 | 2026-12-18 | Perú y Chile reafirman compromiso de fortalecer integración comercial a 20 años de acuerdo | MEDIA / Mundo / POSITIVO | BAJA / Economía y fiscal / NEUTRO | 0.99 / 0.99 / 0.77 |
 | 2026-12-18 | Mejores casinos online en Perú: ranking, bonos y análisis en 2026 | NINGUNA / Mundo / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.88 / 0.79 / 1.00 |
-| 2026-12-18 | Wall Street abre al alza pese a las caídas de fabricantes de chips | MEDIA / Mundo / NEUTRO | BAJA / Bolsa y empresas / NEUTRO | 0.90 / 0.98 / 0.99 |
-| 2026-12-18 | BCR reduce a 3% el crecimiento de la economía peruana para este 2026 y el próximo año | ALTA / Economía y fiscal / NEGATIVO | BAJA / Economía y fiscal / NEGATIVO | 0.82 / 0.99 / 0.83 |
-| 2026-12-18 | El canon minero más allá del cemento | ALTA / Economía y fiscal / NEGATIVO | BAJA / Minería y metales / NEUTRO | 0.69 / 0.68 / 0.99 |
-| 2026-12-18 | 634 municipalidades en el país ejecutaron menos de la mitad de su presupuesto de inversió… | MEDIA / Economía y fiscal / NEGATIVO | BAJA / Economía y fiscal / NEUTRO | 0.99 / 1.00 / 0.97 |
-| 2026-12-18 | Mina Arcata: Sierra Sun Group recibe aprobación ambiental para avanzar con exploraciones | MEDIA / Minería y metales / POSITIVO | BAJA / Minería y metales / NEUTRO | 0.69 / 1.00 / 0.82 |
-| 2026-12-18 | BCRP reduce a 3% la proyección de crecimiento de la economía peruana para el 2026, pero m… | ALTA / Economía y fiscal / NEGATIVO | BAJA / Economía y fiscal / NEUTRO | 0.84 / 0.95 / 0.73 |
-| 2026-12-18 | Electroperú proyecta invertir más de S/2.400 millones en modernización del complejo hidro… | ALTA / Economía y fiscal / NEGATIVO | MEDIA / Energía / NEUTRO | 0.56 / 1.00 / 0.58 |
-| 2026-12-18 | Economía peruana crecería 3% en 2026 y 2027: el golpe de El Niño en la ecuación | ALTA / Economía y fiscal / NEGATIVO | BAJA / Economía y fiscal / NEUTRO | 0.68 / 1.00 / 0.88 |
