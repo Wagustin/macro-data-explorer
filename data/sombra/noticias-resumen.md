@@ -1,45 +1,45 @@
 # Sombra de clasificación de noticias
 
-Generado 2026-12-19 11:02 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
+Generado 2026-12-19 12:02 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
 Acuerdo con producción, no precisión: producción no es la verdad. Para decidir, revisar a mano una muestra de los desacuerdos.
 
 ## Últimos 7 días
 
-Titulares comparados: 442. Corridas: 21 (preguntas 442, fallos 0). Latencia mediana 111 ms, p90 225 ms.
+Titulares comparados: 444. Corridas: 22 (preguntas 444, fallos 0). Latencia mediana 111 ms, p90 225 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 140/442 (32 %) | 104/305 (34 %) | 7 | 130 | 142 | 163 |
-| tema | 254/384 (66 %) | 239/338 (71 %) | 4 | 42 | 60 | 278 |
-| sentimiento | 234/384 (61 %) | 193/310 (62 %) | 1 | 73 | 76 | 234 |
-| relevante sí/no | 396/442 (90 %) | | | | | |
+| relevancia | 140/444 (32 %) | 104/306 (34 %) | 7 | 131 | 143 | 163 |
+| tema | 256/386 (66 %) | 241/340 (71 %) | 4 | 42 | 60 | 280 |
+| sentimiento | 235/386 (61 %) | 194/311 (62 %) | 1 | 74 | 76 | 235 |
+| relevante sí/no | 398/444 (90 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
 | ALTA | 8 | 28 | 124 | 4 |
-| MEDIA | 2 | 11 | 93 | 3 |
+| MEDIA | 2 | 11 | 95 | 3 |
 | BAJA | 0 | 9 | 88 | 4 |
 | NINGUNA | 0 | 1 | 34 | 33 |
 
 ## Desde el inicio
 
-Titulares comparados: 442. Corridas: 21 (preguntas 442, fallos 0). Latencia mediana 111 ms, p90 225 ms.
+Titulares comparados: 444. Corridas: 22 (preguntas 444, fallos 0). Latencia mediana 111 ms, p90 225 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 140/442 (32 %) | 104/305 (34 %) | 7 | 130 | 142 | 163 |
-| tema | 254/384 (66 %) | 239/338 (71 %) | 4 | 42 | 60 | 278 |
-| sentimiento | 234/384 (61 %) | 193/310 (62 %) | 1 | 73 | 76 | 234 |
-| relevante sí/no | 396/442 (90 %) | | | | | |
+| relevancia | 140/444 (32 %) | 104/306 (34 %) | 7 | 131 | 143 | 163 |
+| tema | 256/386 (66 %) | 241/340 (71 %) | 4 | 42 | 60 | 280 |
+| sentimiento | 235/386 (61 %) | 194/311 (62 %) | 1 | 74 | 76 | 235 |
+| relevante sí/no | 398/444 (90 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
 | ALTA | 8 | 28 | 124 | 4 |
-| MEDIA | 2 | 11 | 93 | 3 |
+| MEDIA | 2 | 11 | 95 | 3 |
 | BAJA | 0 | 9 | 88 | 4 |
 | NINGUNA | 0 | 1 | 34 | 33 |
 
@@ -47,6 +47,8 @@ Relevancia (filas: producción; columnas: sombra)
 
 | Fecha | Titular | Producción (rel / tema / sent.) | Sombra (rel / tema / sent.) | Confianza |
 |---|---|---|---|---|
+| 2026-12-19 | Dejemos de alimentar al monstruo de la ocupación informal del territorio: la vivienda for… | MEDIA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / POSITIVO | 0.92 / 1.00 / 0.64 |
+| 2026-12-19 | Chancay y el desafío de industrializar las regiones | MEDIA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.68 / 1.00 / 0.98 |
 | 2026-12-19 | Créditos: ¿las empresas afectadas por El Niño necesitarán de un nuevo ‘Reactiva’? | MEDIA / Economía y fiscal / NEUTRO | MEDIA / Bolsa y empresas / NEUTRO | 0.91 / 0.58 / 1.00 |
 | 2026-12-19 | Ladrillos Pirámide prepara planta ante El Niño y sienta bases para internacionalización | BAJA / Bolsa y empresas / POSITIVO | MEDIA / Bolsa y empresas / NEUTRO | 0.62 / 0.88 / 0.95 |
 | 2026-12-19 | Hogares peruanos moderan sus gastos con tarjeta, ¿qué compras se redujeron? | MEDIA / Economía y fiscal / NEGATIVO | BAJA / Economía y fiscal / NEUTRO | 0.99 / 1.00 / 0.99 |
@@ -70,5 +72,3 @@ Relevancia (filas: producción; columnas: sombra)
 | 2026-12-19 | Guillermo Shinno tras promulgar Ley MAPE: "desde el 1 de enero toda minería ilegal va a s… | ALTA / Minería y metales / POSITIVO | BAJA / Minería y metales / NEUTRO | 0.54 / 1.00 / 0.82 |
 | 2026-12-19 | Microsoft busca proteger sus sistemas del avance de la IA con cifrado poscuántico para 20… | MEDIA / Mundo / NEUTRO | BAJA / Bolsa y empresas / NEUTRO | 0.82 / 0.99 / 1.00 |
 | 2026-12-19 | Donald Trump aseguró que algo "muy dramático" ocurrirá en Cuba antes de dos años | NINGUNA / - / - | BAJA / Mundo / NEUTRO | 0.96 / 1.00 / 1.00 |
-| 2026-12-19 | Ecuador cambia las reglas para portar armas en 2027: requisitos, permisos, plazos y sanci… | NINGUNA / - / - | BAJA / Mundo / NEUTRO | 0.75 / 0.97 / 1.00 |
-| 2026-12-19 | Gobierno tras firma de la Ley Mape: "El que elija seguir en la ilegalidad tiene una sola … | ALTA / Minería y metales / POSITIVO | BAJA / Economía y fiscal / NEUTRO | 0.85 / 0.83 / 0.97 |
