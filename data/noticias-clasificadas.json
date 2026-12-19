@@ -1,13 +1,7 @@
 {
- "actualizado": "2026-12-19T01:01:46.419Z",
+ "actualizado": "2026-12-19T04:01:42.273Z",
  "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
  "items": {
-  "el_comercio-fbe8baa400": {
-   "relevancia": "ALTA",
-   "tema": "Dólar y BCRP",
-   "sentimiento": "NEUTRO",
-   "empresas": []
-  },
   "el_comercio-5a1d3fbb17": {
    "relevancia": "MEDIA",
    "tema": "Economía y fiscal",
@@ -40,12 +34,6 @@
    "sentimiento": "NEUTRO",
    "empresas": []
   },
-  "bloomberg_linea-20225f6a2f": {
-   "relevancia": "NINGUNA",
-   "tema": "Mundo",
-   "sentimiento": "NEUTRO",
-   "empresas": []
-  },
   "bloomberg_linea-109b23d9ca": {
    "relevancia": "ALTA",
    "tema": "Minería y metales",
@@ -70,12 +58,6 @@
    "sentimiento": "NEGATIVO",
    "empresas": []
   },
-  "andina-929d5f9e66": {
-   "relevancia": "ALTA",
-   "tema": "Economía y fiscal",
-   "sentimiento": "POSITIVO",
-   "empresas": []
-  },
   "infobae-515adfca9d": {
    "relevancia": "BAJA",
    "tema": "Energía",
@@ -85,24 +67,6 @@
   "el_comercio-38400d37e9": {
    "relevancia": "BAJA",
    "tema": "Economía y fiscal",
-   "sentimiento": "NEUTRO",
-   "empresas": []
-  },
-  "infobae-c71c3cb65c": {
-   "relevancia": "MEDIA",
-   "tema": "Energía",
-   "sentimiento": "NEGATIVO",
-   "empresas": []
-  },
-  "infobae-fb02720ebb": {
-   "relevancia": "BAJA",
-   "tema": "Energía",
-   "sentimiento": "NEUTRO",
-   "empresas": []
-  },
-  "infobae-05e68c5345": {
-   "relevancia": "MEDIA",
-   "tema": "Bolsa y empresas",
    "sentimiento": "NEUTRO",
    "empresas": []
   },
@@ -252,12 +216,6 @@
    "sentimiento": "NEUTRO",
    "empresas": []
   },
-  "andina-5cf1689c2a": {
-   "relevancia": "MEDIA",
-   "tema": "Economía y fiscal",
-   "sentimiento": "NEUTRO",
-   "empresas": []
-  },
   "infobae-2f3fbf0942": {
    "relevancia": "MEDIA",
    "tema": "Economía y fiscal",
@@ -268,12 +226,6 @@
    "relevancia": "MEDIA",
    "tema": "Economía y fiscal",
    "sentimiento": "NEGATIVO",
-   "empresas": []
-  },
-  "andina-1025fb5c1f": {
-   "relevancia": "MEDIA",
-   "tema": "Economía y fiscal",
-   "sentimiento": "NEUTRO",
    "empresas": []
   },
   "la_republica-89af31712e": {
@@ -460,12 +412,6 @@
    "sentimiento": "NEUTRO",
    "empresas": []
   },
-  "rpp-d016f3fbef": {
-   "relevancia": "MEDIA",
-   "tema": "Dólar y BCRP",
-   "sentimiento": "NEUTRO",
-   "empresas": []
-  },
   "infobae-0f27eba2c2": {
    "relevancia": "ALTA",
    "tema": "Dólar y BCRP",
@@ -532,12 +478,6 @@
    "relevancia": "BAJA",
    "tema": "Economía y fiscal",
    "sentimiento": "NEGATIVO",
-   "empresas": []
-  },
-  "rpp-54a9ec22f6": {
-   "relevancia": "ALTA",
-   "tema": "Dólar y BCRP",
-   "sentimiento": "NEUTRO",
    "empresas": []
   },
   "andina-da89b8b4e3": {
@@ -648,6 +588,62 @@
    "empresas": [
     "PETROBC1"
    ]
+  },
+  "infobae-a0730e056a": {
+   "relevancia": "BAJA",
+   "tema": "Bolsa y empresas",
+   "sentimiento": "NEGATIVO",
+   "empresas": []
+  },
+  "andina-f7d682ef1e": {
+   "relevancia": "BAJA",
+   "tema": "Economía y fiscal",
+   "sentimiento": "NEUTRO",
+   "empresas": []
+  },
+  "gestion-b0e676a0d5": {
+   "relevancia": "ALTA",
+   "tema": "Bolsa y empresas",
+   "sentimiento": "POSITIVO",
+   "empresas": [
+    "BACKUAC1"
+   ]
+  },
+  "gestion-6aef2b0270": {
+   "relevancia": "MEDIA",
+   "tema": "Economía y fiscal",
+   "sentimiento": "NEUTRO",
+   "empresas": []
+  },
+  "el_comercio-855dd44df3": {
+   "relevancia": "ALTA",
+   "tema": "Dólar y BCRP",
+   "sentimiento": "NEUTRO",
+   "empresas": []
+  },
+  "andina-7b9cc1b0d8": {
+   "relevancia": "MEDIA",
+   "tema": "Energía",
+   "sentimiento": "POSITIVO",
+   "empresas": []
+  },
+  "gestion-15ff3d5803": {
+   "relevancia": "MEDIA",
+   "tema": "Economía y fiscal",
+   "sentimiento": "POSITIVO",
+   "empresas": []
+  },
+  "rpp-6c5930afa2": {
+   "relevancia": "MEDIA",
+   "tema": "Economía y fiscal",
+   "sentimiento": "POSITIVO",
+   "empresas": []
+  },
+  "infobae-a1226eb23d": {
+   "relevancia": "BAJA",
+   "tema": "Economía y fiscal",
+   "sentimiento": "NEUTRO",
+   "empresas": []
   }
  },
  "descartados": [
@@ -1508,6 +1504,7 @@
   "rpp-185cbfbbe4",
   "rpp-3fa0e73055",
   "bloomberg_linea-20505e38b2",
-  "bloomberg_linea-535a70650a"
+  "bloomberg_linea-535a70650a",
+  "andina-8df7786e46"
  ]
 }

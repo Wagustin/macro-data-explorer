@@ -1,52 +1,61 @@
 # Sombra de clasificación de noticias
 
-Generado 2026-12-19 01:01 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
+Generado 2026-12-19 04:01 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
 Acuerdo con producción, no precisión: producción no es la verdad. Para decidir, revisar a mano una muestra de los desacuerdos.
 
 ## Últimos 7 días
 
-Titulares comparados: 422. Corridas: 17 (preguntas 422, fallos 0). Latencia mediana 110.5 ms, p90 222 ms.
+Titulares comparados: 432. Corridas: 18 (preguntas 432, fallos 0). Latencia mediana 110 ms, p90 221 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 131/422 (31 %) | 99/291 (34 %) | 7 | 124 | 133 | 158 |
-| tema | 238/365 (65 %) | 225/322 (70 %) | 4 | 39 | 56 | 266 |
-| sentimiento | 222/365 (61 %) | 182/293 (62 %) | 1 | 71 | 74 | 219 |
-| relevante sí/no | 378/422 (90 %) | | | | | |
+| relevancia | 134/432 (31 %) | 100/298 (34 %) | 7 | 127 | 139 | 159 |
+| tema | 247/374 (66 %) | 232/329 (71 %) | 4 | 41 | 58 | 271 |
+| sentimiento | 226/374 (60 %) | 185/300 (62 %) | 1 | 73 | 75 | 225 |
+| relevante sí/no | 386/432 (89 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
-| ALTA | 8 | 27 | 122 | 4 |
-| MEDIA | 2 | 9 | 88 | 2 |
-| BAJA | 0 | 8 | 81 | 4 |
-| NINGUNA | 0 | 1 | 33 | 33 |
+| ALTA | 8 | 28 | 123 | 4 |
+| MEDIA | 2 | 9 | 91 | 3 |
+| BAJA | 0 | 8 | 84 | 4 |
+| NINGUNA | 0 | 1 | 34 | 33 |
 
 ## Desde el inicio
 
-Titulares comparados: 422. Corridas: 17 (preguntas 422, fallos 0). Latencia mediana 110.5 ms, p90 222 ms.
+Titulares comparados: 432. Corridas: 18 (preguntas 432, fallos 0). Latencia mediana 110 ms, p90 221 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 131/422 (31 %) | 99/291 (34 %) | 7 | 124 | 133 | 158 |
-| tema | 238/365 (65 %) | 225/322 (70 %) | 4 | 39 | 56 | 266 |
-| sentimiento | 222/365 (61 %) | 182/293 (62 %) | 1 | 71 | 74 | 219 |
-| relevante sí/no | 378/422 (90 %) | | | | | |
+| relevancia | 134/432 (31 %) | 100/298 (34 %) | 7 | 127 | 139 | 159 |
+| tema | 247/374 (66 %) | 232/329 (71 %) | 4 | 41 | 58 | 271 |
+| sentimiento | 226/374 (60 %) | 185/300 (62 %) | 1 | 73 | 75 | 225 |
+| relevante sí/no | 386/432 (89 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
-| ALTA | 8 | 27 | 122 | 4 |
-| MEDIA | 2 | 9 | 88 | 2 |
-| BAJA | 0 | 8 | 81 | 4 |
-| NINGUNA | 0 | 1 | 33 | 33 |
+| ALTA | 8 | 28 | 123 | 4 |
+| MEDIA | 2 | 9 | 91 | 3 |
+| BAJA | 0 | 8 | 84 | 4 |
+| NINGUNA | 0 | 1 | 34 | 33 |
 
 ## Desacuerdos recientes (máx. 25)
 
 | Fecha | Titular | Producción (rel / tema / sent.) | Sombra (rel / tema / sent.) | Confianza |
 |---|---|---|---|---|
+| 2026-12-19 | Navidad impulsaría las ventas de centros comerciales y superarían los S/ 8.000 millones | BAJA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / POSITIVO | 0.73 / 0.98 / 0.97 |
+| 2026-12-19 | Defensoría del Pueblo solicitó al TC intervenir como amicus curiae en demanda competencia… | MEDIA / Economía y fiscal / POSITIVO | NINGUNA / Economía y fiscal / NEUTRO | 0.84 / 0.61 / 1.00 |
+| 2026-12-19 | Ministro Shinno: “Ley MAPE establece reglas claras para la formalización minera” | NINGUNA / - / - | BAJA / Minería y metales / NEUTRO | 0.93 / 1.00 / 0.96 |
+| 2026-12-19 | El Niño: MEF autoriza transferencia de S/ 176 millones para créditos a mypes | MEDIA / Economía y fiscal / POSITIVO | BAJA / Economía y fiscal / NEUTRO | 0.77 / 1.00 / 0.81 |
+| 2026-12-19 | Minem: cuatro proyectos eléctricos fortalecerán suministro en La Libertad y Piura | MEDIA / Energía / POSITIVO | BAJA / Energía / POSITIVO | 0.97 / 1.00 / 0.58 |
+| 2026-12-19 | Precio del dólar revisa el tipo de cambio del sábado 19 de diciembre de 2026 | ALTA / Dólar y BCRP / NEUTRO | BAJA / Dólar y BCRP / NEUTRO | 0.89 / 1.00 / 1.00 |
+| 2026-12-19 | Sunat puede fiscalizar a contribuyentes que no justifiquen sus compras, inversiones y gas… | MEDIA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.92 / 1.00 / 0.98 |
+| 2026-12-19 | Backus invertirá US$ 425 millones en Perú: ¿a qué destinará los recursos? | ALTA / Bolsa y empresas / POSITIVO | MEDIA / Bolsa y empresas / NEUTRO | 0.91 / 0.87 / 0.74 |
+| 2026-12-19 | Unión retira panetones por moho: Indecopi le exige explicar cómo evitará que se consuman | BAJA / Bolsa y empresas / NEGATIVO | BAJA / Bolsa y empresas / NEUTRO | 0.95 / 0.95 / 0.99 |
 | 2026-12-19 | Gobierno aprueba contrato para explotar petróleo en Piura por 30 años: nuevo operador del… | ALTA / Energía / POSITIVO | MEDIA / Energía / POSITIVO | 0.93 / 1.00 / 0.82 |
 | 2026-12-19 | Tipo de cambio hoy en el Perú: ¿en cuánto cerró el dólar este viernes 18 de diciembre? | ALTA / Dólar y BCRP / NEUTRO | BAJA / Dólar y BCRP / NEUTRO | 0.55 / 0.99 / 1.00 |
 | 2026-12-19 | Ley MAPE: Gobierno promulga norma que cierra el Reinfo y da un año para completar la form… | ALTA / Minería y metales / POSITIVO | MEDIA / Economía y fiscal / NEUTRO | 0.79 / 1.00 / 0.91 |
@@ -63,12 +72,3 @@ Relevancia (filas: producción; columnas: sombra)
 | 2026-12-19 | Gobierno transfiere S/ 176 millones al Fondo Crecer y FEDETUR ante fenómeno El Niño | MEDIA / Economía y fiscal / POSITIVO | BAJA / Economía y fiscal / NEUTRO | 0.87 / 1.00 / 0.98 |
 | 2026-12-19 | Gobierno transfiere S/ 176 millones a fondos para facilitar créditos a MYPE afectadas por… | MEDIA / Economía y fiscal / POSITIVO | BAJA / Economía y fiscal / NEUTRO | 0.78 / 1.00 / 0.69 |
 | 2026-12-19 | El Banco de la Nación tiene nuevo presidente: Erick Lahura entra por Germán Boza | MEDIA / Dólar y BCRP / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.86 / 0.98 / 1.00 |
-| 2026-12-19 | MTPE y Poder Judicial firman convenio para evitar barreras laborales por homonimia | BAJA / Economía y fiscal / NEUTRO | NINGUNA / Economía y fiscal / NEUTRO | 0.65 / 0.83 / 1.00 |
-| 2026-12-19 | Ministro Shinno: “Desde el 1 de enero, caerá todo el peso de la ley sobre minería ilegal” | ALTA / Minería y metales / POSITIVO | BAJA / Minería y metales / NEUTRO | 0.86 / 1.00 / 0.91 |
-| 2026-12-18 | El primer empleo es cada vez más difícil: 4 de cada 10 ofertas laborales exigen al menos … | BAJA / Economía y fiscal / NEGATIVO | BAJA / Economía y fiscal / NEUTRO | 0.99 / 1.00 / 0.93 |
-| 2026-12-18 | ProInversión adjudica cuatro proyectos eléctricos en La Libertad y Piura | ALTA / Energía / POSITIVO | BAJA / Energía / NEUTRO | 0.73 / 1.00 / 0.69 |
-| 2026-12-18 | Wall Street supera la decepción de Micron y prolonga ganancias en un ‘triple witching’ ré… | ALTA / Mundo / NEUTRO | BAJA / Bolsa y empresas / NEUTRO | 0.92 / 1.00 / 0.99 |
-| 2026-12-18 | Keiko Fujimori promulga la Ley MAPE que pone fin al Reinfo este 31 de diciembre del 2026 … | ALTA / Economía y fiscal / POSITIVO | BAJA / Economía y fiscal / NEUTRO | 0.59 / 0.99 / 0.85 |
-| 2026-12-18 | Electroperú impulsa la modernización del Complejo Hidroeléctrico del Mantaro con una inve… | ALTA / Energía / POSITIVO | BAJA / Energía / NEUTRO | 0.56 / 1.00 / 0.61 |
-| 2026-12-18 | Cambian al presidente del Banco de la Nación | MEDIA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.72 / 0.98 / 1.00 |
-| 2026-12-18 | Gobierno de Fujimori promulga Ley MAPE y dice “adiós” al Reinfo | ALTA / Economía y fiscal / POSITIVO | BAJA / Economía y fiscal / NEUTRO | 0.73 / 0.97 / 0.98 |
