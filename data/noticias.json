@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-19T05:10:03.453Z",
+  "actualizado": "2026-12-19T08:01:33.145Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -34,12 +34,12 @@
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 19
+      "items": 17
     },
     "la_republica": {
       "nombre": "La República Economía",
       "ok": true,
-      "items": 14
+      "items": 11
     },
     "infobae": {
       "nombre": "Infobae Perú",
@@ -54,7 +54,7 @@
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 13
+      "items": 14
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -63,6 +63,24 @@
     }
   },
   "noticias": [
+    {
+      "id": "andina-8097aed391",
+      "titulo": "Bono FEN benefició a 32,705 pescadores artesanales en sus tres primeros días",
+      "url": "https://andina.pe/agencia/noticia-bono-fen-beneficio-a-32705-pescadores-artesanales-sus-tres-primeros-dias-1104355.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-19T08:00:01.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "bloomberg_linea-c98c396068",
+      "titulo": "¿El sueño americano terminó? No pasaba desde la Gran Depresión: más personas salen de EE.UU. de las que llegan",
+      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/el-sueno-americano-termino-no-pasaba-desde-la-gran-depresion-mas-personas-salen-de-eeuu-de-las-que-llegan/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-19T07:00:02.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
     {
       "id": "infobae-49766f922d",
       "titulo": "“No hemos llegado ni al 20%”: WomenCEO anticipa lento avance de mujeres en directorios peruanos al 2027",
@@ -505,15 +523,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "rpp-fc78e03d5a",
-      "titulo": "Keiko Fujimori promulga la Ley MAPE que pone fin al Reinfo este 31 de diciembre del 2026 tras cinco prórrogas",
-      "url": "https://rpp.pe/economia/economia/keiko-fujimori-promulga-la-ley-mape-que-pone-fin-al-reinfo-este-31-de-diciembre-del-2026-tras-cinco-prorrogas-noticia-1723461",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-18T21:30:19.000Z",
-      "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "andina-7eaf6fd8a7",
       "titulo": "ProInversión adjudica cuatro proyectos eléctricos en La Libertad y Piura",
       "url": "https://andina.pe/agencia/noticia-proinversion-adjudica-cuatro-proyectos-electricos-la-libertad-y-piura-1104306.aspx",
@@ -556,15 +565,6 @@
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-18T21:03:49.000Z",
       "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-837052c6f0",
-      "titulo": "El primer empleo es cada vez más difícil: 4 de cada 10 ofertas laborales exigen al menos tres años de experiencia, según estudio de Cappes",
-      "url": "https://rpp.pe/economia/economia/el-primer-empleo-es-cada-vez-mas-dificil-4-de-cada-10-ofertas-laborales-exigen-al-menos-tres-anos-de-experiencia-segun-un-estudio-de-cappes-noticia-1723463",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-18T21:03:21.000Z",
-      "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
     {
@@ -883,15 +883,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "andina-616d1cffa2",
-      "titulo": "¿Cuál es la cotización del dólar hoy viernes 18 de diciembre del 2026?",
-      "url": "https://andina.pe/agencia/noticia-cual-es-cotizacion-del-dolar-hoy-viernes-18-diciembre-del-2026-1104251.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-18T14:45:17.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "VERDE"
-    },
-    {
       "id": "el_comercio-090acf6655",
       "titulo": "Perú y Corea firman memorándum para promover el intercambio comercial",
       "url": "https://elcomercio.pe/economia/peru-y-corea-suscriben-memorandum-sobre-cooperacion-para-promocion-del-comercio-ultimas-noticia/",
@@ -1006,6 +997,15 @@
       "fuente": "Bloomberg Línea",
       "fecha_iso": "2026-12-18T04:55:40.000Z",
       "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-34b98b1f04",
+      "titulo": "Proyecto “7 regiones” de Cálidda: primeras conexiones de gas saldrán entre 18 y 24 meses",
+      "url": "https://gestion.pe/economia/proyecto-7-regiones-primeras-conexiones-del-gas-natural-saldran-entre-18-a-24-meses-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-18T04:40:00.000Z",
+      "categoria": "Otros",
       "semaforo": "AMARILLO"
     }
   ]

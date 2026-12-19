@@ -1,52 +1,53 @@
 # Sombra de clasificación de noticias
 
-Generado 2026-12-19 05:10 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
+Generado 2026-12-19 08:01 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
 Acuerdo con producción, no precisión: producción no es la verdad. Para decidir, revisar a mano una muestra de los desacuerdos.
 
 ## Últimos 7 días
 
-Titulares comparados: 434. Corridas: 19 (preguntas 434, fallos 0). Latencia mediana 110.5 ms, p90 221 ms.
+Titulares comparados: 436. Corridas: 20 (preguntas 436, fallos 0). Latencia mediana 111 ms, p90 221 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 135/434 (31 %) | 101/300 (34 %) | 7 | 127 | 140 | 160 |
-| tema | 248/376 (66 %) | 233/331 (70 %) | 4 | 41 | 58 | 273 |
-| sentimiento | 228/376 (61 %) | 187/302 (62 %) | 1 | 73 | 75 | 227 |
-| relevante sí/no | 388/434 (89 %) | | | | | |
+| relevancia | 136/436 (31 %) | 102/302 (34 %) | 7 | 127 | 140 | 162 |
+| tema | 249/378 (66 %) | 234/333 (70 %) | 4 | 41 | 59 | 274 |
+| sentimiento | 230/378 (61 %) | 189/304 (62 %) | 1 | 73 | 75 | 229 |
+| relevante sí/no | 390/436 (89 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
 | ALTA | 8 | 28 | 124 | 4 |
-| MEDIA | 2 | 9 | 91 | 3 |
-| BAJA | 0 | 8 | 85 | 4 |
+| MEDIA | 2 | 9 | 92 | 3 |
+| BAJA | 0 | 8 | 86 | 4 |
 | NINGUNA | 0 | 1 | 34 | 33 |
 
 ## Desde el inicio
 
-Titulares comparados: 434. Corridas: 19 (preguntas 434, fallos 0). Latencia mediana 110.5 ms, p90 221 ms.
+Titulares comparados: 436. Corridas: 20 (preguntas 436, fallos 0). Latencia mediana 111 ms, p90 221 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 135/434 (31 %) | 101/300 (34 %) | 7 | 127 | 140 | 160 |
-| tema | 248/376 (66 %) | 233/331 (70 %) | 4 | 41 | 58 | 273 |
-| sentimiento | 228/376 (61 %) | 187/302 (62 %) | 1 | 73 | 75 | 227 |
-| relevante sí/no | 388/434 (89 %) | | | | | |
+| relevancia | 136/436 (31 %) | 102/302 (34 %) | 7 | 127 | 140 | 162 |
+| tema | 249/378 (66 %) | 234/333 (70 %) | 4 | 41 | 59 | 274 |
+| sentimiento | 230/378 (61 %) | 189/304 (62 %) | 1 | 73 | 75 | 229 |
+| relevante sí/no | 390/436 (89 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
 | ALTA | 8 | 28 | 124 | 4 |
-| MEDIA | 2 | 9 | 91 | 3 |
-| BAJA | 0 | 8 | 85 | 4 |
+| MEDIA | 2 | 9 | 92 | 3 |
+| BAJA | 0 | 8 | 86 | 4 |
 | NINGUNA | 0 | 1 | 34 | 33 |
 
 ## Desacuerdos recientes (máx. 25)
 
 | Fecha | Titular | Producción (rel / tema / sent.) | Sombra (rel / tema / sent.) | Confianza |
 |---|---|---|---|---|
+| 2026-12-19 | ¿El sueño americano terminó? No pasaba desde la Gran Depresión: más personas salen de EE.… | MEDIA / Mundo / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.98 / 0.90 / 0.99 |
 | 2026-12-19 | Precio del dólar hoy en Perú, sábado 19 de diciembre: revisa el tipo de cambio en bancos … | ALTA / Dólar y BCRP / NEUTRO | BAJA / Dólar y BCRP / NEUTRO | 0.89 / 0.99 / 1.00 |
 | 2026-12-19 | Minedu promete internet en colegios a nivel nacional en 2027, pero 6 mil instituciones aú… | BAJA / Economía y fiscal / NEUTRO | BAJA / Energía / NEUTRO | 0.99 / 0.95 / 1.00 |
 | 2026-12-19 | Navidad impulsaría las ventas de centros comerciales y superarían los S/ 8.000 millones | BAJA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / POSITIVO | 0.73 / 0.98 / 0.97 |
@@ -71,4 +72,3 @@ Relevancia (filas: producción; columnas: sombra)
 | 2026-12-19 | Gobierno aprueba transferencia de recursos para el Fondo Crecer y a FEDETUR ante el fenóm… | MEDIA / Mundo / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.88 / 1.00 / 0.98 |
 | 2026-12-19 | La Bolsa de Lima llegó a ganar 40% hasta setiembre del 2026, pero cerrará el año con un r… | ALTA / Bolsa y empresas / NEUTRO | BAJA / Bolsa y empresas / NEUTRO | 0.81 / 1.00 / 0.98 |
 | 2026-12-19 | BCR: Inversión privada crecerá 14% este año, pero 8,5% el próximo | ALTA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.83 / 1.00 / 0.94 |
-| 2026-12-19 | Gobierno transfiere S/ 176 millones al Fondo Crecer y FEDETUR ante fenómeno El Niño | MEDIA / Economía y fiscal / POSITIVO | BAJA / Economía y fiscal / NEUTRO | 0.87 / 1.00 / 0.98 |
