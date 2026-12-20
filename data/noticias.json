@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-20T20:31:35.128Z",
+  "actualizado": "2026-12-20T21:36:01.135Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -29,17 +29,17 @@
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 36
+      "items": 33
     },
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 6
+      "items": 9
     },
     "la_republica": {
       "nombre": "La República Economía",
       "ok": true,
-      "items": 9
+      "items": 8
     },
     "infobae": {
       "nombre": "Infobae Perú",
@@ -54,7 +54,7 @@
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 17
+      "items": 19
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -63,6 +63,60 @@
     }
   },
   "noticias": [
+    {
+      "id": "rpp-ed227ec577",
+      "titulo": "'Avengers: Doomsday' recauda 975 millones de dólares en su primer fin de semana",
+      "url": "https://rpp.pe/cine/internacional/avengers-doomsday-recauda-975-millones-de-dolares-en-su-primer-fin-de-semana-noticia-1723687",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-20T21:20:37.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-c04ce9b39a",
+      "titulo": "En el Perú un conjunto de 1.45 millones de jóvenes no estudian ni trabajan",
+      "url": "https://andina.pe/agencia/noticia-en-peru-un-conjunto-145-millones-jovenes-no-estudian-ni-trabajan-1104481.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-20T21:13:41.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "bloomberg_linea-40f9468c32",
+      "titulo": "Israel exige a Hamas entregar las armas en tres meses y amenaza con una ofensiva militar",
+      "url": "https://www.bloomberglinea.com/mundo/israel-exige-a-hamas-entregar-las-armas-en-tres-meses-y-amenaza-con-una-ofensiva-militar/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-20T21:12:12.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-0529c03df9",
+      "titulo": "Secretario de Comercio de Trump enfrenta nuevas críticas de los republicanos por chips de Nvidia",
+      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/secretario-de-comercio-de-trump-enfrenta-nuevas-criticas-de-los-republicanos-por-chips-de-nvidia/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-20T21:05:40.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-69ace54356",
+      "titulo": "El Senado de EE. UU. aprueba controles a la exportación de chips tras el escándalo de Nvidia",
+      "url": "https://rpp.pe/mundo/actualidad/el-senado-de-ee-uu-aprueba-controles-a-la-exportacion-de-chips-tras-el-escandalo-de-nvidia-noticia-1723686",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-20T20:54:12.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-a8a714fff9",
+      "titulo": "ONPE: Partidos representados en el Congreso recibirán 44 millones como financiamiento público directo durante el 2027",
+      "url": "https://rpp.pe/politica/congreso/onpe-partidos-representados-en-el-congreso-recibiran-44-millones-como-financiamiento-publico-directo-durante-el-2027-noticia-1723684",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-20T20:38:43.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
     {
       "id": "el_comercio-066730dab9",
       "titulo": "Precio del dólar en Perú: cuál fue el tipo de cambio del domingo 20 de diciembre",
@@ -631,15 +685,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "infobae-fefa8688e5",
-      "titulo": "Minem propone elevar a USD 1.817 millones la inversión en proyectos de transmisión eléctrica hasta 2036",
-      "url": "https://www.infobae.com/peru/2026/12/19/minem-propone-elevar-a-usd-1817-millones-la-inversion-en-proyectos-de-transmision-electrica-hasta-2036/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-19T22:16:39.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-686ab6cbf2",
       "titulo": "Quiet ambition: 4 de cada 10 candidatos dudan antes de asumir una jefatura",
       "url": "https://gestion.pe/economia/management-empleo/quiet-ambition-4-de-cada-10-candidatos-dudan-antes-de-asumir-una-jefatura-noticia/",
@@ -1000,15 +1045,6 @@
       "semaforo": "VERDE"
     },
     {
-      "id": "andina-7b9cc1b0d8",
-      "titulo": "Minem: cuatro proyectos eléctricos fortalecerán suministro en La Libertad y Piura",
-      "url": "https://andina.pe/agencia/noticia-minem-cuatro-proyectos-electricos-fortaleceran-suministro-la-libertad-y-piura-1104346.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-19T02:03:29.000Z",
-      "categoria": "Energía",
-      "semaforo": "VERDE"
-    },
-    {
       "id": "gestion-15ff3d5803",
       "titulo": "El Niño: MEF autoriza transferencia de S/ 176 millones para créditos a mypes",
       "url": "https://gestion.pe/economia/mef-autoriza-transferencia-de-s-176-millones-para-creditos-a-mype-ante-el-nino-noticia/",
@@ -1043,51 +1079,6 @@
       "fecha_iso": "2026-12-19T00:35:00.000Z",
       "categoria": "Dólar y BCRP",
       "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-b696ba589c",
-      "titulo": "Gobierno transfiere S/ 176 millones a fondos para facilitar créditos a MYPE afectadas por El Niño",
-      "url": "https://elcomercio.pe/economia/gobierno-transfiere-s-176-millones-a-fondos-para-facilitar-creditos-a-mype-afectadas-por-el-nino-ultimas-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-19T00:30:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-bd644d88b3",
-      "titulo": "No solo es la papa: la lechuga también golpea a las pollerías, ¿cómo se están adaptando los negocios?",
-      "url": "https://elcomercio.pe/economia/peru/no-solo-es-la-papa-la-lechuga-tambien-golpea-a-las-pollerias-como-se-estan-adaptando-los-negocios-fenomeno-el-nino-fen-pollo-a-la-brasa-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-18T23:52:06.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-5a1d3fbb17",
-      "titulo": "Contrataciones en el norte bajo la lupa por El Niño: ManpowerGroup advierte una desaceleración",
-      "url": "https://elcomercio.pe/economia/peru/contrataciones-en-el-norte-bajo-la-lupa-por-el-nino-manpowergroup-advierte-una-desaceleracion-empleo-empleo-en-peru-fen-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-18T23:40:19.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-29fdf53ee1",
-      "titulo": "Cálidda: Hay 40.000 usuarios de gas natural en Lima que podrían verse afectados por el fenómeno de El Niño",
-      "url": "https://elcomercio.pe/economia/calidda-hay-40000-usuarios-de-gas-natural-en-lima-que-podrian-verse-afectados-por-el-fenomeno-de-el-nino-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-18T23:34:23.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "mef-7ec6162557",
-      "titulo": "Gobierno aprueba transferencia de recursos para el Fondo Crecer y a FEDETUR ante el fenómeno El Niño",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1490232-gobierno-aprueba-transferencia-de-recursos-para-el-fondo-crecer-y-a-fedetur-ante-el-fenomeno-el-nino",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-18T23:25:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "VERDE"
     }
   ]
 }
