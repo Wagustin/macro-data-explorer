@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-20T11:01:42.700Z",
+  "actualizado": "2026-12-20T12:12:47.933Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,12 +24,12 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 39
+      "items": 40
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 32
+      "items": 35
     },
     "rpp": {
       "nombre": "RPP Noticias",
@@ -44,12 +44,12 @@
     "infobae": {
       "nombre": "Infobae Perú",
       "ok": true,
-      "items": 17
+      "items": 16
     },
     "semana_economica": {
       "nombre": "Semana Económica",
-      "ok": true,
-      "items": 15
+      "ok": false,
+      "items": 0
     },
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
@@ -63,6 +63,42 @@
     }
   },
   "noticias": [
+    {
+      "id": "la_republica-e9e18da7a3",
+      "titulo": "Precio del dólar hoy en Perú, domingo 20 de diciembre: revisa el tipo de cambio en bancos y casas de cambio",
+      "url": "https://larepublica.pe/economia/precio-del-dolar/2026/12/20/precio-del-dolar-hoy-en-peru-domingo-20-de-diciembre-revisa-el-tipo-de-cambio-en-bancos-y-casas-de-cambio-1455761",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-20T12:08:18.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-dcda08627d",
+      "titulo": "La economía peruana crecería 3% anual este 2026 y el 2027",
+      "url": "https://elcomercio.pe/economia/la-economia-peruana-creceria-3-anual-este-2026-y-el-2027-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-20T12:00:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-8acbb0a93c",
+      "titulo": "La pobreza que pudo evitarse",
+      "url": "https://elcomercio.pe/economia/opinion/la-pobreza-que-pudo-evitarse-por-waldo-mendoza-la-mirada-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-20T12:00:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-6f1a083d91",
+      "titulo": "Negocios entre familiares: ¿Sunat puede “utilizar” el parentesco en una fiscalización?",
+      "url": "https://gestion.pe/economia/negocios-entre-familiares-hasta-donde-puede-sunat-utilizar-el-parentesco-en-una-fiscalizacion-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-20T11:00:00.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
     {
       "id": "gestion-cef72fda77",
       "titulo": "Sector agro exportará menos en 2026: ¿cómo quedará la “competencia” con Chile?",
@@ -91,87 +127,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "semana_economica-1d8323c5a0",
-      "titulo": "El Niño reordena las prioridades en la lista de compras ante un verano anticipado",
-      "url": "https://www.semanaeconomica.com/sectores-empresas/consumo-masivo/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-20T09:21:19.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "semana_economica-f90c0488ac",
-      "titulo": "Inversión privada en el 2027: un ciclo expansivo que ganará fuerza y amplitud sectorial",
-      "url": "https://www.semanaeconomica.com/economia-finanzas/macroeconomia/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-20T09:20:18.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "semana_economica-5bf32fa68d",
-      "titulo": "Oportunidades en medio de la tormenta, por Pablo Leno",
-      "url": "https://www.semanaeconomica.com/economia-finanzas/mercado-de-valores/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-20T09:19:13.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "semana_economica-186dafdd25",
-      "titulo": "Gestionar en un mundo que no da tregua, por Dante Blotte",
-      "url": "https://www.semanaeconomica.com/management/gerencia/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-20T09:18:23.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "semana_economica-2b5b4b33f8",
-      "titulo": "Perú en el 2027: los obstáculos regulatorios que enfrentarán el sector privado",
-      "url": "https://www.semanaeconomica.com/legal-politica/politica/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-20T09:16:41.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "semana_economica-9660a77f83",
-      "titulo": "Perú al 2027: Un año de definiciones para la minería peruana",
-      "url": "https://www.semanaeconomica.com/sectores-empresas/mineria/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-20T09:15:56.000Z",
-      "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "semana_economica-610f76778f",
-      "titulo": "Perú en el 2027: Un año para dar el salto en la inteligencia artificial",
-      "url": "https://www.semanaeconomica.com/management/tecnologia/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-20T09:15:32.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "semana_economica-2049ffc56e",
-      "titulo": "Sectores primarios: Dos tiempos marcados por El Niño",
-      "url": "https://www.semanaeconomica.com/sectores-empresas/pesca/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-20T09:15:04.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "semana_economica-ff78b208b5",
-      "titulo": "Perú en el 2027: Un año de contrastes para los proyectos de infraestructura",
-      "url": "https://www.semanaeconomica.com/sectores-empresas/infraestructura/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-20T09:13:57.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "andina-a968ef21b6",
       "titulo": "Produce amplía pesca exploratoria de bonito hasta el 31 de diciembre por fenómeno El Niño",
       "url": "https://andina.pe/agencia/noticia-produce-amplia-pesca-exploratoria-bonito-hasta-31-diciembre-fenomeno-nino-1104408.aspx",
@@ -181,39 +136,12 @@
       "semaforo": "VERDE"
     },
     {
-      "id": "semana_economica-d9500b94d9",
-      "titulo": "La nueva directora de Banca Privada en la división Wealth&amp;Pensions de Scotiabank Perú y otras movidas empresariales",
-      "url": "https://www.semanaeconomica.com/management/talento-y-cultura/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-20T07:37:00.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "semana_economica-f23d155063",
-      "titulo": "El Perú merece más que resistir, por Fernando Eguiluz",
-      "url": "https://www.semanaeconomica.com/economia-finanzas/banca/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-20T07:14:15.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "rpp-31c1e9a61b",
       "titulo": "EE. UU. mata a cuatro personas en un nuevo ataque a una lancha en el Caribe",
       "url": "https://rpp.pe/mundo/actualidad/eeuu-mata-a-cuatro-personas-en-un-nuevo-ataque-a-una-lancha-en-el-caribe-noticia-1723624",
       "fuente": "RPP Noticias",
       "fecha_iso": "2026-12-20T05:20:19.000Z",
       "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "la_republica-e9e18da7a3",
-      "titulo": "Precio del dólar hoy en Perú, domingo 20 de diciembre: revisa el tipo de cambio en bancos y casas de cambio",
-      "url": "https://larepublica.pe/economia/precio-del-dolar/2026/12/20/precio-del-dolar-hoy-en-peru-domingo-20-de-diciembre-revisa-el-tipo-de-cambio-en-bancos-y-casas-de-cambio-1455761",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-12-20T05:00:00.000Z",
-      "categoria": "Dólar y BCRP",
       "semaforo": "AMARILLO"
     },
     {
@@ -998,6 +926,87 @@
       "fecha_iso": "2026-12-18T22:45:46.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "VERDE"
+    },
+    {
+      "id": "la_republica-d060664647",
+      "titulo": "Ley MAPE: Gobierno promulga norma que cierra el Reinfo y da un año para completar la formalización",
+      "url": "https://larepublica.pe/economia/2026/12/18/ley-mape-gobierno-promulga-norma-que-cierra-el-reinfo-y-da-un-ano-para-completar-la-formalizacion-hnews-410976",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-18T22:19:23.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-a40ce08b61",
+      "titulo": "Wall Street cierra en verde y Anthropic supera los 2 billones de dólares en capitalización",
+      "url": "https://elcomercio.pe/economia/mercados/wall-street-cierra-en-verde-y-anthropic-supera-los-2-billones-de-dolares-en-capitalizacion-l-mercados-l-wall-street-l-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-18T22:16:39.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-c199a9622c",
+      "titulo": "Dólar cierra la semana en S/ 3.477 ante expectativas de alza de tasas en EE. UU.",
+      "url": "https://andina.pe/agencia/noticia-dolar-cierra-semana-s-3477-ante-expectativas-alza-tasas-ee-uu-1104308.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-18T22:00:00.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "gestion-6bd2bcc165",
+      "titulo": "Tipo de cambio hoy en el Perú: ¿en cuánto cerró el dólar este viernes 18 de diciembre?",
+      "url": "https://gestion.pe/economia/mercados/tipo-de-cambio-hoy-en-el-peru-en-cuanto-cerro-el-dolar-este-viernes-18-de-diciembre-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-18T21:59:03.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-87b688c971",
+      "titulo": "El dólar cierra la semana en S/3,47 ante mayores expectativas de un alza de tasas en Estados Unidos",
+      "url": "https://elcomercio.pe/economia/peru/el-dolar-cierra-la-semana-en-s347-ante-mayores-expectativas-de-un-alza-de-tasas-en-estados-unidos-l-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-18T21:45:45.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-052837cd69",
+      "titulo": "Wall Street supera la decepción de Micron y prolonga ganancias en un ‘triple witching’ récord",
+      "url": "https://www.bloomberglinea.com/mercados/sp-500-cae-tras-previsiones-de-micron-mientras-wall-street-enfrenta-un-triple-witching-record/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-18T21:40:57.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-0691294856",
+      "titulo": "Electroperú impulsa la modernización del Complejo Hidroeléctrico del Mantaro con una inversión superior a S/2.479 millones",
+      "url": "https://elcomercio.pe/economia/peru/electroperu-impulsa-la-modernizacion-del-complejo-hidroelectrico-del-mantaro-con-una-inversion-superior-a-s2479-millones-l-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-18T21:32:05.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-7eaf6fd8a7",
+      "titulo": "ProInversión adjudica cuatro proyectos eléctricos en La Libertad y Piura",
+      "url": "https://andina.pe/agencia/noticia-proinversion-adjudica-cuatro-proyectos-electricos-la-libertad-y-piura-1104306.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-18T21:30:00.000Z",
+      "categoria": "Energía",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "el_comercio-d15accac7c",
+      "titulo": "Fenómeno El Niño: ¿qué hay detrás del alza del cacao, el café y el azúcar y a quién afecta?",
+      "url": "https://elcomercio.pe/ecdata/canasta-basica-precios-del-cacao-cafe-y-azucar-en-alza-los-factores-detras-de-la-subida-quien-gana-y-quien-pierde-bcr-keiko-fujimori-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-18T21:15:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
     }
   ]
 }
