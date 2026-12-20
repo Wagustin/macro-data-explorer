@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-20T15:31:33.846Z",
+  "actualizado": "2026-12-20T17:20:11.387Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,27 +24,27 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 41
+      "items": 40
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 36
+      "items": 37
     },
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 14
+      "items": 7
     },
     "la_republica": {
       "nombre": "La República Economía",
       "ok": true,
-      "items": 10
+      "items": 9
     },
     "infobae": {
       "nombre": "Infobae Perú",
       "ok": true,
-      "items": 18
+      "items": 21
     },
     "semana_economica": {
       "nombre": "Semana Económica",
@@ -54,7 +54,7 @@
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 16
+      "items": 15
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -64,11 +64,38 @@
   },
   "noticias": [
     {
-      "id": "rpp-ab3871dbac",
-      "titulo": "Ollas comunes de Piura denuncian desabastecimiento de alimentos en plena emergencia: última entrega de víveres fue en octubre",
-      "url": "https://rpp.pe/peru/piura/piura-ollas-comunes-denuncian-desabastecimiento-de-alimentos-en-plena-emergencia-por-lluvias-noticia-1723640",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-20T15:15:42.000Z",
+      "id": "infobae-590042220b",
+      "titulo": "¿Te llegó la carta de RR.HH.? Los cuatro errores que podrían alargar tu búsqueda de empleo en 2027",
+      "url": "https://www.infobae.com/peru/2026/12/20/te-llego-la-carta-de-rrhh-los-cuatro-errores-que-podrian-alargar-tu-busqueda-de-empleo-en-2027/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-20T17:10:22.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-d323f5a672",
+      "titulo": "El Niño: Gobierno de Perú dará 284 bonos de alquiler para damnificados, ¿cómo acceder?",
+      "url": "https://gestion.pe/economia/el-nino-gobierno-de-peru-dara-284-bonos-de-alquiler-para-damnificados-en-nueve-regiones-como-acceder-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-20T16:59:37.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-dc611a7e94",
+      "titulo": "Agroexportación peruana “en rojo”: estos dos cultivos generan la caída",
+      "url": "https://gestion.pe/economia/agroexportacion-peruana-en-rojo-en-2026-estos-dos-cultivos-generan-la-caida-hasta-ahora-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-20T16:56:54.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-936a0d7a91",
+      "titulo": "Fondos Mutuos muestran resiliencia y superan los S/ 65,650 millones al cierre de noviembre",
+      "url": "https://www.infobae.com/peru/2026/12/20/fondos-mutuos-muestran-resiliencia-y-superan-los-s-65650-millones-al-cierre-de-noviembre/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-20T16:51:00.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
@@ -77,8 +104,80 @@
       "titulo": "Precio del dólar en Perú hoy, domingo 20 de diciembre: cuál es el tipo de cambio del día",
       "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-hoy-en-peru-2026-cuanto-esta-el-dolar-este-domingo-20-de-diciembre-compra-y-venta-segun-el-bcrp-sbs-cotizacion-lbposting-noticia/",
       "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-20T14:58:34.000Z",
+      "fecha_iso": "2026-12-20T16:40:18.000Z",
       "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-fb4948cef2",
+      "titulo": "Huánuco y Huancavelica lideran el salto de las exportaciones regionales: envíos crecen hasta 399%",
+      "url": "https://elcomercio.pe/economia/peru/huanuco-y-huancavelica-lideran-el-salto-de-las-exportaciones-regionales-envios-crecen-hasta-399-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-20T16:29:08.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-cef72fda77",
+      "titulo": "Sector agro exportará menos en 2026: ¿cómo quedará la “competencia” con Chile?",
+      "url": "https://gestion.pe/economia/agro-de-peru-exportara-menos-toneladas-en-2026-como-quedara-la-competencia-con-chile-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-20T16:20:08.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-7e0a4fd140",
+      "titulo": "Exportaciones de las regiones del interior del Perú crecen 30% de enero a octubre 2026",
+      "url": "https://andina.pe/agencia/noticia-exportaciones-las-regiones-del-interior-del-peru-crecen-30-enero-a-octubre-2026-1104455.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-20T16:15:44.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "andina-c9df0e1584",
+      "titulo": "Perú impulsará financiamiento de negocios verdes y protección frente a desastres naturales",
+      "url": "https://andina.pe/agencia/noticia-peru-impulsara-financiamiento-negocios-verdes-y-proteccion-frente-a-desastres-naturales-1104452.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-20T16:00:54.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "gestion-baf25b7842",
+      "titulo": "Compras por Navidad: ¿cuánto pueden perder los negocios por fallas en sus sistemas de pago?",
+      "url": "https://gestion.pe/economia/empresas/compras-navidenas-cuanto-pueden-perder-los-negocios-por-fallas-en-sus-sistemas-de-pago-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-20T15:51:45.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-38d6c71f15",
+      "titulo": "Partidos políticos en el Congreso se repartirán más de S/ 44 millones por financiamiento público solo en 2027",
+      "url": "https://www.infobae.com/peru/2026/12/20/partidos-politicos-en-el-congreso-se-repartiran-mas-de-s-44-millones-por-financiamiento-directo-solo-en-2027/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-20T15:51:26.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-e8d0c64b61",
+      "titulo": "Ante escasez, EsSalud produce y reparte sus propios repelentes contra el zancudo del dengue: ¿dónde se distribuyen?",
+      "url": "https://www.infobae.com/peru/2026/12/20/ante-escasez-essalud-produce-y-reparte-sus-propios-repelentes-contra-el-zancudo-del-dengue-donde-se-distribuyen/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-20T15:38:50.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-ab3871dbac",
+      "titulo": "Ollas comunes de Piura denuncian desabastecimiento de alimentos en plena emergencia: última entrega de víveres fue en octubre",
+      "url": "https://rpp.pe/peru/piura/piura-ollas-comunes-denuncian-desabastecimiento-de-alimentos-en-plena-emergencia-por-lluvias-noticia-1723640",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-20T15:15:42.000Z",
+      "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
     {
@@ -262,29 +361,11 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-cef72fda77",
-      "titulo": "Sector agro exportará menos en 2026: ¿cómo quedará la “competencia” con Chile?",
-      "url": "https://gestion.pe/economia/agro-de-peru-exportara-menos-toneladas-en-2026-como-quedara-la-competencia-con-chile-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-20T10:36:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-b7332eaa0a",
       "titulo": "Marcas de maquillaje apuestan por sets y ediciones limitadas para impulsar ventas",
       "url": "https://gestion.pe/economia/empresas/marcas-de-maquillaje-apuestan-por-sets-y-ediciones-limitadas-para-impulsar-ventas-en-navidad-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2026-12-20T10:16:00.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-baf25b7842",
-      "titulo": "Compras por Navidad: ¿cuánto pueden perder los negocios por fallas en sus sistemas de pago?",
-      "url": "https://gestion.pe/economia/empresas/compras-navidenas-cuanto-pueden-perder-los-negocios-por-fallas-en-sus-sistemas-de-pago-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-20T09:58:00.000Z",
       "categoria": "Bolsa y empresas",
       "semaforo": "AMARILLO"
     },
@@ -388,15 +469,6 @@
       "semaforo": "VERDE"
     },
     {
-      "id": "rpp-86dec071ce",
-      "titulo": "Proinversión adjudicó cuatro proyectos eléctricos a Celeo Redes por 167,6 millones de dólares",
-      "url": "https://rpp.pe/economia/economia/proinversion-adjudico-cuatro-proyectos-electricos-a-celeo-redes-por-1676-millones-de-dolares-noticia-1723607",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-20T01:30:35.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-76caa7fa7a",
       "titulo": "Ladrillos Pirámide prepara planta ante El Niño y sienta bases para internacionalización",
       "url": "https://gestion.pe/economia/empresas/ladrillos-piramide-ampliara-plantas-ante-el-nino-y-desarrolla-lineas-que-abririan-mercados-del-exterior-noticia/",
@@ -442,33 +514,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "rpp-3176cf00d8",
-      "titulo": "Piura: reportan desabastecimiento de alimentos para cinco ollas comunes",
-      "url": "https://rpp.pe/rotafono/servicios-publicos/piura-reportan-desabastecimiento-de-alimentos-para-cinco-ollas-comunes-noticia-1723572",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-19T23:42:02.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-b6aac50bf5",
-      "titulo": "Cuba responde a EE. UU. y dice que no tiene \"fundamento militar o de seguridad\" para una invasión",
-      "url": "https://rpp.pe/mundo/actualidad/cuba-responde-a-ee-uu-y-dice-que-no-tiene-fundamento-militar-o-de-seguridad-para-una-invasion-noticia-1723592",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-19T23:27:54.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-dd15a6f50e",
-      "titulo": "Huancavelica: Gobierno entregará bono mensual de S/500 a familias afectadas por fatal deslizamiento de rocas y lodo",
-      "url": "https://rpp.pe/peru/actualidad/huancavelica-gobierno-entregara-bono-mensual-de-s-500-a-familias-afectadas-por-fatal-deslizamiento-de-rocas-y-lodo-noticia-1723588",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-19T23:00:31.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "la_republica-3323969638",
       "titulo": "Cobre y oro pierden valor: BCRP prevé cotizaciones más moderadas para 2027",
       "url": "https://larepublica.pe/economia/2026/12/19/cobre-y-oro-pierden-valor-bcrp-preve-cotizaciones-mas-moderadas-para-2027-hnews-1613974",
@@ -484,15 +529,6 @@
       "fuente": "Infobae Perú",
       "fecha_iso": "2026-12-19T22:16:39.000Z",
       "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-c9c4633bcf",
-      "titulo": "Irán acusó a Europa de complicidad en la guerra y de alimentar el caos en Oriente Medio",
-      "url": "https://rpp.pe/mundo/actualidad/iran-acuso-a-europa-de-complicidad-en-la-guerra-y-de-alimentar-el-caos-en-oriente-medio-noticia-1723582",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-19T21:55:04.000Z",
-      "categoria": "Mundo",
       "semaforo": "AMARILLO"
     },
     {
@@ -592,15 +628,6 @@
       "fuente": "Bloomberg Línea",
       "fecha_iso": "2026-12-19T18:07:41.000Z",
       "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-a24ee3ee39",
-      "titulo": "Gobierno promulga Ley Mape y seguirá formalizando a mineros tras cierre del Reinfo en 2027",
-      "url": "https://www.infobae.com/peru/2026/12/19/gobierno-promulga-ley-mape-y-seguira-formalizando-a-mineros-tras-cierre-del-reinfo-en-2027/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-19T17:28:03.000Z",
-      "categoria": "Minería y metales",
       "semaforo": "AMARILLO"
     },
     {
@@ -1016,15 +1043,6 @@
       "fecha_iso": "2026-12-18T22:45:54.000Z",
       "categoria": "Otros",
       "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-b5ebee76af",
-      "titulo": "Perupetro suscribe contrato del Lote 207 que prevé inversiones por US$ 400 millones",
-      "url": "https://andina.pe/agencia/noticia-perupetro-suscribe-contrato-del-lote-207-preve-inversiones-400-millones-1104309.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-18T22:45:46.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
     }
   ]
 }
