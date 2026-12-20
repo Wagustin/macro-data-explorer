@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-20T04:58:17.220Z",
+  "actualizado": "2026-12-20T08:01:36.843Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -34,12 +34,12 @@
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 12
+      "items": 13
     },
     "la_republica": {
       "nombre": "La República Economía",
       "ok": true,
-      "items": 10
+      "items": 11
     },
     "infobae": {
       "nombre": "Infobae Perú",
@@ -48,13 +48,13 @@
     },
     "semana_economica": {
       "nombre": "Semana Económica",
-      "ok": true,
-      "items": 15
+      "ok": false,
+      "items": 0
     },
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 16
+      "items": 15
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -63,6 +63,33 @@
     }
   },
   "noticias": [
+    {
+      "id": "andina-a968ef21b6",
+      "titulo": "Produce amplía pesca exploratoria de bonito hasta el 31 de diciembre por fenómeno El Niño",
+      "url": "https://andina.pe/agencia/noticia-produce-amplia-pesca-exploratoria-bonito-hasta-31-diciembre-fenomeno-nino-1104408.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-20T08:00:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "rpp-31c1e9a61b",
+      "titulo": "EE. UU. mata a cuatro personas en un nuevo ataque a una lancha en el Caribe",
+      "url": "https://rpp.pe/mundo/actualidad/eeuu-mata-a-cuatro-personas-en-un-nuevo-ataque-a-una-lancha-en-el-caribe-noticia-1723624",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-20T05:20:19.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-e9e18da7a3",
+      "titulo": "Precio del dólar hoy en Perú, domingo 20 de diciembre: revisa el tipo de cambio en bancos y casas de cambio",
+      "url": "https://larepublica.pe/economia/precio-del-dolar/2026/12/20/precio-del-dolar-hoy-en-peru-domingo-20-de-diciembre-revisa-el-tipo-de-cambio-en-bancos-y-casas-de-cambio-1455761",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-20T05:00:00.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
     {
       "id": "gestion-e3fcb5f7aa",
       "titulo": "El Niño extraordinario le restaría 2.3 puntos al crecimiento del Perú en 2026 y 2027",
@@ -838,15 +865,6 @@
       "semaforo": "VERDE"
     },
     {
-      "id": "semana_economica-8bbb066247",
-      "titulo": "Centenario: “La oficina refleja la cultura y la visión de una compañía”",
-      "url": "https://www.semanaeconomica.com/sectores-empresas/inmobiliario/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-18T22:50:50.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "bloomberg_linea-b99edf2dc2",
       "titulo": "Microsoft busca proteger sus sistemas del avance de la IA con cifrado poscuántico para 2027",
       "url": "https://www.bloomberglinea.com/negocios/microsoft-busca-proteger-sus-sistemas-del-avance-de-la-ia-con-cifrado-poscuantico-para-2027/",
@@ -892,15 +910,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "semana_economica-d431737502",
-      "titulo": "Geely Perú introduce Monjaro EM-i: confort, seguridad y potencia para una experiencia de lujo",
-      "url": "https://www.semanaeconomica.com/sectores-empresas/comercio/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-18T22:12:18.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "andina-c199a9622c",
       "titulo": "Dólar cierra la semana en S/ 3.477 ante expectativas de alza de tasas en EE. UU.",
       "url": "https://andina.pe/agencia/noticia-dolar-cierra-semana-s-3477-ante-expectativas-alza-tasas-ee-uu-1104308.aspx",
@@ -919,30 +928,12 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "semana_economica-2dfadef8f7",
-      "titulo": "Así se vivieron los Premios ESG 2026",
-      "url": "https://www.semanaeconomica.com/management/liderazgo/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-18T21:57:32.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "el_comercio-87b688c971",
       "titulo": "El dólar cierra la semana en S/3,47 ante mayores expectativas de un alza de tasas en Estados Unidos",
       "url": "https://elcomercio.pe/economia/peru/el-dolar-cierra-la-semana-en-s347-ante-mayores-expectativas-de-un-alza-de-tasas-en-estados-unidos-l-ultimas-noticia/",
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-18T21:45:45.000Z",
       "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "semana_economica-48c424a3d1",
-      "titulo": "Pangea reunió a clientes y aliados del sector telecom para cerrar el 2026",
-      "url": "https://www.semanaeconomica.com/sectores-empresas/telecomunicaciones/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-18T21:43:33.000Z",
-      "categoria": "Otros",
       "semaforo": "AMARILLO"
     },
     {
@@ -998,6 +989,24 @@
       "fecha_iso": "2026-12-18T21:03:49.000Z",
       "categoria": "Bolsa y empresas",
       "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-7399853407",
+      "titulo": "Nuevas sanciones de EE.UU. apuntan al suministro de paneles solares chinos a Cuba",
+      "url": "https://www.bloomberglinea.com/latinoamerica/nuevas-sanciones-de-eeuu-apuntan-al-suministro-de-paneles-solares-chinos-a-cuba/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-18T21:00:39.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-687ee7a012",
+      "titulo": "Minem entrega 78 autorizaciones a mineros artesanales de tres regiones",
+      "url": "https://andina.pe/agencia/noticia-minem-entrega-78-autorizaciones-a-mineros-artesanales-tres-regiones-1104304.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-18T21:00:00.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "VERDE"
     }
   ]
 }
