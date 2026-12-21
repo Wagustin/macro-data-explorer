@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-21T00:31:41.219Z",
+  "actualizado": "2026-12-21T03:31:34.998Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,17 +24,17 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 42
+      "items": 43
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 28
+      "items": 15
     },
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 10
+      "items": 11
     },
     "la_republica": {
       "nombre": "La República Economía",
@@ -44,7 +44,7 @@
     "infobae": {
       "nombre": "Infobae Perú",
       "ok": true,
-      "items": 15
+      "items": 17
     },
     "semana_economica": {
       "nombre": "Semana Económica",
@@ -64,20 +64,74 @@
   },
   "noticias": [
     {
+      "id": "el_comercio-cf77587d67",
+      "titulo": "Interbank: Indecopi anuncia investigación por caída de sus sistemas en aplicativo móvil y cajeros automáticos",
+      "url": "https://elcomercio.pe/economia/peru/interbank-indecopi-anuncia-investigacion-por-caida-de-sus-sistemas-en-aplicativo-movil-y-cajeros-automaticos-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-21T03:18:30.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-598de303f1",
+      "titulo": "Indecopi anuncia investigación a Interbank por inconvenientes en su aplicación móvil y cajeros automáticos",
+      "url": "https://www.infobae.com/peru/2026/12/21/indecopi-anuncia-investigacion-a-interbank-por-inconvenientes-en-su-aplicacion-movil-y-cajeros-automaticos/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-21T02:52:15.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "gestion-baf25b7842",
       "titulo": "Compras por Navidad: ¿cuánto pueden perder los negocios por fallas en sus sistemas de pago?",
       "url": "https://gestion.pe/economia/empresas/compras-navidenas-cuanto-pueden-perder-los-negocios-por-fallas-en-sus-sistemas-de-pago-noticia/",
       "fuente": "Gestión",
-      "fecha_iso": "2026-12-20T23:52:00.000Z",
+      "fecha_iso": "2026-12-21T02:39:08.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-64a497cda1",
+      "titulo": "Estados Unidos renueva una ley que permite espiar a extranjeros sin una orden judicial",
+      "url": "https://rpp.pe/mundo/actualidad/estados-unidos-renueva-una-ley-que-permite-espiar-a-extranjeros-sin-una-orden-judicial-noticia-1723717",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-21T02:22:21.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-a54d9a46a0",
+      "titulo": "Indecopi investiga a Interbank por fallas en su app y cajeros automáticos",
+      "url": "https://gestion.pe/economia/empresas/indecopi-inicia-investigacion-a-interbank-por-fallas-en-su-app-y-cajeros-automaticos-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-21T02:22:05.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-150c54b535",
+      "titulo": "Utilidades, licencias y feriados, los cambios laborales que podrían aprobarse el 2027",
+      "url": "https://gestion.pe/economia/management-empleo/utilidades-licencias-y-feriados-los-cambios-laborales-que-podrian-aprobarse-el-2027-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-21T01:21:00.000Z",
       "categoria": "Bolsa y empresas",
       "semaforo": "AMARILLO"
     },
     {
       "id": "infobae-73fa5492db",
-      "titulo": "Sistema de banco Interbank reporta problemas en cajeros y app por “trabajos preventivos”",
+      "titulo": "Sistema de Interbank reportó problemas en cajeros y banca móvil por “trabajos preventivos”",
       "url": "https://www.infobae.com/peru/2026/12/20/sistema-de-banco-interbank-reporta-problemas-en-cajeros-y-app-por-trabajos-preventivos/",
       "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-20T23:44:04.000Z",
+      "fecha_iso": "2026-12-21T00:49:41.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-6f1a083d91",
+      "titulo": "Negocios entre familiares: ¿Sunat puede “utilizar” el parentesco en una fiscalización?",
+      "url": "https://gestion.pe/economia/negocios-entre-familiares-hasta-donde-puede-sunat-utilizar-el-parentesco-en-una-fiscalizacion-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-21T00:40:00.000Z",
       "categoria": "Bolsa y empresas",
       "semaforo": "AMARILLO"
     },
@@ -595,15 +649,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-6f1a083d91",
-      "titulo": "Negocios entre familiares: ¿Sunat puede “utilizar” el parentesco en una fiscalización?",
-      "url": "https://gestion.pe/economia/negocios-entre-familiares-hasta-donde-puede-sunat-utilizar-el-parentesco-en-una-fiscalizacion-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-20T11:00:00.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "andina-a968ef21b6",
       "titulo": "Produce amplía pesca exploratoria de bonito hasta el 31 de diciembre por fenómeno El Niño",
       "url": "https://andina.pe/agencia/noticia-produce-amplia-pesca-exploratoria-bonito-hasta-31-diciembre-fenomeno-nino-1104408.aspx",
@@ -637,15 +682,6 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-12-20T02:51:00.000Z",
       "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-9fd77c337f",
-      "titulo": "¿Compraste un departamento o un auto? Sunat puede pedirte que sustentes el origen del dinero",
-      "url": "https://www.infobae.com/peru/2026/12/20/compraste-un-departamento-o-un-auto-sunat-puede-pedirte-que-sustentes-el-origen-del-dinero/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-20T02:24:44.000Z",
-      "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
     {
@@ -1007,60 +1043,6 @@
       "fecha_iso": "2026-12-19T12:17:54.000Z",
       "categoria": "Otros",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "el_comercio-40be81f353",
-      "titulo": "BCR: Inversión privada crecerá 14% este año, pero 8,5% el próximo",
-      "url": "https://elcomercio.pe/economia/peru/bcr-inversion-privada-crecera-14-este-ano-pero-85-el-proximo-fenomeno-de-el-nino-fenomeno-el-nino-fen-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-19T12:14:32.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-bcb7eb4d6f",
-      "titulo": "BCR reduce a 3% el crecimiento de la economía peruana para este 2026 y el próximo año",
-      "url": "https://elcomercio.pe/economia/peru/bcr-reduce-a-3-el-crecimiento-de-la-economia-peruana-para-este-2026-y-el-proximo-ano-l-ultimas-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-19T12:13:41.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-f28632eada",
-      "titulo": "Atender la urgencia, invertir en el futuro",
-      "url": "https://elcomercio.pe/economia/opinion/atender-la-urgencia-invertir-en-el-futuro-por-rossana-polastri-la-mirada-universidad-del-pacifico-fen-fenomeno-de-el-nino-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-19T12:00:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-24bd724b43",
-      "titulo": "Chancay y el desafío de industrializar las regiones",
-      "url": "https://elcomercio.pe/economia/opinion/chancay-y-el-desafio-de-industrializar-las-regiones-por-jesus-salaza-nishi-opinion-idis-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-19T11:54:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-8097aed391",
-      "titulo": "Bono FEN benefició a 32,705 pescadores artesanales en sus tres primeros días",
-      "url": "https://andina.pe/agencia/noticia-bono-fen-beneficio-a-32705-pescadores-artesanales-sus-tres-primeros-dias-1104355.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-19T08:00:01.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "bloomberg_linea-c98c396068",
-      "titulo": "¿El sueño americano terminó? No pasaba desde la Gran Depresión: más personas salen de EE.UU. de las que llegan",
-      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/el-sueno-americano-termino-no-pasaba-desde-la-gran-depresion-mas-personas-salen-de-eeuu-de-las-que-llegan/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-19T07:00:02.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
     }
   ]
 }
