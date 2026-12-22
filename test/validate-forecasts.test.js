@@ -6,6 +6,7 @@ import {
   validateRow,
   validateForecasts,
   simbolosSinNegociacion,
+  saltosSospechosos,
 } from "../scripts/validate-forecasts.js";
 
 function makePath(price = 100, length = 48) {
@@ -407,4 +408,52 @@ test("las bandas planas de una acción sin negociación no cuentan como descarta
   assert.equal(report.descartadas, 0);
   assert.equal(report.cobertura_ok, true);
   assert.equal(exito, true);
+});
+
+// Serie mensual sintética de 6 puntos con un único cambio de cierre en la posición `i`.
+function serieConSalto(factor, i = 3) {
+  return Array.from({ length: 6 }, (_, k) => ({ date: `2026-0${k + 1}-01`, close: k < i ? 10 : 10 * factor }));
+}
+
+test("saltosSospechosos detecta un salto ×3 y otro ÷3 en símbolos .LM", () => {
+  const history = { "AAA.LM": serieConSalto(3), "BBB.LM": serieConSalto(1 / 3) };
+  const out = saltosSospechosos(history);
+  assert.deepEqual(out.map((s) => s.symbol).sort(), ["AAA.LM", "BBB.LM"]);
+  const subida = out.find((s) => s.symbol === "AAA.LM");
+  assert.equal(subida.fecha, "2026-04-01");
+  assert.equal(subida.anterior, 10);
+  assert.equal(subida.actual, 30);
+  assert.equal(subida.ratio, 3);
+  assert.equal(out.find((s) => s.symbol === "BBB.LM").ratio, 0.3333);
+});
+
+test("saltosSospechosos ignora una variación ×2 y no marca series planas", () => {
+  const history = { "AAA.LM": serieConSalto(2), "BBB.LM": serieConSalto(1) };
+  assert.deepEqual(saltosSospechosos(history), []);
+});
+
+test("saltosSospechosos ignora símbolos que no son .LM si soloLima está activo", () => {
+  const history = { "PEN=X": serieConSalto(3), "AAA.LM": serieConSalto(3) };
+  assert.deepEqual([...new Set(saltosSospechosos(history).map((s) => s.symbol))], ["AAA.LM"]);
+  assert.deepEqual([...new Set(saltosSospechosos(history, { soloLima: false }).map((s) => s.symbol))].sort(), ["AAA.LM", "PEN=X"]);
+});
+
+test("validateForecasts añade saltos_sospechosos al informe sin cambiar la decisión", () => {
+  const recentDate = new Date(NOW).toISOString().slice(0, 10);
+  const history = {
+    "PEN=X": Array.from({ length: 30 }, () => ({ date: recentDate, close: 100 })),
+    "AAA.LM": Array.from({ length: 30 }, (_, i) => ({ date: recentDate, close: i < 20 ? 100 : 300 + i * 0.1 })),
+  };
+  const rows = [];
+  for (let h = 1; h <= 48; h++) {
+    rows.push(makeRow("PEN=X", h, 100));
+    rows.push(makeRow("AAA.LM", h, 100));
+  }
+  const { report, exito, validRows } = validateForecasts({ rows, history, previousCount: 96, now: NOW });
+  assert.deepEqual(report.saltos_sospechosos.simbolos, ["AAA.LM"]);
+  assert.equal(report.saltos_sospechosos.total, 1);
+  assert.equal(report.saltos_sospechosos.detalle.length, 1);
+  assert.equal(report.saltos_sospechosos.detalle[0].symbol, "AAA.LM");
+  assert.equal(exito, true);
+  assert.equal(validRows.length, 96);
 });

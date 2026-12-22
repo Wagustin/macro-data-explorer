@@ -56,6 +56,30 @@ export function simbolosSinNegociacion({ symbols = [], history = {}, estados = {
   return excluidos;
 }
 
+// Saltos mensuales sospechosos: close[i] / close[i-1] fuera de [1/umbral, umbral].
+// Suelen ser splits, agrupaciones o errores de la SMV sin ajustar; aquí solo se detectan.
+function detectarSaltos(history, { umbral, soloLima }) {
+  const out = [];
+  for (const [symbol, serie] of Object.entries(history || {})) {
+    if (soloLima && !symbol.endsWith(".LM")) continue;
+    if (!Array.isArray(serie)) continue;
+    for (let i = 1; i < serie.length; i++) {
+      const anterior = serie[i - 1]?.close;
+      const actual = serie[i]?.close;
+      if (!isPositiveFinite(anterior) || !isPositiveFinite(actual)) continue;
+      const ratio = actual / anterior;
+      if (ratio > umbral || ratio < 1 / umbral) {
+        out.push({ symbol, indice: i, serieLen: serie.length, fecha: serie[i].date, anterior, actual, ratio: Number(ratio.toFixed(4)) });
+      }
+    }
+  }
+  return out;
+}
+
+export function saltosSospechosos(history, { umbral = 2.5, soloLima = true } = {}) {
+  return detectarSaltos(history, { umbral, soloLima }).map(({ symbol, fecha, anterior, actual, ratio }) => ({ symbol, fecha, anterior, actual, ratio }));
+}
+
 export function validateRow(row) {
   // (a) All numbers finite and positive
   const quantiles = [row.last_close, row.p10, row.p25, row.p50, row.p75, row.p90];
@@ -111,6 +135,7 @@ export function validateForecasts({ rows, history = {}, previousCount = null, pr
   // discarded rows, missing symbols or stale series (they are simply not published).
   const allSymbols = new Set([...(Array.isArray(rows) ? rows : []).map((r) => r?.symbol), ...Object.keys(history)]);
   const sinNegociacion = simbolosSinNegociacion({ symbols: [...allSymbols], history, estados });
+  const saltos = saltosSospechosos(history);
   let filasSinNegociacion = 0;
 
   for (let i = 0; i < totalRows; i++) {
@@ -198,6 +223,11 @@ export function validateForecasts({ rows, history = {}, previousCount = null, pr
     simbolos_viejos: staleSymbols,
     simbolos_sin_negociacion: [...sinNegociacion].sort(),
     sin_negociacion: sinNegociacion.size,
+    saltos_sospechosos: {
+      total: saltos.length,
+      simbolos: [...new Set(saltos.map((s) => s.symbol))].sort(),
+      detalle: saltos.slice(0, 50),
+    },
   };
 
   return { validRows: publishableRows, report, exito };
