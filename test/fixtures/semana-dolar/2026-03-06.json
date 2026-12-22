@@ -1,0 +1,100 @@
+{
+  "version": "Nota semanal del dolar v1",
+  "semana": "2026-03-06",
+  "titulo": "El dolar esta semana: del 2026-03-02 al 2026-03-06 de 2026",
+  "generado": "2026-03-14T12:00:00.000Z",
+  "fuente_cierres": {
+    "codigo": "FIXTURE-PD-PEN",
+    "unidad": "S/ por US$",
+    "fuente": "Fixture sintetico (no son cifras reales)"
+  },
+  "fuente_contexto": {
+    "fuente": "Fixture sintetico",
+    "url": "https://example.invalid/fixture",
+    "licencia": "Fixture"
+  },
+  "mercado": {
+    "inicio": {
+      "fecha": "2026-03-02",
+      "cierre": 3.42
+    },
+    "fin": {
+      "fecha": "2026-03-06",
+      "cierre": 3.426
+    },
+    "variacion_sol": 0.006000000000000227,
+    "variacion_pct": 0.17543859649123472,
+    "maximo": {
+      "fecha": "2026-03-03",
+      "cierre": 3.4315
+    },
+    "minimo": {
+      "fecha": "2026-03-05",
+      "cierre": 3.408
+    },
+    "cierres": [
+      [
+        "2026-03-02",
+        3.42
+      ],
+      [
+        "2026-03-03",
+        3.4315
+      ],
+      [
+        "2026-03-04",
+        3.415
+      ],
+      [
+        "2026-03-05",
+        3.408
+      ],
+      [
+        "2026-03-06",
+        3.426
+      ]
+    ]
+  },
+  "bcrp": {
+    "intervencion": {
+      "codigo": "FIXTURE-INTERV",
+      "unidad": "millones US$",
+      "total": -12.5,
+      "dias": 5,
+      "dias_operacion": 2,
+      "ultimo": {
+        "fecha": "2026-03-06",
+        "valor": -7.5
+      },
+      "maximo": {
+        "fecha": "2026-03-03",
+        "valor": -10
+      }
+    },
+    "swaps_netos": {
+      "codigo": "FIXTURE-SWAPS",
+      "unidad": "millones US$",
+      "total": 0,
+      "dias": 5,
+      "dias_operacion": 0,
+      "ultimo": null,
+      "maximo": null
+    }
+  },
+  "rango_publicado": {
+    "p10": 3.4,
+    "p25": 3.41,
+    "p50": 3.42,
+    "p75": 3.43,
+    "p90": 3.45,
+    "fecha_objetivo": "2026-03-13",
+    "horizonte_dias_habiles": 5,
+    "ancho_banda_pct": 1.2,
+    "cobertura_80_fuera_muestra": 80.2,
+    "cortes_evaluados": 1900,
+    "referencia_cierre": "2026-03-06",
+    "publicado": "2026-03-06T05:00:00.000Z"
+  },
+  "comparacion_semana_anterior": null,
+  "p50_criterio": "Fixture: paseo aleatorio desde el ultimo cierre"
+}

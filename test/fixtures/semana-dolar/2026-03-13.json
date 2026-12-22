@@ -1,0 +1,127 @@
+{
+  "version": "Nota semanal del dolar v1",
+  "semana": "2026-03-13",
+  "titulo": "El dolar esta semana: del 2026-03-09 al 2026-03-13 de 2026",
+  "generado": "2026-03-14T12:00:00.000Z",
+  "fuente_cierres": {
+    "codigo": "FIXTURE-PD-PEN",
+    "unidad": "S/ por US$",
+    "fuente": "Fixture sintetico (no son cifras reales)"
+  },
+  "fuente_contexto": {
+    "fuente": "Fixture sintetico",
+    "url": "https://example.invalid/fixture",
+    "licencia": "Fixture"
+  },
+  "mercado": {
+    "inicio": {
+      "fecha": "2026-03-09",
+      "cierre": 3.426
+    },
+    "fin": {
+      "fecha": "2026-03-13",
+      "cierre": 3.4385
+    },
+    "variacion_sol": 0.012499999999999734,
+    "variacion_pct": 0.3648569760653746,
+    "maximo": {
+      "fecha": "2026-03-12",
+      "cierre": 3.441
+    },
+    "minimo": {
+      "fecha": "2026-03-10",
+      "cierre": 3.419
+    },
+    "cierres": [
+      [
+        "2026-03-09",
+        3.426
+      ],
+      [
+        "2026-03-10",
+        3.419
+      ],
+      [
+        "2026-03-11",
+        3.435
+      ],
+      [
+        "2026-03-12",
+        3.441
+      ],
+      [
+        "2026-03-13",
+        3.4385
+      ]
+    ]
+  },
+  "bcrp": {
+    "intervencion": {
+      "codigo": "FIXTURE-INTERV",
+      "unidad": "millones US$",
+      "total": 4,
+      "dias": 5,
+      "dias_operacion": 3,
+      "ultimo": {
+        "fecha": "2026-03-13",
+        "valor": 1
+      },
+      "maximo": {
+        "fecha": "2026-03-11",
+        "valor": 3
+      }
+    },
+    "swaps_netos": {
+      "codigo": "FIXTURE-SWAPS",
+      "unidad": "millones US$",
+      "total": 6.5,
+      "dias": 5,
+      "dias_operacion": 2,
+      "ultimo": {
+        "fecha": "2026-03-12",
+        "valor": 4
+      },
+      "maximo": {
+        "fecha": "2026-03-12",
+        "valor": 4
+      }
+    }
+  },
+  "rango_publicado": {
+    "p10": 3.42,
+    "p25": 3.43,
+    "p50": 3.44,
+    "p75": 3.45,
+    "p90": 3.47,
+    "fecha_objetivo": "2026-03-20",
+    "horizonte_dias_habiles": 5,
+    "ancho_banda_pct": 1.4,
+    "cobertura_80_fuera_muestra": 80.5,
+    "cortes_evaluados": 1880,
+    "referencia_cierre": "2026-03-13",
+    "publicado": "2026-03-13T05:00:00.000Z"
+  },
+  "comparacion_semana_anterior": {
+    "rango": {
+      "p10": 3.4,
+      "p25": 3.41,
+      "p50": 3.42,
+      "p75": 3.43,
+      "p90": 3.45,
+      "fecha_objetivo": "2026-03-13",
+      "horizonte_dias_habiles": 5,
+      "ancho_banda_pct": 1.2,
+      "cobertura_80_fuera_muestra": 80.2,
+      "cortes_evaluados": 1900,
+      "referencia_cierre": "2026-03-06",
+      "publicado": "2026-03-06T05:00:00.000Z"
+    },
+    "cierre_real": 3.4385,
+    "fecha_cierre": "2026-03-13",
+    "cubre": true,
+    "dentro": true,
+    "distancia": 0.0115,
+    "borde": "superior"
+  },
+  "p50_criterio": "Fixture: paseo aleatorio desde el ultimo cierre"
+}
