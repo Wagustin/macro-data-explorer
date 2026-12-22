@@ -107,8 +107,15 @@ export function validateForecasts({ rows, history = {}, previousCount = null, pr
   const discarded = [];
   const suspicious = [];
 
+  // Untraded Lima stocks are set aside BEFORE validating: their flat bands must not count as
+  // discarded rows, missing symbols or stale series (they are simply not published).
+  const allSymbols = new Set([...(Array.isArray(rows) ? rows : []).map((r) => r?.symbol), ...Object.keys(history)]);
+  const sinNegociacion = simbolosSinNegociacion({ symbols: [...allSymbols], history, estados });
+  let filasSinNegociacion = 0;
+
   for (let i = 0; i < totalRows; i++) {
     const row = rows[i];
+    if (sinNegociacion.has(row?.symbol)) { filasSinNegociacion++; continue; }
     const res = validateRow(row);
     if (!res.valid) {
       discarded.push({ index: i, symbol: row?.symbol, horizon: row?.horizon, reason: res.reason, width: res.width });
@@ -126,7 +133,7 @@ export function validateForecasts({ rows, history = {}, previousCount = null, pr
     .map(([sym]) => sym);
 
   const symbolsWithRows = new Set(validRows.map((r) => r.symbol));
-  const missingSymbols = sufficientSymbols.filter((sym) => !symbolsWithRows.has(sym));
+  const missingSymbols = sufficientSymbols.filter((sym) => !symbolsWithRows.has(sym) && !sinNegociacion.has(sym));
   const sinDatos = sufficientSymbols.filter((sym) => !rows.some((r) => r.symbol === sym));
 
   // (e) Cobertura check
@@ -136,12 +143,11 @@ export function validateForecasts({ rows, history = {}, previousCount = null, pr
   }
   const sameModelPreviousCount = previousModel === ENGINE.id && previousCount > 0 ? previousCount : null;
   const benchmarkCount = sameModelPreviousCount || (sufficientSymbols.length > 0 ? sufficientSymbols.length * 48 : totalRows);
-  if (benchmarkCount > 0 && validRows.length < 0.9 * benchmarkCount) {
+  // Set-aside rows count as accounted for, so the first day of the exclusion does not fail coverage
+  if (benchmarkCount > 0 && validRows.length + filasSinNegociacion < 0.9 * benchmarkCount) {
     cobertura_ok = false;
   }
 
-  // Excluidas por falta de negociación: no cuentan como faltantes ni como viejas
-  const sinNegociacion = simbolosSinNegociacion({ symbols: [...symbolsWithRows], history, estados });
 
   // (f) Frescura check
   const staleSymbols = [];
@@ -161,7 +167,8 @@ export function validateForecasts({ rows, history = {}, previousCount = null, pr
   const frescura_ok = symbolsWithRows.size === 0 || staleSymbols.length <= symbolsWithRows.size * 0.2;
   const publishableRows = validRows.filter((row) => !sinNegociacion.has(row.symbol) && freshnessBySymbol.get(row.symbol) !== false);
 
-  const pctDescartadas = totalRows > 0 ? (discarded.length / totalRows) * 100 : 0;
+  const filasEvaluadas = totalRows - filasSinNegociacion;
+  const pctDescartadas = filasEvaluadas > 0 ? (discarded.length / filasEvaluadas) * 100 : 0;
   const discardedAcceptable = pctDescartadas <= 5.0;
 
   // TimesFM caído: no se publican filas nuevas (las de ayer siguen en la base)

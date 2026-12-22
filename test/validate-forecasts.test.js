@@ -229,7 +229,7 @@ test("validateForecasts falla si un símbolo con historia suficiente pierde todo
   const recentDate = new Date(NOW).toISOString().slice(0, 10);
   const history = {
     "PEN=X": Array.from({ length: 30 }, () => ({ date: recentDate, close: 100 })),
-    "BAP.LM": Array.from({ length: 30 }, () => ({ date: recentDate, close: 150 })),
+    "BAP.LM": Array.from({ length: 30 }, (_, i) => ({ date: recentDate, close: 150 + i })),
   };
 
   // Solo rows para PEN=X, BAP.LM pierde todos sus plazos
@@ -284,7 +284,7 @@ test("validateForecasts acepta histórico mensual del Banco Mundial con 60 días
 
 test("validateForecasts falla si un símbolo con historia suficiente solo tiene filas inválidas", () => {
   const recentDate = new Date(NOW).toISOString().slice(0, 10);
-  const history = { "BAP.LM": Array.from({ length: 30 }, () => ({ date: recentDate, close: 100 })) };
+  const history = { "BAP.LM": Array.from({ length: 30 }, (_, i) => ({ date: recentDate, close: 100 + i })) };
   const rows = Array.from({ length: 48 }, (_, i) => makeRow("BAP.LM", i + 1, 100, { p50: NaN }));
 
   const { report, exito } = validateForecasts({ rows, history, now: NOW });
@@ -391,4 +391,20 @@ test("validateForecasts usa la última operación de la SMV para la frescura de 
   assert.equal(validRows.some((r) => r.symbol === "DDD.LM"), false);
   assert.ok(report.simbolos_viejos.some((v) => v.symbol === "DDD.LM"));
   assert.equal(report.sin_negociacion, 0);
+});
+
+test("las bandas planas de una acción sin negociación no cuentan como descartadas ni hunden la cobertura", () => {
+  const history = { "PEN=X": serieLima(), "AAA.LM": serieLima({ planos: true }) };
+  const estados = { 1: { nemonico: "AAA", estado: "dormida", ultima_fecha: "2017-02-16" } };
+  const flat = { p10: 10, p25: 10, p50: 10, p75: 10, p90: 10, path: [{ step: 1, date: "2026-12-01", p10: 10, p25: 10, p50: 10, p75: 10, p90: 10 }] };
+  const rows = [
+    ...Array.from({ length: 48 }, (_, i) => makeRow("PEN=X", i + 1, 10)),
+    ...Array.from({ length: 48 }, (_, i) => makeRow("AAA.LM", i + 1, 10, flat)),
+  ];
+  // Yesterday both symbols were published (96 rows); today only PEN=X is.
+  const { validRows, report, exito } = validateForecasts({ rows, history, previousCount: 96, now: NOW, estados });
+  assert.equal(validRows.length, 48);
+  assert.equal(report.descartadas, 0);
+  assert.equal(report.cobertura_ok, true);
+  assert.equal(exito, true);
 });
