@@ -2,7 +2,7 @@
 // Mide la explicación del dólar sobre días pasados reconstruidos con data/official (no envía nada).
 //   node scripts/eval-lectura-dolar.js                       # simulado: determinista + guardas ante salidas malas
 //   NVIDIA_API_KEY=... node scripts/eval-lectura-dolar.js --real --reps 20 \
-//     --modelos nvidia/nemotron-3-ultra-550b-a55b,minimaxai/minimax-m3.1-flash,openai/gpt-oss-20b,z-ai/glm-5.3
+//     --modelos nvidia/nemotron-3-ultra-550b-a55b,minimaxai/minimax-m3.1-flash,qwen/qwen4-35b-a3b
 // Con --real, por modelo y día: latencia, tokens (usage de la API), guardas, veredicto del revisor y
 // estabilidad entre repeticiones (mismo factor principal y mismos hechos citados). Escribe en --out
 // (por defecto eval/lectura-dolar/) resultados.json y una comparación ciega (ciega.md + clave.json).
@@ -17,7 +17,7 @@ const REAL = process.argv.includes("--real");
 const REPS = Number(arg("reps", REAL ? 5 : 1));
 const OUT = path.resolve(ROOT, arg("out", "eval/lectura-dolar"));
 const MODELOS = String(arg("modelos", "nvidia/nemotron-3-ultra-550b-a55b,minimaxai/minimax-m3.1-flash")).split(",").filter(Boolean);
-const REVISOR = arg("revisor", "mistralai/mistral-large-4-1t-a52b");
+const REVISOR = arg("revisor", "nvidia/nemotron-3-ultra-550b-a55b");
 const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, "data", f), "utf8"));
 
 // Días con movimientos distintos del sol y de los factores (todos con real y peso disponibles).

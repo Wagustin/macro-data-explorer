@@ -1,8 +1,11 @@
-// Shared LLM call for the daily jobs: NVIDIA NIM models. Qwen4 35B A3B goes first since the
-// 16-Dec-2026 eval (35/48 guards at ~2.5 s median vs 30/48 and timeouts for Nemotron Ultra); the rest are fallbacks, then Google Gemini (2.5/2.0 flash first) as fallback. Returns parsed JSON or null.
-// askNIM() is the single-model NIM call (no fallback) used by the digest's second-opinion review.
-// Env: NVIDIA_API_KEY, GEMINI_API_KEY (either is enough).
-const NIM = ["qwen/qwen4-35b-a3b", "nvidia/nemotron-3-ultra-550b-a55b", "minimaxai/minimax-m3.1-flash", "openai/gpt-oss-20b", "z-ai/glm-5.3"];
+// Shared LLM call for the daily jobs. Writer chain: NVIDIA NIM models in NIM_MODELOS order (Qwen4 35B A3B
+// first, since the 16-Dec-2026 eval: 35/48 guards at ~2.5 s median vs 30/48 and timeouts for Nemotron Ultra),
+// then Google Gemini (2.5/2.0 flash first) as the last resort. Returns parsed JSON or null.
+// REVISORES is the second-opinion list used by modelosRevisor() / revisarNIM(). askNIM() is the single-model
+// NIM call (no fallback) for callers that must pin one model.
+// Env: NVIDIA_API_KEY, GEMINI_API_KEY (either is enough), NIM_REVIEW_MODEL (optional reviewer, tried first).
+export const NIM_MODELOS = ["qwen/qwen4-35b-a3b", "nvidia/nemotron-3-ultra-550b-a55b", "minimaxai/minimax-m3.1-flash"];
+export const REVISORES = ["nvidia/nemotron-3-ultra-550b-a55b", "minimaxai/minimax-m3.1-flash", "qwen/qwen4-35b-a3b"];
 const GEMINI_FIRST = ["models/gemini-2.5-flash", "models/gemini-2.5-flash-lite", "models/gemini-2.0-flash", "models/gemini-2.0-flash-lite"];
 
 function parseJson(text) {
@@ -12,18 +15,26 @@ function parseJson(text) {
   return JSON.parse(t.slice(start, t.lastIndexOf("}") + 1));
 }
 
+// Request body for one NIM model. Qwen answers HTTP 422 when the top-level `thinking` field is sent
+// (seen in the production log of 22-Dec-2026), so qwen/ models go without it.
+export function cuerpoNIM(model, prompt, maxTokens) {
+  const cuerpo = {
+    model, temperature: 0.2, max_tokens: maxTokens,
+    // Constrained decoding: without it the models sometimes broke the JSON with stray quotes
+    response_format: { type: "json_object" },
+    chat_template_kwargs: { thinking: false, enable_thinking: false },
+    messages: [{ role: "system", content: "Respondes solo con el JSON pedido, sin análisis previo ni texto adicional." }, { role: "user", content: prompt }],
+  };
+  if (!model.startsWith("qwen/")) cuerpo.thinking = { type: "disabled" };
+  return cuerpo;
+}
+
 // One call to one NVIDIA NIM model with constrained JSON output. Throws on HTTP error or timeout.
 async function nimRequest(model, prompt, { timeoutMs = 60000, maxTokens = 4000 } = {}) {
   const r = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.NVIDIA_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model, temperature: 0.2, max_tokens: maxTokens, thinking: { type: "disabled" },
-      // Constrained decoding: without it the models sometimes broke the JSON with stray quotes
-      response_format: { type: "json_object" },
-      chat_template_kwargs: { thinking: false, enable_thinking: false },
-      messages: [{ role: "system", content: "Respondes solo con el JSON pedido, sin análisis previo ni texto adicional." }, { role: "user", content: prompt }],
-    }),
+    body: JSON.stringify(cuerpoNIM(model, prompt, maxTokens)),
     signal: AbortSignal.timeout(timeoutMs),
   });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -47,7 +58,7 @@ export async function askJSON(prompt, { budgetMs = 5 * 60 * 1000, maxTokens = 40
   const deadline = Date.now() + budgetMs;
   const nimKey = process.env.NVIDIA_API_KEY;
   if (nimKey) {
-    for (const model of NIM) {
+    for (const model of NIM_MODELOS) {
       const left = deadline - Date.now();
       if (left < 20000) break;
       try {
