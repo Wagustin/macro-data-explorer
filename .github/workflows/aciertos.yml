@@ -26,6 +26,15 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # data/history-120.json no está en git: sin él solo se evaluarían las acciones de Lima (cierres de la SMV).
+      - name: Actualizar el historial mensual
+        timeout-minutes: 10
+        run: |
+          for i in 1 2 3; do
+            node scripts/refresh-history.js && break
+            if [ "$i" -eq 3 ]; then echo "No pude actualizar el historial tras 3 intentos" >&2; exit 1; fi
+            sleep 20
+          done
       - name: Evaluar aciertos de las proyecciones
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
