@@ -68,7 +68,7 @@ test("si tras la reescritura el revisor sigue rechazando, se publica el titular 
 test("con el revisor caído, un bloque que pasa textoValido se publica igual", async () => {
   let intentos = 0;
   const story = await construirHistoria(
-    { titulo: TITULO, nota: NOTA_FIEL, indices: [0], tema: "Dólar y BCRP" },
+    { titulo: TITULO, nota: NOTA_FIEL, indices: [0, 1], tema: "Dólar y BCRP" },
     RECENTES,
     {},
     async () => { intentos++; return null; },
