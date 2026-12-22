@@ -10,13 +10,14 @@ process.env.SUPABASE_URL = "https://test.supabase.co";
 process.env.SUPABASE_SERVICE_KEY = "service-key-test";
 process.env.RESEND_API_KEY = "re_test_key";
 process.env.EMAIL_FROM = "PerData <no-reply@perdata.site>";
-process.env.JWT_SECRET = "trial-test-secret";
 // Los tests de checkout siguen el flujo de Stripe: con pagos en pausa el handler corta antes (ver al final).
 process.env.PAYMENTS_ENABLED = "1";
 
 const billingHandler = (await import("../api/billing.js")).default;
 const webhookHandler = (await import("../api/stripe-webhook.js")).default;
-const { signSession, _clearUserCache } = await import("../api/_lib/session.js");
+const { _clearUserCache } = await import("../api/_lib/session.js");
+const { es256Signer } = await import("./helpers/es256.js");
+const sign = await es256Signer();
 const { ACTIVE_STATUSES } = await import("../api/_lib/plans.js");
 const { trialEndingEmail } = await import("../api/_lib/email.js");
 
@@ -180,9 +181,9 @@ function restore() {
   globalThis.fetch = originalFetch;
 }
 
-function checkoutReq({ plan = "boletin", interval = "month" } = {}) {
+async function checkoutReq({ plan = "boletin", interval = "month" } = {}) {
   const id = "user_trial_1";
-  const token = signSession({ id, email: "trial@example.com" });
+  const token = await sign({ sub: id, email: "trial@example.com", exp: Math.floor(Date.now() / 1000) + 3600 });
   return {
     method: "POST",
     headers: { authorization: `Bearer ${token}`, host: "localhost", "x-forwarded-proto": "http" },
@@ -213,7 +214,7 @@ test("eligible boletin user: checkout carries trial_period_days=7 and payment_me
   });
   try {
     const res = response();
-    await billingHandler(checkoutReq({ plan: "boletin" }), res);
+    await billingHandler(await checkoutReq({ plan: "boletin" }), res);
     assert.equal(res.statusCode, 200);
     const body = JSON.parse(res.body);
     assert.equal(body.success, true);
@@ -238,7 +239,7 @@ test("already used the trial: checkout without trial", async () => {
   });
   try {
     const res = response();
-    await billingHandler(checkoutReq({ plan: "boletin" }), res);
+    await billingHandler(await checkoutReq({ plan: "boletin" }), res);
     assert.equal(res.statusCode, 200);
     const call = mock.stripeCalls.find((c) => c.path === "/v1/checkout/sessions");
     assert.ok(call);
@@ -259,7 +260,7 @@ test("plan Pro: no trial offered", async () => {
     const res = response();
     // billing checks user.plan from the DB user; seed a pro user with the signed-in id
     mock.usersById.set("user_trial_1", { id: "user_trial_1", email: "trial@example.com", plan: "pro", stripe_subscription_id: null });
-    const req = checkoutReq({ plan: "pro" });
+    const req = await checkoutReq({ plan: "pro" });
     await billingHandler(req, res);
     // Pro already subscribed returns 409; that also proves no trial session was created.
     assert.equal(res.statusCode, 409);
@@ -276,7 +277,7 @@ test("Pro checkout for free user: no trial fields in session", async () => {
   });
   try {
     const res = response();
-    await billingHandler(checkoutReq({ plan: "pro" }), res);
+    await billingHandler(await checkoutReq({ plan: "pro" }), res);
     assert.equal(res.statusCode, 200);
     const call = mock.stripeCalls.find((c) => c.path === "/v1/checkout/sessions");
     assert.ok(call);
@@ -295,7 +296,7 @@ test("reading trial_usado fails: checkout without trial", async () => {
   });
   try {
     const res = response();
-    await billingHandler(checkoutReq({ plan: "boletin" }), res);
+    await billingHandler(await checkoutReq({ plan: "boletin" }), res);
     assert.equal(res.statusCode, 200);
     const call = mock.stripeCalls.find((c) => c.path === "/v1/checkout/sessions");
     assert.ok(call);
@@ -327,7 +328,7 @@ test("suscripción past_due existente: checkout responde 409 y no crea sesión",
   });
   try {
     const res = response();
-    await billingHandler(checkoutReq({ plan: "pro" }), res);
+    await billingHandler(await checkoutReq({ plan: "pro" }), res);
     assert.equal(res.statusCode, 409);
     assert.match(JSON.parse(res.body).error, /Gestionar suscripción/);
     assert.equal(mock.stripeCalls.some((c) => c.path === "/v1/checkout/sessions"), false);
@@ -344,7 +345,7 @@ test("sin suscripciones en Stripe: checkout sigue como antes", async () => {
   });
   try {
     const res = response();
-    await billingHandler(checkoutReq({ plan: "pro" }), res);
+    await billingHandler(await checkoutReq({ plan: "pro" }), res);
     assert.equal(res.statusCode, 200);
     assert.ok(mock.stripeCalls.some((c) => c.path === "/v1/checkout/sessions"));
     const list = mock.stripeCalls.find((c) => c.path.startsWith("/v1/subscriptions?"));
@@ -363,7 +364,7 @@ test("suscripción cancelada no bloquea el checkout", async () => {
   });
   try {
     const res = response();
-    await billingHandler(checkoutReq({ plan: "pro" }), res);
+    await billingHandler(await checkoutReq({ plan: "pro" }), res);
     assert.equal(res.statusCode, 200);
   } finally {
     restore();
@@ -378,7 +379,7 @@ test("si Stripe no responde al listar suscripciones: 502 y sin sesión", async (
   });
   try {
     const res = response();
-    await billingHandler(checkoutReq({ plan: "pro" }), res);
+    await billingHandler(await checkoutReq({ plan: "pro" }), res);
     assert.equal(res.statusCode, 502);
     assert.equal(JSON.parse(res.body).error, "No pudimos comprobar tu suscripción. Inténtalo en unos minutos.");
     assert.equal(mock.stripeCalls.some((c) => c.path === "/v1/checkout/sessions"), false);
@@ -524,7 +525,7 @@ test("pagos en pausa: checkout responde 503 payments_paused y no llama a Stripe"
   try {
     for (const plan of ["boletin", "pro"]) {
       const res = response();
-      await billingHandler(checkoutReq({ plan }), res);
+      await billingHandler(await checkoutReq({ plan }), res);
       assert.equal(res.statusCode, 503);
       const body = JSON.parse(res.body);
       assert.equal(body.success, false);

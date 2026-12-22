@@ -1,21 +1,15 @@
 import test, { mock } from "node:test";
 import assert from "node:assert/strict";
-import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
 // When the profile store gives nothing back, the session is not trusted from cache for 5 minutes:
 // a password change made meanwhile must take effect within seconds once the store answers again.
-process.env.JWT_SECRET = "session-cache-fallo-secret";
 process.env.PERDATA_LOCAL_USERS = path.join(os.tmpdir(), `perdata-cache-fallo-${process.pid}.json`);
 const { getAuthUser, _clearUserCache } = await import("../api/_lib/session.js");
-
-function token(claims) {
-  const enc = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
-  const content = `${enc({ alg: "HS256", typ: "JWT" })}.${enc(claims)}`;
-  return `${content}.${crypto.createHmac("sha256", process.env.JWT_SECRET).update(content).digest("base64url")}`;
-}
+const { es256Signer } = await import("./helpers/es256.js");
+const token = await es256Signer();
 const req = (jwt) => ({ headers: { authorization: `Bearer ${jwt}` } });
 
 test("sin perfil, la caché dura segundos y luego se aplica la revocación", async () => {
@@ -24,7 +18,7 @@ test("sin perfil, la caché dura segundos y luego se aplica la revocación", asy
     _clearUserCache();
     fs.writeFileSync(process.env.PERDATA_LOCAL_USERS, "[]");
     const now = Math.floor(Date.now() / 1000);
-    const jwt = token({ sub: "user-cf", email: "luz@example.com", iat: now - 60, exp: now + 3600 });
+    const jwt = await token({ sub: "user-cf", email: "luz@example.com", iat: now - 60, exp: now + 3600 });
     assert.equal((await getAuthUser(req(jwt)))?.id, "user-cf");
 
     // The store answers again and shows a password change after the token was issued
@@ -43,7 +37,7 @@ test("con perfil, la caché de 5 minutos se mantiene", async () => {
     _clearUserCache();
     fs.writeFileSync(process.env.PERDATA_LOCAL_USERS, JSON.stringify([{ id: "user-ok", email: "sol@example.com", plan: "free" }]));
     const now = Math.floor(Date.now() / 1000);
-    const jwt = token({ sub: "user-ok", email: "sol@example.com", iat: now - 60, exp: now + 3600 });
+    const jwt = await token({ sub: "user-ok", email: "sol@example.com", iat: now - 60, exp: now + 3600 });
     assert.equal((await getAuthUser(req(jwt)))?.id, "user-ok");
     fs.writeFileSync(process.env.PERDATA_LOCAL_USERS, "[]");
     mock.timers.tick(60 * 1000);

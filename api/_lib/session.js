@@ -1,12 +1,12 @@
 /**
  * PerData - Sessions, passwords and request helpers (Web Crypto API for Edge / Cloudflare Workers).
- * Verifies Supabase Auth tokens (ES256 ECDSA P-256) and legacy tokens (HS256) via crypto.subtle (< 0.3 ms CPU).
+ * Verifies Supabase Auth tokens (ES256 ECDSA P-256) via crypto.subtle (< 0.3 ms CPU).
+ * Tokens with any other algorithm, HS256 included, are rejected.
  */
 
 import crypto from "crypto";
-import { findUserById, findUserByEmail, IS_PRODUCTION } from "./users.js";
+import { findUserById, findUserByEmail } from "./users.js";
 
-const TOKEN_TTL_SECONDS = 30 * 24 * 60 * 60;
 const PBKDF2_ITERATIONS = 210000;
 const SUPABASE_URL = (process.env.SUPABASE_URL || "https://hhutoitkkomfzkmakwts.supabase.co").replace(/\/+$/, "");
 const SUPABASE_ISSUER = `${SUPABASE_URL}/auth/v1`;
@@ -35,6 +35,11 @@ export function resetJwksCacheForTests() {
   _jwksCache = { keys: new Map(), fetchedAt: 0 };
   _lastForcedJwksRefreshAt = 0;
   _forcedJwksRefreshPromise = null;
+}
+
+// Tests sign ES256 tokens with their own key pair; this swaps the static public key used for kid-less tokens.
+export function setStaticVerifyKeyForTests(cryptoKey) {
+  _ecdsaKey = cryptoKey;
 }
 
 async function getStaticEcdsaVerifyKey() {
@@ -105,35 +110,6 @@ async function getJwksVerifyKeys(kid) {
   return [..._jwksCache.keys.values()];
 }
 
-// Fallback HMAC secret for local dev or HS256 tokens
-function resolveSecret() {
-  if (process.env.JWT_SECRET) return process.env.JWT_SECRET;
-  if (process.env.SUPABASE_SERVICE_KEY) {
-    return crypto.createHmac("sha256", process.env.SUPABASE_SERVICE_KEY).update("perdata-session-v2").digest("hex");
-  }
-  if (IS_PRODUCTION) return null;
-  return "perdata-local-dev-only-secret";
-}
-const JWT_SECRET = resolveSecret();
-
-let _hmacKey = null;
-async function getHmacVerifyKey(secret) {
-  if (_hmacKey) return _hmacKey;
-  try {
-    const keyData = new TextEncoder().encode(secret);
-    _hmacKey = await crypto.subtle.importKey(
-      "raw",
-      keyData,
-      { name: "HMAC", hash: { name: "SHA-256" } },
-      false,
-      ["verify", "sign"]
-    );
-    return _hmacKey;
-  } catch (err) {
-    return null;
-  }
-}
-
 export function hashPassword(password) {
   const salt = crypto.randomBytes(16).toString("hex");
   const hash = crypto.pbkdf2Sync(password, salt, PBKDF2_ITERATIONS, 64, "sha512").toString("hex");
@@ -149,15 +125,6 @@ export function verifyPassword(password, user) {
   } catch (e) {
     return false;
   }
-}
-
-export function signSession(user) {
-  if (!JWT_SECRET) throw new Error("JWT_SECRET no configurado.");
-  const now = Math.floor(Date.now() / 1000);
-  const header = Buffer.from(JSON.stringify({ alg: "HS256", typ: "JWT" })).toString("base64url");
-  const payload = Buffer.from(JSON.stringify({ sub: user.id, email: user.email, iat: now, exp: now + TOKEN_TTL_SECONDS })).toString("base64url");
-  const sig = crypto.createHmac("sha256", JWT_SECRET).update(`${header}.${payload}`).digest("base64url");
-  return `${header}.${payload}.${sig}`;
 }
 
 /**
@@ -179,7 +146,7 @@ export function decodeJwtClaims(token) {
 
 /**
  * Verifies JWT signature using Web Crypto API.
- * Supports Supabase Auth ES256 (P-256 ECDSA) and legacy HS256 HMAC.
+ * Accepts only Supabase Auth ES256 (P-256 ECDSA) tokens; any other alg returns null.
  * Execution CPU time: < 0.3 ms.
  */
 export async function verifySession(token) {
@@ -209,48 +176,31 @@ export async function verifySession(token) {
     const data = new TextEncoder().encode(`${parts[0]}.${parts[1]}`);
     const sig = Buffer.from(parts[2], "base64url");
 
-    // 1. Supabase Auth ES256 (ECDSA P-256 + SHA-256)
-    if (header.alg === "ES256") {
-      if (!isSupabaseToken || claims.iss !== SUPABASE_ISSUER) return null;
-      if (!header.kid || header.kid === SUPABASE_JWK.kid) {
-        const staticKey = await getStaticEcdsaVerifyKey();
-        if (staticKey) {
-          const validStatic = await crypto.subtle.verify(
-            { name: "ECDSA", hash: { name: "SHA-256" } },
-            staticKey,
-            sig,
-            data
-          );
-          if (validStatic) return claims;
-        }
-      }
-      const jwksKeys = await getJwksVerifyKeys(header.kid);
-      for (const key of jwksKeys) {
-        const valid = await crypto.subtle.verify(
+    // Supabase Auth ES256 (ECDSA P-256 + SHA-256); every other alg is rejected.
+    if (header.alg !== "ES256") return null;
+    if (!isSupabaseToken || claims.iss !== SUPABASE_ISSUER) return null;
+    if (!header.kid || header.kid === SUPABASE_JWK.kid) {
+      const staticKey = await getStaticEcdsaVerifyKey();
+      if (staticKey) {
+        const validStatic = await crypto.subtle.verify(
           { name: "ECDSA", hash: { name: "SHA-256" } },
-          key,
+          staticKey,
           sig,
           data
         );
-        if (valid) return claims;
-      }
-      return null;
-    }
-
-    // 2. Legacy HS256 (HMAC-SHA256)
-    if (header.alg === "HS256" && JWT_SECRET) {
-      const key = await getHmacVerifyKey(JWT_SECRET);
-      if (key) {
-        const valid = await crypto.subtle.verify("HMAC", key, sig, data);
-        if (valid) return claims;
-      }
-      // Node fallback for tests
-      const expected = crypto.createHmac("sha256", JWT_SECRET).update(`${parts[0]}.${parts[1]}`).digest();
-      if (sig.length === expected.length && crypto.timingSafeEqual(sig, expected)) {
-        return claims;
+        if (validStatic) return claims;
       }
     }
-
+    const jwksKeys = await getJwksVerifyKeys(header.kid);
+    for (const key of jwksKeys) {
+      const valid = await crypto.subtle.verify(
+        { name: "ECDSA", hash: { name: "SHA-256" } },
+        key,
+        sig,
+        data
+      );
+      if (valid) return claims;
+    }
     return null;
   } catch (e) {
     return null;

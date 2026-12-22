@@ -6,9 +6,11 @@
  * en https://perdata-cf.venturasaldanaa.workers.dev
  */
 
-import { signSession } from "../api/_lib/session.js";
-
 const BASE = "https://perdata-cf.venturasaldanaa.workers.dev";
+
+// Pro token for the protected endpoints: a real Supabase session token pasted by the operator.
+// Without it the Pro-authenticated measurements are skipped.
+const PRO_TOKEN = process.env.PERDATA_BENCH_TOKEN || "";
 
 async function measureEndpoint(name, url, options = {}) {
   const times = [];
@@ -61,8 +63,9 @@ async function measureEndpoint(name, url, options = {}) {
 async function main() {
   console.log(`Midiendo endpoints en ${BASE}...\n`);
 
-  // Crear token Pro para endpoints protegidos
-  const proToken = await signSession({ id: "bench_pro", email: "venturasaldanaa@gmail.com", plan: "pro" });
+  if (!PRO_TOKEN) {
+    console.log("PERDATA_BENCH_TOKEN no definido: se omiten las mediciones Pro (TimesFM H=3 y H=12).\n");
+  }
 
   const endpoints = [
     { name: "GET /api/search?q=cobre", url: `${BASE}/api/search?q=cobre` },
@@ -76,12 +79,14 @@ async function main() {
     {
       name: "GET /api/forecast H=3 TimesFM (Pro)",
       url: `${BASE}/api/forecast?symbol=PEN=X&horizon=3`,
-      options: { headers: { Authorization: `Bearer ${proToken}` } }
+      options: { headers: { Authorization: `Bearer ${PRO_TOKEN}` } },
+      requiresPro: true
     },
     {
       name: "GET /api/forecast H=12 TimesFM (Pro)",
       url: `${BASE}/api/forecast?symbol=PEN=X&horizon=12`,
-      options: { headers: { Authorization: `Bearer ${proToken}` } }
+      options: { headers: { Authorization: `Bearer ${PRO_TOKEN}` } },
+      requiresPro: true
     },
     { name: "GET /api/news", url: `${BASE}/api/news` },
     { name: "GET /api/billing?action=config", url: `${BASE}/api/billing?action=config` },
@@ -91,7 +96,7 @@ async function main() {
       options: {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "signin", email: "venturasaldanaa@gmail.com", password: "invalid-test-pass" })
+        body: JSON.stringify({ action: "signin", email: "bench@example.com", password: "invalid-test-pass" })
       }
     },
     {
@@ -102,6 +107,7 @@ async function main() {
 
   const results = [];
   for (const ep of endpoints) {
+    if (ep.requiresPro && !PRO_TOKEN) continue;
     process.stdout.write(`Midiendo ${ep.name}... `);
     const r = await measureEndpoint(ep.name, ep.url, ep.options);
     console.log(`Status: ${r.status} | Edge: ${r.avgEdgeMs} ms (min: ${r.minEdgeMs}, max: ${r.maxEdgeMs}) | Net: ${r.avgNetworkMs} ms`);

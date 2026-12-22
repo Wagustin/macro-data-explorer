@@ -20,7 +20,7 @@ import { turnstileOk } from "./_lib/turnstile.js";
 import { findUserByEmail, findUserByResetHash, findUserById, insertUser, updateUser, publicUser, IS_PRODUCTION } from "./_lib/users.js";
 import { EMAIL_ENABLED, sendEmail, passwordResetEmail, confirmEmailEmail, activateAccountEmail, cupoCorreoAnonimo } from "./_lib/email.js";
 import {
-  hashPassword, signSession, getAuthUser, isOwnerEmail, forgetCachedUser,
+  hashPassword, getAuthUser, isOwnerEmail, forgetCachedUser,
   sendJson, securityHeaders, readJsonBody, rateLimited, clientIp, rateIp
 } from "./_lib/session.js";
 
