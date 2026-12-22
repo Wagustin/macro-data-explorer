@@ -81,6 +81,48 @@ export async function fetchTable(env, table) {
   return { rows, completa: false };
 }
 
+// Campos de auth.users que se copian. Nunca se guarda encrypted_password ni otros hashes.
+const AUTH_USER_FIELDS = [
+  "id", "email", "phone", "created_at", "updated_at", "last_sign_in_at", "email_confirmed_at",
+  "confirmed_at", "banned_until", "role", "aud", "app_metadata", "user_metadata",
+];
+const AUTH_IDENTITY_FIELDS = ["provider", "identity_id", "user_id", "created_at"];
+const AUTH_USERS_PER_PAGE = 1000;
+
+function soloCamposAuth(usuario) {
+  const limpio = {};
+  for (const campo of AUTH_USER_FIELDS) if (campo in usuario) limpio[campo] = usuario[campo];
+  if (Array.isArray(usuario.identities)) {
+    limpio.identities = usuario.identities.map((identidad) =>
+      Object.fromEntries(AUTH_IDENTITY_FIELDS.filter((campo) => campo in identidad).map((campo) => [campo, identidad[campo]])));
+  }
+  return limpio;
+}
+
+// Devuelve null si la API admin de auth no está autorizada; si no, { rows, completa }.
+async function fetchAuthUsers(env) {
+  const base = (env.SUPABASE_URL || "").replace(/\/+$/, "");
+  const key = env.SUPABASE_SERVICE_KEY;
+  const rows = [];
+  for (let page = 1, pageCount = 0; pageCount < MAX_PAGES_PER_TABLE; page++, pageCount++) {
+    const response = await fetch(`${base}/auth/v1/admin/users?page=${page}&per_page=${AUTH_USERS_PER_PAGE}`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+      signal: AbortSignal.timeout(20000),
+    });
+    if ([401, 403, 404].includes(response.status)) {
+      console.error(`Backup auth_users omitido: HTTP ${response.status}`);
+      return null;
+    }
+    if (!response.ok) throw new Error(`Supabase auth_users: HTTP ${response.status}`);
+    const json = await response.json();
+    const users = Array.isArray(json) ? json : json?.users;
+    if (!Array.isArray(users)) throw new Error("Supabase auth_users: invalid response");
+    rows.push(...users.map(soloCamposAuth));
+    if (users.length < AUTH_USERS_PER_PAGE) return { rows, completa: true };
+  }
+  return { rows, completa: false };
+}
+
 async function listAll(bucket, prefix, opciones = {}) {
   const objects = [];
   let cursor;
@@ -110,6 +152,12 @@ export async function runBackup(env, now = new Date()) {
       if (resultado === null) continue;
       tablas[table] = resultado.rows;
       if (!resultado.completa) incompletas.push(table);
+    }
+    // Interruptor: BACKUP_AUTH_USERS=0 desactiva la copia de auth.users (activa por defecto).
+    if (env.BACKUP_AUTH_USERS !== "0") {
+      const auth = await fetchAuthUsers(env);
+      if (auth !== null) tablas.auth_users = auth.rows;
+      if (auth === null || !auth.completa) incompletas.push("auth_users");
     }
     const db = env?.DB || env?.PERDATA_DB;
     if (db && typeof db.prepare === "function") {

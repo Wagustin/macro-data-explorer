@@ -64,7 +64,7 @@ test("runBackup stores encrypted data once per UTC day", async () => {
     return new Response(JSON.stringify([{ table }]), { status: 200 });
   };
   try {
-    const env = { BACKUPS: bucket, SUPABASE_URL: "https://db.example", SUPABASE_SERVICE_KEY: "service-key", BACKUP_KEY: TEST_BACKUP_KEY };
+    const env = { BACKUPS: bucket, SUPABASE_URL: "https://db.example", SUPABASE_SERVICE_KEY: "service-key", BACKUP_KEY: TEST_BACKUP_KEY, BACKUP_AUTH_USERS: "0" };
     const now = new Date("2026-10-28T12:00:00Z");
     await runBackup(env, now);
     await runBackup(env, now);
@@ -100,7 +100,7 @@ test("runBackup tolerates missing tables but aborts on real Supabase errors", as
       if (table === "etiquetas_noticias") return new Response('relation "public.etiquetas_noticias" does not exist', { status: 400 });
       return new Response(JSON.stringify([{ table }]), { status: 200 });
     };
-    const env = { BACKUPS: bucket, SUPABASE_URL: "https://db.example", SUPABASE_SERVICE_KEY: "service-key", BACKUP_KEY: TEST_BACKUP_KEY };
+    const env = { BACKUPS: bucket, SUPABASE_URL: "https://db.example", SUPABASE_SERVICE_KEY: "service-key", BACKUP_KEY: TEST_BACKUP_KEY, BACKUP_AUTH_USERS: "0" };
     await runBackup(env, new Date("2026-10-29T12:00:00Z"));
     assert.equal(objects.size, 1);
     const decrypted = await decryptBackup([...objects.values()][0].value, env.BACKUP_KEY);
@@ -352,5 +352,118 @@ test("una tabla que alcanza el tope de 200 páginas queda marcada como incomplet
   } finally {
     globalThis.fetch = originalFetch;
     console.error = originalError;
+  }
+});
+
+test("auth.users se copia paginada y solo con campos permitidos", async () => {
+  const objects = new Map();
+  const bucket = {
+    async head(key) { return objects.has(key) ? { key } : null; },
+    async put(key, value, options) { objects.set(key, { key, value, customMetadata: options?.customMetadata }); },
+    async list() { return { objects: [], truncated: false }; },
+    async delete() {},
+  };
+  const todos = Array.from({ length: 1500 }, (_, i) => ({
+    id: `u${i}`,
+    email: `usuario${i}@example.com`,
+    encrypted_password: "$2a$10$hash-que-no-debe-salir",
+    raw_user_meta_data: { secreto: true },
+    app_metadata: { provider: "email" },
+    user_metadata: { nombre: "Ana" },
+    identities: [{ provider: "email", identity_id: `i${i}`, user_id: `u${i}`, created_at: "2026-01-01", identity_data: { password_hash: "x" } }],
+  }));
+  const urlsAuth = [];
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url, options) => {
+    const parsed = new URL(url);
+    if (parsed.pathname === "/auth/v1/admin/users") {
+      urlsAuth.push(url);
+      assert.equal(options.headers.apikey, "service-key");
+      assert.equal(options.headers.Authorization, "Bearer service-key");
+      const page = Number(parsed.searchParams.get("page"));
+      const perPage = Number(parsed.searchParams.get("per_page"));
+      return new Response(JSON.stringify({ users: todos.slice((page - 1) * perPage, page * perPage) }), { status: 200 });
+    }
+    return new Response("[]", { status: 200 });
+  };
+  try {
+    const env = { BACKUPS: bucket, SUPABASE_URL: "https://db.example", SUPABASE_SERVICE_KEY: "service-key", BACKUP_KEY: TEST_BACKUP_KEY };
+    await runBackup(env, new Date("2026-11-03T12:00:00Z"));
+    assert.deepEqual(urlsAuth, [
+      "https://db.example/auth/v1/admin/users?page=1&per_page=1000",
+      "https://db.example/auth/v1/admin/users?page=2&per_page=1000",
+    ]);
+    const decrypted = await decryptBackup(objects.get("backups/2026-11-03.json.enc").value, TEST_BACKUP_KEY);
+    assert.equal(decrypted.tablas.auth_users.length, 1500);
+    assert.equal(decrypted.incompletas, undefined);
+    assert.deepEqual(decrypted.tablas.auth_users[0], {
+      id: "u0",
+      email: "usuario0@example.com",
+      app_metadata: { provider: "email" },
+      user_metadata: { nombre: "Ana" },
+      identities: [{ provider: "email", identity_id: "i0", user_id: "u0", created_at: "2026-01-01" }],
+    });
+    assert.equal(JSON.stringify(decrypted).includes("encrypted_password"), false);
+    assert.equal(JSON.stringify(decrypted).includes("raw_user_meta_data"), false);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("auth.users sin permiso (403) no rompe la copia y queda marcada como incompleta", async () => {
+  const objects = new Map();
+  const bucket = {
+    async head(key) { return objects.has(key) ? { key } : null; },
+    async put(key, value, options) { objects.set(key, { key, value, customMetadata: options?.customMetadata }); },
+    async list() { return { objects: [], truncated: false }; },
+    async delete() {},
+  };
+  const originalFetch = globalThis.fetch;
+  const originalError = console.error;
+  const errores = [];
+  console.error = (...args) => errores.push(args.join(" "));
+  globalThis.fetch = async (url) => {
+    if (new URL(url).pathname === "/auth/v1/admin/users") return new Response("forbidden", { status: 403 });
+    return new Response(JSON.stringify([{ table: "x" }]), { status: 200 });
+  };
+  try {
+    const env = { BACKUPS: bucket, SUPABASE_URL: "https://db.example", SUPABASE_SERVICE_KEY: "service-key", BACKUP_KEY: TEST_BACKUP_KEY };
+    await runBackup(env, new Date("2026-11-04T12:00:00Z"));
+    const stored = objects.get("backups/2026-11-04.json.enc");
+    assert.ok(stored, "la copia debe guardarse igualmente");
+    assert.deepEqual(stored.customMetadata, { incompletas: "auth_users" });
+    const decrypted = await decryptBackup(stored.value, TEST_BACKUP_KEY);
+    assert.equal("auth_users" in decrypted.tablas, false);
+    assert.deepEqual(decrypted.incompletas, ["auth_users"]);
+    assert.ok(errores.some((linea) => linea.includes("auth_users")));
+  } finally {
+    globalThis.fetch = originalFetch;
+    console.error = originalError;
+  }
+});
+
+test("BACKUP_AUTH_USERS=0 desactiva la copia de auth.users", async () => {
+  const objects = new Map();
+  const bucket = {
+    async head(key) { return objects.has(key) ? { key } : null; },
+    async put(key, value) { objects.set(key, { key, value }); },
+    async list() { return { objects: [], truncated: false }; },
+    async delete() {},
+  };
+  const originalFetch = globalThis.fetch;
+  const pedidos = [];
+  globalThis.fetch = async (url) => {
+    pedidos.push(new URL(url).pathname);
+    return new Response("[]", { status: 200 });
+  };
+  try {
+    const env = { BACKUPS: bucket, SUPABASE_URL: "https://db.example", SUPABASE_SERVICE_KEY: "service-key", BACKUP_KEY: TEST_BACKUP_KEY, BACKUP_AUTH_USERS: "0" };
+    await runBackup(env, new Date("2026-11-05T12:00:00Z"));
+    assert.equal(pedidos.some((pathname) => pathname.startsWith("/auth/")), false);
+    const decrypted = await decryptBackup(objects.get("backups/2026-11-05.json.enc").value, TEST_BACKUP_KEY);
+    assert.equal("auth_users" in decrypted.tablas, false);
+    assert.equal(decrypted.incompletas, undefined);
+  } finally {
+    globalThis.fetch = originalFetch;
   }
 });
