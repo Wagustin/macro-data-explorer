@@ -465,9 +465,6 @@ async function signupWithConfirmation(req, res, { email, password, name }) {
 // Re-sign-up of an account still waiting for confirmation: emails a recovery link, so whoever owns the
 // address chooses the password. Same answer as a new sign-up.
 async function sendActivationLink(req, res, email, headers) {
-  if (!(await cupoCorreoAnonimo("activar"))) {
-    return sendJson(res, 503, { success: false, error: "Ahora no podemos enviar correos de confirmación. Inténtalo en una hora." });
-  }
   const gl = await fetch(`${SUPABASE_URL}/auth/v1/admin/generate_link`, {
     method: "POST",
     headers,

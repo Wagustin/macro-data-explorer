@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 delete globalThis.PERDATA_DB;
 const { cupoCorreoAnonimo } = await import("../api/_lib/email.js");
 
-const CLAVES = ["ANON_EMAIL_HOURLY_CAP", "ANON_EMAIL_HOURLY_CAP_FORGOT", "ANON_EMAIL_HOURLY_CAP_BOLETIN", "ANON_EMAIL_HOURLY_CAP_SIGNUP", "ANON_EMAIL_HOURLY_CAP_ACTIVAR"];
+const CLAVES = ["ANON_EMAIL_HOURLY_CAP", "ANON_EMAIL_HOURLY_CAP_FORGOT", "ANON_EMAIL_HOURLY_CAP_BOLETIN", "ANON_EMAIL_HOURLY_CAP_SIGNUP"];
 const originalEnv = Object.fromEntries(CLAVES.map((k) => [k, process.env[k]]));
 const originalError = console.error;
 const logs = [];
@@ -56,18 +56,18 @@ test("agotar el global bloquea a todos los flujos y a la llamada sin flujo", asy
   process.env.ANON_EMAIL_HOURLY_CAP = "2";
   assert.equal(await cupoCorreoAnonimo("signup"), true);
   assert.equal(await cupoCorreoAnonimo(), true);
-  assert.equal(await cupoCorreoAnonimo("activar"), false);
+  assert.equal(await cupoCorreoAnonimo("boletin"), false);
   assert.equal(await cupoCorreoAnonimo("forgot"), false);
   assert.equal(await cupoCorreoAnonimo(), false);
   assert.ok(logs.some((l) => l.includes("correos anónimos")), "el log nombra el tope global");
 });
 
-test("sin variables, los topes por defecto son boletin 15, signup 15, forgot 10, activar 10", async () => {
+test("sin variables, los topes por defecto son boletin 15, signup 15, forgot 10", async () => {
   nuevaHora();
   for (let i = 0; i < 10; i++) assert.equal(await cupoCorreoAnonimo("forgot"), true);
   assert.equal(await cupoCorreoAnonimo("forgot"), false, "la undécima de forgot se bloquea");
-  for (let i = 0; i < 10; i++) assert.equal(await cupoCorreoAnonimo("activar"), true);
-  assert.equal(await cupoCorreoAnonimo("activar"), false);
+  for (let i = 0; i < 15; i++) assert.equal(await cupoCorreoAnonimo("signup"), true);
+  assert.equal(await cupoCorreoAnonimo("signup"), false);
   for (let i = 0; i < 15; i++) assert.equal(await cupoCorreoAnonimo("boletin"), true);
   assert.equal(await cupoCorreoAnonimo("boletin"), false);
 });

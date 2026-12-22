@@ -412,7 +412,8 @@ export default {
       try { hit = await cache.match(clave); } catch { /* La caché de Cloudflare es solo una optimización. */ }
       const origen = hit || await this.route(request, env, ctx);
       if (!hit && origen.ok) {
-        const copia = new Response(origen.clone().body, { status: 200, headers: { "Content-Type": origen.headers.get("Content-Type") || "application/json; charset=utf-8", "Cache-Control": "public, max-age=45" } });
+        const copia = new Response(origen.clone().body, { status: 200, headers: origen.headers });
+        copia.headers.set("Cache-Control", "public, max-age=45");
         const guardado = cache.put(clave, copia).catch(() => {});
         if (ctx?.waitUntil) ctx.waitUntil(guardado);
       }

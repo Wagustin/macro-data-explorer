@@ -12,7 +12,8 @@ export const EMAIL_ENABLED = !!(RESEND_API_KEY && EMAIL_FROM);
 
 const HORA_MS = 60 * 60 * 1000;
 // Topes por flujo (por hora). ANON_EMAIL_HOURLY_CAP_<FLUJO> los cambia sin tocar el código.
-const TOPES_FLUJO = { boletin: 15, signup: 15, forgot: 10, activar: 10 };
+// El reenvío de activación (api/auth.js sendActivationLink) solo ocurre dentro del alta y ya gastó el cupo de "signup".
+const TOPES_FLUJO = { boletin: 15, signup: 15, forgot: 10 };
 
 // Sin flujo: solo el tope global (ANON_EMAIL_HOURLY_CAP). Con flujo: primero su tope propio, y solo si
 // hay cupo el global, para que un flujo agotado no consuma el cupo de los demás.
