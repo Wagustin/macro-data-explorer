@@ -48,3 +48,13 @@ test("the newsletter invite offers the dollar for free", () => {
   assert.match(read("dolar.html"), /<p class="micro-label text-ink-soft">Boletín diario<\/p>/);
   assert.doesNotMatch(read("dolar.html"), /Boletín diario · gratis/);
 });
+
+test("el correo de confirmación no vende los planes de pago mientras están pausados", () => {
+  const src = read("api/boletin.js");
+  const inicio = src.indexOf("function confirmEmail(");
+  const fin = src.indexOf("export default async function handler", inicio);
+  assert.ok(inicio > 0 && fin > inicio, "no se encontró confirmEmail en api/boletin.js");
+  const cuerpo = src.slice(inicio, fin);
+  assert.doesNotMatch(cuerpo, /US\$|US&nbsp;/, "confirmEmail aún menciona precios en US$");
+  assert.ok(cuerpo.includes("Los planes de pago abren pronto; te avisaremos por correo cuando estén disponibles."));
+});
