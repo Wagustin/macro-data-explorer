@@ -1,11 +1,11 @@
 {
- "actualizado": "2026-12-22T06:45:40.405Z",
- "modelo": "Gemini models/gemini-2.5-flash",
+ "actualizado": "2026-12-22T09:38:37.387Z",
+ "modelo": "qwen/qwen4-35b-a3b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Indecopi y SBS investigan a Interbank por la caída de sus servicios",
-   "nota": "El banco atribuyó la interrupción a una decisión preventiva y aseguró que los ahorros de sus clientes están seguros. Las entidades reguladoras realizan un seguimiento e investigan si la empresa brindó un servicio idóneo.",
+   "titulo": "SBS e Indecopi investigan a Interbank por caída de servicios",
+   "nota": "La interrupción en los sistemas de Interbank desató investigaciones simultáneas de la SBS y de Indecopi, que podría imponer multas de hasta 2,5 millones de soles. El banco atribuyó la falla a una decisión preventiva ante riesgos tecnológicos y aseguró que los ahorros de sus clientes están seguros, aunque advirtió sobre información falsa que circuló entre usuarios.",
    "tema": "Bolsa y empresas",
    "empresas": [
     "INTERBC1"
@@ -22,6 +22,12 @@
      "fuente": "El Comercio Economía",
      "url": "https://elcomercio.pe/economia/negocios/interbank-responde-sobre-la-caida-de-sus-sitemas-la-interrupcion-de-este-caso-no-tiene-relacion-con-eventos-anteriores-noticia/",
      "fecha": "2026-12-22T00:13:02.000Z"
+    },
+    {
+     "titulo": "Interbank normaliza funcionamiento de su aplicación móvil tras fallas registradas",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-interbank-normaliza-funcionamiento-su-aplicacion-movil-tras-fallas-registradas-1104594.aspx",
+     "fecha": "2026-12-21T22:57:33.000Z"
     },
     {
      "titulo": "SBS pide explicaciones a Interbank tras caída de sus servicios: qué plazos tienen los bancos para restablecer sus operaciones",
@@ -42,10 +48,28 @@
      "fecha": "2026-12-21T19:05:40.000Z"
     },
     {
+     "titulo": "Interbank: ¿qué pasó con la caída de sus servicios, qué canales siguen afectados y cuándo volverán a operar?",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/21/interbank-que-paso-con-la-caida-de-sus-servicios-que-canales-siguen-afectados-y-cuando-volveran-a-operar/",
+     "fecha": "2026-12-21T18:56:35.000Z"
+    },
+    {
+     "titulo": "Interbank advierte de información falsa: banco garantiza seguridad de ahorros y productos",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-interbank-advierte-informacion-falsa-banco-garantiza-seguridad-ahorros-y-productos-1104558.aspx",
+     "fecha": "2026-12-21T18:13:30.000Z"
+    },
+    {
      "titulo": "Indecopi investiga a Interbank tras caída de sus servicios y advierte posibles sanciones de hasta S/ 2,4 millones",
      "fuente": "Infobae Perú",
      "url": "https://www.infobae.com/peru/2026/12/21/indecopi-investiga-a-interbank-tras-caida-de-sus-servicios-y-advierte-posibles-sanciones-de-hasta-s-24-millones/",
      "fecha": "2026-12-21T17:58:55.000Z"
+    },
+    {
+     "titulo": "Caída de Interbank: todo lo que se sabe sobre el mensaje falso que circula entre clientes",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/21/caida-de-interbank-todo-lo-que-se-sabe-sobre-el-mensaje-falso-que-circula-entre-clientes/",
+     "fecha": "2026-12-21T17:55:40.000Z"
     },
     {
      "titulo": "Indecopi investiga si Interbank brindó un servicio idóneo e informó oportunamente a sus usuarios sobre fallas en sus servicios",
@@ -64,24 +88,18 @@
      "fuente": "RPP Noticias",
      "url": "https://rpp.pe/economia/economia/interbank-justifica-caida-de-sus-servicios-por-decision-preventiva-ante-riesgos-tecnologicos-indecopi-podria-multarla-con-hasta-s-25-millones-noticia-1723778",
      "fecha": "2026-12-21T17:39:43.000Z"
-    },
-    {
-     "titulo": "Interbank: Indecopi investiga si brindó servicio idóneo e informó oportunamente a usuarios",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-interbank-indecopi-investiga-si-brindo-servicio-idoneo-e-informo-oportunamente-a-usuarios-1104553.aspx",
-     "fecha": "2026-12-21T17:34:10.000Z"
     }
    ],
    "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
+    "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
+    "ok": true,
+    "motivo": ""
    }
   },
   {
-   "titulo": "El Banco Central eleva el impacto del Fenómeno El Niño",
-   "nota": "La entidad monetaria advirtió que el evento climático restaría 2.3 puntos porcentuales a la economía peruana durante los próximos dos años. En la misma línea, el BCP proyecta un crecimiento del Producto Bruto Interno de tres por ciento para este periodo.",
-   "tema": "Economía y fiscal",
+   "titulo": "BCRP eleva impacto de El Niño en la economía peruana",
+   "nota": "El BCRP estimó que el Fenómeno El Niño podría restar 2,3 puntos al crecimiento económico en 2026 y 2027. Aun así, el BCP proyecta que la economía peruana mantendría una expansión de 3% anual en ese período, aunque enfrenta mayores riesgos por el fenómeno.",
+   "tema": "Dólar y BCRP",
    "empresas": [
     "CREDITC1"
    ],
@@ -106,17 +124,48 @@
     }
    ],
    "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
+    "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
+    "ok": true,
+    "motivo": ""
    }
   },
   {
-   "titulo": "Confiep destaca el potencial de empleo del proyecto Chavimochic",
-   "nota": "Representantes gremiales y ministeriales señalaron que la culminación total del proyecto agroexportador en La Libertad generará cientos de miles de puestos de trabajo. Las obras se encaminan hacia su adjudicación definitiva.",
+   "titulo": "Inflación cerraría 2026 en torno a 7% y se aceleraría",
+   "nota": "Los precios al alza presionarían la inflación, que cerraría el año alrededor de 7% y tendería a acelerarse durante el verano. En paralelo, el precio promedio de la papa única registró un aumento de 97,9% en los últimos 30 días.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
+    {
+     "titulo": "Precio promedio de la papa al alza: Aumento en papa única es de 97,9% en los últimos 30 días, ¿qué está pasando y por qué?",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/precio-promedio-de-la-papa-al-alza-aumento-en-papa-unica-es-de-979-en-los-ultimos-30-dias-que-esta-pasando-y-por-que-noticia/",
+     "fecha": "2026-12-22T00:15:45.000Z"
+    },
+    {
+     "titulo": "Precios al alza: inflación cerraría el 2026 en alrededor de 7% y se aceleraría en verano",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/precios-al-alza-inflacion-cerraria-el-2026-en-alrededor-de-7-y-se-aceleraria-en-verano-segun-proyecciones-del-bcp-noticia/",
+     "fecha": "2026-12-21T18:19:18.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Chavimochic III: proyectos de infraestructura avanzan con fuerza",
+   "nota": "El proyecto Chavimochic III, paralizado durante una década, alista la adjudicación total para 2027 y podría generar entre 400.000 y 500.000 empleos en La Libertad según distintas autoridades. En el mismo frente de infraestructura, ProInversión informó que el nuevo terminal portuario de Chimbote atraerá una inversión de 286,2 millones de dólares.",
+   "tema": "Economía y fiscal",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Chavimochic III: ¿cuánto puede cambiar el futuro agroexportador de La Libertad? Esto dicen los especialistas",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/chavimochic-iii-cuanto-puede-cambiar-el-futuro-agroexportador-de-la-libertad-esto-dicen-los-especialistas-la-libertad-noticia/",
+     "fecha": "2026-12-22T01:52:21.000Z"
+    },
     {
      "titulo": "Confiep: Chavimochic podría generar más de 400,000 empleos",
      "fuente": "Agencia Andina",
@@ -130,6 +179,12 @@
      "fecha": "2026-12-22T01:20:53.000Z"
     },
     {
+     "titulo": "ProInversión: nuevo terminal portuario de Chimbote atraerá inversión de US$ 286.2 millones",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-proinversion-nuevo-terminal-portuario-chimbote-atraera-inversion-2862-millones-1104577.aspx",
+     "fecha": "2026-12-21T22:00:00.000Z"
+    },
+    {
      "titulo": "Chavimochic alista adjudicación total en 2027: da paso clave con presa y esto es lo que viene",
      "fuente": "Gestión",
      "url": "https://gestion.pe/economia/chavimochic-da-paso-con-presa-palo-redondo-mientras-se-alista-para-adjudicacion-total-en-el-2027-lo-que-viene-en-peru-segun-el-midagri-noticia/",
@@ -137,9 +192,53 @@
     }
    ],
    "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
+    "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Oro cae ante temores inflacionarios y expectativas de la Fed",
+   "nota": "El precio del oro retrocedió en los mercados internacionales presionado por temores de inflación y expectativas de nuevas alzas de tasas por parte de la Reserva Federal. En contraste, el cobre subió 0,8% y el estaño avanzó 2,3% en la cotización internacional.",
+   "tema": "Minería y metales",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "El oro cae ante temores de inflación y expectativas de nuevas alzas de tasas de la Fed",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mercados/el-oro-cae-ante-temores-de-inflacion-y-expectativas-de-nuevas-alzas-de-tasas-de-la-fed/",
+     "fecha": "2026-12-22T05:17:56.000Z"
+    },
+    {
+     "titulo": "Minem: cobre sube 0.8% y estaño avanza 2.3% en cotización internacional",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-minem-cobre-sube-08-y-estano-avanza-23-cotizacion-internacional-1104589.aspx",
+     "fecha": "2026-12-22T03:00:00.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Producción eléctrica repunta pero distribución está al límite",
+   "nota": "La generación eléctrica en el Perú muestra un repunte, aunque la distribución de energía se encuentra al tope de su capacidad, lo que abre riesgos en el horizonte operativo del sector.",
+   "tema": "Energía",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Producción eléctrica repunta, pero distribución está al tope, ¿riesgos en el horizonte?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/produccion-electrica-repunta-en-noviembre-pero-su-distribucion-esta-al-tope-peru-podria-enfrentar-apagones-u-otros-riesgos-noticia/",
+     "fecha": "2026-12-22T01:18:00.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
+    "ok": true,
+    "motivo": ""
    }
   }
  ]
