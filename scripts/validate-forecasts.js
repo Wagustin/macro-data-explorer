@@ -18,6 +18,44 @@ export function maxLogReturnThreshold(horizon) {
   return 0.35 + (1.8 - 0.35) * ((h - 1) / 47);
 }
 
+// Estados de data/empresas-estado.json en los que una acción sí tiene precio de referencia.
+const ESTADOS_CON_PRECIO = new Set(["con_proyeccion", "poca_liquidez"]);
+
+// Fecha de la última operación real (SMV) de un símbolo .LM, o null si no hay dato.
+// La serie mensual repite el último cierre cuando no hay operaciones, así que esta fecha manda.
+export function ultimaFechaEmisor(symbol, estados = {}) {
+  if (typeof symbol !== "string" || !symbol.endsWith(".LM")) return null;
+  const nemo = symbol.slice(0, -3);
+  let mejor = null;
+  for (const e of Object.values(estados || {})) {
+    if (e?.nemonico !== nemo || !e.ultima_fecha) continue;
+    if (!Number.isFinite(Date.parse(e.ultima_fecha))) continue;
+    if (mejor === null || e.ultima_fecha > mejor) mejor = e.ultima_fecha;
+  }
+  return mejor;
+}
+
+// Acciones de Lima sin negociación suficiente: no se publican proyección.
+// (i) el emisor de la SMV no está con proyección ni con poca liquidez, o
+// (ii) los últimos 4 cierres mensuales son idénticos (la serie no se movió).
+export function simbolosSinNegociacion({ symbols = [], history = {}, estados = {} } = {}) {
+  const excluidos = new Set();
+  for (const symbol of symbols) {
+    if (typeof symbol !== "string" || !symbol.endsWith(".LM")) continue;
+    const nemo = symbol.slice(0, -3);
+    const sinPrecio = Object.values(estados || {}).some(
+      (e) => e?.nemonico === nemo && !ESTADOS_CON_PRECIO.has(e.estado)
+    );
+    if (sinPrecio) { excluidos.add(symbol); continue; }
+    const serie = history[symbol];
+    if (Array.isArray(serie) && serie.length >= 4) {
+      const ult = serie.slice(-4).map((p) => p?.close);
+      if (ult.every((v) => Number.isFinite(v)) && ult.every((v) => v === ult[0])) excluidos.add(symbol);
+    }
+  }
+  return excluidos;
+}
+
 export function validateRow(row) {
   // (a) All numbers finite and positive
   const quantiles = [row.last_close, row.p10, row.p25, row.p50, row.p75, row.p90];
@@ -62,7 +100,7 @@ export function validateRow(row) {
   return { valid: true, suspicious, logRatio, threshold };
 }
 
-export function validateForecasts({ rows, history = {}, previousCount = null, previousModel = ENGINE.id, now = Date.now(), timesfm = undefined }) {
+export function validateForecasts({ rows, history = {}, previousCount = null, previousModel = ENGINE.id, now = Date.now(), timesfm = undefined, estados = {} }) {
   const t0 = Date.now();
   const totalRows = Array.isArray(rows) ? rows.length : 0;
   const validRows = [];
@@ -102,13 +140,17 @@ export function validateForecasts({ rows, history = {}, previousCount = null, pr
     cobertura_ok = false;
   }
 
+  // Excluidas por falta de negociación: no cuentan como faltantes ni como viejas
+  const sinNegociacion = simbolosSinNegociacion({ symbols: [...symbolsWithRows], history, estados });
+
   // (f) Frescura check
   const staleSymbols = [];
   const freshnessBySymbol = new Map();
   for (const sym of symbolsWithRows) {
+    if (sinNegociacion.has(sym)) continue;
     const series = history[sym];
-    if (!Array.isArray(series) || series.length === 0) continue;
-    const lastDate = series[series.length - 1]?.date;
+    const hasSeries = Array.isArray(series) && series.length > 0;
+    const lastDate = ultimaFechaEmisor(sym, estados) || (hasSeries ? series[series.length - 1]?.date : null);
     if (!lastDate) continue;
     const ageDays = (now - Date.parse(lastDate)) / 864e5;
     const thresholdDays = SOURCES[sym] ? 100 : 45;
@@ -117,7 +159,7 @@ export function validateForecasts({ rows, history = {}, previousCount = null, pr
     if (stale) staleSymbols.push({ symbol: sym, lastDate, ageDays: Number(ageDays.toFixed(1)), thresholdDays });
   }
   const frescura_ok = symbolsWithRows.size === 0 || staleSymbols.length <= symbolsWithRows.size * 0.2;
-  const publishableRows = validRows.filter((row) => freshnessBySymbol.get(row.symbol) !== false);
+  const publishableRows = validRows.filter((row) => !sinNegociacion.has(row.symbol) && freshnessBySymbol.get(row.symbol) !== false);
 
   const pctDescartadas = totalRows > 0 ? (discarded.length / totalRows) * 100 : 0;
   const discardedAcceptable = pctDescartadas <= 5.0;
@@ -147,6 +189,8 @@ export function validateForecasts({ rows, history = {}, previousCount = null, pr
     detalles_sospechosas: suspicious.slice(0, 50),
     simbolos_faltantes: missingSymbols,
     simbolos_viejos: staleSymbols,
+    simbolos_sin_negociacion: [...sinNegociacion].sort(),
+    sin_negociacion: sinNegociacion.size,
   };
 
   return { validRows: publishableRows, report, exito };
@@ -207,7 +251,15 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const rows = JSON.parse(fs.readFileSync(rowsPath, "utf8"));
   const history = fs.existsSync(historyPath) ? JSON.parse(fs.readFileSync(historyPath, "utf8")) : {};
 
-  const { validRows, report, exito } = validateForecasts({ rows, history, previousCount, timesfm });
+  const estadosPath = path.join(ROOT, "data", "empresas-estado.json");
+  let estados = {};
+  if (fs.existsSync(estadosPath)) {
+    estados = JSON.parse(fs.readFileSync(estadosPath, "utf8")).emisores || {};
+  } else {
+    console.warn(`Aviso: no existe ${estadosPath}; no se excluyen acciones sin negociación.`);
+  }
+
+  const { validRows, report, exito } = validateForecasts({ rows, history, previousCount, timesfm, estados });
 
   fs.writeFileSync(reportPath, JSON.stringify(report, null, 2));
 

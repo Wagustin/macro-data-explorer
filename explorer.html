@@ -2044,7 +2044,16 @@ const state = {
     function renderForecastCards() {
       const f = state.forecastData;
       const p = state.primaryData;
-      if (!f || !f.forecastSeries) return;
+      if (!f || !f.forecastSeries) {
+        // Sin proyección (404 o red caída): quitar los esqueletos de carga y decirlo
+        document.getElementById("tfmP50").textContent = "—";
+        document.getElementById("tfmHorizonDate").textContent = "";
+        document.getElementById("tfmReturn").textContent = "—";
+        document.getElementById("tfmTrend").textContent = "Sin proyección para este activo.";
+        document.getElementById("tfmProbRise").textContent = "—";
+        document.getElementById("tfmRange").textContent = "—";
+        return;
+      }
 
       const currencyPrefix = curSym(p);
       const hDisplay = (f.horizonLabel || '').toLowerCase().replace('1 meses', '1 mes');

@@ -5,6 +5,7 @@ import {
   maxLogReturnThreshold,
   validateRow,
   validateForecasts,
+  simbolosSinNegociacion,
 } from "../scripts/validate-forecasts.js";
 
 function makePath(price = 100, length = 48) {
@@ -246,7 +247,7 @@ test("validateForecasts falla si un símbolo con historia suficiente pierde todo
 test("validateForecasts falla por frescura si el último cierre supera los 45 días", () => {
   const oldDate = new Date(NOW - 50 * 864e5).toISOString().slice(0, 10);
   const history = {
-    "BAP.LM": Array.from({ length: 30 }, () => ({ date: oldDate, close: 100 })),
+    "BAP.LM": Array.from({ length: 30 }, (_, i) => ({ date: oldDate, close: 100 + i })),
   };
 
   const rows = [];
@@ -316,4 +317,78 @@ test("validateForecasts bloquea la publicación si TimesFM está caído", () => 
   const sinDato = validateForecasts({ rows, history, previousCount: 48, now: NOW });
   assert.equal(sinDato.exito, true);
   assert.equal(sinDato.report.timesfm_ok, true);
+});
+
+// Serie mensual sintética de 30 puntos que termina hace 5 días respecto de NOW.
+function serieLima({ planos = false } = {}) {
+  return Array.from({ length: 30 }, (_, i) => ({
+    date: new Date(NOW - (5 + (29 - i) * 30) * 864e5).toISOString().slice(0, 10),
+    close: planos ? 12 : 10 + i * 0.1,
+  }));
+}
+
+// Filas válidas de 48 plazos para cada símbolo, con historia y totales coherentes.
+function casoLima(symbols, history, estados = {}) {
+  const rows = symbols.flatMap((sym) => Array.from({ length: 48 }, (_, i) => makeRow(sym, i + 1, 10)));
+  return validateForecasts({ rows, history, previousCount: rows.length, now: NOW, estados });
+}
+
+test("simbolosSinNegociacion excluye emisores dormidos o parados y deja los de poca liquidez", () => {
+  const history = { "AAA.LM": serieLima(), "CCC.LM": serieLima() };
+  const estados = {
+    1: { nemonico: "AAA", estado: "dormida" },
+    2: { nemonico: "CCC", estado: "poca_liquidez" },
+  };
+  const out = simbolosSinNegociacion({ symbols: ["AAA.LM", "CCC.LM", "PEN=X"], history, estados });
+  assert.deepEqual([...out], ["AAA.LM"]);
+});
+
+test("simbolosSinNegociacion excluye un símbolo cuyos últimos 4 cierres son iguales", () => {
+  const serie = serieLima();
+  for (let i = 26; i < 30; i++) serie[i].close = 12;
+  const out = simbolosSinNegociacion({ symbols: ["BBB.LM"], history: { "BBB.LM": serie }, estados: {} });
+  assert.deepEqual([...out], ["BBB.LM"]);
+});
+
+test("validateForecasts no publica una acción dormida y no la cuenta como faltante ni viejo", () => {
+  const history = { "PEN=X": serieLima(), "AAA.LM": serieLima() };
+  const estados = { 1: { nemonico: "AAA", estado: "dormida", ultima_fecha: "2026-01-10" } };
+  const { validRows, report, exito } = casoLima(["PEN=X", "AAA.LM"], history, estados);
+  assert.equal(validRows.some((r) => r.symbol === "AAA.LM"), false);
+  assert.equal(validRows.length, 48);
+  assert.deepEqual(report.simbolos_sin_negociacion, ["AAA.LM"]);
+  assert.equal(report.sin_negociacion, 1);
+  assert.equal(report.cobertura_ok, true);
+  assert.equal(report.frescura_ok, true);
+  assert.equal(report.simbolos_viejos.length, 0);
+  assert.equal(exito, true);
+});
+
+test("validateForecasts excluye una acción con los últimos 4 cierres planos", () => {
+  const plana = serieLima();
+  for (let i = 26; i < 30; i++) plana[i].close = 12;
+  const history = { "PEN=X": serieLima(), "BBB.LM": plana };
+  const { validRows, report } = casoLima(["PEN=X", "BBB.LM"], history, {});
+  assert.equal(validRows.some((r) => r.symbol === "BBB.LM"), false);
+  assert.deepEqual(report.simbolos_sin_negociacion, ["BBB.LM"]);
+});
+
+test("validateForecasts conserva una acción con poca liquidez y cierres variados", () => {
+  const history = { "PEN=X": serieLima(), "CCC.LM": serieLima() };
+  const estados = { 2: { nemonico: "CCC", estado: "poca_liquidez", ultima_fecha: "2026-11-20" } };
+  const { validRows, report, exito } = casoLima(["PEN=X", "CCC.LM"], history, estados);
+  assert.equal(validRows.some((r) => r.symbol === "CCC.LM"), true);
+  assert.equal(report.sin_negociacion, 0);
+  assert.equal(exito, true);
+});
+
+test("validateForecasts usa la última operación de la SMV para la frescura de una acción de Lima", () => {
+  const history = { "PEN=X": serieLima(), "DDD.LM": serieLima() };
+  // La historia termina hace 5 días, pero la última operación real fue hace 200
+  const viejaSmv = new Date(NOW - 200 * 864e5).toISOString().slice(0, 10);
+  const estados = { 3: { nemonico: "DDD", estado: "con_proyeccion", ultima_fecha: viejaSmv } };
+  const { validRows, report } = casoLima(["PEN=X", "DDD.LM"], history, estados);
+  assert.equal(validRows.some((r) => r.symbol === "DDD.LM"), false);
+  assert.ok(report.simbolos_viejos.some((v) => v.symbol === "DDD.LM"));
+  assert.equal(report.sin_negociacion, 0);
 });

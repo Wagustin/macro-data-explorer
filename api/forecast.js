@@ -644,7 +644,7 @@ export default async function handler(req, res) {
     // Si falta la combinación en el lote precalculado, responder con error claro y nunca con datos inventados
     return res.status(404).json({
       success: false,
-      error: `Proyección no disponible en el lote diario para el activo ${symbol} y horizonte ${H} meses.`,
+      error: `Sin proyección para ${symbol} a ${H} meses: el activo no se negocia lo suficiente o no hay proyección vigente hoy.`,
       code: "forecast_not_precomputed",
       symbol,
       horizon: H
