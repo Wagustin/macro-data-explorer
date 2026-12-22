@@ -28,3 +28,17 @@ Rotarlo de inmediato, revocar el valor anterior y revisar los logs y ejecuciones
 - Verificación antes de aplicarla: 0 violaciones en 22 páginas en Report-Only y 0 bloqueos en 12 con la política aplicada (anuncios, gráficos, botón de Google y sin errores de JavaScript).
 - `/api/internal/sync` requiere el bearer `SYNC_SECRET` antes de acceder a D1 y aplica límite por IP después de autenticar. El webhook de Stripe valida su firma antes de analizar el evento y no aplica límite por IP.
 - Las acciones de billing aplican límite por IP y requieren sesión; la lectura pública de configuración no requiere sesión.
+
+## Topes de correo anónimo
+
+`cupoCorreoAnonimo(flujo)` (api/_lib/email.js) limita los correos que se envían a direcciones sin sesión. Cada flujo tiene su tope horario y, si hay cupo, se descuenta también el global.
+
+| Variable | Por defecto | Flujo |
+| --- | --- | --- |
+| `ANON_EMAIL_HOURLY_CAP_BOLETIN` | 15 | alta en el boletín (`/api/boletin`) |
+| `ANON_EMAIL_HOURLY_CAP_SIGNUP` | 15 | confirmación de alta (`/api/auth` signup) |
+| `ANON_EMAIL_HOURLY_CAP_FORGOT` | 10 | recuperar contraseña (`/api/auth` forgot) |
+| `ANON_EMAIL_HOURLY_CAP_ACTIVAR` | 10 | enlace para activar una cuenta pendiente (signup repetido) |
+| `ANON_EMAIL_HOURLY_CAP` | 40 | global, para todos los flujos |
+
+Un flujo agotado no consume el cupo global. Los logs indican qué tope se alcanzó, sin el correo de la persona.

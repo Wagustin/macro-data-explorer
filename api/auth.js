@@ -278,7 +278,7 @@ async function forgot(req, res, body) {
     return sendJson(res, 429, { success: false, error: "Demasiadas solicitudes. Espera unos minutos." });
   }
   const genericMessage = "Si existe una cuenta con ese correo, te enviamos un enlace para restablecer la contraseña. Revisa tu bandeja y la carpeta de spam.";
-  if (EMAIL_ENABLED && !(await cupoCorreoAnonimo())) {
+  if (EMAIL_ENABLED && !(await cupoCorreoAnonimo("forgot"))) {
     return sendJson(res, 200, { success: true, message: genericMessage });
   }
 
@@ -396,7 +396,7 @@ async function signupWithConfirmation(req, res, { email, password, name }) {
   if (await rateLimited(`confirm:${email}`, 3, 10 * 60 * 1000)) {
     return sendJson(res, 429, { success: false, error: "Ya te enviamos un correo de confirmación. Revisa tu bandeja y la carpeta de spam, o inténtalo en unos minutos." });
   }
-  if (!(await cupoCorreoAnonimo())) {
+  if (!(await cupoCorreoAnonimo("signup"))) {
     return sendJson(res, 503, { success: false, error: "Ahora no podemos enviar correos de confirmación. Inténtalo en una hora." });
   }
   const displayName = name || email.split("@")[0];
@@ -465,6 +465,9 @@ async function signupWithConfirmation(req, res, { email, password, name }) {
 // Re-sign-up of an account still waiting for confirmation: emails a recovery link, so whoever owns the
 // address chooses the password. Same answer as a new sign-up.
 async function sendActivationLink(req, res, email, headers) {
+  if (!(await cupoCorreoAnonimo("activar"))) {
+    return sendJson(res, 503, { success: false, error: "Ahora no podemos enviar correos de confirmación. Inténtalo en una hora." });
+  }
   const gl = await fetch(`${SUPABASE_URL}/auth/v1/admin/generate_link`, {
     method: "POST",
     headers,

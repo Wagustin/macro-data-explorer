@@ -145,7 +145,7 @@ export default async function handler(req, res) {
   }
   // Over the limit: same answer, and the link already sent stays valid
   if (!(await puedeEnviarConfirmacion(email))) return send(res, 200, generic);
-  if (EMAIL_ENABLED && !(await cupoCorreoAnonimo())) {
+  if (EMAIL_ENABLED && !(await cupoCorreoAnonimo("boletin"))) {
     return send(res, 503, { error: "Ahora no podemos enviar correos de confirmación. Inténtalo en una hora." });
   }
 

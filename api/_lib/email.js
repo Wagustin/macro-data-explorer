@@ -10,9 +10,22 @@ const EMAIL_FROM = process.env.EMAIL_FROM || "";
 
 export const EMAIL_ENABLED = !!(RESEND_API_KEY && EMAIL_FROM);
 
-export async function cupoCorreoAnonimo() {
+const HORA_MS = 60 * 60 * 1000;
+// Topes por flujo (por hora). ANON_EMAIL_HOURLY_CAP_<FLUJO> los cambia sin tocar el código.
+const TOPES_FLUJO = { boletin: 15, signup: 15, forgot: 10, activar: 10 };
+
+// Sin flujo: solo el tope global (ANON_EMAIL_HOURLY_CAP). Con flujo: primero su tope propio, y solo si
+// hay cupo el global, para que un flujo agotado no consuma el cupo de los demás.
+export async function cupoCorreoAnonimo(flujo) {
+  if (flujo) {
+    const tope = Number(process.env[`ANON_EMAIL_HOURLY_CAP_${flujo.toUpperCase()}`]) || TOPES_FLUJO[flujo] || 10;
+    if (await rateLimited(`correo-anonimo:${flujo}:hora`, tope, HORA_MS)) {
+      console.error(`[email] tope horario del flujo ${flujo} alcanzado`);
+      return false;
+    }
+  }
   const tope = Number(process.env.ANON_EMAIL_HOURLY_CAP) || 40;
-  const sinCupo = await rateLimited("correo-anonimo:hora", tope, 60 * 60 * 1000);
+  const sinCupo = await rateLimited("correo-anonimo:hora", tope, HORA_MS);
   if (sinCupo) console.error("[email] tope horario de correos anónimos alcanzado");
   return !sinCupo;
 }
