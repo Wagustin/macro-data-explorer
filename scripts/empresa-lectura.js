@@ -16,7 +16,7 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { askJSON, askNIM } from "./llm.js";
+import { askJSON, revisarNIM } from "./llm.js";
 import { textoValido } from "./news-digest.js";
 import { prohibidoOk, cifrasEnHechos } from "./dolar-lectura.js";
 
@@ -262,21 +262,9 @@ Devuelve SOLO este JSON:
 {"ok": true|false, "motivo": "si ok es false, una frase con lo que falla; si es true, cadena vacía"}`;
 }
 
-// ---------- 4. Revisor: segundo modelo (mismo criterio que dolar-lectura y news-digest) ----------
-const REVISOR_RESPALDO = "minimaxai/minimax-m3.1-flash";
-
-function modelosRevisor() {
-  const primero = process.env.NIM_REVIEW_MODEL || "mistralai/mistral-large-4-1t-a52b";
-  return [...new Set([primero, REVISOR_RESPALDO])];
-}
-
-async function revisorNIM(datos, texto, hechosIds, hechos) {
-  if (!process.env.NVIDIA_API_KEY) return null;
-  for (const model of modelosRevisor()) {
-    const res = await askNIM(model, promptRevision(datos, texto, hechosIds, hechos), { timeoutMs: 30000, maxTokens: 1000 });
-    if (typeof res?.out?.ok === "boolean") return { modelo: res.model, ok: res.out.ok, motivo: String(res.out.motivo || "") };
-  }
-  return null;
+// ---------- 4. Revisor: segundo modelo NIM (lista compartida en llm.js) ----------
+function revisorNIM(datos, texto, hechosIds, hechos) {
+  return revisarNIM(promptRevision(datos, texto, hechosIds, hechos));
 }
 
 // ---------- 5. Versión determinista (una frase por hecho, plantillas simples) ----------

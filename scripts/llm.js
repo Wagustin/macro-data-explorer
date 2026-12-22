@@ -54,6 +54,23 @@ export async function askNIM(model, prompt, opts = {}) {
   }
 }
 
+// Reviewer order: NIM_REVIEW_MODEL first if set, then REVISORES. `excluir` is the writer's model, so a
+// model never reviews its own text.
+export function modelosRevisor({ excluir } = {}) {
+  return [...new Set([process.env.NIM_REVIEW_MODEL, ...REVISORES].filter(Boolean))].filter((m) => m !== excluir);
+}
+
+// Second-opinion review through NIM. Returns { modelo, ok, motivo } from the first reviewer that answers
+// with a boolean `ok`, or null when there is no key or none answered.
+export async function revisarNIM(prompt, { excluir, timeoutMs = 30000, maxTokens = 1000 } = {}) {
+  if (!process.env.NVIDIA_API_KEY) return null;
+  for (const model of modelosRevisor({ excluir })) {
+    const res = await askNIM(model, prompt, { timeoutMs, maxTokens });
+    if (typeof res?.out?.ok === "boolean") return { modelo: res.model, ok: res.out.ok, motivo: String(res.out.motivo || "") };
+  }
+  return null;
+}
+
 export async function askJSON(prompt, { budgetMs = 5 * 60 * 1000, maxTokens = 4000 } = {}) {
   const deadline = Date.now() + budgetMs;
   const nimKey = process.env.NVIDIA_API_KEY;

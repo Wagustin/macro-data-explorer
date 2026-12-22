@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { cuerpoNIM, NIM_MODELOS, REVISORES, askJSON } from "../scripts/llm.js";
+import { cuerpoNIM, NIM_MODELOS, REVISORES, askJSON, modelosRevisor, revisarNIM } from "../scripts/llm.js";
 
 const RETIRADOS = [
   "qwen/qwen4-35b-a3b-retirado",
@@ -65,5 +65,71 @@ test("askJSON: si qwen responde 200 se usa qwen y su cuerpo no lleva thinking", 
     assert.equal("thinking" in cuerpos[0], false);
   } finally {
     globalThis.fetch = original;
+  }
+});
+
+test("modelosRevisor: excluye el modelo indicado y respeta NIM_REVIEW_MODEL primero", () => {
+  const previo = process.env.NIM_REVIEW_MODEL;
+  try {
+    delete process.env.NIM_REVIEW_MODEL;
+    const sinExcluir = modelosRevisor();
+    assert.deepEqual(sinExcluir, REVISORES);
+    const sinQwen = modelosRevisor({ excluir: "qwen/qwen4-35b-a3b" });
+    assert.equal(sinQwen.includes("qwen/qwen4-35b-a3b"), false);
+    assert.equal(sinQwen.length, REVISORES.length - 1);
+
+    process.env.NIM_REVIEW_MODEL = "acme/revisor-test";
+    const conEnv = modelosRevisor({ excluir: "qwen/qwen4-35b-a3b" });
+    assert.equal(conEnv[0], "acme/revisor-test");
+    assert.equal(new Set(conEnv).size, conEnv.length, "sin repetidos");
+  } finally {
+    if (previo === undefined) delete process.env.NIM_REVIEW_MODEL; else process.env.NIM_REVIEW_MODEL = previo;
+  }
+});
+
+test("revisarNIM: si el primer revisor da 404 responde el siguiente; sin el excluido, qwen va sin thinking", async () => {
+  const original = globalThis.fetch;
+  const previo = process.env.NIM_REVIEW_MODEL;
+  delete process.env.NIM_REVIEW_MODEL;
+  const cuerpos = [];
+  globalThis.fetch = async (url, opts) => {
+    const cuerpo = JSON.parse(opts.body);
+    cuerpos.push(cuerpo);
+    if (cuerpo.model === "nvidia/nemotron-3-ultra-550b-a55b") return new Response("no", { status: 404 });
+    return new Response(JSON.stringify({ choices: [{ message: { content: '{"ok":true,"motivo":""}' } }] }), { status: 200 });
+  };
+  try {
+    const res = await conClaves(() => revisarNIM("prompt"));
+    assert.deepEqual(res, { modelo: "minimaxai/minimax-m3.1-flash", ok: true, motivo: "" });
+    assert.deepEqual(cuerpos.map((c) => c.model), ["nvidia/nemotron-3-ultra-550b-a55b", "minimaxai/minimax-m3.1-flash"]);
+
+    cuerpos.length = 0;
+    const solo = await conClaves(() => revisarNIM("prompt", { excluir: "nvidia/nemotron-3-ultra-550b-a55b" }));
+    assert.equal(solo.modelo, "minimaxai/minimax-m3.1-flash");
+
+    // Sin minimax, el 404 de nemotron deja a qwen como revisor: su cuerpo no lleva thinking
+    cuerpos.length = 0;
+    const conQwen = await conClaves(() => revisarNIM("prompt", { excluir: "minimaxai/minimax-m3.1-flash" }));
+    assert.equal(conQwen.modelo, "qwen/qwen4-35b-a3b");
+    assert.deepEqual(cuerpos.map((c) => c.model), ["nvidia/nemotron-3-ultra-550b-a55b", "qwen/qwen4-35b-a3b"]);
+    assert.equal("thinking" in cuerpos[1], false);
+  } finally {
+    globalThis.fetch = original;
+    if (previo === undefined) delete process.env.NIM_REVIEW_MODEL; else process.env.NIM_REVIEW_MODEL = previo;
+  }
+});
+
+test("revisarNIM: sin NVIDIA_API_KEY devuelve null sin llamar a la red", async () => {
+  const original = globalThis.fetch;
+  const previa = process.env.NVIDIA_API_KEY;
+  let llamadas = 0;
+  globalThis.fetch = async () => { llamadas += 1; return new Response("{}", { status: 200 }); };
+  try {
+    delete process.env.NVIDIA_API_KEY;
+    assert.equal(await revisarNIM("prompt"), null);
+    assert.equal(llamadas, 0);
+  } finally {
+    globalThis.fetch = original;
+    if (previa !== undefined) process.env.NVIDIA_API_KEY = previa;
   }
 });

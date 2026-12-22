@@ -5,7 +5,7 @@
 // Every title and note goes through textoValido() before it is published: if a block fails, the
 // model rewrites that block once; if it fails again, the story keeps only the headline of its
 // first source, with no note of our own.
-// A second model (another NVIDIA NIM model, NIM_REVIEW_MODEL) then reviews each drafted block
+// A second model (another NVIDIA NIM model, from modelosRevisor() in llm.js) then reviews each drafted block
 // against the headlines of its sources; a rejected block is rewritten once with the reason and
 // reviewed again. The verdict is kept in each block's "revision" field for auditing (not shown
 // in the email). If the reviewer is unavailable, a block is published only if it passes
@@ -14,7 +14,7 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { askJSON, askNIM, grounded } from "./llm.js";
+import { askJSON, revisarNIM, grounded } from "./llm.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (f, fallback) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data", f), "utf8")); } catch (e) { return fallback; } };
@@ -140,13 +140,9 @@ async function redactarConModelo(h, used, recent, motivo) {
 
 // Segundo control: tras redactar cada bloque, OTRO modelo de NVIDIA NIM (distinto del redactor)
 // compara el título y la nota con los titulares de sus fuentes. 30 s por modelo; si el primero no
-// responde, el respaldo. Sin clave o si ambos fallan devuelve null (revisor no disponible).
-const REVISOR_RESPALDO = "minimaxai/minimax-m3.1-flash";
-
-function modelosRevisor() {
-  const primero = process.env.NIM_REVIEW_MODEL || "mistralai/mistral-large-4-1t-a52b";
-  return [...new Set([primero, REVISOR_RESPALDO])];
-}
+// responde, el siguiente de REVISORES. Sin clave o si ninguno responde devuelve null (revisor no disponible).
+// El modelo que redactó la historia queda fuera del revisor (modeloRedactor, fijado en main()).
+let modeloRedactor = null;
 
 function promptRevision(titulo, nota, used, recent) {
   const titulares = used.map((i) => `${i}|${recent[i].fuente}|${recent[i].titulo}`).join("\n");
@@ -168,13 +164,8 @@ Devuelve SOLO este JSON:
 {"ok": true|false, "motivo": "si ok es false, una frase con lo que falla; si es true, cadena vacía"}`;
 }
 
-async function revisorNIM(titulo, nota, used, recent) {
-  if (!process.env.NVIDIA_API_KEY) return null;
-  for (const model of modelosRevisor()) {
-    const res = await askNIM(model, promptRevision(titulo, nota, used, recent), { timeoutMs: 30000, maxTokens: 1000 });
-    if (typeof res?.out?.ok === "boolean") return { modelo: res.model, ok: res.out.ok, motivo: String(res.out.motivo || "") };
-  }
-  return null;
+function revisorNIM(titulo, nota, used, recent) {
+  return revisarNIM(promptRevision(titulo, nota, used, recent), { excluir: modeloRedactor });
 }
 
 export async function construirHistoria(h, recent, clasif, redactar = redactarConModelo, revisar = revisorNIM) {
@@ -265,6 +256,7 @@ Devuelve SOLO este JSON:
     process.exit(0); // keep the previous file; the watchdog checks its age
   }
 
+  modeloRedactor = res.model;
   const stories = [];
   for (const h of res.out.historias || []) {
     const story = await construirHistoria(h, recent, clasif);
