@@ -50,7 +50,7 @@ export function validateRow(row) {
 
   // (c) Width (p90 / p10) between 1.0 and 40.0
   const width = row.p90 / row.p10;
-  if (!Number.isFinite(width) || width < 1.0 || width > 40.0) {
+  if (!Number.isFinite(width) || width <= 1.0001 || width > 40.0) {
     return { valid: false, reason: "absurd_width", width };
   }
 
@@ -62,7 +62,7 @@ export function validateRow(row) {
   return { valid: true, suspicious, logRatio, threshold };
 }
 
-export function validateForecasts({ rows, history = {}, previousCount = null, previousModel = ENGINE.id, now = Date.now() }) {
+export function validateForecasts({ rows, history = {}, previousCount = null, previousModel = ENGINE.id, now = Date.now(), timesfm = undefined }) {
   const t0 = Date.now();
   const totalRows = Array.isArray(rows) ? rows.length : 0;
   const validRows = [];
@@ -122,13 +122,15 @@ export function validateForecasts({ rows, history = {}, previousCount = null, pr
   const pctDescartadas = totalRows > 0 ? (discarded.length / totalRows) * 100 : 0;
   const discardedAcceptable = pctDescartadas <= 5.0;
 
-  const exito = totalRows > 0 && discardedAcceptable && cobertura_ok && frescura_ok;
+  // TimesFM caído: no se publican filas nuevas (las de ayer siguen en la base)
+  const timesfmOk = !(timesfm && timesfm.ok === false);
 
-  let timesfmStatus;
-  try { timesfmStatus = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "engine-report.json"), "utf8")).timesfm; } catch {}
+  const exito = totalRows > 0 && discardedAcceptable && cobertura_ok && frescura_ok && timesfmOk;
+
   const report = {
     actualizado: new Date(now).toISOString(),
-    ...(timesfmStatus ? { timesfm: timesfmStatus } : {}),
+    ...(timesfm ? { timesfm } : {}),
+    timesfm_ok: timesfmOk,
     model: ENGINE.id,
     filas: totalRows,
     validas: publishableRows.length,
@@ -166,6 +168,7 @@ function writeSummaryTable(report) {
 | Símbolos sin datos | ${report.simbolos_sin_datos} / ${report.simbolos_totales} |
 | Cobertura (>= 90% y sin pérdidas totales) | ${report.cobertura_ok ? "OK" : "FALLÓ"} |
 | Frescura (<= 45 / 100 días; máximo 20% de símbolos excluidos) | ${report.frescura_ok ? "OK" : "FALLÓ"} |
+| TimesFM | ${report.timesfm_ok ? "OK" : "FALLÓ"} |
 | Resultado | **${status}** |
 | Tiempo de validación | ${report.tiempo_ms} ms |
 `;
@@ -188,10 +191,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     process.exit(1);
   }
 
+  // engine-report.json también guarda el estado de TimesFM (lo escribe el motor); se lee antes de sobrescribirlo
   let previousCount = null;
+  let timesfm;
   if (fs.existsSync(reportPath)) {
     try {
       const prevReport = JSON.parse(fs.readFileSync(reportPath, "utf8"));
+      timesfm = prevReport.timesfm;
       if (prevReport.model === ENGINE.id) previousCount = prevReport.validas || null;
     } catch {
       // Ignorar error al leer reporte previo
@@ -201,7 +207,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const rows = JSON.parse(fs.readFileSync(rowsPath, "utf8"));
   const history = fs.existsSync(historyPath) ? JSON.parse(fs.readFileSync(historyPath, "utf8")) : {};
 
-  const { validRows, report, exito } = validateForecasts({ rows, history, previousCount });
+  const { validRows, report, exito } = validateForecasts({ rows, history, previousCount, timesfm });
 
   fs.writeFileSync(reportPath, JSON.stringify(report, null, 2));
 

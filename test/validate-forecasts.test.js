@@ -291,3 +291,29 @@ test("validateForecasts falla si un símbolo con historia suficiente solo tiene 
   assert.equal(report.cobertura_ok, false);
   assert.ok(report.simbolos_faltantes.includes("BAP.LM"));
 });
+
+test("validateRow descarta una banda sin ancho (p10 === p90)", () => {
+  const flatRow = makeRow("PEN=X", 6, 100, { p10: 100, p25: 100, p50: 100, p75: 100, p90: 100 });
+  const res = validateRow(flatRow);
+  assert.equal(res.valid, false);
+  assert.equal(res.reason, "absurd_width");
+});
+
+test("validateForecasts bloquea la publicación si TimesFM está caído", () => {
+  const rows = [];
+  for (let h = 1; h <= 48; h++) rows.push(makeRow("PEN=X", h, 3.75));
+  const history = { "PEN=X": Array.from({ length: 30 }, (_, i) => ({ date: `2026-${String((i % 12) + 1).padStart(2, "0")}-01`, close: 3.75 + i * 0.01 })) };
+  history["PEN=X"][29].date = new Date(NOW - 5 * 864e5).toISOString().slice(0, 10);
+
+  const caido = validateForecasts({ rows, history, previousCount: 48, now: NOW, timesfm: { ok: false, error: "x" } });
+  assert.equal(caido.exito, false);
+  assert.equal(caido.report.timesfm_ok, false);
+
+  const ok = validateForecasts({ rows, history, previousCount: 48, now: NOW, timesfm: { ok: true } });
+  assert.equal(ok.exito, true);
+  assert.equal(ok.report.timesfm_ok, true);
+
+  const sinDato = validateForecasts({ rows, history, previousCount: 48, now: NOW });
+  assert.equal(sinDato.exito, true);
+  assert.equal(sinDato.report.timesfm_ok, true);
+});
