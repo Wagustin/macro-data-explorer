@@ -45,75 +45,23 @@ const IDENTIDAD_BOT = {
   GIT_COMMITTER_EMAIL: "perdata-bot@users.noreply.github.com"
 };
 
-// Rutas permitidas: se aplican a las rutas REALES del diff (no al prompt).
-const RUTAS_PERMITIDAS = {
-  scripts: {
-    allow: ["scripts/**/*.js", "scripts/**/*.mjs"],
-    deny: [
-      "scripts/vigia.mjs",
-      "scripts/reparador.mjs",
-      "scripts/nim-decision.mjs",
-      "scripts/smv-plan-b*.sh",
-      "scripts/build-cf.js",
-      "scripts/boletin.js",
-      "scripts/lib/boletin-envio.js",
-      "scripts/alertas.js",
-      "scripts/alertas-reglas.js"
-    ]
-  },
-  api: {
-    allow: ["api/**/*.js"],
-    deny: [
-      "api/billing.js",
-      "api/auth.js",
-      "api/sync.js",
-      "api/boletin.js",
-      "api/_lib/session.js",
-      "api/_lib/stripe.js",
-      "api/_lib/mercadopago.js",
-      "api/_lib/turnstile.js",
-      "api/_lib/users.js",
-      "api/_lib/backup.js",
-      "api/_lib/d1.js",
-      "api/stripe-webhook.js",
-      "api/_lib/plans.js",
-      "api/seguimiento.js",
-      "api/interes.js",
-      "api/_lib/email.js",
-      "api/_lib/ratelimit.js"
-    ]
-  },
-  workflows: {
-    allow: [".github/workflows/*.yml"],
-    deny: [
-      ".github/workflows/deploy.yml",
-      ".github/workflows/rollback.yml",
-      ".github/workflows/reparar.yml",
-      ".github/workflows/ci.yml",
-      ".github/workflows/boletin.yml",
-      ".github/workflows/alertas.yml",
-      ".github/workflows/backup.yml",
-      ".github/workflows/d1-backfill.yml"
-    ]
-  },
-  test: {
-    allow: ["test/**/*"],
-    deny: []
-  }
-};
-
-// Patrones sin barra se comparan contra el nombre del archivo en cualquier carpeta.
-const RUTAS_PROHIBIDAS = [
-  "*.html",
-  "*.css",
-  "data/**",
-  "wrangler.jsonc",
-  "package.json",
-  "package-lock.json",
-  "worker.js",
-  "server.js",
-  "docs/**"
+// Lista cerrada: solo scripts de datos que corren en workflows SIN secretos. Nada de api/, worker.js,
+// ni módulos que importe un workflow con secretos (llm.js, http.js, d1-sync.js, ...).
+// Se aplica a las rutas REALES del diff (no al prompt). Todo lo que no esté aquí queda fuera.
+const ARCHIVOS_PERMITIDOS = [
+  "scripts/fetch-smv.js",
+  "scripts/fetch-smv-open.js",
+  "scripts/build-empresas-ruc.js",
+  "scripts/cierre-1330.js",
+  "scripts/cierre-sunat.js",
+  "scripts/aciertos-dolar.js",
+  "scripts/build-semana-dolar.js",
 ];
+
+// Workflows que el reparador nunca toca, aunque no tengan secretos.
+const WORKFLOWS_PROHIBIDOS = [
+  "deploy", "rollback", "reparar", "ci", "boletin", "alertas", "backup", "d1-backfill",
+].map(nombre => `.github/workflows/${nombre}.yml`);
 
 const PROMPT_SISTEMA = `Eres el técnico de mantenimiento de PerData. Arreglas el fallo con el cambio MÁS PEQUEÑO posible. No rediseñas, no refactorizas, no cambias textos ni diseño, no tocas datos. Si el fallo es externo (red, servicio caído, bloqueo de un tercero) o no estás seguro, responde exactamente NO_REPARAR y una línea con el motivo. Si reparas, responde SOLO un diff unificado válido para \`git apply\` (rutas a/ y b/) y, después de una línea \`---MOTIVO---\`, una explicación de 1 a 3 frases en español.`;
 
@@ -287,8 +235,6 @@ function globARegExp(patron) {
 const PATRON_SECRETOS = /\$\{\{[^}]*\bsecrets\b|^\s*secrets\s*:/m;
 const PATRON_PERMISOS = /^\s*permissions\s*:|^\s*[a-z-]+\s*:\s*write\b|\bwrite-all\b/m;
 
-let scriptsProtegidosCache = null;
-
 export function scriptsDeWorkflowsConSecretos(raiz = REPO_ROOT) {
   const dir = path.join(raiz, ".github", "workflows");
   const scripts = new Set();
@@ -306,18 +252,78 @@ export function scriptsDeWorkflowsConSecretos(raiz = REPO_ROOT) {
   return scripts;
 }
 
-export function rutaPermitida(ruta) {
+// Especificadores relativos (./x.js) de import, export ... from, import("x") e import "x".
+const REGEX_ESPECIFICADORES = [
+  /\bfrom\s*["']([^"'\n]+)["']/g,
+  /\bimport\s*\(\s*["']([^"'\n]+)["']\s*\)/g,
+  /^\s*import\s*["']([^"'\n]+)["']/gm,
+];
+
+function especificadoresRelativos(texto) {
+  const res = [];
+  for (const re of REGEX_ESPECIFICADORES) {
+    for (const m of texto.matchAll(re)) if (m[1].startsWith(".")) res.push(m[1]);
+  }
+  return res;
+}
+
+function archivosJsBajo(raiz, dirRel) {
+  const dir = path.join(raiz, dirRel);
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { recursive: true })
+    .map(n => n.split(path.sep).join("/"))
+    .filter(n => /\.m?js$/.test(n))
+    .map(n => path.posix.join(dirRel, n));
+}
+
+// Cierre transitivo de scriptsDeWorkflowsConSecretos: todo lo que un workflow con secretos ejecuta
+// o importa (siguiendo imports relativos de .js/.mjs). Devuelve rutas relativas posix.
+let modulosProtegidosCache = null;
+
+export function modulosProtegidos(raiz = REPO_ROOT) {
+  if (raiz === REPO_ROOT && modulosProtegidosCache) return modulosProtegidosCache;
+  const protegidos = new Set();
+  const cola = [];
+  const añadir = rel => {
+    if (!protegidos.has(rel)) { protegidos.add(rel); cola.push(rel); }
+  };
+  for (const entrada of scriptsDeWorkflowsConSecretos(raiz)) {
+    if (entrada.endsWith("/**")) {
+      for (const rel of archivosJsBajo(raiz, entrada.slice(0, -3))) añadir(rel);
+      protegidos.add(entrada);
+    } else {
+      añadir(entrada);
+    }
+  }
+  while (cola.length) {
+    const rel = cola.pop();
+    if (!/\.m?js$/.test(rel)) continue;
+    const completa = path.join(raiz, rel);
+    if (!fs.existsSync(completa)) continue;
+    const texto = fs.readFileSync(completa, "utf-8");
+    for (const esp of especificadoresRelativos(texto)) {
+      const destino = path.posix.normalize(path.posix.join(path.posix.dirname(rel), esp));
+      if (/\.m?js$/.test(destino)) añadir(destino);
+    }
+  }
+  if (raiz === REPO_ROOT) modulosProtegidosCache = protegidos;
+  return protegidos;
+}
+
+// Un workflow solo es reparable si existe, no está en la lista prohibida y no usa secretos.
+function workflowPermitido(ruta, raiz) {
+  if (WORKFLOWS_PROHIBIDOS.includes(ruta)) return false;
+  const completa = path.join(raiz, ruta);
+  if (!fs.existsSync(completa)) return false;
+  return !PATRON_SECRETOS.test(fs.readFileSync(completa, "utf-8"));
+}
+
+export function rutaPermitida(ruta, raiz = REPO_ROOT) {
   if (!rutaRelativaSegura(ruta)) return false;
-  for (const prohibida of RUTAS_PROHIBIDAS) {
-    if (coincideGlob(ruta, prohibida)) return false;
-  }
-  if (!scriptsProtegidosCache) scriptsProtegidosCache = scriptsDeWorkflowsConSecretos();
-  if (scriptsProtegidosCache.has(ruta) || coincideGlob(ruta, "scripts/lib/**")) return false;
-  for (const config of Object.values(RUTAS_PERMITIDAS)) {
-    if (config.deny.some(d => coincideGlob(ruta, d))) return false;
-    if (config.allow.some(a => coincideGlob(ruta, a))) return true;
-  }
-  return false;
+  if (ARCHIVOS_PERMITIDOS.includes(ruta)) return !modulosProtegidos(raiz).has(ruta);
+  if (coincideGlob(ruta, ".github/workflows/*.yml")) return workflowPermitido(ruta, raiz);
+  // Tests nuevos: validarDiff impide modificar o borrar los existentes.
+  return coincideGlob(ruta, "test/**/*.js") || coincideGlob(ruta, "test/**/*.mjs");
 }
 
 export function motivoWorkflowSensible(arch, raiz = REPO_ROOT) {

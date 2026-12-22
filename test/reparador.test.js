@@ -77,8 +77,24 @@ const COMMIT_REPARADOR = { sha: "abc123", commit: { message: "fix(auto): algo [r
 const COMMIT_NORMAL = { sha: "def456", commit: { message: "data(news): feeds" } };
 
 describe("reparador - rutaPermitida", () => {
-  it("permite scripts/foo.js", () => assert.strictEqual(rutaPermitida("scripts/foo.js"), true));
-  it("permite scripts/sub/bar.mjs", () => assert.strictEqual(rutaPermitida("scripts/sub/bar.mjs"), true));
+  it("deniega scripts/foo.js y scripts/sub/bar.mjs (fuera de la lista cerrada)", () => {
+    assert.strictEqual(rutaPermitida("scripts/foo.js"), false);
+    assert.strictEqual(rutaPermitida("scripts/sub/bar.mjs"), false);
+  });
+  it("permite los scripts de datos de la lista cerrada que ningún workflow con secretos importa", () => {
+    for (const f of ["scripts/fetch-smv.js", "scripts/build-empresas-ruc.js", "scripts/cierre-1330.js",
+      "scripts/cierre-sunat.js", "scripts/aciertos-dolar.js", "scripts/build-semana-dolar.js"]) {
+      assert.strictEqual(rutaPermitida(f), true, f);
+    }
+  });
+  it("deniega scripts/fetch-smv-open.js: watchdog.js (con secretos) lo importa", () => {
+    assert.strictEqual(rutaPermitida("scripts/fetch-smv-open.js"), false);
+  });
+  it("deniega scripts de datos que no están en la lista (engine-daily, news-digest, llm, http)", () => {
+    for (const f of ["scripts/engine-daily.js", "scripts/news-digest.js", "scripts/llm.js", "scripts/http.js"]) {
+      assert.strictEqual(rutaPermitida(f), false, f);
+    }
+  });
   it("deniega scripts/vigia.mjs", () => assert.strictEqual(rutaPermitida("scripts/vigia.mjs"), false));
   it("deniega scripts/reparador.mjs", () => assert.strictEqual(rutaPermitida("scripts/reparador.mjs"), false));
   it("deniega scripts/nim-decision.mjs", () => assert.strictEqual(rutaPermitida("scripts/nim-decision.mjs"), false));
@@ -91,8 +107,10 @@ describe("reparador - rutaPermitida", () => {
     assert.strictEqual(rutaPermitida("scripts/alertas.js"), false);
     assert.strictEqual(rutaPermitida("scripts/alertas-reglas.js"), false);
   });
-  it("permite api/forecast.js", () => assert.strictEqual(rutaPermitida("api/forecast.js"), true));
-  it("permite api/_lib/otro.js", () => assert.strictEqual(rutaPermitida("api/_lib/otro.js"), true));
+  it("deniega api/forecast.js y api/_lib/otro.js (api/ queda fuera de la lista cerrada)", () => {
+    assert.strictEqual(rutaPermitida("api/forecast.js"), false);
+    assert.strictEqual(rutaPermitida("api/_lib/otro.js"), false);
+  });
   it("deniega api/billing.js", () => assert.strictEqual(rutaPermitida("api/billing.js"), false));
   it("deniega api/auth.js", () => assert.strictEqual(rutaPermitida("api/auth.js"), false));
   it("deniega api/sync.js, api/boletin.js, api/_lib/backup.js y api/_lib/d1.js", () => {
@@ -214,7 +232,7 @@ describe("reparador - parsearDiff", () => {
 
 describe("reparador - validarDiff", () => {
   it("acepta diff válido dentro de límites", async () => {
-    const diff = diffArchivo("scripts/foo.js", { añadir: ['  console.log("hola");'] });
+    const diff = diffArchivo("scripts/fetch-smv.js", { añadir: ['  console.log("hola");'] });
     assert.strictEqual(await validarDiff(diff, { comprobarAplica: aplicaOk }), null);
   });
 
@@ -245,12 +263,13 @@ describe("reparador - validarDiff", () => {
 
   it("acepta exactamente 3 archivos", async () => {
     let diff = "";
-    for (let i = 0; i < 3; i++) diff += diffArchivo(`scripts/f${i}.js`, { añadir: ["x"] });
+    const tres = ["scripts/fetch-smv.js", "scripts/build-empresas-ruc.js", "scripts/cierre-1330.js"];
+    for (const r of tres) diff += diffArchivo(r, { añadir: ["x"] });
     assert.strictEqual(await validarDiff(diff, { comprobarAplica: aplicaOk }), null);
   });
 
   it("rechaza si supera 60 líneas cambiadas (61)", async () => {
-    const diff = diffArchivo("scripts/foo.js", {
+    const diff = diffArchivo("scripts/fetch-smv.js", {
       añadir: Array.from({ length: 31 }, (_, i) => `a${i}`),
       quitar: Array.from({ length: 30 }, (_, i) => `q${i}`)
     });
@@ -259,7 +278,7 @@ describe("reparador - validarDiff", () => {
   });
 
   it("acepta exactamente 60 líneas cambiadas", async () => {
-    const diff = diffArchivo("scripts/foo.js", {
+    const diff = diffArchivo("scripts/fetch-smv.js", {
       añadir: Array.from({ length: 30 }, (_, i) => `a${i}`),
       quitar: Array.from({ length: 30 }, (_, i) => `q${i}`)
     });
@@ -284,7 +303,7 @@ describe("reparador - validarDiff", () => {
   });
 
   it("rechaza si borra un archivo de scripts/", async () => {
-    const diff = diffArchivo("scripts/foo.js", { borrado: true, quitar: ["x"] });
+    const diff = diffArchivo("scripts/fetch-smv.js", { borrado: true, quitar: ["x"] });
     const err = await validarDiff(diff, { comprobarAplica: aplicaOk });
     assert.ok(err?.includes("borrar archivos"), err);
   });
@@ -305,7 +324,7 @@ rename to scripts/b.js
   });
 
   it("rechaza si quita una exportación pública sin volver a declararla", async () => {
-    const diff = diffArchivo("scripts/lib.js", {
+    const diff = diffArchivo("scripts/cierre-sunat.js", {
       quitar: ["export function calcular(a) {"],
       añadir: ["export function otra(a) {"]
     });
@@ -314,7 +333,7 @@ rename to scripts/b.js
   });
 
   it("acepta cambiar la firma de una exportación manteniendo el nombre", async () => {
-    const diff = diffArchivo("scripts/lib.js", {
+    const diff = diffArchivo("scripts/cierre-sunat.js", {
       quitar: ["export function calcular(a) {"],
       añadir: ["export function calcular(a, b) {"]
     });
@@ -322,7 +341,7 @@ rename to scripts/b.js
   });
 
   it("rechaza si git apply --check falla", async () => {
-    const diff = diffArchivo("scripts/foo.js", { añadir: ["x"] });
+    const diff = diffArchivo("scripts/fetch-smv.js", { añadir: ["x"] });
     const err = await validarDiff(diff, { comprobarAplica: aplicaNo });
     assert.ok(err?.includes("no aplica"), err);
   });
@@ -817,18 +836,18 @@ describe("reparador - modo seco y propuesta en PR", () => {
     ["workflow run", ""]
   ]);
   const fetchImpl = async () => ({ ok: true, json: async () => ({ data: [{ id: "nvidia/nemotron-3-ultra-550b-a55b" }] }) });
-  const diff = diffArchivo("scripts/x.js", { añadir: ["// arreglo"] });
+  const diff = diffArchivo("scripts/fetch-smv.js", { añadir: ["// arreglo"] });
   const pedir = async (modelo) => ({ modelo, respuesta: diff + "---MOTIVO---\nArreglo de prueba" });
 
   it("sin seco: propone el PR y no relanza ningún workflow (la corrección aún no está en main)", async () => {
     const gh = ghFlujo();
-    const aplicar = async () => ({ ok: true, url: "https://github.com/x/pull/9", archivos: ["scripts/x.js"] });
+    const aplicar = async () => ({ ok: true, url: "https://github.com/x/pull/9", archivos: ["scripts/fetch-smv.js"] });
     const salida = await ejecutarReparador(env, { gh, pedir, fetchImpl, comprobarAplica: aplicaOk, aplicar });
     assert.strictEqual(salida, "Reparación propuesta en PR (pendiente de revisión humana): Arreglo de prueba (https://github.com/x/pull/9)");
     assert.ok(!gh.llamadas.some(l => l.startsWith("workflow run")), gh.llamadas.join(" | "));
   });
 
-  it("un parche que toca api/ tampoco lanza deploy.yml: pasa por revisión humana", async () => {
+  it("un parche que toca api/ se rechaza por la lista cerrada: no hay PR ni workflow", async () => {
     const gh = ghFalso([
       ["per_page=100", "[]"],
       ["pr list", "[]"],
@@ -838,9 +857,9 @@ describe("reparador - modo seco y propuesta en PR", () => {
     ]);
     const diffApi = diffArchivo("api/forecast.js", { añadir: ["// arreglo"] });
     const pedirApi = async (modelo) => ({ modelo, respuesta: diffApi + "---MOTIVO---\nArreglo api" });
-    const aplicar = async () => ({ ok: true, url: "https://github.com/x/pull/10", archivos: ["api/forecast.js"] });
+    const aplicar = async () => { throw new Error("no debía aplicarse"); };
     const salida = await ejecutarReparador({ ...env, CODIGO: "CI_ROJO", WORKFLOW: "ci.yml" }, { gh, pedir: pedirApi, fetchImpl, comprobarAplica: aplicaOk, aplicar });
-    assert.ok(salida.includes("https://github.com/x/pull/10"), salida);
+    assert.strictEqual(salida, "sin reparación: Ruta no permitida: api/forecast.js");
     assert.ok(!gh.llamadas.some(l => l.startsWith("workflow run")), gh.llamadas.join(" | "));
   });
 
@@ -851,7 +870,7 @@ describe("reparador - modo seco y propuesta en PR", () => {
 
   it("con seco: no relanza nada y devuelve el detalle del diff", async () => {
     const gh = ghFlujo();
-    const aplicar = async () => ({ ok: true, seco: true, archivos: ["scripts/x.js"], detalle: "Modo seco (no se publica) DIFF" });
+    const aplicar = async () => ({ ok: true, seco: true, archivos: ["scripts/fetch-smv.js"], detalle: "Modo seco (no se publica) DIFF" });
     const salida = await ejecutarReparador({ ...env, REPARADOR_SECO: "1" }, { gh, pedir, fetchImpl, comprobarAplica: aplicaOk, aplicar });
     assert.strictEqual(salida, "Modo seco (no se publica) DIFF");
     assert.ok(!gh.llamadas.some(l => l.startsWith("workflow run")));
@@ -972,11 +991,11 @@ describe("reparador - asesor de decisiones", () => {
     ["workflow run", ""]
   ]);
   const fetchImpl = async () => ({ ok: true, json: async () => ({ data: [{ id: "nvidia/nemotron-3-ultra-550b-a55b" }] }) });
-  const diff = diffArchivo("scripts/x.js", { añadir: ["// arreglo"] });
+  const diff = diffArchivo("scripts/fetch-smv.js", { añadir: ["// arreglo"] });
   const pedir = async (modelo) => ({ modelo, respuesta: diff + "---MOTIVO---\nArreglo de prueba" });
   const aplicarOk = () => {
     const llamadas = [];
-    const aplicar = async (p) => { llamadas.push(p); return { ok: true, url: "https://github.com/x/pull/20", archivos: ["scripts/x.js"] }; };
+    const aplicar = async (p) => { llamadas.push(p); return { ok: true, url: "https://github.com/x/pull/20", archivos: ["scripts/fetch-smv.js"] }; };
     aplicar.llamadas = llamadas;
     return aplicar;
   };

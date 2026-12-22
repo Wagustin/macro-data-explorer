@@ -18,10 +18,10 @@ Acciones permitidas:
 - **ESPERAR**: no hacer nada en esta pasada y volver a mirar en la siguiente (cada 30 min).
 - **DESPLEGAR**: `gh workflow run deploy.yml` (despliega origin/main, que ya pasó CI) y comprobar el smoke en la siguiente pasada.
 - **VOLVER_ATRAS**: `gh workflow run rollback.yml -f motivo=<código>`, que ejecuta `npx wrangler rollback` a la versión anterior del Worker dentro de GitHub Actions. Solo si el smoke de producción falla dos pasadas seguidas DESPUÉS de un DESPLEGAR.
-- **REPARAR**: `gh workflow run reparar.yml -R Wagustin/macro-data-explorer -f codigo=<código> -f workflow=<archivo> -f run_id=<id>`. Pide a un modelo un parche mínimo con barreras y tests; si tiene éxito, el propio `reparar.yml` relanza el workflow afectado (el vigía no lo relanza). Se usa con CI_ROJO (además de AVISAR) y con ERROR_CODIGO (además de AVISAR). El asesor de decisiones puede vetar un parche (ver docs/REPARADOR.md).
+- **REPARAR**: `gh workflow run reparar.yml -R Wagustin/macro-data-explorer -f codigo=<código> -f workflow=<archivo> -f run_id=<id>`. Pide a un modelo un parche mínimo con barreras y tests; si tiene éxito, abre un PR con la reparación para que una persona lo revise y lo fusione (no fusiona ni relanza nada; el vigía tampoco relanza). Se usa con CI_ROJO (además de AVISAR) y con ERROR_CODIGO (además de AVISAR). El asesor de decisiones puede vetar un parche (ver docs/REPARADOR.md).
 - **AVISAR**: Telegram a Agustín con el diagnóstico, la acción y la línea «Qué hacer a mano:» (y nada más); si Telegram no está configurado o falla, correo con Resend. De 23:00 a 07:00 (hora de Lima) solo salen de noche los críticos; ver «Horas de silencio y resumen diario» en la sección 3.
 
-Límites: como mucho 2 RELANZAR por workflow y día; 1 DESPLEGAR y 1 VOLVER_ATRAS por día; REPARAR, como mucho 1 por workflow y día y 2 al día en total, y nunca con `reparar.yml` en curso. Un gh que falla (red, rate limit, timeout) no gasta ningún límite. Al pasar el límite, AVISAR. Nunca actuar si el mismo workflow está en curso (status `in_progress` o `queued`).
+Límites: como mucho 2 RELANZAR por workflow y día; 1 DESPLEGAR y 1 VOLVER_ATRAS por día; REPARAR, como mucho 1 por workflow y día y 2 al día en total (los PRs `[reparador]` creados en 24 h cuentan aunque no estén fusionados), y nunca con `reparar.yml` en curso. Un gh que falla (red, rate limit, timeout) no gasta ningún límite. Al pasar el límite, AVISAR. Nunca actuar si el mismo workflow está en curso (status `in_progress` o `queued`).
 
 ## 2. Mapa del sistema
 
