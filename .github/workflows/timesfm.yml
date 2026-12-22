@@ -7,9 +7,15 @@ on:
   schedule:
     - cron: "7 11 * * *"   # 06:07 en Lima
   workflow_dispatch:
+    inputs:
+      forzar:
+        description: "Correr aunque ya haya una corrida exitosa hoy"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: timesfm
@@ -24,7 +30,30 @@ jobs:
       SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
       SYNC_SECRET: ${{ secrets.SYNC_SECRET }}
     steps:
+      - name: ¿Ya corrió hoy?
+        id: hoy
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORZAR: ${{ inputs.forzar }}
+        run: |
+          saltar=false
+          if [ "$FORZAR" = "true" ]; then
+            echo "Corrida forzada desde workflow_dispatch: se corre aunque ya haya una exitosa hoy."
+          elif n=$(gh run list -R "$GITHUB_REPOSITORY" --workflow timesfm.yml --status success --created ">=$(date -u +%F)" --json databaseId -q 'length'); then
+            if [ "$n" -gt 0 ]; then
+              saltar=true
+              echo "Ya hay $n corrida(s) exitosa(s) hoy: esta corrida se omite."
+            else
+              echo "Sin corridas exitosas hoy: se corre."
+            fi
+          else
+            echo "No se pudo consultar las corridas con gh: no se omite, por precaución."
+          fi
+          echo "saltar=$saltar" >> "$GITHUB_OUTPUT"
+
       - name: Comprobar secretos
+        if: steps.hoy.outputs.saltar != 'true'
         timeout-minutes: 2
         run: |
           if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_KEY" ]; then
@@ -32,19 +61,23 @@ jobs:
           fi
 
       - uses: actions/checkout@v4
+        if: steps.hoy.outputs.saltar != 'true'
         timeout-minutes: 5
 
       - uses: actions/setup-node@v4
+        if: steps.hoy.outputs.saltar != 'true'
         timeout-minutes: 5
         with:
           node-version: 22
 
       - uses: actions/setup-python@v5
+        if: steps.hoy.outputs.saltar != 'true'
         timeout-minutes: 5
         with:
           python-version: "3.12"
 
       - name: Caché del modelo
+        if: steps.hoy.outputs.saltar != 'true'
         timeout-minutes: 5
         uses: actions/cache@v4
         with:
@@ -52,17 +85,20 @@ jobs:
           key: hf-chronos2-timesfm25
 
       - name: Instalar Chronos-2 (CPU)
+        if: steps.hoy.outputs.saltar != 'true'
         timeout-minutes: 10
         run: |
           pip install --index-url https://download.pytorch.org/whl/cpu torch==2.14.1
           pip install "chronos-forecasting>=2.0" numpy
 
       - name: Instalar TimesFM 2.5
+        if: steps.hoy.outputs.saltar != 'true'
         timeout-minutes: 10
         continue-on-error: true
         run: pip install "timesfm==3.0.2"
 
       - name: Actualizar el historial mensual
+        if: steps.hoy.outputs.saltar != 'true'
         timeout-minutes: 10
         run: |
           for i in 1 2 3; do
@@ -75,26 +111,30 @@ jobs:
           done
 
       - name: Descargar Chronos-2 de Hugging Face
+        if: steps.hoy.outputs.saltar != 'true'
         timeout-minutes: 15
         run: |
           python -c "from chronos import BaseChronosPipeline; BaseChronosPipeline.from_pretrained('amazon/chronos-2', device_map='cpu')"
 
       - name: Chronos-2 y TimesFM a 48 meses para todos los activos
+        if: steps.hoy.outputs.saltar != 'true'
         timeout-minutes: 20
         run: python scripts/chronos_batch.py
 
       - name: Precomputar PerData Engine (1 a 48 meses)
+        if: steps.hoy.outputs.saltar != 'true'
         timeout-minutes: 10
         env:
           ENGINE_SOMBRA_K_LIMA: "1" # Sombra del K de Lima recalibrado: activa; solo escribe data/sombra/k-lima.json, no publica nada
         run: node scripts/precompute-engine.js
 
       - name: Validar proyecciones antes de publicar
+        if: steps.hoy.outputs.saltar != 'true'
         timeout-minutes: 5
         run: node scripts/validate-forecasts.js
 
       - name: Subir informe de validación como artifact
-        if: always()
+        if: always() && steps.hoy.outputs.saltar != 'true'
         timeout-minutes: 5
         uses: actions/upload-artifact@v4
         with:
@@ -103,10 +143,12 @@ jobs:
           if-no-files-found: ignore
 
       - name: Publicar proyecciones validadas a Supabase y D1
+        if: steps.hoy.outputs.saltar != 'true'
         timeout-minutes: 10
         run: node scripts/publish-forecasts.js
 
       - name: Nota del día por activo (IA)
+        if: steps.hoy.outputs.saltar != 'true'
         timeout-minutes: 20
         continue-on-error: true
         env:
@@ -115,6 +157,7 @@ jobs:
         run: node scripts/interpretations.js
 
       - name: Guardar las notas y reporte
+        if: steps.hoy.outputs.saltar != 'true'
         timeout-minutes: 5
         run: |
           git config user.name "perdata-bot"
