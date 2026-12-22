@@ -818,7 +818,7 @@ export function redactar(texto, secretos = []) {
 }
 
 export function secretosDe(cfg) {
-  return [cfg.apiKey, cfg.resendKey, cfg.ghToken, cfg.telegramToken];
+  return [cfg.apiKey, cfg.resendKey, cfg.ghToken, cfg.telegramToken, cfg.pingUrl];
 }
 
 // Argumentos de gh para VOLVER_ATRAS: el workflow rollback.yml, con el código como motivo.
@@ -1440,6 +1440,7 @@ export function cargarConfig({ env = process.env, home = os.homedir(), leer = le
     telegramToken: pick("TELEGRAM_BOT_TOKEN"), telegramChat: pick("TELEGRAM_CHAT_ID"),
     actuar: pick("VIGIA_ACTUAR"), email: pick("VIGIA_EMAIL"),
     resendKey: pick("RESEND_API_KEY"), emailFrom: pick("EMAIL_FROM"),
+    pingUrl: pick("VIGIA_PING_URL"),
   };
 }
 
@@ -1733,8 +1734,32 @@ export async function commitsDesdeHoy(g, ahora = new Date()) {
   return todos;
 }
 
+// Latido externo (VIGIA_PING_URL): GET a la URL si la pasada fue bien, y a `${url}/fail` si no.
+// 10 s de tiempo máximo y sin reintentos. Devuelve null si el ping llegó, o un motivo corto. Nunca lanza.
+export async function latidoVigia(url, { fallo = false, fetchImpl = fetch, secretos = [] } = {}) {
+  try {
+    const r = await fetchImpl(fallo ? `${url}/fail` : url, { signal: AbortSignal.timeout(10000) });
+    return r.ok ? null : `HTTP ${r.status}`;
+  } catch (e) {
+    return redactar(e?.message ?? e, [...secretos, url]).split("\n")[0].slice(0, 120);
+  }
+}
+
+// Envuelve la pasada: si lanza, avisa por el latido externo (/fail) y vuelve a lanzar el error.
+export async function pasada(ahora, opts = {}) {
+  try {
+    return await pasadaCore(ahora, opts);
+  } catch (e) {
+    const { cfg, io = {}, soloResumen = false } = opts;
+    if (cfg?.pingUrl && !soloResumen) {
+      await latidoVigia(cfg.pingUrl, { fallo: true, fetchImpl: io.fetch, secretos: secretosDe(cfg) });
+    }
+    throw e;
+  }
+}
+
 // soloResumen: solo recoge datos y devuelve el texto del resumen (--resumen-ahora). No actúa ni escribe memoria.
-export async function pasada(ahora, { seco, cfg, memoriaFile, soloResumen = false, io = {} } = {}) {
+async function pasadaCore(ahora, { seco, cfg, memoriaFile, soloResumen = false, io = {} } = {}) {
   senales.clear();
   const G = (args) => gh(args, io.gh ?? ghCrudo);
   const detalleDe = (run) => detalleFallo(run, G);
@@ -1898,6 +1923,13 @@ export async function pasada(ahora, { seco, cfg, memoriaFile, soloResumen = fals
     }
   }
   guardarMemoria(memoriaFile, memoria);
+
+  // Latido externo: «sigo vivo», o /fail si hay VIGIA_ROTO. Un fallo del ping solo se anota en la cabecera.
+  if (cfg.pingUrl && !soloResumen) {
+    const rota = incidentes.some((i) => i.codigo === "VIGIA_ROTO");
+    const errorPing = await latidoVigia(cfg.pingUrl, { fallo: rota, fetchImpl: io.fetch, secretos });
+    if (errorPing) fallidas.push(`latido externo (${errorPing})`);
+  }
 
   const cabecera = [
     `${iso} ${seco ? "seco" : "ACTUAR"}`,

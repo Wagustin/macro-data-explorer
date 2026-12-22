@@ -52,6 +52,8 @@ retroceso posible es disparar `rollback.yml` (ver RUNBOOK). El script no lee nin
    VIGIA_EMAIL=
    # Modo: 1 = actuar de verdad. Cualquier otro valor (o nada) = modo seco.
    VIGIA_ACTUAR=0
+   # Latido externo (opcional): URL de ping del servicio de uptime. Ver «Latido externo».
+   VIGIA_PING_URL=
    ```
 
    ```
@@ -127,6 +129,7 @@ está definida; si no, `~/perdata-vigia/env`; si no existe, `~/.config/perdata-v
 | `VIGIA_NVIDIA_API_KEY` | Clave de NVIDIA NIM, solo para clasificar fallos DESCONOCIDOS (clasificador y asesor de decisiones). |
 | `VIGIA_MODELO` | Id exacto del modelo del clasificador. Si no se define, el vigía usa `qwen/qwen4-35b-a3b` si aparece en `GET /v1/models` y, si no, uno Nemotron pequeño (lightning/nano). |
 | `VIGIA_ENV_FILE` | Ruta alternativa del archivo de entorno. |
+| `VIGIA_PING_URL` | URL de ping del servicio de uptime (latido externo, opcional). Es secreta: nunca se imprime. Ver «Latido externo». |
 
 `VIGIA_RESUMEN` ya no existe: el resumen diario sale siempre que haya Telegram configurado, actúe o no.
 
@@ -223,6 +226,22 @@ encima de 48 h, no se duplica.
   avisa como máximo una vez al día. El boletín ya descarta solo los factores con más de 4 días hábiles.
 - Los fallos se clasifican con las líneas del error (`not ok`, `ERROR`, `TypeError`...) además del final del log;
   un «Connection reset by peer» de Python cuenta como red pasajera (relanzar tras 30 min).
+
+## Latido externo
+
+El vigía puede avisar a un servicio externo de que sigue vivo. Al terminar cada pasada (seca o real) hace un
+GET a `VIGIA_PING_URL` si la pasada terminó bien. Si termina con excepción, o con el autodiagnóstico VIGIA_ROTO,
+hace el GET a `VIGIA_PING_URL/fail`. Tiempo máximo 10 s, sin reintentos; un fallo del ping no rompe la pasada
+y solo aparece como «latido externo (...)» en las fuentes fallidas del log. La URL nunca se imprime.
+
+Configuración:
+
+1. En un servicio de uptime (por ejemplo healthchecks.io), crear un check con periodo 30 min y gracia 30 min.
+2. Pegar su URL de ping en `~/perdata-vigia/env` como `VIGIA_PING_URL=`. No hace falta reiniciar nada: la siguiente pasada la lee.
+3. Si el vigía deja de latir, el servicio avisa.
+
+Monitor de la web: en el mismo servicio de uptime (lo configura Agustín, no el vigía), un monitor HTTP sobre
+`https://perdata.site/api/status` avisa si la web o la API dejan de responder.
 
 ## Autodiagnóstico (VIGIA_ROTO)
 
