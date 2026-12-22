@@ -482,7 +482,14 @@ export default {
     // and answers 404 for tickers that don't exist.
     const fichaMatch = /^\/empresa\/([^/]+)\/?$/.exec(pathname);
     if (fichaMatch) {
-      const nemo = decodeURIComponent(fichaMatch[1]).toUpperCase();
+      let nemo;
+      try {
+        nemo = decodeURIComponent(fichaMatch[1]).toUpperCase();
+      } catch (err) {
+        // Malformed percent-encoding (e.g. /empresa/%E0): no such ticker, so answer 404.
+        if (err instanceof URIError) return notFound(env, request);
+        throw err;
+      }
       let page = await env.ASSETS.fetch(new Request(new URL(`/empresa/${encodeURIComponent(nemo)}`, request.url).toString(), request));
       if (!page.ok) {
         page = await env.ASSETS.fetch(new Request(new URL("/empresa", request.url).toString(), request));
