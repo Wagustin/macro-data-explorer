@@ -77,6 +77,21 @@ async function latestNews() {
   }
 }
 
+// Historias del resumen «Lo importante de hoy» que revisó un segundo modelo: ok true o false cuenta
+// como revisada (un revisor respondió); null o sin campo, no.
+export async function latestRevision() {
+  try {
+    const r = await fetch("https://raw.githubusercontent.com/Wagustin/macro-data-explorer/main/data/noticias-resumen.json", { signal: AbortSignal.timeout(6000) });
+    if (!r.ok) throw new Error("digest unavailable");
+    const d = await r.json();
+    const historias = d.historias || [];
+    const revisadas = historias.filter((h) => typeof h.revision?.ok === "boolean").length;
+    return { actualizado: d.actualizado || null, historias: historias.length, revisadas, pct: historias.length ? Math.round((100 * revisadas) / historias.length) : null };
+  } catch {
+    return { error: "digest_unreachable" };
+  }
+}
+
 // Fecha del último dato del archivo. Con `series`, la del más atrasado de esas series: así un cobre
 // detenido no queda tapado por un dólar al día (factores de la lectura del dólar del boletín).
 export async function latestOfficial(file, staleAfterHours, { series = null } = {}) {
@@ -119,12 +134,12 @@ export default async function handler(req, res) {
   if (handleRateLimit(req, res)) return;
   // cobre: cobre y WTI del BCRP (llegan con 2 días hábiles de rezago; feriados largos: 6 días).
   // regionFx: real brasileño (PTAX) y peso colombiano (TRM), publicados el mismo día.
-  const [forecasts, news, smv, bcrp, eia, d1Sync, backup, cobre, regionFx] = await Promise.all([
+  const [forecasts, news, smv, bcrp, eia, d1Sync, backup, cobre, regionFx, revision] = await Promise.all([
     latestForecastRun(), latestNews(), latestSmvClose(), latestOfficial("bcrp-daily", 96), latestOfficial("eia-oil", 240), latestD1Sync(), backupStatus({ BACKUPS: globalThis.PERDATA_BACKUPS, BACKUP_KEY: process.env.BACKUP_KEY }),
-    latestOfficial("bcrp-daily", 144, { series: ["COBRE", "WTI"] }), latestOfficial("region-fx", 120, { series: ["USDBRL", "USDCOP"] }),
+    latestOfficial("bcrp-daily", 144, { series: ["COBRE", "WTI"] }), latestOfficial("region-fx", 120, { series: ["USDBRL", "USDCOP"] }), latestRevision(),
   ]);
   res.statusCode = 200;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
-  res.end(JSON.stringify({ ok: true, now: new Date().toISOString(), forecasts, news, smv, bcrp, eia, d1Sync, backup, cobre, regionFx }));
+  res.end(JSON.stringify({ ok: true, now: new Date().toISOString(), forecasts, news, smv, bcrp, eia, d1Sync, backup, cobre, regionFx, revision }));
 }
