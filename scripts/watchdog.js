@@ -100,6 +100,7 @@ const checks = [
     const b = r.body?.backup;
     if (!b || b.error) throw new Error(b?.error || `HTTP ${r.status}`);
     if (b.edadHoras > 30) throw new Error(`última copia de ${b.fecha}, hace ${b.edadHoras} h`);
+    if (b.incompletas?.length) throw new Error(`copia del ${b.fecha} incompleta: ${b.incompletas.join(", ")}`);
     return `${b.fecha}, hace ${b.edadHoras} h`;
   }],
   ["Cotizaciones de Lima (SMV)", () => checkCotizacionesSmv()],
