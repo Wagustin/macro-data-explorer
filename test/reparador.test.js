@@ -704,19 +704,15 @@ describe("reparador - decisión de deshacer (CI_ROJO)", () => {
     assert.strictEqual(salida, "no pude contar las reparaciones recientes: API caída");
   });
 
-  it("el deshacer se ejecuta aunque el límite diario esté alcanzado", async () => {
+  it("con el límite diario alcanzado tampoco abre otro PR de revert", async () => {
     const gh = ghFalso([
       ["per_page=100", JSON.stringify([COMMIT_REPARADOR, COMMIT_REPARADOR])],
       ["pr list", "[]"],
       ["per_page=1", JSON.stringify([COMMIT_REPARADOR])]
     ]);
-    let deshechoCon = null;
-    const deshacer = async (cfg, sha) => { deshechoCon = sha; return { detalle: "deshecho" }; };
+    const deshacer = async () => { throw new Error("no debía llamarse"); };
     const env = { CODIGO: "CI_ROJO", WORKFLOW: "ci.yml", RUN_ID: "42", NVIDIA_API_KEY: "nvapi-claveprueba123", GH_TOKEN: "ghp_tokenprueba123" };
-    const salida = await ejecutarReparador(env, { gh, deshacer });
-    assert.strictEqual(salida, "deshecho");
-    assert.strictEqual(deshechoCon, "abc123");
-    assert.ok(!gh.llamadas.some(l => l.includes("per_page=100")), "no debe contar el límite antes del deshacer");
+    assert.strictEqual(await ejecutarReparador(env, { gh, deshacer }), "límite diario alcanzado");
   });
 
   it("sin commit del reparador al final de main, el límite diario sí bloquea la reparación", async () => {

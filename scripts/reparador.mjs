@@ -466,7 +466,7 @@ export async function contarReparacionesRecientes({ gh = ghReal, ahora = Date.no
   const enMain = commits.filter(c => esCommitReparador(c.commit?.message)).length;
 
   const desdeFecha = desde.slice(0, 10);
-  const prsJson = await gh(["pr", "list", "--state", "all", "--search", `[reparador] in:title created:>=${desdeFecha}`,
+  const prsJson = await gh(["pr", "list", "--state", "all", "--search", `reparador in:title created:>=${desdeFecha}`,
     "--json", "number,title,createdAt", "--limit", "50"]);
   const prs = JSON.parse(prsJson);
   const enPr = prs.filter(p => /\[reparador\]$/.test(p.title || "") && Date.parse(p.createdAt) >= desdeMs).length;
@@ -804,7 +804,18 @@ export async function ejecutarReparador(env = process.env, deps = {}) {
   const deshacer = deps.deshacer || ((c, sha, d) => deshacerUltimaReparacion(c, sha, d));
   const aplicar = deps.aplicar || (p => aplicarPropuesta(cfg, p, { gh }));
 
-  // El deshacer va antes del límite diario: revertir una reparación que rompió CI es seguridad.
+  let limiteAlcanzado;
+  try {
+    limiteAlcanzado = await verificarLimiteDiario({ gh });
+  } catch (e) {
+    return salida(`no pude contar las reparaciones recientes: ${redactar(e.message.split("\n")[0])}`);
+  }
+  if (limiteAlcanzado) {
+    return salida("límite diario alcanzado");
+  }
+
+  // El deshacer ahora es un PR sin fusionar, así que también cuenta para el límite diario: si no,
+  // cada CI_ROJO abriría otro PR de revert mientras el commit siga en main.
   // Solo se deshace si el último commit de main es del reparador.
   if (cfg.codigo === "CI_ROJO") {
     const sha = await ultimoReparadorEnMain(gh);
@@ -816,16 +827,6 @@ export async function ejecutarReparador(env = process.env, deps = {}) {
         return salida(`sin reparación: ${e.message}`);
       }
     }
-  }
-
-  let limiteAlcanzado;
-  try {
-    limiteAlcanzado = await verificarLimiteDiario({ gh });
-  } catch (e) {
-    return salida(`no pude contar las reparaciones recientes: ${redactar(e.message.split("\n")[0])}`);
-  }
-  if (limiteAlcanzado) {
-    return salida("límite diario alcanzado");
   }
 
   const contexto = { ...(await recogerContexto({ runId: cfg.runId, workflow: cfg.workflow, gh })), codigo: cfg.codigo, workflow: cfg.workflow, runId: cfg.runId };
