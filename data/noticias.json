@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-22T04:31:38.401Z",
+  "actualizado": "2026-12-22T06:42:52.196Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -34,17 +34,17 @@
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 11
+      "items": 12
     },
     "la_republica": {
       "nombre": "La República Economía",
       "ok": true,
-      "items": 10
+      "items": 11
     },
     "infobae": {
       "nombre": "Infobae Perú",
       "ok": true,
-      "items": 21
+      "items": 20
     },
     "semana_economica": {
       "nombre": "Semana Económica",
@@ -54,7 +54,7 @@
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 22
+      "items": 24
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -64,229 +64,49 @@
   },
   "noticias": [
     {
-      "id": "mef-7ec6162557",
-      "titulo": "Gobierno aprueba transferencia de recursos para el Fondo Crecer y a FEDETUR ante el fenómeno El Niño",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1490232-gobierno-aprueba-transferencia-de-recursos-para-el-fondo-crecer-y-a-fedetur-ante-el-fenomeno-el-nino",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.043Z",
-      "categoria": "Otros",
-      "semaforo": "VERDE"
+      "id": "rpp-fef552ddd3",
+      "titulo": "Gobierno declara estado de emergencia en Condorcanqui por minería ilegal, delitos conexos y violencia criminal",
+      "url": "https://rpp.pe/peru/amazonas/estado-de-emergencia-en-condorcanqui-por-mineria-ilegal-y-crimen-noticia-1723855",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-22T05:19:53.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
     },
     {
-      "id": "mef-ec9ef01da2",
-      "titulo": "Gobierno aprueba Plan Estratégico Multisectorial que contiene 23 medidas para impulsar la inclusión financiera al 2030",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1489364-gobierno-aprueba-plan-estrategico-multisectorial-que-contiene-23-medidas-para-impulsar-la-inclusion-financiera-al-2030",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.043Z",
+      "id": "bloomberg_linea-b62256eabb",
+      "titulo": "El oro cae ante temores de inflación y expectativas de nuevas alzas de tasas de la Fed",
+      "url": "https://www.bloomberglinea.com/mercados/el-oro-cae-ante-temores-de-inflacion-y-expectativas-de-nuevas-alzas-de-tasas-de-la-fed/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-22T05:17:56.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-b8c1519d19",
+      "titulo": "Visita del papa León XIV a Perú generó impacto económico de US$ 196 millones",
+      "url": "https://gestion.pe/peru/visita-del-papa-leon-xiv-a-peru-genero-impacto-economico-de-us-196-millones-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-22T05:10:00.000Z",
       "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
+      "semaforo": "AMARILLO"
     },
     {
-      "id": "mef-a3d23492a6",
-      "titulo": "Gobierno articula acciones con autoridades electas para hacer frente al fenómeno El Niño en Lima y Callao",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1487920-gobierno-articula-acciones-con-autoridades-electas-para-hacer-frente-al-fenomeno-el-nino-en-lima-y-callao",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.043Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-9292ac162a",
-      "titulo": "Perú fortalece su agenda de inversiones y reformas económicas en encuentro de alto nivel de la OCDE en París",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1485750-peru-fortalece-su-agenda-de-inversiones-y-reformas-economicas-en-encuentro-de-alto-nivel-de-la-ocde-en-paris",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.043Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-cfe3150fac",
-      "titulo": "Fondo CRECER adjudica S/520,7 millones en garantías para las MYPE en sus primeras subastas",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1485135-fondo-crecer-adjudica-s-520-7-millones-en-garantias-para-las-mype-en-sus-primeras-subastas",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.043Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-6a5f1349ad",
-      "titulo": "Gobierno dará bonos de S/200 y S/500 para proteger a las familias frente al fenómeno El Niño",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1484399-gobierno-dara-bonos-de-s-200-y-s-500-para-proteger-a-las-familias-frente-al-fenomeno-el-nino",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.043Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-18619474ca",
-      "titulo": "MEF impulsará una reforma para acelerar los trámites e impulsar el crecimiento de la inversión privada",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1483444-mef-impulsara-una-reforma-para-acelerar-los-tramites-e-impulsar-el-crecimiento-de-la-inversion-privada",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.043Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-34780b9f78",
-      "titulo": "Certificación y previsión presupuestaria para gastos corrientes e inversiones",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1483346-certificacion-y-prevision-presupuestaria-para-gastos-corrientes-e-inversiones",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.043Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-6c203b94ed",
-      "titulo": "MEF fortalece su presencia en regiones con nueva sede del CONECTAMEF Amazonas",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1482336-mef-fortalece-su-presencia-en-regiones-con-nueva-sede-del-conectamef-amazonas",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.043Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-c743fae9f4",
-      "titulo": "MEF: Autorizan créditos suplementarios y transferencias por más de S/1 154 millones para emergencias FEN y atender la seguridad ciudadana",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1482274-mef-autorizan-creditos-suplementarios-y-transferencias-por-mas-de-s-1-154-millones-para-emergencias-fen-y-atender-la-seguridad-ciudadana",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.043Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-593d7ce06f",
-      "titulo": "MEF compartió en la OCDE experiencia peruana sobre financiamiento de desarrollo sostenible",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1481828-mef-compartio-en-la-ocde-experiencia-peruana-sobre-financiamiento-de-desarrollo-sostenible",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.043Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-45db98a422",
-      "titulo": "Ministro de Economía y Finanzas: “La inclusión social está en la agenda del MEF”",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1481371-ministro-de-economia-y-finanzas-la-inclusion-social-esta-en-la-agenda-del-mef",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.043Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-511707905b",
-      "titulo": "MEF: Economía peruana mantiene su resiliencia y fortaleza fiscal para afrontar el fenómeno El Niño",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1480772-mef-economia-peruana-mantiene-su-resiliencia-y-fortaleza-fiscal-para-afrontar-el-fenomeno-el-nino",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.043Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-5f470d8d21",
-      "titulo": "Resultados finales del cumplimiento de las Metas de los Indicadores del Tramo I del Convenio de Apoyo Presupuestario",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1480485-resultados-finales-del-cumplimiento-de-las-metas-de-los-indicadores-del-tramo-i-del-convenio-de-apoyo-presupuestario",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.043Z",
-      "categoria": "Otros",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-5d8341534a",
-      "titulo": "A los pliegos del gobierno nacional, gobiernos regionales y gobiernos locales",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1479866-a-los-pliegos-del-gobierno-nacional-gobiernos-regionales-y-gobiernos-locales",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.043Z",
-      "categoria": "Otros",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-d438658482",
-      "titulo": "El Gobierno pone en marcha nuevas garantías y facilidades de pago para proteger a las MYPE ante el Fenómeno El Niño",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1477860-el-gobierno-pone-en-marcha-nuevas-garantias-y-facilidades-de-pago-para-proteger-a-las-mype-ante-el-fenomeno-el-nino",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.043Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-4b0bec3479",
-      "titulo": "Diálogo y coordinación entre el Ejecutivo y el Congreso hacen posible un hito histórico en la aprobación del Presupuesto Público 2027",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1477800-dialogo-y-coordinacion-entre-el-ejecutivo-y-el-congreso-hacen-posible-un-hito-historico-en-la-aprobacion-del-presupuesto-publico-2027",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.043Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-312cdab6f3",
-      "titulo": "MEF presenta estrategia para fortalecer la capacidad financiera del país frente a desastres",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1475567-mef-presenta-estrategia-para-fortalecer-la-capacidad-financiera-del-pais-frente-a-desastres",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.043Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-03cbb46793",
-      "titulo": "MEF impulsa la transformación digital de la inversión pública con la implementación de la metodología BIM",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1475331-mef-impulsa-la-transformacion-digital-de-la-inversion-publica-con-la-implementacion-de-la-metodologia-bim",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.043Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-57050dbd5c",
-      "titulo": "MEF: Perú es uno de los países con un mejor manejo de deuda pública de Latinoamérica",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1474890-mef-peru-es-uno-de-los-paises-con-un-mejor-manejo-de-deuda-publica-de-latinoamerica",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.043Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-811c317d59",
-      "titulo": "MEF destaca aprobación de tres medidas para fortalecer la prevención de desastres, la industria editorial y la transparencia tributaria",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1472763-mef-destaca-aprobacion-de-tres-medidas-para-fortalecer-la-prevencion-de-desastres-la-industria-editorial-y-la-transparencia-tributaria",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.043Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-9be7ec84d1",
-      "titulo": "MEF impulsa una nueva forma de programar y priorizar el gasto público",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1472477-mef-impulsa-una-nueva-forma-de-programar-y-priorizar-el-gasto-publico",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.043Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-b679de50da",
-      "titulo": "MEF y sus organismos adscritos son reconocidos por sus buenas prácticas de gestión pública en beneficio de la ciudadanía",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1472211-mef-y-sus-organismos-adscritos-son-reconocidos-por-sus-buenas-practicas-de-gestion-publica-en-beneficio-de-la-ciudadania",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.043Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-653d2dbc18",
-      "titulo": "Perú realizó la emisión de bonos en dólares más grande de su historia por US$ 4 500 millones, cuya demanda superó los US$ 21 000 millones",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1471852-peru-realizo-la-emision-de-bonos-en-dolares-mas-grande-de-su-historia-por-us-4-500-millones-cuya-demanda-supero-los-us-21-000-millones",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.043Z",
+      "id": "la_republica-ebc2a22400",
+      "titulo": "Precio del dólar hoy en Perú, martes 22 de diciembre: revisa el tipo de cambio en bancos y casas de cambio",
+      "url": "https://larepublica.pe/economia/precio-del-dolar/2026/12/22/precio-del-dolar-hoy-en-peru-martes-22-de-diciembre-revisa-el-tipo-de-cambio-en-bancos-y-casas-de-cambio-900669",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-22T05:00:00.000Z",
       "categoria": "Dólar y BCRP",
-      "semaforo": "VERDE"
+      "semaforo": "AMARILLO"
     },
     {
-      "id": "mef-0216efa3f1",
-      "titulo": "Comunicado Nº 0001-2026-EF/52.01",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1490880-comunicado-n-0001-2026-ef-52-01",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-22T04:31:15.042Z",
-      "categoria": "Otros",
-      "semaforo": "VERDE"
+      "id": "bloomberg_linea-a95dcb8d5a",
+      "titulo": "¿Cómo puede China responder a las nuevas restricciones de EE.UU. a los chips de IA?",
+      "url": "https://www.bloomberglinea.com/mundo/como-puede-china-responder-a-las-nuevas-restricciones-de-eeuu-a-los-chips-de-ia/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-22T04:40:55.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
     },
     {
       "id": "rpp-995c0d9671",
@@ -305,15 +125,6 @@
       "fecha_iso": "2026-12-22T04:00:00.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "gestion-b8c1519d19",
-      "titulo": "Visita del papa León XIV a Perú generó impacto económico de US$ 196 millones",
-      "url": "https://gestion.pe/peru/visita-del-papa-leon-xiv-a-peru-genero-impacto-economico-de-us-196-millones-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-22T03:10:06.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
     },
     {
       "id": "gestion-27b4fc60f1",
@@ -811,6 +622,15 @@
       "semaforo": "AMARILLO"
     },
     {
+      "id": "mef-0216efa3f1",
+      "titulo": "Comunicado Nº 0001-2026-EF/52.01",
+      "url": "https://www.gob.pe/institucion/mef/noticias/1490880-comunicado-n-0001-2026-ef-52-01",
+      "fuente": "Ministerio de Economía y Finanzas",
+      "fecha_iso": "2026-12-21T20:15:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "VERDE"
+    },
+    {
       "id": "bloomberg_linea-62be111ba9",
       "titulo": "Jensen Huang pide disculpas a empleados de Nvidia y promete \"recuperar su confianza\"",
       "url": "https://www.bloomberglinea.com/tecnologia/jensen-huang-pide-disculpas-a-empleados-de-nvidia-y-promete-recuperar-su-confianza/",
@@ -1033,6 +853,168 @@
       "fuente": "Infobae Perú",
       "fecha_iso": "2026-12-21T17:34:21.000Z",
       "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-a0de59628c",
+      "titulo": "Interbank: Indecopi investiga si brindó servicio idóneo e informó oportunamente a usuarios",
+      "url": "https://andina.pe/agencia/noticia-interbank-indecopi-investiga-si-brindo-servicio-idoneo-e-informo-oportunamente-a-usuarios-1104553.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-21T17:34:10.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "el_comercio-1e68445db9",
+      "titulo": "Vender menos y pagar más: ¿Cómo mantener a flote un pequeño negocio frente al Fenómeno El Niño?",
+      "url": "https://elcomercio.pe/economia/peru/vender-menos-y-pagar-mas-como-mantener-a-flote-un-pequeno-negocio-frente-al-fenomeno-el-nino-l-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-21T17:30:34.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-a0d65c6fd8",
+      "titulo": "Sanipes: Productos pesqueros y acuícolas peruanos llegan a 88 mercados internacionales",
+      "url": "https://andina.pe/agencia/noticia-sanipes-productos-pesqueros-y-acuicolas-peruanos-llegan-a-88-mercados-internacionales-1104550.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-21T17:25:26.000Z",
+      "categoria": "Otros",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "gestion-a24a1e48d7",
+      "titulo": "Petroperú: Loreto importa combustibles desde Brasil para evitar desabastecimiento por El Niño",
+      "url": "https://gestion.pe/economia/petroperu-loreto-importa-combustibles-desde-brasil-para-evitar-desabastecimiento-por-el-nino-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-21T17:24:37.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-dfa14bb790",
+      "titulo": "Amazon permite que un asistente de IA ayude a comprar en su tienda, un acceso que todavía le niega a ChatGPT",
+      "url": "https://www.bloomberglinea.com/negocios/amazon-permite-que-un-asistente-de-ia-ayude-a-comprar-en-su-tienda-un-acceso-que-todavia-le-niega-a-chatgpt/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-21T17:19:05.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-70a8efa0cf",
+      "titulo": "Mercados e indicadores – Hoy lunes 21 de diciembre",
+      "url": "https://gestion.pe/economia/mercados/mercados-e-indicadores-lunes-21-de-diciembre-2026-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-21T17:09:14.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-983c37c115",
+      "titulo": "Trump invita a Noboa a reunión del Escudo de las Américas en medio de la emergencia por El Niño",
+      "url": "https://www.bloomberglinea.com/latinoamerica/ecuador/trump-invita-a-noboa-a-reunion-del-escudo-de-las-americas-en-medio-de-la-emergencia-por-el-nino/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-21T17:04:47.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-b1740f6958",
+      "titulo": "Control biométrico laboral bajo la lupa: el nuevo criterio que pondría límites a las empresas",
+      "url": "https://gestion.pe/economia/control-de-asistencia-laboral-cuando-exigir-la-huella-dactilar-y-similares-podria-generar-multas-a-las-empresas-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-21T16:59:00.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-aea4f87fbd",
+      "titulo": "¿Papá o mamá están por jubilarse? Así puedes elevar su pensión en la ONP si les falta solo cinco años para retirarse",
+      "url": "https://www.infobae.com/peru/2026/12/21/papa-o-mama-estan-por-jubilarse-asi-puedes-elevar-su-pension-en-la-onp-si-les-falta-solo-cinco-anos-para-retirarse/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-21T16:44:10.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-3341e609cc",
+      "titulo": "Wall Street abre al alza y prolonga su recuperación tras un buen arranque de tecnológicas",
+      "url": "https://elcomercio.pe/economia/mercados/wall-street-abre-al-alza-y-prolonga-su-recuperacion-tras-un-buen-arranque-de-tecnologicas-l-mercados-l-wall-street-l-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-21T16:44:00.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-b4cca54442",
+      "titulo": "Bono FEN de S/200: La consulta con DNI para beneficiarios se activaría esta semana",
+      "url": "https://www.infobae.com/peru/2026/12/15/bono-fen-de-s200-consulta-con-dni-si-eres-beneficiario-y-revisa-como-cobrar-el-subsidio/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-21T16:40:04.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-a4dd19df91",
+      "titulo": "La china SPT Energy se hace con el Lote 207 por USD 400 millones y ya controla dos bloques al norte del país",
+      "url": "https://www.infobae.com/peru/2026/12/21/la-china-spt-energy-se-hace-con-el-lote-207-por-usd-400-millones-y-ya-controla-dos-bloques-al-norte-del-pais/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-21T16:22:19.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-1cbd7b8d95",
+      "titulo": "OMS investiga tres casos de coronavirus MERS en China sin identificar cómo se produjeron los contagios",
+      "url": "https://www.bloomberglinea.com/mundo/oms-investiga-tres-casos-de-coronavirus-mers-en-china-sin-identificar-como-se-produjeron-los-contagios/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-21T16:21:55.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-90cd4a581c",
+      "titulo": "MERS vs. Covid-19: las diferencias entre los dos coronavirus tras los casos reportados en China",
+      "url": "https://www.bloomberglinea.com/mundo/mers-vs-covid-19-las-diferencias-entre-los-dos-coronavirus-tras-los-casos-reportados-en-china/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-21T16:14:11.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-ed815030ff",
+      "titulo": "JetSmart obtiene financiamiento de US$ 88 millones para ampliar su flota en Sudamérica",
+      "url": "https://gestion.pe/economia/empresas/jetsmart-aerolinea-chilena-low-cost-obtiene-financiamiento-de-us-88-millones-de-aip-capital-para-ampliar-su-flota-en-sudamerica-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-21T16:03:33.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-7933f34480",
+      "titulo": "El dólar inicia la semana en S/3,47 tras ocho semanas consecutivas de avances a nivel internacional",
+      "url": "https://elcomercio.pe/economia/peru/el-dolar-inicia-la-semana-en-s347-tras-ocho-semanas-consecutivas-de-avances-a-nivel-internacional-l-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-21T16:02:08.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-73ba832335",
+      "titulo": "OpenAI da a Mazda y al estudio de Fortnite acceso a una IA que aún no está disponible al público",
+      "url": "https://www.bloomberglinea.com/negocios/openai-da-a-mazda-y-al-estudio-de-fortnite-acceso-a-una-ia-que-aun-no-esta-disponible-al-publico/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-21T15:55:25.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-10fcf2ef11",
+      "titulo": "El Niño: ¿inmobiliarias pueden invocar la fuerza mayor para evitar penalidades por retrasos?",
+      "url": "https://gestion.pe/economia/empresas/el-nino-inmobiliarias-pueden-invocar-la-fuerza-mayor-para-evitar-penalidades-por-retrasos-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-21T15:48:04.000Z",
+      "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     }
   ]
