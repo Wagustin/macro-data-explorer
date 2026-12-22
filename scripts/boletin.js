@@ -71,6 +71,27 @@ const DRY = process.argv.includes("--dry-run");
 const PREVIEW = Boolean(process.env.PREVIEW_EMPRESAS);
 const PREVIEW_PLAN = (process.env.PREVIEW_PLAN || "boletin").toLowerCase() === "gratis" ? "gratis" : "boletin";
 
+// La fecha del boletín en Lima (la misma que usa el archivo «ya enviado»).
+const today = new Date(Date.now() - 5 * 36e5).toISOString().slice(0, 10);
+
+// Guarda temprana: antes de leer ningún dato o de construir el correo, sale si
+// aún no es hora o si ya se envió hoy. Las comprobaciones de más abajo (dentro de
+// "if (!DRY && !PREVIEW)") se mantienen como segunda barrera.
+if (!DRY && !PREVIEW && process.env.FORCE !== "true") {
+  if (!esHoraDeEnviar()) {
+    console.log("Aún no es hora de enviar (fuera de horario o domingo en Lima); no se envía");
+    process.exit(0);
+  }
+  const LAST_EARLY = new URL("../data/boletin-last.json", import.meta.url);
+  if (fs.existsSync(LAST_EARLY)) {
+    const last = JSON.parse(fs.readFileSync(LAST_EARLY, "utf8"));
+    if (last.date === today) {
+      console.log(`Ya se envió hoy (${last.sentAt}); no se repite`);
+      process.exit(0);
+    }
+  }
+}
+
 const C = { paper: "#F5F1E8", card: "#FBF9F4", ink: "#1B1916", soft: "#5E584E", rule: "#DCD4C4", pos: "#1E7A46", neg: "#B42318", peru: "#D91023" };
 const MONO_F = "'IBM Plex Mono',monospace";
 const UI_F = "'Libre Franklin',Arial,sans-serif";
@@ -1255,9 +1276,6 @@ async function publicarGraficos(fecha, listaCards) {
   for (const c of listaCards || []) if (c?.grafico) agrega(c.grafico.archivo, () => pngEmpresa(c));
   return publicarImagenes({ archivos, fecha, cmd: process.env.BOLETIN_IMG_CMD, dir: process.env.BOLETIN_IMG_DIR });
 }
-
-// La fecha del boletín en Lima (la misma que usa el archivo «ya enviado»).
-const today = new Date(Date.now() - 5 * 36e5).toISOString().slice(0, 10);
 
 // Corrida de prueba (--dry-run sin vista previa): publica los PNG del dólar
 // para comprobar el alojamiento, sin enviar nada.
