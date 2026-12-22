@@ -14,6 +14,7 @@ import EMPRESAS from "../data/empresas.json" with { type: "json" };
 import { applyCors, handleRateLimit } from "./_lib/ratelimit.js";
 import { sendEmail, EMAIL_ENABLED, cupoCorreoAnonimo } from "./_lib/email.js";
 import { rateLimited, rateIp } from "./_lib/session.js";
+import { turnstileOk } from "./_lib/turnstile.js";
 
 const TABLE = "boletin_suscriptores";
 const SITE = process.env.APP_URL || "https://perdata.site";
@@ -28,6 +29,27 @@ function tickers() {
 const mask = (email) => email.replace(/^(.)(.*)(@.*)$/, (m, a, b, c) => a + "•".repeat(Math.min(6, b.length)) + c);
 
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,24}$/i;
+
+// Turnstile en el alta (TURNSTILE_BOLETIN). Sin definir o "0": no hace nada y no llama a Cloudflare.
+// "log": verifica el token si viene y solo anota con console.warn; nunca rechaza. "1": exige un token válido.
+// Pendiente para activar "log" o "1": boletin.html todavía no carga el widget (hacerlo como en auth.js,
+// con la misma clave de sitio y appearance "interaction-only") ni envía turnstileToken en el POST.
+async function turnstileBoletin(body, req) {
+  const modo = process.env.TURNSTILE_BOLETIN;
+  if (modo !== "log" && modo !== "1") return true;
+  const token = String(body.turnstileToken || body["cf-turnstile-response"] || "");
+  if (!token) {
+    if (modo === "1") return false;
+    console.warn("[turnstile] alta del boletín sin token");
+    return true;
+  }
+  const ok = await turnstileOk(token, rateIp(req), "boletin");
+  if (!ok) {
+    if (modo === "1") return false;
+    console.warn("[turnstile] alta del boletín con token inválido");
+  }
+  return true;
+}
 
 // At most 1 confirmation email per address every 10 minutes and 3 per day (in memory, as in api/auth.js)
 export async function puedeEnviarConfirmacion(email) {
@@ -134,6 +156,9 @@ export default async function handler(req, res) {
   const body = await readBody(req);
   const email = String(body.email || "").trim().toLowerCase();
   if (!EMAIL_RE.test(email)) return send(res, 400, { error: "Escribe un correo válido." });
+  if (!(await turnstileBoletin(body, req))) {
+    return send(res, 400, { ok: false, error: "No pudimos verificar que no eres un robot. Recarga la página e inténtalo de nuevo." });
+  }
   const generic = { ok: true, mensaje: "Te enviamos un correo para confirmar. Revisa tu bandeja de entrada (y la de spam)." };
 
   const found = await db(`?email=eq.${encodeURIComponent(email)}&select=estado,token`);

@@ -42,3 +42,13 @@ Rotarlo de inmediato, revocar el valor anterior y revisar los logs y ejecuciones
 | `ANON_EMAIL_HOURLY_CAP` | 40 | global, para todos los flujos |
 
 Un flujo agotado no consume el cupo global. Los logs indican qué tope se alcanzó, sin el correo de la persona.
+
+## Turnstile en el alta del boletín
+
+`TURNSTILE_BOLETIN` (api/boletin.js, POST de alta) es opcional y está apagada por defecto. Usa `TURNSTILE_SECRET_KEY`, la misma que el inicio de sesión.
+
+- Sin definir o `0`: no hace nada y no llama a Cloudflare.
+- `log`: verifica el token si llega y solo registra un aviso si falta o es inválido. Nunca rechaza.
+- `1`: exige un token válido; si falta o no es válido responde 400.
+
+El token llega en el cuerpo como `turnstileToken` (o `cf-turnstile-response`). Falta, antes de activar `log` o `1`, que boletin.html cargue el widget como auth.js y envíe ese campo. Sin `TURNSTILE_SECRET_KEY`, `turnstileOk` no verifica nada y acepta cualquier token no vacío.
