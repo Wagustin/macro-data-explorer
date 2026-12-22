@@ -12,7 +12,7 @@ on:
         type: boolean
         default: false
       mode:
-        description: "send = enviar · dry = preparar sin enviar · models = listar modelos NIM · probe = probar todos · gemini = probar solo el respaldo de Gemini, sin enviar"
+        description: "send = enviar · dry = preparar sin enviar · gemini = probar solo el respaldo de Gemini, sin enviar. Cualquier valor distinto de send se ejecuta con --dry-run."
         default: send
       preview_path:
         description: "Ruta del archivo de vista previa a adjuntar (por defecto boletin-preview.html)"
@@ -49,7 +49,7 @@ jobs:
           BOLETIN_IMG_DIR: ${{ runner.temp }}/correo-img
           # El input llega por variable de entorno, nunca interpolado en `run:` (inyección de shell)
           PREVIEW_PATH: ${{ inputs.preview_path || 'boletin-preview.html' }}
-        run: node scripts/boletin.js $([ "$MODE" = "dry" ] || [ "$MODE" = "gemini" ] && echo --dry-run) $([ "$MODE" = "models" ] && echo --list-models) $([ "$MODE" = "probe" ] && echo --probe) --preview-path="$PREVIEW_PATH"
+        run: node scripts/boletin.js $([ "$MODE" != "send" ] && echo --dry-run) --preview-path="$PREVIEW_PATH"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
