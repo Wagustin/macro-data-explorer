@@ -27,11 +27,20 @@ function respuestasPplx(answers, preguntas) {
   });
 }
 
+// Motivo corto y sin secretos de un fallo, para el log: estado HTTP con el principio del cuerpo, o el error.
+export function motivoFallo({ status, cuerpo, error } = {}) {
+  const limpio = (t) => String(t ?? "").replace(/nvapi-[\w-]+/g, "nvapi-***").replace(/Bearer\s+\S+/gi, "Bearer ***").replace(/\s+/g, " ").trim().slice(0, 200);
+  if (status != null) return `HTTP ${status}${cuerpo ? `: ${limpio(cuerpo)}` : ""}`;
+  if (error?.name === "TimeoutError" || error?.name === "AbortError") return "timeout";
+  return limpio(error?.message || error || "respuesta inválida");
+}
+
 // preguntas: [{ type: "choice", instructions, choices: [{ value, description }] } | { type: "predicate", instructions }]
-// Devuelve { answers, ms, modelo } o null.
-export async function preguntarAsesor(input, preguntas, { apiKey, modelo = MODELO_DECISION, fetchImpl = fetch, timeoutMs = 8000 } = {}) {
+// Devuelve { answers, ms, modelo } o null. `alFallar(motivo)` (opcional) recibe por qué devolvió null.
+export async function preguntarAsesor(input, preguntas, { apiKey, modelo = MODELO_DECISION, fetchImpl = fetch, timeoutMs = 8000, alFallar } = {}) {
   if (!apiKey || !preguntas?.length) return null;
   const t0 = Date.now();
+  const fallo = (info) => { try { alFallar?.(motivoFallo(info)); } catch {} return null; };
   try {
     const bruto = String(input ?? "");
     const texto = bruto.length > MAX_INPUT ? bruto.slice(-MAX_INPUT) : bruto;
@@ -42,13 +51,19 @@ export async function preguntarAsesor(input, preguntas, { apiKey, modelo = MODEL
       body: JSON.stringify(pplx ? cuerpoPplx(modelo, texto, preguntas) : { model: modelo, input: texto, questions: preguntas }),
       signal: AbortSignal.timeout(timeoutMs),
     });
-    if (!res.ok) return null;
-    const crudas = (await res.json())?.answers;
-    const answers = pplx ? respuestasPplx(crudas, preguntas) : crudas;
-    if (!Array.isArray(answers) || answers.length !== preguntas.length || answers.some((a) => !a)) return null;
+    if (!res.ok) {
+      let cuerpo = "";
+      try { cuerpo = await res.text(); } catch {}
+      return fallo({ status: res.status, cuerpo });
+    }
+    const json = await res.json();
+    const answers = pplx ? respuestasPplx(json?.answers, preguntas) : json?.answers;
+    if (!Array.isArray(answers) || answers.length !== preguntas.length || answers.some((a) => !a)) {
+      return fallo({ error: `respuesta inválida: ${JSON.stringify(json).slice(0, 160)}` });
+    }
     return { answers, ms: Date.now() - t0, modelo };
-  } catch {
-    return null;
+  } catch (error) {
+    return fallo({ error });
   }
 }
 

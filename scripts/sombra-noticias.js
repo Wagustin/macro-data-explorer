@@ -92,12 +92,20 @@ export async function clasificarSombra(lista, { apiKey, fetchImpl = fetch, ahora
       corrida.pedidos++;
       let leida = null;
       let ms = null;
+      let motivo = null;
       try {
-        const r = await preguntarAsesor(`Titular de ${n.fuente || "un medio"}: ${n.titulo}`, PREGUNTAS, { apiKey, fetchImpl, timeoutMs: lim.timeoutMs });
+        const r = await preguntarAsesor(`Titular de ${n.fuente || "un medio"}: ${n.titulo}`, PREGUNTAS, { apiKey, fetchImpl, timeoutMs: lim.timeoutMs, alFallar: (m) => { motivo = m; } });
         leida = leerRespuesta(r);
+        if (r && !leida) motivo = `respuesta sin las opciones pedidas: ${JSON.stringify(r.answers).slice(0, 160)}`;
         ms = r?.ms ?? null;
       } catch { leida = null; }
-      if (!leida) { corrida.fallos++; seguidos++; continue; }
+      if (!leida) {
+        corrida.fallos++;
+        seguidos++;
+        // El primer motivo queda en la corrida: sin él, «servicio sin respuesta» no dice si es HTTP, timeout o formato
+        if (motivo && !corrida.error) corrida.error = motivo;
+        continue;
+      }
       seguidos = 0;
       corrida.ok++;
       entradas.push({ id: n.id, fecha: new Date(ahora()).toISOString(), titulo: n.titulo, fuente: n.fuente, prod: n.prod, dec: leida.dec, conf: leida.conf, ms });
@@ -225,7 +233,7 @@ export async function main({ root = ROOT, argv = process.argv.slice(2), env = pr
   if (!argv.includes("--solo-resumen")) {
     const lista = pendientes(feed, clasif, previa);
     const { entradas, corrida } = await clasificarSombra(lista, { apiKey: env.NVIDIA_API_KEY, fetchImpl, ahora });
-    console.log(`Sombra: ${lista.length} pendientes, ${corrida.ok} etiquetados, ${corrida.fallos} fallos${corrida.motivo ? ` (${corrida.motivo})` : ""}`);
+    console.log(`Sombra: ${lista.length} pendientes, ${corrida.ok} etiquetados, ${corrida.fallos} fallos${corrida.motivo ? ` (${corrida.motivo})` : ""}${corrida.error ? `. Primer error: ${corrida.error}` : ""}`);
     if (!lista.length || corrida.motivo === "sin clave") return { escrito: false, corrida };
     sombra = rotar(previa, entradas, corrida, { ahora: ahora() });
     fs.mkdirSync(dir, { recursive: true });

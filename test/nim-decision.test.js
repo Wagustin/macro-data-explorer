@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 
 import {
   preguntarAsesor,
+  motivoFallo,
   opcionSegura,
   probabilidadSi,
   MODELO_DECISION,
@@ -163,5 +164,27 @@ describe("nim-decision - perplexity-ai/pplx-decider-v1.3", () => {
       answers: { q0: { type: "choice", choice: "B", confidence: 0.7 } },
     }));
     assert.strictEqual(await preguntarAsesor("hola", PREGUNTAS, { apiKey: "k", fetchImpl, modelo: MODELO_PPLX }), null);
+  });
+});
+
+describe("nim-decision - motivo del fallo", () => {
+  it("alFallar recibe HTTP y cuerpo, timeout o respuesta inválida; sin alFallar sigue devolviendo null", async () => {
+    const casos = [
+      [async () => ({ ok: false, status: 429, text: async () => "Too Many Requests" }), /^HTTP 429: Too Many Requests$/],
+      [async () => { const e = new Error("t"); e.name = "TimeoutError"; throw e; }, /^timeout$/],
+      [async () => okJson({ answers: {} }), /^respuesta inválida: \{"answers":\{\}\}$/],
+    ];
+    for (const [fetchImpl, esperado] of casos) {
+      let motivo = null;
+      assert.strictEqual(await preguntarAsesor("x", [PREGUNTA_SI], { apiKey: "k", fetchImpl, alFallar: (m) => { motivo = m; } }), null);
+      assert.match(motivo, esperado);
+      assert.strictEqual(await preguntarAsesor("x", [PREGUNTA_SI], { apiKey: "k", fetchImpl }), null);
+    }
+  });
+
+  it("motivoFallo tapa claves y Bearer y recorta a 200 caracteres", () => {
+    const m = motivoFallo({ status: 401, cuerpo: `Bearer abc.def nvapi-XYZ_123 ${"x".repeat(500)}` });
+    assert.doesNotMatch(m, /abc\.def|XYZ_123/);
+    assert.ok(m.length <= 210);
   });
 });

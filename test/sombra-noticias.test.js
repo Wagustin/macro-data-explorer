@@ -151,6 +151,19 @@ describe("sombra-noticias - clasificarSombra", () => {
     }
   });
 
+  it("guarda en corrida.error el primer motivo del fallo (estado HTTP y cuerpo, sin la clave)", async () => {
+    const fetchImpl = fetchSimulado(() => ({ ok: false, status: 400, text: async () => '{"detail":"questions[1]: invalid","key":"nvapi-SECRETO"}', json: async () => ({}) }));
+    const { corrida } = await clasificarSombra(lista(), { apiKey: "k", fetchImpl, ahora: () => T0 });
+    assert.match(corrida.error, /^HTTP 400: .*questions\[1\]: invalid/);
+    assert.doesNotMatch(corrida.error, /SECRETO/);
+  });
+
+  it("una respuesta con opciones fuera de lista deja el motivo con lo recibido", async () => {
+    const fetchImpl = fetchSimulado(() => okJson({ answers: [{ choice: "OTRA", confidence: 0.9 }, RESPUESTA_VALIDA.answers[1], RESPUESTA_VALIDA.answers[2]] }));
+    const { corrida } = await clasificarSombra(lista(), { apiKey: "k", fetchImpl, ahora: () => T0 });
+    assert.match(corrida.error, /^respuesta sin las opciones pedidas: .*OTRA/);
+  });
+
   it("corta tras fallosSeguidos fallos consecutivos con motivo 'servicio sin respuesta'", async () => {
     const lote = Array.from({ length: 20 }, (_, k) => ({ id: `i${k}`, titulo: `Titular ${k}`, fuente: null, prod: PROD_A }));
     const fetchImpl = fetchSimulado(() => { throw new Error("sin servicio"); });
