@@ -378,7 +378,8 @@ export async function lecturaEmpresa(datos, opciones = {}) {
 
   const pasaControles = (cand) => {
     if (cand.mal && cand.mal.length) return false;
-    if (cand.resumen && (palabrasResumen(cand.resumen) > RESUMEN_MAX || !textoValido(cand.resumen, { minPalabras: 4 }) || !prohibidoOk(cand.resumen))) return false;
+    // El resumen no cita hechos: sus cifras deben estar en alguno de los hechos de la empresa (como el del dólar).
+    if (cand.resumen && (palabrasResumen(cand.resumen) > RESUMEN_MAX || !bloqueValido(cand.resumen, hechos.map((h) => h.id), hechos, d.rango))) return false;
     return true;
   };
 

@@ -366,8 +366,7 @@ test("sin NVIDIA_API_KEY y con una cifra inventada, la lectura cae a la versión
 
 // HALLAZGO (no corregido aquí): pasaControles (scripts/empresa-lectura.js:379-383) valida la forma
 // del resumen pero no sus cifras. Con el revisor caído, un resumen con una cifra inventada sale.
-// Este test documenta el comportamiento esperado; queda como todo hasta que se corrija el código.
-test("el resumen de la empresa no publica cifras que no están en los hechos (revisor caído)", { todo: "empresa-lectura.js:381 no comprueba cifras del resumen" }, async (t) => {
+test("el resumen de la empresa no publica cifras que no están en los hechos (revisor caído)", async (t) => {
   t.mock.method(globalThis, "fetch", async () => {
     throw new Error("red no permitida en tests");
   });
