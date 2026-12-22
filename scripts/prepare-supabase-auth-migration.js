@@ -3,7 +3,7 @@
  * scripts/prepare-supabase-auth-migration.js
  *
  * Prepara la migración de usuarios de public.users a Supabase Auth (auth.users).
- * - venturasaldanaa@gmail.com mantiene su plan Pro (app_metadata y user_metadata con plan: "pro").
+ * - La cuenta propietaria mantiene su plan Pro (app_metadata y user_metadata con plan: "pro").
  * - A los demás usuarios se les genera un enlace administrativo para "crear contraseña",
  *   quedando almacenado en data/migration-auth-links.json SIN enviar correos todavía.
  *
@@ -14,6 +14,7 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { isOwnerEmail } from "../api/_lib/session.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
@@ -59,8 +60,9 @@ async function main() {
 
   for (const u of publicUsers) {
     const email = u.email.toLowerCase();
-    const isAgustin = email === "venturasaldanaa@gmail.com";
-    const targetPlan = isAgustin ? "pro" : (u.plan || "free");
+    // the owner account keeps permanent Pro
+    const isOwner = await isOwnerEmail(email);
+    const targetPlan = isOwner ? "pro" : (u.plan || "free");
     const exists = existingAuthMap.has(email);
 
     console.log(`\n• [${email}]`);
