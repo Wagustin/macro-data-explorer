@@ -1,8 +1,13 @@
 name: Volver a la versión anterior del Worker
 
-# Vuelve el Worker de Cloudflare a la versión anterior. Lo dispara el vigía (scripts/vigia.mjs)
-# con `gh workflow run rollback.yml -f motivo=<código>`, o una persona a mano. Usa el mismo
-# grupo de concurrencia que deploy.yml para no pisar un despliegue en curso.
+# Vuelve el Worker de Cloudflare atrás. Lo dispara el vigía (scripts/vigia.mjs) con
+# `gh workflow run rollback.yml -f motivo=<código>`, o una persona a mano. Usa el mismo grupo de
+# concurrencia que deploy.yml para no pisar un despliegue en curso.
+# Destino: la versión más reciente con un commit de código distinto del activo (scripts/rollback-target.mjs,
+# a partir de las etiquetas que pone deploy.yml); si no hay versiones etiquetadas, la anterior. Se puede
+# forzar una versión concreta con version_id.
+# Después congela los despliegues automáticos (archivo .deploy-freeze en main): si no, la siguiente
+# corrida de datos volvería a publicar el código que se acaba de retirar. Para reanudar, borrar el archivo.
 on:
   workflow_dispatch:
     inputs:
@@ -11,13 +16,25 @@ on:
         type: string
         required: false
         default: ""
+      version_id:
+        description: "Id de la versión de Cloudflare a la que volver (opcional; vacío = elegir sola)"
+        type: string
+        required: false
+        default: ""
+      congelar:
+        description: "Congelar los despliegues automáticos después de volver atrás"
+        type: boolean
+        default: true
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: deploy
   cancel-in-progress: false
+
+env:
+  WRANGLER_VERSION: 4.172.1
 
 jobs:
   rollback:
@@ -39,17 +56,56 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - name: Instalar dependencias
-        run: npm ci
-      - name: Volver a la versión anterior del Worker
+      - name: Elegir la versión de destino
+        id: destino
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 5d726da093600803a41d55dc07b17562
+          VERSION_ID: ${{ inputs.version_id }}
+        run: |
+          if [ -n "$VERSION_ID" ]; then
+            if ! printf '%s' "$VERSION_ID" | grep -Eq '^[0-9a-f-]{36}$'; then
+              echo "version_id no tiene forma de id de versión" >&2
+              exit 1
+            fi
+            echo "destino=$VERSION_ID" >> "$GITHUB_OUTPUT"
+            echo "detalle=versión indicada a mano" >> "$GITHUB_OUTPUT"
+          else
+            node scripts/rollback-target.mjs
+          fi
+      - name: Volver atrás
         id: rollback
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: 5d726da093600803a41d55dc07b17562
           MOTIVO: ${{ inputs.motivo }}
+          DESTINO: ${{ steps.destino.outputs.destino }}
         run: |
-          npx wrangler rollback --message "vigia: $MOTIVO" --yes
+          if [ -n "$DESTINO" ]; then
+            npx --yes "wrangler@$WRANGLER_VERSION" rollback "$DESTINO" --message "vigia: $MOTIVO" --yes
+          else
+            npx --yes "wrangler@$WRANGLER_VERSION" rollback --message "vigia: $MOTIVO" --yes
+          fi
+      - name: Congelar los despliegues automáticos
+        id: congelar
+        if: steps.rollback.outcome == 'success' && inputs.congelar
+        env:
+          MOTIVO: ${{ inputs.motivo }}
+          DESTINO: ${{ steps.destino.outputs.destino }}
+        run: |
+          git config user.name "perdata-bot"
+          git config user.email "perdata-bot@users.noreply.github.com"
+          printf 'Congelado por rollback.yml el %s (ejecución %s). Motivo: %s. Versión: %s.\nBorrar este archivo de main para reanudar los despliegues automáticos.\n' \
+            "$(date -u +%FT%TZ)" "$GITHUB_RUN_ID" "${MOTIVO:-sin motivo}" "${DESTINO:-la anterior}" > .deploy-freeze
+          git add .deploy-freeze
+          git commit -q -m "ops(deploy): freeze automatic deploys after a rollback"
+          for intento in 1 2 3 4 5; do
+            if git push -q origin HEAD:main; then exit 0; fi
+            sleep $((intento * 5))
+            git pull -q --rebase origin main
+          done
+          echo "No pude subir .deploy-freeze: los despliegues automáticos NO están congelados" >&2
+          exit 1
       - name: Esperar a que producción se propague
         run: sleep 20
       - name: Smoke test en producción
@@ -59,13 +115,17 @@ jobs:
         if: always()
         env:
           MOTIVO: ${{ inputs.motivo }}
+          DETALLE: ${{ steps.destino.outputs.detalle }}
           RESULTADO_ROLLBACK: ${{ steps.rollback.outcome }}
+          RESULTADO_CONGELAR: ${{ steps.congelar.outcome }}
           RESULTADO_SMOKE: ${{ steps.smoke.outcome }}
         run: |
           {
             echo "## Volver a la versión anterior del Worker"
             echo ""
             echo "- Motivo: ${MOTIVO:-(sin motivo)}"
+            echo "- Destino: ${DETALLE:-versión anterior}"
             echo "- Rollback: $RESULTADO_ROLLBACK"
+            echo "- Congelar despliegues: $RESULTADO_CONGELAR"
             echo "- Smoke de producción: $RESULTADO_SMOKE"
           } >> "$GITHUB_STEP_SUMMARY"

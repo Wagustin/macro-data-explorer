@@ -18,8 +18,10 @@ function extractWorkflowName(yamlText) {
 test("deploy.yml falla si falta CLOUDFLARE_API_TOKEN, corre todos los días y conserva concurrency", () => {
   const deployYml = readWorkflow(".github/workflows/deploy.yml");
 
-  assert.match(deployYml, /if \[ -z "\$CF_TOKEN" \]; then[\s\S]*?exit 1/);
-  assert.doesNotMatch(deployYml, /if \[ -z "\$CF_TOKEN" \]; then[\s\S]*?exit 0/);
+  // Solo el paso del token: el de congelado termina con exit 0 a propósito (congelar no es un fallo).
+  const pasoToken = deployYml.slice(deployYml.indexOf('if [ -z "$CF_TOKEN" ]; then'), deployYml.indexOf("- uses: actions/setup-node"));
+  assert.match(pasoToken, /if \[ -z "\$CF_TOKEN" \]; then[\s\S]*?exit 1/);
+  assert.doesNotMatch(pasoToken, /exit 0/);
   assert.ok(deployYml.includes('cron: "30 23 * * *"'));
   assert.match(deployYml, /concurrency:\s*\n\s*group:\s*deploy\s*\n\s*cancel-in-progress:\s*false/);
 });

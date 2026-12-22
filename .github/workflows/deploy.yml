@@ -4,6 +4,10 @@ name: Despliegue del Worker
 # pero producción solo se actualizaba cuando el despliegue se ejecutaba a mano. Este workflow
 # publica el Worker en Cloudflare tras cada corrida exitosa y, como respaldo, todos los días.
 # Si falta el secreto CLOUDFLARE_API_TOKEN el paso falla para alertar al vigía.
+# Antes de desplegar: (1) si los despliegues están congelados (archivo .deploy-freeze en main, que deja
+# rollback.yml, o la variable de repositorio DEPLOY_FREEZE=1) no despliega; (2) exige CI verde en el
+# último commit con código (scripts/deploy-gate.mjs). Cada versión queda etiquetada con su SHA para que
+# rollback.yml pueda volver a la última con código distinto.
 on:
   workflow_run:
     workflows:
@@ -16,9 +20,18 @@ on:
   schedule:
     - cron: "30 23 * * *"
   workflow_dispatch:
+    inputs:
+      ignorar_congelado:
+        description: "Desplegar aunque los despliegues estén congelados (.deploy-freeze o DEPLOY_FREEZE)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
+  actions: read
+
+env:
+  WRANGLER_VERSION: 4.172.1
 
 concurrency:
   group: deploy
@@ -33,7 +46,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 1
+          fetch-depth: 300
       - id: token
         name: Comprobar el token de Cloudflare
         env:
@@ -50,18 +63,50 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - id: congelado
+        name: Comprobar si los despliegues están congelados
+        if: steps.token.outputs.hay == '1'
+        env:
+          VAR_FREEZE: ${{ vars.DEPLOY_FREEZE }}
+          IGNORAR: ${{ github.event_name == 'workflow_dispatch' && inputs.ignorar_congelado }}
+        run: |
+          motivo=""
+          if [ -f .deploy-freeze ]; then motivo="archivo .deploy-freeze ($(head -c 300 .deploy-freeze | tr '\n' ' '))"; fi
+          if [ "$VAR_FREEZE" = "1" ]; then motivo="${motivo:+$motivo; }variable DEPLOY_FREEZE=1"; fi
+          if [ -n "$motivo" ] && [ "$IGNORAR" != "true" ]; then
+            {
+              echo "Despliegues congelados: $motivo. No se despliega."
+              echo ""
+              echo "Para reanudar: borrar .deploy-freeze de main y/o poner DEPLOY_FREEZE a 0. Para un despliegue puntual: lanzar este workflow a mano con ignorar_congelado."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "si=1" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ -n "$motivo" ]; then echo "Congelado ($motivo), ignorado por petición manual." >> "$GITHUB_STEP_SUMMARY"; fi
+          echo "si=0" >> "$GITHUB_OUTPUT"
       - name: Instalar dependencias
-        if: steps.token.outputs.hay == '1'
+        if: steps.token.outputs.hay == '1' && steps.congelado.outputs.si == '0'
         run: npm ci
+      - id: puerta
+        name: Exigir CI verde del último commit con código
+        if: steps.token.outputs.hay == '1' && steps.congelado.outputs.si == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(git rev-parse HEAD)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          node scripts/deploy-gate.mjs "$sha"
       - name: Desplegar el Worker
-        if: steps.token.outputs.hay == '1'
+        if: steps.token.outputs.hay == '1' && steps.congelado.outputs.si == '0'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: 5d726da093600803a41d55dc07b17562
-        run: npx wrangler deploy
+          SHA: ${{ steps.puerta.outputs.sha }}
+          CODE: ${{ steps.puerta.outputs.code_sha }}
+        run: npx --yes "wrangler@$WRANGLER_VERSION" deploy --tag "${SHA:0:12}" --message "deploy ${SHA:0:12} code ${CODE:0:12}"
       - name: Esperar a que producción se propague
-        if: steps.token.outputs.hay == '1'
+        if: steps.token.outputs.hay == '1' && steps.congelado.outputs.si == '0'
         run: sleep 20
       - name: Smoke test en producción
-        if: steps.token.outputs.hay == '1'
+        if: steps.token.outputs.hay == '1' && steps.congelado.outputs.si == '0'
         run: node scripts/smoke.js --base https://perdata.site
