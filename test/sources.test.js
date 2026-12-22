@@ -75,3 +75,7 @@ test("history returns 404 for symbols without a legal source", async () => {
   assert.equal(statusCode, 404);
   assert.equal(payload.error, "Activo no disponible.");
 });
+
+test("copper is labelled in US dollars per pound, as the BCRP series is", () => {
+  assert.match(SOURCES["HG=F"].unidad, /libra/);
+});

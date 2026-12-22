@@ -6,7 +6,7 @@ import fed from "../../data/official/fed-fx-rates.json" with { type: "json" };
 // `mensual` describes how daily observations become monthly chart/history values.
 export const SOURCES = {
   "PEN=X": { fuente: "bcrp", clave: "PEN", etiqueta: "BCRP (tipo de cambio SBS, venta)", unidad: "PEN por USD", mensual: "ultimo" },
-  "HG=F": { fuente: "bcrp", clave: "COBRE", etiqueta: "BCRP (cobre, Londres)", unidad: "USD por tonelada métrica", mensual: "ultimo" },
+  "HG=F": { fuente: "bcrp", clave: "COBRE", etiqueta: "BCRP (cobre, Londres)", unidad: "USD por libra", mensual: "ultimo" },
   "GC=F": { fuente: "bcrp", clave: "ORO", etiqueta: "BCRP (oro, Londres)", unidad: "USD por onza troy", mensual: "ultimo" },
   "SI=F": { fuente: "bcrp", clave: "PLATA", etiqueta: "BCRP (plata, Londres)", unidad: "USD por onza troy", mensual: "ultimo" },
   "CL=F": { fuente: "eia", clave: "WTI", etiqueta: "EIA (petróleo WTI spot)", unidad: "USD por barril", mensual: "ultimo" },
