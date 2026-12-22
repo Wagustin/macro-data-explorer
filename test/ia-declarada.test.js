@@ -62,13 +62,15 @@ test("todo id de modelo en NIM_MODELOS y REVISORES tiene forma org/modelo", () =
   }
 });
 
-test("la frase «La lectura del dólar se arma con reglas fijas» coincide con lo que hace boletin.js", { todo: "boletin.html:292 y :347 dicen reglas fijas, pero boletin.js:653 llama a lecturaDolar con modelo cuando hay NVIDIA_API_KEY" }, () => {
-  const frase = /La lectura del dólar se arma con reglas fijas/;
-  assert.ok(frase.test(boletinHtml), "boletin.html contiene la frase");
-  // Todas las llamadas a lecturaDolar del boletín deberían ir con sinModelo: true para que la frase sea cierta.
+test("lo que boletin.html dice de la lectura del dólar coincide con cómo la llama boletin.js", () => {
   const llamadas = [...boletinJs.matchAll(/lecturaDolar\(([^)]*)\)/g)].map((m) => m[1]);
   assert.ok(llamadas.length > 0, "boletin.js llama a lecturaDolar");
-  for (const args of llamadas) {
-    assert.match(args, /sinModelo:\s*true/, `la llamada lecturaDolar(${args}) puede usar un modelo de lenguaje`);
+  const conModelo = llamadas.some((args) => !/sinModelo:\s*true/.test(args));
+  if (conModelo) {
+    assert.doesNotMatch(boletinHtml, /La lectura del dólar se arma con reglas fijas/, "boletin.html dice reglas fijas, pero boletin.js puede usar un modelo");
+    assert.match(boletinHtml, /La lectura del dólar también la redacta un modelo de lenguaje/, "boletin.html debe decir que un modelo redacta la lectura del dólar");
+    assert.match(dolarLecturaJs, /cifrasEnHechos\(cand\.resumen/, "la lectura del dólar con modelo comprueba las cifras del resumen");
+  } else {
+    assert.doesNotMatch(boletinHtml, /redacta un modelo de lenguaje, solo con datos oficiales/, "boletin.html dice que un modelo redacta la lectura y no es así");
   }
 });
