@@ -1,0 +1,48 @@
+name: Aciertos de las proyecciones mensuales
+
+# Evalúa los pronósticos guardados cuyo mes objetivo ya cerró (cierres de mes de SMV y del historial).
+# Corre el día 3 de cada mes, cuando los cierres del mes anterior ya están disponibles.
+
+on:
+  schedule:
+    - cron: "41 14 3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aciertos
+  cancel-in-progress: false
+
+jobs:
+  aciertos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Evaluar aciertos de las proyecciones
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: node scripts/aciertos.js
+      - name: Guardar si hay cambios
+        run: |
+          git config user.name "perdata-bot"
+          git config user.email "perdata-bot@users.noreply.github.com"
+          git add data/aciertos.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "data(aciertos): evaluación mensual $(date -u +%F)"
+            for i in 1 2 3 4; do
+              git pull --rebase -q origin main && git push -q origin HEAD:main && break
+              [ "$i" -eq 4 ] && exit 1
+              sleep $((i*5))
+            done
+          fi
