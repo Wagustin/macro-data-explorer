@@ -24,3 +24,15 @@ En el repositorio, ve a **Actions → Despliegue del Worker → Run workflow** y
 ## Mientras el secreto no exista
 
 Mientras no se guarde el secreto `CLOUDFLARE_API_TOKEN`, el workflow «Despliegue del Worker» se omite sin errores: escribe «Falta el secreto CLOUDFLARE_API_TOKEN: despliegue omitido» en el resumen del run y termina con éxito. Los cambios de producción siguen haciéndose con el despliegue manual.
+
+## Puerta de CI, etiquetas y congelado (desde el 22-dic-2026)
+
+- **CI verde obligatorio.** Antes de `wrangler deploy`, `scripts/deploy-gate.mjs` busca el último commit de `main` que toca código (todo lo que no sea `data/`, `empresa/`, `semana/`, `dolar.html`, `empresas.html`, `sitemap.xml` ni `.deploy-freeze`, que regeneran los bots con commits que no disparan CI) y exige que su corrida de CI haya terminado en verde. Si está en curso, espera hasta 15 minutos; si falló, no existe o no termina, el despliegue falla con el motivo en el resumen.
+- **Versiones etiquetadas.** Cada despliegue lleva `--tag <sha12>` y el mensaje `deploy <sha12> code <code12>`. Wrangler está fijado por versión (`WRANGLER_VERSION` en el workflow); para actualizarlo, cambiarla en `deploy.yml` y `rollback.yml` a la vez.
+- **Congelado.** Si en `main` existe el archivo `.deploy-freeze`, o la variable de repositorio `DEPLOY_FREEZE` vale `1` (Settings → Secrets and variables → Actions → Variables), el workflow no despliega y lo dice en el resumen (termina en verde). Para un despliegue puntual durante el congelado: Run workflow con `ignorar_congelado` marcado. Para reanudar: borrar `.deploy-freeze` de `main` y/o poner `DEPLOY_FREEZE` a `0`.
+
+## Volver atrás (rollback.yml)
+
+`rollback.yml` (lo dispara el vigía o una persona) busca con `scripts/rollback-target.mjs`, en la API de versiones de Cloudflare, la versión más reciente anterior a la activa cuyo commit de código sea distinto: volver a la inmediatamente anterior casi nunca sirve, porque suele ser el mismo código con datos de una hora antes. Si no hay versiones etiquetadas (las anteriores a este cambio), usa la anterior, como antes. Se puede forzar una versión con la entrada `version_id`.
+
+Después del retroceso sube `.deploy-freeze` a `main` (entrada `congelar`, activa por defecto); si no, la siguiente corrida de datos volvería a desplegar el código retirado. Cuando el arreglo esté en `main` con CI verde, borrar `.deploy-freeze` en el mismo commit o en uno aparte: los despliegues automáticos se reanudan solos.
