@@ -435,20 +435,6 @@ function pngEmpresa(c) {
 const SITE = "https://perdata.site";
 const RAW = "https://raw.githubusercontent.com/Wagustin/macro-data-explorer/main/data";
 const FROM = process.env.BOLETIN_FROM || "PerData <boletin@perdata.site>";
-const NIM_PREFERRED = (process.env.NIM_MODEL ? [process.env.NIM_MODEL] : []).concat([
-  "nvidia/nemotron-3-ultra-550b-a55b", "minimaxai/minimax-m3.1-flash", "openai/gpt-oss-20b", "meta/muse-glimmer-30b", "z-ai/glm-5.3",
-  "mistralai/mistral-large-2-instruct", "nvidia/nemotron-3-super-120b-a12b",
-]);
-
-async function availableModels(key) {
-  try {
-    const r = await fetch("https://integrate.api.nvidia.com/v1/models", { headers: { Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(15000) });
-    const ids = new Set(((await r.json()).data || []).map((m) => m.id));
-    return NIM_PREFERRED.filter((m) => ids.has(m));
-  } catch (e) {
-    return NIM_PREFERRED;
-  }
-}
 const SOURCES = ["Agencia Andina", "Andina", "Gestión", "El Comercio", "RPP", "La República", "Infobae",
   "Semana Económica", "Bloomberg Línea", "Energiminas", "Rumbo Minero", "Mining.com", "Reuters", "BCRP", "SMV", "MEF", "INEI"];
 
@@ -593,96 +579,6 @@ function entradillaDeterminista(f) {
   return partes.length ? `${partes.join(" y ")}.` : "";
 }
 
-function grounded(text, factsText) {
-  const known = new Set((factsText.match(/\d+(?:[.,]\d+)?/g) || []).map((n) => n.replace(",", ".")));
-  // Claims about records or periods ("mayor nivel del año") are not in the facts we pass: drop them
-  const UNSUPPORTED = /\b(mayor|menor|más alto|más bajo|máximo|mínimo|récord|record|histórico|histórica|en lo que va|en el año|del año|desde 20\d\d|nivel más)\b/i;
-  return text.split(/(?<=[.!?])\s+/).filter((sentence) => {
-    if (UNSUPPORTED.test(sentence)) return false;
-    const nums = (sentence.match(/\d+(?:[.,]\d+)?/g) || []).map((n) => n.replace(",", "."));
-    return nums.every((n) => known.has(n) || known.has(String(Number(n))) || Number(n) < 32);
-  }).join(" ");
-}
-
-async function interpret(f) {
-  if (!process.env.NVIDIA_API_KEY && !process.env.GEMINI_API_KEY) return null;
-  const factsText = JSON.stringify(f);
-  const prompt = `Eres el redactor del boletín de PerData, sobre economía y mercados del Perú. Escribe en español neutro, claro, para principiantes y expertos.
-Usa SOLO estos datos (no añadas cifras, fechas, causas ni hechos que no estén aquí; no des recomendaciones de inversión):
-${factsText}
-
-Reglas:
-- La tabla de precios ya va en el correo: no repitas todas las cifras; cita como mucho dos y explica qué significan.
-- Si el dólar (USD/PEN) sube, el sol se deprecia; si baja, el sol se aprecia. No digas «el dólar se aprecia frente al sol».
-- No atribuyas causas que no estén en los datos. Puedes explicar relaciones generales (por ejemplo, el cobre es la principal exportación del Perú).
-- Frases cortas. Sin adjetivos de marketing.
-
-Devuelve SOLO un JSON con:
-{"entradilla": "1 o 2 frases: lo más importante de hoy, sin repetir lo que dirá «mercados»",
- "mercados": "2 o 3 frases: qué movimiento importa más hoy y qué significa para el Perú",
- "empresas": "1 frase que destaque el hecho de importancia más relevante para un inversionista (dividendos, resultados, emisiones), o cadena vacía si no hay"}`;
-  const deadline = Date.now() + 6 * 60 * 1000;
-  for (const model of await availableModels(process.env.NVIDIA_API_KEY)) {
-    const left = deadline - Date.now();
-    if (left < 30000) break;
-    try {
-      const r = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${process.env.NVIDIA_API_KEY}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ model, temperature: 0.2, max_tokens: 8000, thinking: { type: "disabled" },
-          messages: [{ role: "system", content: "Respondes solo con el JSON pedido, sin análisis previo ni texto adicional." }, { role: "user", content: prompt }],
-          chat_template_kwargs: { thinking: false, enable_thinking: false } }),
-        signal: AbortSignal.timeout(Math.min(150000, left)),
-      });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const msg = (await r.json()).choices?.[0]?.message || {};
-      const text = String(msg.content || msg.reasoning_content || "").replace(/<think>[\s\S]*?<\/think>/g, "");
-      const start = text.lastIndexOf("{\"entradilla\"") > -1 ? text.lastIndexOf("{\"entradilla\"") : text.indexOf("{");
-      if (start < 0) throw new Error(`respuesta sin JSON: ${text.slice(0, 160).replace(/\s+/g, " ")}`);
-      const out = JSON.parse(text.slice(start, text.lastIndexOf("}") + 1));
-      for (const k of Object.keys(out)) out[k] = grounded(String(out[k] || ""), factsText);
-      out.entradilla = ""; // the headline is built from the data (see entradillaDeterminista)
-      console.log(`Interpretación: ${model}`);
-      return out;
-    } catch (e) {
-      console.error(`NIM ${model}: ${e.message}`);
-    }
-  }
-  if (process.env.GEMINI_API_KEY) {
-    const key = process.env.GEMINI_API_KEY;
-    let names = [];
-    try {
-      const list = await (await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${key}`, { signal: AbortSignal.timeout(15000) })).json();
-      names = (list.models || []).filter((m) => (m.supportedGenerationMethods || []).includes("generateContent")).map((m) => m.name)
-        .filter((n) => /flash/i.test(n) && !/image|tts|audio|live|embedding|thinking/i.test(n));
-    } catch (e) {}
-    const OLD = ["models/gemini-2.5-flash", "models/gemini-2.5-flash-lite", "models/gemini-2.0-flash", "models/gemini-2.0-flash-lite"];
-    const rank = (n) => (OLD.includes(n) ? -10 + OLD.indexOf(n) : 0) + (/preview|exp/i.test(n) ? 2 : 0) + (/lite/i.test(n) ? 1 : 0);
-    names.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
-    for (const model of names.slice(0, 8)) {
-      if (deadline - Date.now() < 15000) break;
-      try {
-        const g = await fetch(`https://generativelanguage.googleapis.com/v1beta/${model}:generateContent?key=${key}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.2, responseMimeType: "application/json" } }),
-          signal: AbortSignal.timeout(Math.min(60000, deadline - Date.now())),
-        });
-        if (!g.ok) throw new Error(`HTTP ${g.status}`);
-        const text = (await g.json()).candidates?.[0]?.content?.parts?.map((x) => x.text).join("") || "";
-        const out = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
-        for (const k of Object.keys(out)) out[k] = grounded(String(out[k] || ""), factsText);
-        console.log(`Interpretación: Gemini ${model}`);
-        return out;
-      } catch (e) {
-        console.error(`Gemini ${model}: ${e.message}`);
-      }
-    }
-  }
-  console.error("Interpretación omitida: ningún modelo respondió");
-  return null;
-}
-
 // ---------------------------------------------------------------------------
 // Dollar reading (lecturaDolar). Builds `datos` exactly like
 // `node scripts/dolar-lectura.js --demo`: series and contexto from data/ and
@@ -767,7 +663,7 @@ function lecturaDolarDeterminista(f, clasif, newsById) {
   } catch { return null; }
 }
 
-function render(f, ai, dateLabel, lectura, img) {
+function render(f, dateLabel, lectura, img) {
   const C = { paper: "#F5F1E8", card: "#FBF9F4", ink: "#1B1916", soft: "#5E584E", rule: "#DCD4C4", pos: "#1E7A46", neg: "#B42318", peru: "#D91023" };
   const edition = Math.floor((Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate()) - Date.UTC(2026, 9, 26)) / 864e5) + 1;
   
@@ -865,7 +761,6 @@ function render(f, ai, dateLabel, lectura, img) {
   
   <tr><td style="padding:24px 0 36px;border-top:1px solid ${C.rule};font-family:${UI_F};font-size:12px;line-height:1.6;color:${C.soft}">
     El rango es estadístico; los factores son contexto, no una predicción de dirección.<br>
-    ${ai ? "La interpretación la redacta un modelo de IA a partir de los datos de este correo; las cifras se comprueban contra la fuente.<br>" : ""}
     Información con fines informativos; no es una recomendación de inversión.<br>
     <a href="${SITE}" style="color:${C.ink}">perdata.site</a> · Equipo de PerData<br>
     Recibes este correo porque te suscribiste al boletín. <a href="{{EMPRESAS}}" style="color:${C.soft}">Elegir mis empresas</a> · <a href="{{BAJA}}" style="color:${C.soft}">Darme de baja</a>
@@ -1194,7 +1089,6 @@ function renderPersonal(cards, lecturas, img) {
 }
 
 const f = await facts();
-const ai = await interpret(f);
 const lima = new Date(Date.now() - 5 * 36e5);
 const dateLabel = lima.toLocaleDateString("es-PE", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -1317,17 +1211,17 @@ try {
   console.error(`Gráficos de la vista previa: ${e.message}`);
 }
 
-const htmlCompleto = compactar(render(f, ai, dateLabel, lecturaDolarOut?.horizontes ? lecturaDolarOut : null, imgPreview));
+const htmlCompleto = compactar(render(f, dateLabel, lecturaDolarOut?.horizontes ? lecturaDolarOut : null, imgPreview));
 const htmlGratis = compactar(renderGratis(f, dateLabel, lecturaDolarOut?.horizontes ? lecturaDolarOut : null, imgPreview));
 const previewHtml = PREVIEW_PLAN !== "gratis" && previewCards
   ? armarPagado(htmlCompleto, previewCards, lecturasPreview, undefined, undefined, imgPreview)
   : compactar(fill(PREVIEW_PLAN === "gratis" ? htmlGratis : htmlCompleto, previewPersonal));
 fs.writeFileSync(previewPath, previewHtml);
-console.log(`Vista previa: ${PREVIEW_PLAN} · mercados: ${f.markets.length} · SMV: ${f.smvFacts.length} · titulares: ${f.headlines.length} · historias: ${f.historiasTodas?.length || 0} · IA: ${ai ? "sí" : "no"}`);
+console.log(`Vista previa: ${PREVIEW_PLAN} · mercados: ${f.markets.length} · SMV: ${f.smvFacts.length} · titulares: ${f.headlines.length} · historias: ${f.historiasTodas?.length || 0}`);
 
 // HTML del envío real: las imágenes solo van si hay dónde alojarlas.
 const imgEnv = process.env.BOLETIN_IMG_BASE ? { base: process.env.BOLETIN_IMG_BASE } : null;
-const htmlCompletoEnv = compactar(render(f, ai, dateLabel, lecturaDolarOut?.horizontes ? lecturaDolarOut : null, imgEnv));
+const htmlCompletoEnv = compactar(render(f, dateLabel, lecturaDolarOut?.horizontes ? lecturaDolarOut : null, imgEnv));
 const htmlGratisEnv = compactar(renderGratis(f, dateLabel, lecturaDolarOut?.horizontes ? lecturaDolarOut : null, imgEnv));
 
 // Vista previa del HTML de envío (sin enviar nada): comprueba, entre otras
@@ -1475,7 +1369,7 @@ if (!DRY && !PREVIEW) {
     let imgEnvSend = null;
     if (process.env.BOLETIN_IMG_BASE) imgEnvSend = { base: process.env.BOLETIN_IMG_BASE };
     else if (process.env.BOLETIN_IMG_CMD) imgEnvSend = await publicarGraficos(today, paidCards);
-    const htmlCompletoSend = compactar(render(f, ai, dateLabel, lecturaDolarOut?.horizontes ? lecturaDolarOut : null, imgEnvSend));
+    const htmlCompletoSend = compactar(render(f, dateLabel, lecturaDolarOut?.horizontes ? lecturaDolarOut : null, imgEnvSend));
     const htmlGratisSend = compactar(renderGratis(f, dateLabel, lecturaDolarOut?.horizontes ? lecturaDolarOut : null, imgEnvSend));
     const nImagenes = imgEnvSend?.archivos?.size ?? (2 + paidCards.filter((c) => c.grafico).length);
     console.log(imgEnvSend ? `Imágenes del correo: ${nImagenes} en ${imgEnvSend.base}` : "Imágenes del correo: ninguna");
@@ -1537,7 +1431,7 @@ if (!DRY && !PREVIEW) {
 export function renderForTests(f, dateLabel, opts = {}) {
   return {
     gratis: renderGratis(f, dateLabel, opts.lecturaDolar, opts.img),
-    pagado: render(f, null, dateLabel, opts.lecturaDolar, opts.img),
+    pagado: render(f, dateLabel, opts.lecturaDolar, opts.img),
     ...(opts.cards ? { personal: renderPersonal(opts.cards, opts.lecturas || {}, opts.img) } : {}),
   };
 }
