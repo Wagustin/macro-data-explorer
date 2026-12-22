@@ -124,7 +124,7 @@ export function validateRow(row) {
   return { valid: true, suspicious, logRatio, threshold };
 }
 
-export function validateForecasts({ rows, history = {}, previousCount = null, previousModel = ENGINE.id, now = Date.now(), timesfm = undefined, estados = {}, porSimbolo = false }) {
+export function validateForecasts({ rows, history = {}, previousCount = null, previousModel = ENGINE.id, now = Date.now(), timesfm = undefined, estados = {}, porSimbolo = false, excluirSaltos = false }) {
   const t0 = Date.now();
   const totalRows = Array.isArray(rows) ? rows.length : 0;
   const validRows = [];
@@ -136,11 +136,19 @@ export function validateForecasts({ rows, history = {}, previousCount = null, pr
   const allSymbols = new Set([...(Array.isArray(rows) ? rows : []).map((r) => r?.symbol), ...Object.keys(history)]);
   const sinNegociacion = simbolosSinNegociacion({ symbols: [...allSymbols], history, estados });
   const saltos = saltosSospechosos(history);
+  // Exclusión por saltos (opcional): acciones de Lima con un salto en los últimos 24 cierres de su serie.
+  // Se apartan igual que las sin negociación: no se publican y no cuentan como descartadas ni faltantes.
+  const excluidosPorSalto = new Set(
+    excluirSaltos
+      ? detectarSaltos(history, { umbral: 2.5, soloLima: true }).filter((s) => s.indice >= s.serieLen - 24).map((s) => s.symbol)
+      : []
+  );
+  const apartados = new Set([...sinNegociacion, ...excluidosPorSalto]);
   let filasSinNegociacion = 0;
 
   for (let i = 0; i < totalRows; i++) {
     const row = rows[i];
-    if (sinNegociacion.has(row?.symbol)) { filasSinNegociacion++; continue; }
+    if (apartados.has(row?.symbol)) { filasSinNegociacion++; continue; }
     const res = validateRow(row);
     if (!res.valid) {
       discarded.push({ index: i, symbol: row?.symbol, horizon: row?.horizon, reason: res.reason, width: res.width });
@@ -166,7 +174,7 @@ export function validateForecasts({ rows, history = {}, previousCount = null, pr
   const arrastradas = validRows
     .filter((r) => simbolosIncompletos.has(r.symbol))
     .map((r) => ({ symbol: r.symbol, horizon: r.horizon, reason: "simbolo_incompleto" }));
-  const missingSymbols = sufficientSymbols.filter((sym) => !symbolsWithRows.has(sym) && !sinNegociacion.has(sym));
+  const missingSymbols = sufficientSymbols.filter((sym) => !symbolsWithRows.has(sym) && !apartados.has(sym));
   const sinDatos = sufficientSymbols.filter((sym) => !rows.some((r) => r.symbol === sym));
 
   // (e) Cobertura check
@@ -186,7 +194,7 @@ export function validateForecasts({ rows, history = {}, previousCount = null, pr
   const staleSymbols = [];
   const freshnessBySymbol = new Map();
   for (const sym of symbolsWithRows) {
-    if (sinNegociacion.has(sym)) continue;
+    if (apartados.has(sym)) continue;
     const series = history[sym];
     const hasSeries = Array.isArray(series) && series.length > 0;
     const lastDate = ultimaFechaEmisor(sym, estados) || (hasSeries ? series[series.length - 1]?.date : null);
@@ -198,7 +206,7 @@ export function validateForecasts({ rows, history = {}, previousCount = null, pr
     if (stale) staleSymbols.push({ symbol: sym, lastDate, ageDays: Number(ageDays.toFixed(1)), thresholdDays });
   }
   const frescura_ok = symbolsWithRows.size === 0 || staleSymbols.length <= symbolsWithRows.size * 0.2;
-  const publishableRows = validRows.filter((row) => !sinNegociacion.has(row.symbol) && !simbolosIncompletos.has(row.symbol) && freshnessBySymbol.get(row.symbol) !== false);
+  const publishableRows = validRows.filter((row) => !apartados.has(row.symbol) && !simbolosIncompletos.has(row.symbol) && freshnessBySymbol.get(row.symbol) !== false);
 
   const filasEvaluadas = totalRows - filasSinNegociacion;
   const pctDescartadas = filasEvaluadas > 0 ? (discarded.length / filasEvaluadas) * 100 : 0;
@@ -232,6 +240,7 @@ export function validateForecasts({ rows, history = {}, previousCount = null, pr
     simbolos_sin_negociacion: [...sinNegociacion].sort(),
     sin_negociacion: sinNegociacion.size,
     simbolos_incompletos: [...simbolosIncompletos].sort(),
+    excluidos_por_salto: [...excluidosPorSalto].sort(),
     filas_arrastradas: arrastradas.length,
     detalles_arrastradas: arrastradas.slice(0, 50),
     saltos_sospechosos: {
@@ -309,7 +318,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 
   // Interruptores apagados por defecto; solo se leen aquí, en el punto de entrada CLI.
   const porSimbolo = process.env.PERDATA_VALIDAR_POR_SIMBOLO === "1";
-  const { validRows, report, exito } = validateForecasts({ rows, history, previousCount, timesfm, estados, porSimbolo });
+  const excluirSaltos = process.env.PERDATA_EXCLUIR_SALTOS === "1";
+  const { validRows, report, exito } = validateForecasts({ rows, history, previousCount, timesfm, estados, porSimbolo, excluirSaltos });
 
   fs.writeFileSync(reportPath, JSON.stringify(report, null, 2));
 

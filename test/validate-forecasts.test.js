@@ -500,3 +500,48 @@ test("sin porSimbolo (interruptor apagado) se publican las filas válidas de AAA
   assert.equal(report.filas_arrastradas, 0);
   assert.equal(exito, true);
 });
+
+// Serie de 30 puntos que salta ×3 en el índice `indice` (y no termina plana).
+function serieLimaConSalto(indice) {
+  return serieLima().map((p, i) => ({ ...p, close: i < indice ? 10 + i * 0.1 : 40 + i * 0.1 }));
+}
+
+test("con excluirSaltos, una acción de Lima con salto reciente no se publica ni cuenta como descartada", () => {
+  const history = { "PEN=X": serieLima(), "AAA.LM": serieLimaConSalto(25) };
+  const rows = [
+    ...Array.from({ length: 48 }, (_, i) => makeRow("PEN=X", i + 1, 10)),
+    ...Array.from({ length: 48 }, (_, i) => makeRow("AAA.LM", i + 1, 10)),
+  ];
+  const { validRows, report, exito } = validateForecasts({ rows, history, previousCount: 96, now: NOW, excluirSaltos: true });
+  assert.equal(validRows.some((r) => r.symbol === "AAA.LM"), false);
+  assert.equal(validRows.length, 48);
+  assert.deepEqual(report.excluidos_por_salto, ["AAA.LM"]);
+  assert.equal(report.descartadas, 0);
+  assert.deepEqual(report.simbolos_faltantes, []);
+  assert.deepEqual(report.simbolos_viejos, []);
+  assert.equal(report.cobertura_ok, true);
+  assert.equal(exito, true);
+});
+
+test("excluirSaltos no aparta un salto anterior a los últimos 24 cierres", () => {
+  const history = { "PEN=X": serieLima(), "AAA.LM": serieLimaConSalto(2) };
+  const rows = [
+    ...Array.from({ length: 48 }, (_, i) => makeRow("PEN=X", i + 1, 10)),
+    ...Array.from({ length: 48 }, (_, i) => makeRow("AAA.LM", i + 1, 10)),
+  ];
+  const { validRows, report } = validateForecasts({ rows, history, previousCount: 96, now: NOW, excluirSaltos: true });
+  assert.equal(validRows.filter((r) => r.symbol === "AAA.LM").length, 48);
+  assert.deepEqual(report.excluidos_por_salto, []);
+});
+
+test("sin excluirSaltos (interruptor apagado) la acción con salto reciente se publica como hoy", () => {
+  const history = { "PEN=X": serieLima(), "AAA.LM": serieLimaConSalto(25) };
+  const rows = [
+    ...Array.from({ length: 48 }, (_, i) => makeRow("PEN=X", i + 1, 10)),
+    ...Array.from({ length: 48 }, (_, i) => makeRow("AAA.LM", i + 1, 10)),
+  ];
+  const { validRows, report, exito } = validateForecasts({ rows, history, previousCount: 96, now: NOW });
+  assert.equal(validRows.filter((r) => r.symbol === "AAA.LM").length, 48);
+  assert.deepEqual(report.excluidos_por_salto, []);
+  assert.equal(exito, true);
+});
