@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { PRIMARY_KEYS, TABLES, backupStatus, decryptBackup, encryptBackup, runBackup, verificarCopia } from "../api/_lib/backup.js";
+import { MAX_PAGES_PER_TABLE, PRIMARY_KEYS, TABLES, backupStatus, decryptBackup, encryptBackup, runBackup, verificarCopia } from "../api/_lib/backup.js";
 
 const TEST_BACKUP_KEY = "test-backup-key-with-at-least-32-characters";
 const RESTORE_SCRIPT = fileURLToPath(new URL("../scripts/restore-backup.mjs", import.meta.url));
@@ -317,7 +317,7 @@ test("cada tabla de la copia tiene orden por clave primaria en la URL de PostgRE
   }
 });
 
-test("una tabla que alcanza el tope de 200 páginas queda marcada como incompleta", async () => {
+test("una tabla que alcanza el tope de MAX_PAGES_PER_TABLE páginas queda marcada como incompleta", async () => {
   const objects = new Map();
   const bucket = {
     async head(key) { return objects.has(key) ? { key } : null; },
@@ -341,12 +341,12 @@ test("una tabla que alcanza el tope de 200 páginas queda marcada como incomplet
   try {
     const env = { BACKUPS: bucket, SUPABASE_URL: "https://db.example", SUPABASE_SERVICE_KEY: "service-key", BACKUP_KEY: TEST_BACKUP_KEY, BACKUP_AUTH_USERS: "0" };
     await runBackup(env, new Date("2026-11-02T12:00:00Z"));
-    assert.equal(forecastPages, 200);
+    assert.equal(forecastPages, MAX_PAGES_PER_TABLE);
     const stored = objects.get("backups/2026-11-02.json.enc");
     assert.deepEqual(stored.customMetadata, { incompletas: "forecast_history" });
     const decrypted = await decryptBackup(stored.value, TEST_BACKUP_KEY);
     assert.deepEqual(decrypted.incompletas, ["forecast_history"]);
-    assert.equal(decrypted.tablas.forecast_history.length, 200000);
+    assert.equal(decrypted.tablas.forecast_history.length, MAX_PAGES_PER_TABLE * 1000);
     assert.ok(errores.some((linea) => linea.includes("forecast_history")));
     assert.deepEqual(await backupStatus({ BACKUPS: bucket, BACKUP_KEY: TEST_BACKUP_KEY }, new Date("2026-11-02T13:00:00Z")), {
       fecha: "2026-11-02", bytes: stored.size, edadHoras: 12.92, incompletas: ["forecast_history"],

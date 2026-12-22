@@ -25,7 +25,8 @@ export const PRIMARY_KEYS = {
 };
 const MISSING_TABLE_RE = /relation .* does not exist|could not find the table|PGRST205/i;
 const PAGE_SIZE = 1000;
-const MAX_PAGES_PER_TABLE = 200;
+// 60.000 filas: 3 veces lo que ocupa hoy la copia (6,8 MB el 22-dic-2026) sin acercarse al límite de memoria y CPU del Worker.
+export const MAX_PAGES_PER_TABLE = 60;
 const BACKUP_INFO = "perdata-backup-v2";
 const MIN_BACKUP_KEY_LENGTH = 32;
 const encoder = new TextEncoder();
