@@ -215,6 +215,45 @@ export async function backupStatus(env, now = new Date()) {
   }
 }
 
+// Comprueba una copia ya descifrada sin escribir en ninguna base de datos.
+export function verificarCopia(backup) {
+  const errores = [];
+  if (typeof backup?.fecha !== "string" || !backup.fecha) errores.push("falta fecha");
+  const tablas = backup?.tablas;
+  const resumen = {};
+  if (!tablas || typeof tablas !== "object" || Array.isArray(tablas)) {
+    errores.push("falta tablas");
+  } else {
+    const claves = { ...PRIMARY_KEYS, auth_users: ["id"] };
+    for (const [nombre, filas] of Object.entries(tablas)) {
+      if (!Array.isArray(filas)) {
+        errores.push(`${nombre} no es un array`);
+        continue;
+      }
+      const clave = claves[nombre];
+      let duplicados = 0;
+      if (clave) {
+        const vistas = new Set();
+        for (const fila of filas) {
+          const firma = JSON.stringify(clave.map((columna) => fila?.[columna]));
+          if (vistas.has(firma)) duplicados++;
+          else vistas.add(firma);
+        }
+      }
+      resumen[nombre] = { filas: filas.length, duplicados };
+      if (duplicados) errores.push(`${duplicados} filas duplicadas en ${nombre}`);
+    }
+  }
+  const incompletas = Array.isArray(backup?.incompletas) ? backup.incompletas : [];
+  return {
+    ok: errores.length === 0 && incompletas.length === 0,
+    fecha: typeof backup?.fecha === "string" ? backup.fecha : null,
+    tablas: resumen,
+    incompletas,
+    errores,
+  };
+}
+
 export async function decryptBackup(envelope, secret) {
   const parsed = typeof envelope === "string" ? JSON.parse(envelope) : envelope;
   if (parsed?.v !== 2 || typeof secret !== "string" || secret.length < MIN_BACKUP_KEY_LENGTH) throw new Error("Invalid backup envelope or missing/short BACKUP_KEY");

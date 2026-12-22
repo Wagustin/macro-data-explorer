@@ -4,9 +4,11 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
-import { PRIMARY_KEYS, TABLES, backupStatus, decryptBackup, encryptBackup, runBackup } from "../api/_lib/backup.js";
+import { fileURLToPath } from "node:url";
+import { PRIMARY_KEYS, TABLES, backupStatus, decryptBackup, encryptBackup, runBackup, verificarCopia } from "../api/_lib/backup.js";
 
 const TEST_BACKUP_KEY = "test-backup-key-with-at-least-32-characters";
+const RESTORE_SCRIPT = fileURLToPath(new URL("../scripts/restore-backup.mjs", import.meta.url));
 const EXPECTED_WORKER_TABLES = [
   "users",
   "boletin_suscriptores",
@@ -465,5 +467,123 @@ test("BACKUP_AUTH_USERS=0 desactiva la copia de auth.users", async () => {
     assert.equal(decrypted.incompletas, undefined);
   } finally {
     globalThis.fetch = originalFetch;
+  }
+});
+
+test("verificarCopia acepta una copia correcta y señala duplicados e incompletas", () => {
+  const limpia = verificarCopia({
+    fecha: "2026-11-06",
+    tablas: { users: [{ id: 1 }, { id: 2 }], forecast_history: [{ symbol: "A", horizon: 1, run_date: "r1" }] },
+  });
+  assert.equal(limpia.ok, true);
+  assert.deepEqual(limpia.tablas, {
+    users: { filas: 2, duplicados: 0 },
+    forecast_history: { filas: 1, duplicados: 0 },
+  });
+  assert.deepEqual(limpia.errores, []);
+
+  const duplicada = verificarCopia({ fecha: "2026-11-06", tablas: { users: [{ id: 1 }, { id: 1 }] } });
+  assert.equal(duplicada.ok, false);
+  assert.deepEqual(duplicada.tablas.users, { filas: 2, duplicados: 1 });
+
+  const incompleta = verificarCopia({ fecha: "2026-11-06", tablas: { users: [] }, incompletas: ["forecast_history"] });
+  assert.equal(incompleta.ok, false);
+  assert.deepEqual(incompleta.incompletas, ["forecast_history"]);
+
+  const sinFecha = verificarCopia({ tablas: { users: {} } });
+  assert.equal(sinFecha.ok, false);
+  assert.ok(sinFecha.errores.includes("falta fecha"));
+  assert.ok(sinFecha.errores.includes("users no es un array"));
+});
+
+test("auth_users se verifica por id", () => {
+  const duplicada = verificarCopia({ fecha: "2026-11-06", tablas: { auth_users: [{ id: "a" }, { id: "a", email: "x" }] } });
+  assert.equal(duplicada.ok, false);
+  assert.deepEqual(duplicada.tablas.auth_users, { filas: 2, duplicados: 1 });
+});
+
+function fetchSimulacro({ forecast, usuarios, pedidos }) {
+  return async (url, options) => {
+    const parsed = new URL(url);
+    pedidos.push(url);
+    if (parsed.pathname === "/auth/v1/admin/users") {
+      const page = Number(parsed.searchParams.get("page"));
+      const perPage = Number(parsed.searchParams.get("per_page"));
+      return new Response(JSON.stringify({ users: usuarios.slice((page - 1) * perPage, page * perPage) }), { status: 200 });
+    }
+    if (parsed.pathname === "/rest/v1/forecast_history") {
+      const [desde, hasta] = options.headers.Range.split("-").map(Number);
+      return new Response(JSON.stringify(forecast.slice(desde, hasta + 1)), { status: 200 });
+    }
+    return new Response("[]", { status: 200 });
+  };
+}
+
+function bucketEnMemoria(objects) {
+  return {
+    async head(key) { return objects.has(key) ? { key } : null; },
+    async put(key, value) { objects.set(key, { key, value }); },
+    async list() { return { objects: [], truncated: false }; },
+    async delete() {},
+  };
+}
+
+function ejecutarVerificacion(archivo) {
+  return spawnSync(process.execPath, [RESTORE_SCRIPT, "--verificar", archivo], {
+    env: { ...process.env, BACKUP_KEY: TEST_BACKUP_KEY },
+    encoding: "utf8",
+  });
+}
+
+test("simulacro: copia sintética paginada y restore --verificar", async () => {
+  const forecast = Array.from({ length: 2500 }, (_, i) => ({ symbol: `S${i}`, horizon: 1, run_date: "2026-01-01" }));
+  const usuarios = Array.from({ length: 1500 }, (_, i) => ({
+    id: `u${i}`,
+    email: `usuario${i}@example.com`,
+    encrypted_password: "hash-que-no-debe-salir",
+    identities: [{ provider: "email", identity_id: `i${i}`, user_id: `u${i}`, created_at: "2026-01-01" }],
+  }));
+  const objects = new Map();
+  const pedidos = [];
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = fetchSimulacro({ forecast, usuarios, pedidos });
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "simulacro-"));
+  try {
+    const env = { BACKUPS: bucketEnMemoria(objects), SUPABASE_URL: "https://db.example", SUPABASE_SERVICE_KEY: "service-key", BACKUP_KEY: TEST_BACKUP_KEY };
+    await runBackup(env, new Date("2026-11-07T12:00:00Z"));
+
+    const urlForecast = pedidos.find((url) => url.includes("/rest/v1/forecast_history"));
+    assert.equal(new URL(urlForecast).searchParams.get("order"), "symbol.asc,horizon.asc,run_date.asc");
+    assert.equal(pedidos.filter((url) => url.includes("/rest/v1/forecast_history")).length, 3);
+
+    const stored = objects.get("backups/2026-11-07.json.enc").value;
+    const decrypted = await decryptBackup(stored, TEST_BACKUP_KEY);
+    assert.equal(decrypted.tablas.auth_users.length, 1500);
+    for (const usuario of decrypted.tablas.auth_users) {
+      assert.deepEqual(Object.keys(usuario).filter((campo) => !["id", "email", "identities"].includes(campo)), []);
+    }
+    assert.equal(JSON.stringify(decrypted).includes("hash-que-no-debe-salir"), false);
+
+    const archivo = path.join(dir, "copia.json.enc");
+    fs.writeFileSync(archivo, stored);
+    const ok = ejecutarVerificacion(archivo);
+    assert.equal(ok.status, 0, ok.stderr);
+    assert.match(ok.stdout, /forecast_history: 2500 filas, 0 duplicados/);
+    assert.match(ok.stdout, /auth_users: 1500 filas, 0 duplicados/);
+    assert.match(ok.stdout, /Verificación correcta/);
+
+    const conDuplicado = [...forecast, forecast[10]];
+    globalThis.fetch = fetchSimulacro({ forecast: conDuplicado, usuarios, pedidos: [] });
+    objects.clear();
+    await runBackup(env, new Date("2026-11-08T12:00:00Z"));
+    const archivoDuplicado = path.join(dir, "duplicado.json.enc");
+    fs.writeFileSync(archivoDuplicado, objects.get("backups/2026-11-08.json.enc").value);
+    const fallo = ejecutarVerificacion(archivoDuplicado);
+    assert.equal(fallo.status, 1);
+    assert.match(fallo.stdout, /forecast_history: 2501 filas, 1 duplicados/);
+    assert.match(fallo.stderr, /duplicadas en forecast_history/);
+  } finally {
+    globalThis.fetch = originalFetch;
+    fs.rmSync(dir, { recursive: true, force: true });
   }
 });
