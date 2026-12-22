@@ -50,6 +50,11 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: node scripts/sentimiento-diario.js
 
+      - name: Comprobar modelos de NVIDIA NIM
+        continue-on-error: true
+        timeout-minutes: 2
+        run: node scripts/check-nim-models.js
+
       - name: Resumen «Lo importante de hoy» (NIM, Gemini de respaldo)
         continue-on-error: true
         env:

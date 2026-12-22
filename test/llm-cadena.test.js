@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { cuerpoNIM, NIM_MODELOS, REVISORES, askJSON, modelosRevisor, revisarNIM } from "../scripts/llm.js";
+import { modelosFaltantes } from "../scripts/check-nim-models.js";
 
 const RETIRADOS = [
   "qwen/qwen4-35b-a3b-retirado",
@@ -132,4 +133,10 @@ test("revisarNIM: sin NVIDIA_API_KEY devuelve null sin llamar a la red", async (
     globalThis.fetch = original;
     if (previa !== undefined) process.env.NVIDIA_API_KEY = previa;
   }
+});
+
+test("modelosFaltantes: devuelve los usados que no están en el catálogo, sin repetir", () => {
+  assert.deepEqual(modelosFaltantes(["a", "b"], ["a", "c"]), ["c"]);
+  assert.deepEqual(modelosFaltantes(["a"], ["x", "x", "a"]), ["x"]);
+  assert.deepEqual(modelosFaltantes(["a"], ["a"]), []);
 });
