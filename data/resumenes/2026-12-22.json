@@ -1,14 +1,90 @@
 {
- "actualizado": "2026-12-22T18:42:29.283Z",
+ "actualizado": "2026-12-22T21:35:51.996Z",
  "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "MEF eleva estimación de impacto de El Niño a 2,7 puntos del PBI",
-   "nota": "El Ministerio de Economía y Finanzas actualizó su proyección y calcula que el fenómeno El Niño restará 2,7 puntos porcentuales al PBI entre 2026 y 2027, una cifra superior a la estimación previa del BCRP. La autoridad fiscal advirtió que se trata del peor evento de este tipo en la historia reciente y anunció bonos y otras medidas para atenuar el golpe.",
+   "titulo": "Congreso cita a BCRP, SBS e Indecopi por fallas en Interbank",
+   "nota": "El Congreso ha citado a los titulares del BCRP, la SBS e Indecopi para que informen sobre las acciones adoptadas tras la interrupción de los servicios del banco Interbank. La citación busca esclarecer los riesgos cibernéticos y la respuesta regulatoria ante el incidente.",
+   "tema": "Dólar y BCRP",
+   "empresas": [
+    "INTERBC1"
+   ],
+   "fuentes": [
+    {
+     "titulo": "Congreso cita a titulares del BCR, SBS e Indecopi por interrupción de servicios del banco Interbank",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/interbank-congreso-cito-a-titulares-del-bcr-sbs-e-indecopi-por-interrupcion-de-servicios-del-banco-ultimas-noticia/",
+     "fecha": "2026-12-22T21:13:28.000Z"
+    },
+    {
+     "titulo": "Citan a Julio Velarde para informar acciones tras fallas de Interbank: Congreso también llamó al SBS e Indecopi",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/22/citan-a-julio-velarde-para-informar-acciones-tras-fallas-de-interbank-congreso-tambien-llamo-al-sbs-e-indecopi/",
+     "fecha": "2026-12-22T20:43:48.000Z"
+    },
+    {
+     "titulo": "Congreso cita al BCRP, SBS e Indecopi para informar acciones tras incidencias de Interbank",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/congreso-cita-al-bcrp-sbs-e-indecopi-para-informar-acciones-tras-incidencias-de-interbank-noticia/",
+     "fecha": "2026-12-22T18:12:19.000Z"
+    },
+    {
+     "titulo": "Congreso cita a BCR, SBS e Indecopi sobre riesgo cibernético ante incidencias de Interbank",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-congreso-cita-a-bcr-sbs-e-indecopi-sobre-riesgo-cibernetico-ante-incidencias-interbank-1104681.aspx",
+     "fecha": "2026-12-22T16:36:40.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Congreso aprueba elevar techo de déficit fiscal al 2,4% del PBI",
+   "nota": "El Congreso aprobó cambios a las reglas fiscales que elevan el límite del déficit al 2,4% del PBI hasta 2027. La medida busca dar margen ante el fenómeno El Niño, aunque se retiró un candado clave vinculado a la emergencia climática.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
+    {
+     "titulo": "Congreso aprueba cambio en las reglas fiscales: Se eleva el techo del déficit fiscal a 2,4% del PBI al 2027 ante El Niño",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/comision-permanente-del-congreso-aprueba-dictamen-que-establece-disposicion-de-capacidad-fiscal-suficiente-para-atender-efectos-del-fenomeno-el-nino-l-ultimas-noticia/",
+     "fecha": "2026-12-22T20:11:45.000Z"
+    },
+    {
+     "titulo": "Congreso aprueba cambios a reglas fiscales, pero retira “candado” clave vinculado a El Niño",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/congreso-aprueba-cambios-a-reglas-fiscales-pero-retira-candado-clave-vinculado-a-el-nino-noticia/",
+     "fecha": "2026-12-22T20:01:39.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "El Niño restaría 2,7 puntos al PBI entre 2026 y 2027 según MEF",
+   "nota": "El Ministerio de Economía y Finanzas estima que el fenómeno El Niño restará 2,7 puntos porcentuales al crecimiento del PBI en el bienio 2026-2027, calificándolo como el peor evento de su tipo. La proyección supera la estimación previa del BCRP y anticipa un repunte económico a partir de mayo de 2027.",
+   "tema": "Economía y fiscal",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "MEF proyecta fuerte repunte de economía desde mayo de 2027",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-mef-proyecta-fuerte-repunte-economia-desde-mayo-2027-1104723.aspx",
+     "fecha": "2026-12-22T20:26:17.000Z"
+    },
+    {
+     "titulo": "El Niño restaría hasta 2,7 puntos al crecimiento económico de Perú entre 2026 y 2027, estima el MEF",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/22/el-nino-restaria-hasta-27-puntos-al-crecimiento-economico-de-peru-entre-2026-y-2027-estima-el-mef-hnews-364782",
+     "fecha": "2026-12-22T19:44:14.000Z"
+    },
     {
      "titulo": "MEF proyecta un fuerte repunte de la economía desde mayo de 2027, tras los efectos más intensos de fenómeno El Niño",
      "fuente": "Ministerio de Economía y Finanzas",
@@ -28,16 +104,10 @@
      "fecha": "2026-12-22T17:45:17.000Z"
     },
     {
-     "titulo": "MEF vs. El Niño: bonos y otras tres medidas para enfrentar el golpe del fenómeno",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/mef-contra-el-nino-las-cuatro-medidas-para-enfrentar-el-golpe-del-fenomeno-climatico-noticia/",
-     "fecha": "2026-12-22T17:43:20.000Z"
-    },
-    {
-     "titulo": "Bono FEN de S/200 y S/500: ¿Cuándo se pagarán los apoyos económicos, según el MEF?",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/22/bono-fen-de-s200-y-s500-cuando-se-pagaran-los-apoyos-economicos-segun-el-mef/",
-     "fecha": "2026-12-22T17:42:17.000Z"
+     "titulo": "MEF estima que fenómeno El Niño restará 1,5 puntos al PBI de Perú en 2027",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/22/mef-estima-que-fenomeno-el-nino-restara-15-puntos-al-pbi-de-peru-en-2027-hnews-527340",
+     "fecha": "2026-12-22T17:38:21.000Z"
     },
     {
      "titulo": "MEF: “Unos 16.000 puestos de trabajo se han perdido entre pesca y agricultura por el fenómeno de El Niño”",
@@ -53,65 +123,25 @@
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
+    "modelo": null,
+    "ok": null,
+    "motivo": "revisor no disponible"
    }
   },
   {
-   "titulo": "Congreso cita a BCRP, SBS e Indecopi por fallas en Interbank",
-   "nota": "El Congreso convocó al BCRP, a la SBS y a Indecopi para que informen sobre las acciones adoptadas tras las incidencias operativas de Interbank. El banco atribuyó la caída a una decisión preventiva y no confirmó cuándo se restablecerán todos sus servicios. Indecopi anunció una investigación por los inconvenientes en la aplicación móvil y cajeros automáticos.",
-   "tema": "Dólar y BCRP",
-   "empresas": [
-    "INTERBC1",
-    "IFS"
-   ],
-   "fuentes": [
-    {
-     "titulo": "Congreso cita al BCRP, SBS e Indecopi para informar acciones tras incidencias de Interbank",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/congreso-cita-al-bcrp-sbs-e-indecopi-para-informar-acciones-tras-incidencias-de-interbank-noticia/",
-     "fecha": "2026-12-22T18:12:19.000Z"
-    },
-    {
-     "titulo": "Congreso cita a BCR, SBS e Indecopi sobre riesgo cibernético ante incidencias de Interbank",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-congreso-cita-a-bcr-sbs-e-indecopi-sobre-riesgo-cibernetico-ante-incidencias-interbank-1104681.aspx",
-     "fecha": "2026-12-22T16:36:40.000Z"
-    },
-    {
-     "titulo": "Interbank atribuye caída a “decisión preventiva” y no confirma cuándo estarán operativos todos sus servicios",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/21/interbank-atribuye-caida-a-decision-preventiva-y-no-fija-plazo-de-recuperacion-total/",
-     "fecha": "2026-12-22T14:49:26.000Z"
-    },
-    {
-     "titulo": "Indecopi anuncia investigación a Interbank por inconvenientes en su aplicación móvil y cajeros automáticos",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/21/indecopi-anuncia-investigacion-a-interbank-por-inconvenientes-en-su-aplicacion-movil-y-cajeros-automaticos/",
-     "fecha": "2026-12-22T14:11:21.000Z"
-    },
-    {
-     "titulo": "Caso Interbank: Congreso cita a Julio Velarde, SBS e Indecopi tras fallas en los servicios del banco",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/economia/economia/caso-interbank-congreso-cita-a-julio-velarde-bcrp-sbs-e-indecopi-tras-interrupcion-en-los-servicios-del-banco-noticia-1723883",
-     "fecha": "2026-12-22T13:32:47.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Inflación superaría 7 % antes de febrero y presiona a hogares",
-   "nota": "El BCP alertó que la inflación podría superar el 7 % antes de febrero, elevando la presión sobre los hogares peruanos. Paralelamente, el IPE proyecta que la inflación cerrará 2026 en 6,9 %, su nivel más alto desde 2023, y los salarios reales en Lima acumulan su cuarta caída consecutiva.",
+   "titulo": "Inflación superaría 7% antes de febrero y presiona a hogares",
+   "nota": "El BCP alerta que la inflación superaría el 7% antes de febrero, elevando la presión sobre los hogares peruanos. El IPE proyecta que la inflación cerraría 2026 en 6,9%, su nivel más alto desde 2023, mientras el BCRP evaluaría un nuevo alza de su tasa clave.",
    "tema": "Economía y fiscal",
    "empresas": [
     "CREDITC1"
    ],
    "fuentes": [
+    {
+     "titulo": "BCRP subiría su tasa clave una vez más: ¿la economía peruana se sobrecalienta?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/tu-dinero/bcrp-subiria-su-tasa-clave-una-vez-mas-la-economia-peruana-se-sobrecalienta-noticia/",
+     "fecha": "2026-12-22T18:59:51.000Z"
+    },
     {
      "titulo": "IPE: inflación cerraría el 2026 en 6,9%, su nivel más alto desde 2023",
      "fuente": "El Comercio Economía",
@@ -123,12 +153,6 @@
      "fuente": "Infobae Perú",
      "url": "https://www.infobae.com/peru/2026/12/22/inflacion-superaria-el-7-en-febrero-y-elevaria-aun-mas-la-presion-sobre-los-hogares-peruanos-alerta-bcp/",
      "fecha": "2026-12-22T16:26:41.000Z"
-    },
-    {
-     "titulo": "Sueldo en Lima llegó a S/ 2,328.4 y suma su cuarta pérdida de valor ante alza de precios",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/sueldos-en-lima-ingreso-promedio-mensual-alcanzo-los-s-23284-en-noviembre-pero-golpe-por-alza-de-precios-no-se-hizo-esperar-noticia/",
-     "fecha": "2026-12-22T14:00:08.000Z"
     }
    ],
    "revision": {
@@ -138,80 +162,51 @@
    }
   },
   {
-   "titulo": "Cobre y zinc peruanos amplían contratos y hallazgos en proyectos clave",
-   "nota": "Panoro reportó un nuevo hallazgo de cobre en su proyecto Cotabambas en Apurímac, mientras Simsa renovó por diez años su contrato de suministro de zinc con Korea Zinc. Además, Rio2 revelará en enero opciones para ampliar su mina de cobre Condestable en Cañete.",
-   "tema": "Minería y metales",
+   "titulo": "Grupo Falabella: S&P eleva su clasificación a BBB: ¿qué explica la mejora?",
+   "tema": "Bolsa y empresas",
    "empresas": [
-    "MOROCOC1"
+    "SAGAC1"
    ],
    "fuentes": [
     {
-     "titulo": "Cobre en Apurímac: Panoro reporta hallazgo en su proyecto Cotabambas",
+     "titulo": "Grupo Falabella: S&P eleva su clasificación a BBB: ¿qué explica la mejora?",
      "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/empresas/cobre-en-apurimac-panoro-minerals-reporta-hallazgo-de-245-metros-en-su-proyecto-cotabambas-que-tambien-contiene-oro-y-plata-noticia/",
-     "fecha": "2026-12-22T17:40:57.000Z"
-    },
-    {
-     "titulo": "Zinc peruano para Corea: Simsa renueva contrato de diez años con Korea Zinc",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/empresas/simsa-firma-contrato-por-diez-anos-con-korea-zinc-tras-reactivar-la-mina-san-vicente-noticia/",
-     "fecha": "2026-12-22T12:30:00.000Z"
-    },
-    {
-     "titulo": "Condestable: Rio2 revelará en enero opciones para ampliar su mina de cobre en Cañete",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/empresas/condestable-minera-canadiense-eleva-apuesta-por-el-cobre-en-canete-con-plan-de-expansion-noticia/",
-     "fecha": "2026-12-22T12:00:00.000Z"
+     "url": "https://gestion.pe/economia/empresas/grupo-falabella-sp-eleva-su-clasificacion-a-bbb-que-explica-la-mejora-del-dueno-de-mallplaza-tottus-y-banco-falabella-noticia/",
+     "fecha": "2026-12-22T21:25:44.000Z"
     }
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
+    "ok": false,
+    "motivo": "La nota añade causas que no figuran en el titular de la fuente, específicamente la mención a la mejora en el perfil financiero del conglomerado."
    }
   },
   {
-   "titulo": "Chavimochic avanza hacia adjudicación total en 2027",
-   "nota": "El proyecto Chavimochic dio un paso decisivo con la construcción de la presa. Se alista la adjudicación total para el año 2027.",
-   "tema": "Otros",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Chavimochic alista adjudicación total en 2027: da paso clave con presa y esto es lo que viene",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/chavimochic-da-paso-con-presa-palo-redondo-mientras-se-alista-para-adjudicacion-total-en-el-2027-lo-que-viene-en-peru-segun-el-midagri-noticia/",
-     "fecha": "2026-12-22T17:47:45.000Z"
-    }
+   "titulo": "Credicorp Capital prevé rentabilidad superior al 20% en la Bolsa de Lima para 2027",
+   "nota": "Credicorp Capital estima que la Bolsa de Valores de Lima podría rendir más de 20% hacia 2027. El MEF asegura que la liquidez para las empresas está garantizada. La economía retomará mayor dinamismo con la normalización de los patrones de gasto y consumo.",
+   "tema": "Bolsa y empresas",
+   "empresas": [
+    "CRECAPC1",
+    "BVLC1"
    ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Wall Street cae por restricciones a chips y alerta de burbuja",
-   "nota": "Wall Street abrió en rojo tras nuevas restricciones de Estados Unidos a la exportación de chips. Analistas señalan que el riesgo de burbuja podría estar en las ganancias y no en los precios. Trump reunirá a presidentes latinoamericanos en Mar-a-Lago para la cena del Escudo de las Américas.",
-   "tema": "Mundo",
-   "empresas": [],
    "fuentes": [
     {
-     "titulo": "Trump reunirá a presidentes de Latinoamérica en Mar-a-Lago: ¿quiénes asistirán a la cena del Escudo de las Américas?",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/latinoamerica/trump-reunira-a-presidentes-de-latinoamerica-en-mar-a-lago-quienes-asistiran-a-la-cena-del-escudo-de-las-americas/",
-     "fecha": "2026-12-22T17:20:25.000Z"
+     "titulo": "Credicorp Capital: Bolsa de Valores de Lima podría rendir más de 20% en 2027",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-credicorp-capital-bolsa-valores-lima-podria-rendir-mas-20-2027-1104726.aspx",
+     "fecha": "2026-12-22T21:00:01.000Z"
     },
     {
-     "titulo": "¿Una burbuja en Wall Street? El riesgo puede estar en las ganancias y no en los precios",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mercados/una-burbuja-en-wall-street-el-riesgo-puede-estar-en-las-ganancias-y-no-en-los-precios/",
-     "fecha": "2026-12-22T17:01:46.000Z"
+     "titulo": "MEF: “Liquidez para las empresas está garantizada”",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-mef-liquidez-para-las-empresas-esta-garantizada-1104700.aspx",
+     "fecha": "2026-12-22T18:20:02.000Z"
     },
     {
-     "titulo": "Wall Street abre en rojo ante las nuevas restricciones de EE.UU. a la exportación de chips",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/mercados/wall-street-abre-en-rojo-ante-las-nuevas-restricciones-de-eeuu-a-la-exportacion-de-chips-l-mercados-l-wall-street-l-ultimas-noticia/",
-     "fecha": "2026-12-22T16:27:28.000Z"
+     "titulo": "MEF: economía retomará mayor dinamismo con normalización de patrones de gasto y consumo",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-mef-economia-retomara-mayor-dinamismo-normalizacion-patrones-gasto-y-consumo-1104706.aspx",
+     "fecha": "2026-12-22T18:42:51.000Z"
     }
    ],
    "revision": {
