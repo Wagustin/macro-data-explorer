@@ -301,7 +301,7 @@ const tarjetaRango = ({ titulo, subtitulo, fechaObjetivo, objetivoIso, p10, p25,
           <div><dt>P90</dt><dd>S/ ${num(p90, 4)}</dd></div>
         </dl>
         <p class="pd-range-meta">Ancho de banda P10-P90: ${pct(anchoPct, 2)}</p>
-        <p class="pd-range-meta">Cobertura empirica fuera de muestra: ${pct(cobertura, 2)} sobre ${num(cortes, 0)} cortes</p>
+        ${cobertura ? `<p class="pd-range-meta">Cobertura empirica fuera de muestra: ${pct(cobertura, 2)} sobre ${num(cortes, 0)} cortes</p>` : ''}
         ${extra ? `<p class="pd-range-meta">${extra}</p>` : ''}
         ${pie || ''}
       </article>`;
@@ -351,7 +351,7 @@ const tarjetaMes = tarjetaRango({
   anchoPct: mesAnchoPct,
   cobertura: mesCobertura,
   cortes: mesN,
-  extra: 'Cobertura de calibracion del motor mensual',
+  extra: mesCobertura ? 'Cobertura de calibracion del motor mensual' : '',
 });
 
 // ---- 4. Tabla de los ultimos 20 cierres ----
@@ -408,7 +408,7 @@ const faqItems = [
   },
   {
     q: "¿El rango mensual y el rango semanal no son el mismo pronóstico, verdad?",
-    a: `Son modelos distintos con horizontes distintos. El pronóstico diario y semanal se construye con simulación histórica filtrada sobre la serie de cierres del BCRP; el pronóstico mensual proviene del motor mensual precalculado, con su propia calibración (${pct(mesCobertura, 2)} sobre ${num(mesN, 0)} observaciones) y una trayectoria de tres meses. No se deben sumar ni comparar percentil por percentil entre horizontes distintos.`,
+    a: `Son modelos distintos con horizontes distintos. El pronóstico diario y semanal se construye con simulación histórica filtrada sobre la serie de cierres del BCRP; el pronóstico mensual proviene del motor mensual precalculado, ${mesCobertura ? `con su propia calibración (${pct(mesCobertura, 2)} sobre ${num(mesN, 0)} observaciones) y ` : ''}una trayectoria de tres meses. No se deben sumar ni comparar percentil por percentil entre horizontes distintos.`,
   },
   {
     q: "¿Con qué frecuencia se actualiza esta página?",
@@ -484,9 +484,9 @@ const textoExplicativo = `
             La validacion importa mas que el numero. El motor se evalua con cortes fuera de muestra:
             cortes de tiempo que nunca vio durante la calibración. Para el horizonte de un dia la cobertura
             empirica fue de ${pct(mananaCoberturaFuera, 2)} sobre ${num(mananaCortes, 0)} cortes; para la
-            semana, ${pct(semanaCoberturaFuera, 2)} sobre ${num(semanaCortes, 0)} cortes; y el motor
+            semana, ${pct(semanaCoberturaFuera, 2)} sobre ${num(semanaCortes, 0)} cortes${mesCobertura ? `; y el motor
             mensual entrega una cobertura de calibracion de ${pct(mesCobertura, 2)} sobre ${num(mesN, 0)}
-            observaciones. Cuando la cobertura empirica se acerca a la cobertura nominal, el rango tiene
+            observaciones` : ''}. Cuando la cobertura empirica se acerca a la cobertura nominal, el rango tiene
             poder predictivo y no solo describe el pasado. El ancho de banda tambien comunica incertidumbre:
             hoy el rango del proximo cierre abarca ${pct(mananaAnchoPct, 2)} y el de la semana
             ${pct(semanaAnchoPct, 2)}, porque a mayor horizonte la incertidumbre acumulada crece de forma

@@ -334,9 +334,11 @@ function bandVolatility(p10, p90, H) {
   return Number.isFinite(v) ? Number(v.toFixed(1)) : null;
 }
 
-function probRise(last, p) {
+// Probabilidad de que el cierre supere `last`. Sin ancho de banda (p10 === p90, activo sin
+// negociación) no hay distribución: devuelve null en vez de 100 % o 0 %.
+export function probRise(last, p) {
   const sigma = (Math.log(p.p90) - Math.log(p.p10)) / (2 * 1.2816);
-  if (!(sigma > 0)) return p.p50 >= last ? 100 : 0;
+  if (!(sigma > 0)) return null;
   const z = (Math.log(p.p50) - Math.log(last)) / sigma;
   const t = 1 / (1 + 0.2316419 * Math.abs(z));
   const d = 0.3989423 * Math.exp(-z * z / 2);
@@ -393,6 +395,15 @@ export function buildScenarioPath(path, lastClose, symbol) {
   return out;
 }
 
+// Umbral (en %) bajo el cual el retorno esperado no se considera tendencia.
+const TENDENCIA_UMBRAL_PCT = 0.5;
+
+// Etiqueta de tendencia a partir del retorno esperado en %.
+export function tendencia(expectedReturnPct) {
+  if (!Number.isFinite(expectedReturnPct) || Math.abs(expectedReturnPct) < TENDENCIA_UMBRAL_PCT) return "Sin cambio";
+  return expectedReturnPct >= TENDENCIA_UMBRAL_PCT ? "Alcista (Bullish)" : "Bajista / Lateral (Bearish)";
+}
+
 export function formatForecastPayload(row, symbol, H) {
   if (!row) return null;
   // If row is already formatted (e.g. from KV)
@@ -412,6 +423,7 @@ export function formatForecastPayload(row, symbol, H) {
   const expectedReturnPct = Number((((predictedPrice - lastClose) / lastClose) * 100).toFixed(2));
   const calib = getCalibration();
   const factors = calib ? getFactorsForHorizon(H, calib) : null;
+  // La calibración v3 (calibration.json) no describe al motor v6: solo se incluye en filas de modelos retirados.
   const calibrationPayload = factors ? {
     coverage80: factors.coverageAfter80,
     n: factors.n
@@ -428,7 +440,7 @@ export function formatForecastPayload(row, symbol, H) {
     model: row.model || (isTfm ? "timesfm-2.5" : "engine-v3"),
     architecture: label || "PerData Engine (cálculo estadístico de respaldo)",
     runAt: row.run_at,
-    calibration: calibrationPayload,
+    ...(row.model === ENGINE.id ? {} : { calibration: calibrationPayload }),
     horizonMonths: H,
     horizonLabel: H === 1 ? "1 mes" : `${H} meses`,
     horizonDate: finalPoint ? finalPoint.date : null,
@@ -436,7 +448,7 @@ export function formatForecastPayload(row, symbol, H) {
     lastObservedDate: row.last_date || prevMonth(path?.[0]?.date),
     predictedPrice,
     expectedReturnPct,
-    trend: expectedReturnPct >= 0 ? "Alcista (Bullish)" : "Bajista / Lateral (Bearish)",
+    trend: tendencia(expectedReturnPct),
     volatilityAnnualized: bandVolatility(Number(row.p10 || finalPoint?.p10), Number(row.p90 || finalPoint?.p90), H),
     probabilityOfRise: probRise(lastClose, { p10: Number(row.p10 || (finalPoint ? finalPoint.p10 : 0)), p50: predictedPrice, p90: Number(row.p90 || (finalPoint ? finalPoint.p90 : 0)) }),
     quantiles: {
@@ -448,7 +460,7 @@ export function formatForecastPayload(row, symbol, H) {
     },
     metrics: {
       confidenceLevel: "80% (P10 - P90)",
-      driftDirection: expectedReturnPct >= 0 ? "Alcista (Bullish)" : "Bajista / Lateral (Bearish)",
+      driftDirection: tendencia(expectedReturnPct),
       modelArchitecture: label || "PerData Engine",
       batchRunAt: row.run_at
     },
