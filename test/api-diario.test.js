@@ -6,6 +6,27 @@ import { fileURLToPath } from "node:url";
 import diarioHandler, { formatPreguntaObjetivo, formatFechaObjetivo } from "../api/diario.js";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const datosVivosPath = path.join(rootDir, "data", "daily-forecasts.json");
+const fixturePath = path.join(rootDir, "test", "fixtures", "daily-forecasts.fixture.json");
+const fixture = JSON.parse(fs.readFileSync(fixturePath, "utf8"));
+
+// El handler lee data/daily-forecasts.json con fs. Redirigimos esa lectura al fixture
+// sintetico para que el test no dependa de los datos que los bots reescriben a diario,
+// y bloqueamos la red (SUNAT y el feed de GitHub) para que no haya llamadas reales.
+function usarFixtureDiario(t) {
+  const esDatosVivos = (p) => typeof p === "string" && path.resolve(p) === datosVivosPath;
+  const existsOriginal = fs.existsSync;
+  const readOriginal = fs.readFileSync;
+  t.mock.method(fs, "existsSync", (p, ...rest) =>
+    esDatosVivos(p) ? true : existsOriginal(p, ...rest)
+  );
+  t.mock.method(fs, "readFileSync", (p, ...rest) =>
+    esDatosVivos(p) ? readOriginal(fixturePath, ...rest) : readOriginal(p, ...rest)
+  );
+  t.mock.method(globalThis, "fetch", async () => {
+    throw new Error("red no permitida en tests");
+  });
+}
 
 function createMockReqRes({ url = "/api/diario?symbol=PEN", method = "GET", headers = {} } = {}) {
   const req = {
@@ -63,8 +84,8 @@ function createMockReqRes({ url = "/api/diario?symbol=PEN", method = "GET", head
 }
 
 test("GET /api/diario?symbol=PEN devuelve datos vigentes para el dólar", async (t) => {
-  const daily = JSON.parse(fs.readFileSync(path.join(rootDir, "data", "daily-forecasts.json"), "utf8"));
-  t.mock.timers.enable({ apis: ["Date"], now: new Date(`${daily.referencia_lima.hoy}T15:00:00Z`) });
+  usarFixtureDiario(t);
+  t.mock.timers.enable({ apis: ["Date"], now: new Date(`${fixture.referencia_lima.hoy}T15:00:00Z`) });
   try {
     const { req, res } = createMockReqRes({ url: "/api/diario?symbol=PEN" });
     await diarioHandler(req, res);
@@ -82,6 +103,9 @@ test("GET /api/diario?symbol=PEN devuelve datos vigentes para el dólar", async 
     assert.ok(res.body.semana.p10 > 0);
     assert.ok(res.body.semana.p90 > 0);
     assert.ok(res.body.pregunta, "Debe incluir pregunta sincronizada");
+    // Comprueba que la respuesta sale del fixture y no de data/ en vivo
+    assert.equal(res.body.ultimo_cierre, fixture.simbolos.PEN.ultimo_cierre, "El cierre debe venir del fixture");
+    assert.equal(res.body.manana.fecha_objetivo, fixture.simbolos.PEN.manana.fecha_objetivo, "La fecha de mañana debe venir del fixture");
   } finally {
     t.mock.timers.reset();
   }
@@ -93,7 +117,8 @@ test("formatPreguntaObjetivo genera preguntas según cercanía temporal", () => 
   assert.equal(formatPreguntaObjetivo("2026-11-09", "2026-11-06"), "¿A cuánto cerrará el dólar el lunes 9 nov?");
 });
 
-test("GET /api/diario con símbolo desconocido responde vigente: false", async () => {
+test("GET /api/diario con símbolo desconocido responde vigente: false", async (t) => {
+  usarFixtureDiario(t);
   const { req, res } = createMockReqRes({ url: "/api/diario?symbol=NONEXISTENT" });
   await diarioHandler(req, res);
 
