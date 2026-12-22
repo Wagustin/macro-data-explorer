@@ -293,6 +293,15 @@ bash scripts/smv-plan-b.sh
 ```
 Variables útiles: `PLANB_SECO=1` no lanza ningún workflow; `PLANB_FORZAR=1` salta el chequeo de runs recientes.
 
+**Fijar el código que corre en el servidor (`PLANB_REF`).** Sin fijar, el script hace `git pull` de `main` y ejecuta lo que haya en `main`: quien empuje a `main` ejecuta código en el servidor con el `.env` (incluida la clave de Supabase). Con `PLANB_REF` el script hace `git fetch --tags`, resuelve ese ref a un SHA y ejecuta `scripts/fetch-smv-precios.js` desde un worktree propio y desacoplado (`PLANB_WT`, por defecto `~/.local/state/smv-plan-b-src`), sin tocar el clon ni `main`. Si el ref no existe, registra `error: PLANB_REF no existe` y sale con código 1. El log muestra `PLANB_REF=<ref> sha=<SHA corto>`.
+
+Para fijarlo:
+1. Revisar el código a ejecutar y anotar su SHA.
+2. Crear y publicar la etiqueta: `git tag plan-b-AAAA-MM-DD <sha-revisado> && git push origin plan-b-AAAA-MM-DD`.
+3. En el cron del servidor, anteponer la variable a la orden: `PLANB_REF=plan-b-AAAA-MM-DD /home/wagustin/macro-data-explorer/scripts/smv-plan-b.sh`.
+
+Sin `PLANB_REF` el script sigue funcionando como antes y anota `aviso: sin PLANB_REF, ejecuto main sin fijar`. El cambio del cron y las etiquetas en el servidor los hace Agustín, no Claude.
+
 Si hace falta recalcular a mano (por ejemplo, si el workflow falla tras la descarga), el orden es el de `smv-precios.yml`: `node scripts/build-empresas-estado.js`, `node scripts/engine-acciones.js` y `node scripts/build-empresas-html.js`. Los cambios en `data/empresas-estado.json`, `empresas.html`, `empresa/` o `data/acciones-rangos.json` los confirma Claude; el vigía no hace commits.
 
 Hechos de importancia (`smv.yml`): mismo problema con el HTTP 418. `scripts/smv-plan-b-hechos.sh` descarga `scripts/fetch-smv.js` en el worktree propio `~/kathy_workspace/wt-planb-data` (se crea la primera vez; en cada ejecución queda igual que `origin/main`) y, si `actualizado` de `data/smv-hechos.json` cambia, hace commit como `perdata-bot` y push a `main`. Si `actualizado` tiene menos de 20 h, sale sin hacer nada. Usa su propio lock (`~/.local/state/smv-plan-b-hechos.lock`) y escribe en el mismo log con prefijo `hechos:`. Variables: `PLANB_SECO=1` descarga pero no hace commit ni push; `PLANB_FORZAR=1` salta el chequeo de 20 h; `DATA_WT` cambia la ruta del worktree.

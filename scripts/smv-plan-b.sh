@@ -3,7 +3,8 @@
 # cotizaciones y lanza los workflows que hacen el resto. Cron del servidor: 02:40 UTC (21:40 Lima).
 # Uso manual: bash scripts/smv-plan-b.sh
 # Variables: REPO (clon con .env); PLANB_SECO=1 no lanza ningún workflow; PLANB_FORZAR=1 salta el
-# chequeo de runs recientes (pruebas manuales).
+# chequeo de runs recientes (pruebas manuales). PLANB_REF=<etiqueta o SHA> ejecuta el código de ese
+# ref desde el worktree PLANB_WT (por defecto $STATE/smv-plan-b-src) en vez de main.
 set -euo pipefail
 
 if ! command -v node >/dev/null 2>&1; then
@@ -17,6 +18,8 @@ GH_REPO="Wagustin/macro-data-explorer"
 STATE="$HOME/.local/state"
 LOG="$STATE/smv-plan-b.log"
 LOCK="$STATE/smv-plan-b.lock"
+PLANB_REF="${PLANB_REF:-}"
+PLANB_WT="${PLANB_WT:-$STATE/smv-plan-b-src}"
 mkdir -p "$STATE"
 
 if [ -f "$LOG" ] && [ "$(wc -c < "$LOG")" -gt 5242880 ]; then
@@ -31,8 +34,29 @@ if ! flock -n 9; then
   exit 0
 fi
 
-if ! git -C "$REPO" pull -q --ff-only; then
-  log "aviso: git pull falló, sigo con lo que hay"
+# PLANB_REF (etiqueta o SHA) fija el código que se ejecuta en el servidor: se usa un worktree propio
+# desacoplado de main, así que empujar a main no cambia lo que corre. Sin PLANB_REF se ejecuta main.
+CODE_DIR="$REPO"
+if [ -n "$PLANB_REF" ]; then
+  if ! git -C "$REPO" fetch -q --tags origin; then
+    log "aviso: git fetch falló, sigo con lo que hay"
+  fi
+  if ! REF_SHA=$(git -C "$REPO" rev-parse --verify --quiet "${PLANB_REF}^{commit}"); then
+    log "error: PLANB_REF no existe ($PLANB_REF)"
+    exit 1
+  fi
+  if [ ! -e "$PLANB_WT/.git" ]; then
+    git -C "$REPO" worktree add -q --detach "$PLANB_WT" "$REF_SHA" || { log "error: no pude crear $PLANB_WT"; exit 1; }
+  else
+    git -C "$PLANB_WT" checkout -q -f --detach "$REF_SHA" || { log "error: no pude cambiar $PLANB_WT"; exit 1; }
+  fi
+  CODE_DIR="$PLANB_WT"
+  log "código fijado: PLANB_REF=$PLANB_REF sha=${REF_SHA:0:7}"
+else
+  log "aviso: sin PLANB_REF, ejecuto main sin fijar"
+  if ! git -C "$REPO" pull -q --ff-only; then
+    log "aviso: git pull falló, sigo con lo que hay"
+  fi
 fi
 
 # Runs de las últimas 20 h: "exito" si alguno terminó bien, "activo" si hay uno en curso, "nada" si no
@@ -112,7 +136,7 @@ if [ "${PLANB_FORZAR:-0}" != 1 ]; then
 fi
 
 set +e
-SALIDA=$(node "${ENV_ARGS[@]}" "$REPO/scripts/fetch-smv-precios.js" 2>&1)
+SALIDA=$(node "${ENV_ARGS[@]}" "$CODE_DIR/scripts/fetch-smv-precios.js" 2>&1)
 RC=$?
 set -e
 echo "$SALIDA" | tail -n 3
