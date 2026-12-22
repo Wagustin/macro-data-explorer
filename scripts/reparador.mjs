@@ -450,11 +450,21 @@ export function esCommitReparador(mensaje) {
   return /^(fix|revert)\(auto\):.*\[reparador\]$/.test(asunto);
 }
 
+// Cuenta reparaciones de las últimas 24 h: commits de main (ya fusionados) más PRs creados con título
+// que termina en [reparador] (propuestas pendientes de revisión). Un PR fusionado después puede contar dos veces: es conservador.
 export async function contarReparacionesRecientes({ gh = ghReal, ahora = Date.now() } = {}) {
-  const desde = new Date(ahora - 24 * 3600 * 1000).toISOString();
+  const desdeMs = ahora - 24 * 3600 * 1000;
+  const desde = new Date(desdeMs).toISOString();
   const json = await gh(["api", `repos/{owner}/{repo}/commits?sha=main&per_page=100&since=${encodeURIComponent(desde)}`]);
   const commits = JSON.parse(json);
-  return commits.filter(c => esCommitReparador(c.commit?.message)).length;
+  const enMain = commits.filter(c => esCommitReparador(c.commit?.message)).length;
+
+  const desdeFecha = desde.slice(0, 10);
+  const prsJson = await gh(["pr", "list", "--state", "all", "--search", `[reparador] in:title created:>=${desdeFecha}`,
+    "--json", "number,title,createdAt", "--limit", "50"]);
+  const prs = JSON.parse(prsJson);
+  const enPr = prs.filter(p => /\[reparador\]$/.test(p.title || "") && Date.parse(p.createdAt) >= desdeMs).length;
+  return enMain + enPr;
 }
 
 // Falla cerrado: si no se puede contar, no se repara (el error se propaga al llamador).
@@ -625,12 +635,10 @@ async function aplicarYProbar(diff, rama, ramaOriginal) {
   }
 }
 
-async function publicar({ rama, asunto, cuerpo, cuerpoPr, ramaOriginal, cfg, gh = ghReal, git: runGit = git }) {
+// Solo propone: sube la rama y abre el PR. La fusión la hace una persona.
+export async function publicar({ rama, asunto, cuerpoPr, gh = ghReal, git: runGit = git }) {
   await runGit(["push", "origin", rama]);
   const url = await gh(["pr", "create", "--title", asunto, "--body", cuerpoPr, "--head", rama, "--base", "main"]);
-  const numero = url.match(/\/pull\/(\d+)/)?.[1] || url.match(/#(\d+)/)?.[1];
-  if (!numero) throw new Error(`No se pudo obtener el número del PR: ${redactar(url)}`);
-  await gh(["pr", "merge", numero, "--squash", "--delete-branch", "--subject", asunto, "--body", cuerpo]);
   return url;
 }
 
@@ -675,12 +683,8 @@ Enlace al run fallido: ${enlaceRun(cfg)}`;
   }
 
   await git(["commit", "-F", "-"], { input: `${asunto}\n\n${cuerpo}\n`, env: IDENTIDAD_BOT });
-  const url = await publicar({ rama, asunto, cuerpo, cuerpoPr, ramaOriginal, cfg, gh: deps.gh });
+  const url = await publicar({ rama, asunto, cuerpoPr, gh: deps.gh });
   return { ok: true, url, archivos };
-}
-
-function requiereDespliegue(archivos) {
-  return archivos.some(a => a.startsWith("api/"));
 }
 
 export function workflowAdmiteDispatch(workflow, raiz = REPO_ROOT) {
@@ -691,21 +695,6 @@ export function workflowAdmiteDispatch(workflow, raiz = REPO_ROOT) {
   const yml = fs.readFileSync(completa, "utf-8");
   const bloqueOn = yml.match(/^on:(.*(?:\r?\n(?:[ \t]+.*|\s*#.*|\s*))*)/m)?.[0] || "";
   return /\bworkflow_dispatch\b/.test(bloqueOn.replace(/#[^\n]*/g, ""));
-}
-
-async function relanzar(cfg, archivos, gh, { raiz = REPO_ROOT } = {}) {
-  if (cfg.workflow !== "reparar.yml" && workflowAdmiteDispatch(cfg.workflow, raiz)) {
-    try {
-      const args = ["workflow", "run", cfg.workflow];
-      if (cfg.workflow === "alertas.yml") args.push("-f", "dry=false");
-      await gh(args);
-    } catch (e) {
-      if (!/workflow_dispatch|workflow dispatch|does not have.*trigger/i.test(e?.message || "")) throw e;
-    }
-  }
-  if (requiereDespliegue(archivos)) {
-    await gh(["workflow", "run", "deploy.yml"]);
-  }
 }
 
 function esRevert(mensaje) {
@@ -730,9 +719,6 @@ export async function deshacerUltimaReparacion(cfg, sha, deps = {}) {
   const local = (await runGit(["rev-parse", "HEAD"])).trim();
   if (local !== sha) throw new Error("el HEAD local no coincide con el último commit de main");
 
-  const archivosSalida = await runGit(["diff-tree", "--root", "--no-commit-id", "--name-only", "-r", sha]);
-  const archivos = archivosSalida.split("\n").map(s => s.trim()).filter(Boolean);
-
   const fecha = new Date().toISOString().slice(0, 10);
   const rama = `reparar/revert-${fecha}-${cfg.runId}`;
   const ramaOriginal = (await runGit(["rev-parse", "--abbrev-ref", "HEAD"])).trim();
@@ -755,11 +741,8 @@ export async function deshacerUltimaReparacion(cfg, sha, deps = {}) {
 Run fallido: ${enlaceRun(cfg)}
 
 Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>`;
-  const url = await publicar({ rama, asunto, cuerpo, cuerpoPr: cuerpo, ramaOriginal, cfg, gh, git: runGit });
-  if (requiereDespliegue(archivos)) {
-    await gh(["workflow", "run", "deploy.yml"]);
-  }
-  return { detalle: `Reparación deshecha (revert) y fusionada: ${url}` };
+  const url = await publicar({ rama, asunto, cuerpoPr: cuerpo, gh, git: runGit });
+  return { detalle: `Revert propuesto en PR (pendiente de revisión humana): ${url}` };
 }
 
 // ---------------------------------------------------------------------------
@@ -876,8 +859,8 @@ export async function ejecutarReparador(env = process.env, deps = {}) {
 
   if (resultado.seco) return salida(resultado.detalle);
 
-  await relanzar(cfg, resultado.archivos, gh, { raiz: deps.raiz });
-  return salida(`Reparación aplicada y fusionada: ${propuesta.motivo} (${resultado.url})`);
+  // No se relanza nada: la corrección aún no está en main, espera a la revisión humana del PR.
+  return salida(`Reparación propuesta en PR (pendiente de revisión humana): ${propuesta.motivo} (${resultado.url})`);
 }
 
 const esEjecucionDirecta = Boolean(process.argv[1]) &&

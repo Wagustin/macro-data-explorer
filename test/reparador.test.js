@@ -30,7 +30,8 @@ import {
   redactar,
   registrarSecretos,
   coincideGlob,
-  rutaSegura
+  rutaSegura,
+  publicar
 } from "../scripts/reparador.mjs";
 
 // Comprobador de git apply simulado: siempre aplica.
@@ -552,54 +553,94 @@ describe("reparador - recogerContexto (gh simulado)", () => {
 
 describe("reparador - límite diario", () => {
   it("cuenta commits de main con [reparador] en las últimas 24 h", async () => {
-    const gh = ghFalso([["commits?sha=main", JSON.stringify([COMMIT_REPARADOR, COMMIT_NORMAL, COMMIT_REPARADOR])]]);
+    const gh = ghFalso([["pr list", "[]"], ["commits?sha=main", JSON.stringify([COMMIT_REPARADOR, COMMIT_NORMAL, COMMIT_REPARADOR])]]);
     assert.strictEqual(await contarReparacionesRecientes({ gh }), 2);
   });
 
   it("con 2 o más reparaciones el límite está alcanzado", async () => {
-    const gh = ghFalso([["commits?sha=main", JSON.stringify([COMMIT_REPARADOR, COMMIT_REPARADOR])]]);
+    const gh = ghFalso([["pr list", "[]"], ["commits?sha=main", JSON.stringify([COMMIT_REPARADOR, COMMIT_REPARADOR])]]);
     assert.strictEqual(await verificarLimiteDiario({ gh }), true);
   });
 
   it("con 1 reparación todavía se puede reparar", async () => {
-    const gh = ghFalso([["commits?sha=main", JSON.stringify([COMMIT_REPARADOR, COMMIT_NORMAL])]]);
+    const gh = ghFalso([["pr list", "[]"], ["commits?sha=main", JSON.stringify([COMMIT_REPARADOR, COMMIT_NORMAL])]]);
     assert.strictEqual(await verificarLimiteDiario({ gh }), false);
   });
 
   it("la ventana es de 24 h (since)", async () => {
-    const gh = ghFalso([["commits?sha=main", "[]"]]);
+    const gh = ghFalso([["pr list", "[]"], ["commits?sha=main", "[]"]]);
     await contarReparacionesRecientes({ gh, ahora: Date.parse("2026-11-24T12:00:00Z") });
     assert.ok(gh.llamadas[0].includes(encodeURIComponent("2026-11-23T12:00:00.000Z")));
   });
 
   it("si no puede contar, falla cerrado (lanza error)", async () => {
-    const gh = ghFalso([["commits?sha=main", new Error("API caída")]]);
+    const gh = ghFalso([["pr list", "[]"], ["commits?sha=main", new Error("API caída")]]);
     await assert.rejects(verificarLimiteDiario({ gh }));
   });
 
   it("un feat(reparador) con [reparador] solo en el cuerpo NO cuenta", async () => {
     const commit = { sha: "f1", commit: { message: "feat(reparador): añade modo seco\n\nCo-Authored-By: x [reparador]" } };
-    const gh = ghFalso([["commits?sha=main", JSON.stringify([commit, commit])]]);
+    const gh = ghFalso([["pr list", "[]"], ["commits?sha=main", JSON.stringify([commit, commit])]]);
     assert.strictEqual(await contarReparacionesRecientes({ gh }), 0);
     assert.strictEqual(await verificarLimiteDiario({ gh }), false);
   });
 
   it("fix(auto): x [reparador] sí cuenta", async () => {
     const commit = { sha: "f2", commit: { message: "fix(auto): x [reparador]" } };
-    const gh = ghFalso([["commits?sha=main", JSON.stringify([commit])]]);
+    const gh = ghFalso([["pr list", "[]"], ["commits?sha=main", JSON.stringify([commit])]]);
     assert.strictEqual(await contarReparacionesRecientes({ gh }), 1);
   });
 
   it("revert(auto): ... [reparador] sí cuenta", async () => {
     const commit = { sha: "f3", commit: { message: "revert(auto): deshacer reparación que rompió CI [reparador]\n\ncuerpo" } };
-    const gh = ghFalso([["commits?sha=main", JSON.stringify([commit])]]);
+    const gh = ghFalso([["pr list", "[]"], ["commits?sha=main", JSON.stringify([commit])]]);
     assert.strictEqual(await contarReparacionesRecientes({ gh }), 1);
   });
 
   it("un asunto que empieza bien pero no termina en [reparador] no cuenta", async () => {
     const commit = { sha: "f4", commit: { message: "fix(auto): x\n\n[reparador]" } };
-    const gh = ghFalso([["commits?sha=main", JSON.stringify([commit])]]);
+    const gh = ghFalso([["pr list", "[]"], ["commits?sha=main", JSON.stringify([commit])]]);
     assert.strictEqual(await contarReparacionesRecientes({ gh }), 0);
+  });
+
+  it("3 PRs [reparador] creados hoy alcanzan el límite aunque no estén fusionados", async () => {
+    const ahora = Date.parse("2026-11-24T12:00:00Z");
+    const prs = [1, 2, 3].map(n => ({ number: n, title: `fix(auto): x${n} [reparador]`, createdAt: `2026-11-24T0${n}:00:00Z` }));
+    const gh = ghFalso([["pr list", JSON.stringify(prs)], ["commits?sha=main", "[]"]]);
+    assert.strictEqual(await verificarLimiteDiario({ gh, ahora }), true);
+    assert.ok(gh.llamadas.some(l => l.includes("created:>=2026-11-23")), gh.llamadas.join(" | "));
+  });
+
+  it("solo cuentan PRs cuyo título termina en [reparador] y creados en las últimas 24 h", async () => {
+    const ahora = Date.parse("2026-11-24T12:00:00Z");
+    const prs = [
+      { number: 1, title: "fix(auto): a [reparador]", createdAt: "2026-11-24T09:00:00Z" },
+      { number: 2, title: "fix(auto): b [reparador] extra", createdAt: "2026-11-24T09:00:00Z" },
+      { number: 3, title: "feat: c", createdAt: "2026-11-24T10:00:00Z" },
+      { number: 4, title: "fix(auto): d [reparador]", createdAt: "2026-11-22T10:00:00Z" }
+    ];
+    const gh = ghFalso([["pr list", JSON.stringify(prs)], ["commits?sha=main", "[]"]]);
+    assert.strictEqual(await contarReparacionesRecientes({ gh, ahora }), 1);
+  });
+
+  it("suma commits fusionados y PRs abiertos: uno de cada uno ya alcanza el límite", async () => {
+    const ahora = Date.parse("2026-11-24T12:00:00Z");
+    const prs = [{ number: 5, title: "fix(auto): e [reparador]", createdAt: "2026-11-24T11:00:00Z" }];
+    const gh = ghFalso([["pr list", JSON.stringify(prs)], ["commits?sha=main", JSON.stringify([COMMIT_REPARADOR])]]);
+    assert.strictEqual(await contarReparacionesRecientes({ gh, ahora }), 2);
+    assert.strictEqual(await verificarLimiteDiario({ gh, ahora }), true);
+  });
+});
+
+describe("reparador - publicar (solo propone PR)", () => {
+  it("sube la rama, abre el PR, devuelve su url y nunca llama a gh pr merge", async () => {
+    const gh = ghFalso([["pr create", "https://github.com/x/pull/21"]]);
+    const git = [];
+    const gitFalso = async (args) => { git.push(args.join(" ")); return ""; };
+    const url = await publicar({ rama: "reparar/x", asunto: "fix(auto): x [reparador]", cuerpoPr: "cuerpo", gh, git: gitFalso });
+    assert.strictEqual(url, "https://github.com/x/pull/21");
+    assert.ok(git.includes("push origin reparar/x"));
+    assert.ok(!gh.llamadas.some(l => l.includes("merge")), gh.llamadas.join(" | "));
   });
 });
 
@@ -647,6 +688,7 @@ describe("reparador - decisión de deshacer (CI_ROJO)", () => {
   it("el deshacer se ejecuta aunque el límite diario esté alcanzado", async () => {
     const gh = ghFalso([
       ["per_page=100", JSON.stringify([COMMIT_REPARADOR, COMMIT_REPARADOR])],
+      ["pr list", "[]"],
       ["per_page=1", JSON.stringify([COMMIT_REPARADOR])]
     ]);
     let deshechoCon = null;
@@ -661,6 +703,7 @@ describe("reparador - decisión de deshacer (CI_ROJO)", () => {
   it("sin commit del reparador al final de main, el límite diario sí bloquea la reparación", async () => {
     const gh = ghFalso([
       ["per_page=100", JSON.stringify([COMMIT_REPARADOR, COMMIT_REPARADOR])],
+      ["pr list", "[]"],
       ["per_page=1", JSON.stringify([COMMIT_NORMAL])]
     ]);
     const deshacer = async () => { throw new Error("no debía llamarse"); };
@@ -671,6 +714,7 @@ describe("reparador - decisión de deshacer (CI_ROJO)", () => {
   it("CI_ROJO sin reparador previo y sin límite: sigue al flujo normal", async () => {
     const gh = ghFalso([
       ["per_page=100", "[]"],
+      ["pr list", "[]"],
       ["per_page=1", JSON.stringify([COMMIT_NORMAL])],
       ["run view", "error en scripts/x.js:1: fallo externo " + "q".repeat(120)]
     ]);
@@ -685,6 +729,7 @@ describe("reparador - decisión de deshacer (CI_ROJO)", () => {
     const gh = ghFalso([
       ["per_page=1", JSON.stringify([commitRevert])],
       ["per_page=100", "[]"],
+      ["pr list", "[]"],
       ["run view", "error en scripts/x.js:1: fallo externo " + "q".repeat(120)]
     ]);
     assert.strictEqual(await ultimoReparadorEnMain(gh), null);
@@ -698,39 +743,20 @@ describe("reparador - decisión de deshacer (CI_ROJO)", () => {
     assert.strictEqual(salida, "sin reparación: fallo externo");
   });
 
-  it("deshacer una reparación que tocó api/ vuelve a lanzar deploy.yml tras fusionar", async () => {
+  it("deshacer propone el revert en un PR, sin fusionarlo y sin lanzar deploy.yml aunque tocara api/", async () => {
     const gh = ghFalso([
-      ["pr create", "https://github.com/x/pull/15"],
-      ["pr merge", ""],
-      ["workflow run deploy.yml", ""]
+      ["pr create", "https://github.com/x/pull/15"]
     ]);
     const gitFalso = async (args) => {
       if (args[0] === "rev-parse" && args[1] === "HEAD") return "abc123\n";
       if (args[0] === "rev-parse" && args[1] === "--abbrev-ref") return "main\n";
-      if (args[0] === "diff-tree") return "api/forecast.js\nscripts/x.js\n";
       return "";
     };
     const cfg = { codigo: "CI_ROJO", workflow: "ci.yml", runId: "50", seco: false };
     const res = await deshacerUltimaReparacion(cfg, "abc123", { gh, git: gitFalso, probar: async () => {} });
-    assert.ok(res.detalle.includes("https://github.com/x/pull/15"));
-    assert.ok(gh.llamadas.some(l => l === "workflow run deploy.yml"));
-  });
-
-  it("deshacer una reparación que no tocó api/ no lanza deploy.yml", async () => {
-    const gh = ghFalso([
-      ["pr create", "https://github.com/x/pull/16"],
-      ["pr merge", ""]
-    ]);
-    const gitFalso = async (args) => {
-      if (args[0] === "rev-parse" && args[1] === "HEAD") return "abc123\n";
-      if (args[0] === "rev-parse" && args[1] === "--abbrev-ref") return "main\n";
-      if (args[0] === "diff-tree") return "scripts/news.js\n";
-      return "";
-    };
-    const cfg = { codigo: "CI_ROJO", workflow: "ci.yml", runId: "51", seco: false };
-    const res = await deshacerUltimaReparacion(cfg, "abc123", { gh, git: gitFalso, probar: async () => {} });
-    assert.ok(res.detalle.includes("https://github.com/x/pull/16"));
-    assert.ok(!gh.llamadas.some(l => l.startsWith("workflow run")));
+    assert.strictEqual(res.detalle, "Revert propuesto en PR (pendiente de revisión humana): https://github.com/x/pull/15");
+    assert.ok(!gh.llamadas.some(l => l.startsWith("workflow run")), gh.llamadas.join(" | "));
+    assert.ok(!gh.llamadas.some(l => l.includes("merge")), gh.llamadas.join(" | "));
   });
 
   it("deshacer en modo seco no publica ni despliega aunque tocara api/", async () => {
@@ -752,6 +778,7 @@ describe("reparador - ejecutarReparador (flujo sin efectos)", () => {
   const envBase = { CODIGO: "SMV_BLOQUEO", WORKFLOW: "smv.yml", RUN_ID: "12345", NVIDIA_API_KEY: "nvapi-claveprueba123", GH_TOKEN: "ghp_tokenprueba123" };
   const ghSinReparaciones = () => ghFalso([
     ["per_page=100", "[]"],
+      ["pr list", "[]"],
     ["run view", "error en scripts/x.js:1: fallo externo " + "q".repeat(120)],
     ["per_page=1", JSON.stringify([COMMIT_NORMAL])]
   ]);
@@ -780,10 +807,11 @@ describe("reparador - ejecutarReparador (flujo sin efectos)", () => {
   });
 });
 
-describe("reparador - modo seco y relanzado", () => {
+describe("reparador - modo seco y propuesta en PR", () => {
   const env = { CODIGO: "SMV_BLOQUEO", WORKFLOW: "smv.yml", RUN_ID: "77", NVIDIA_API_KEY: "nvapi-claveprueba123", GH_TOKEN: "ghp_tokenprueba123" };
   const ghFlujo = () => ghFalso([
     ["per_page=100", "[]"],
+      ["pr list", "[]"],
     ["per_page=1", JSON.stringify([COMMIT_NORMAL])],
     ["run view", "error en scripts/x.js:1: fallo " + "q".repeat(120)],
     ["workflow run", ""]
@@ -792,50 +820,33 @@ describe("reparador - modo seco y relanzado", () => {
   const diff = diffArchivo("scripts/x.js", { añadir: ["// arreglo"] });
   const pedir = async (modelo) => ({ modelo, respuesta: diff + "---MOTIVO---\nArreglo de prueba" });
 
-  it("sin seco: aplica, publica y relanza el workflow fallido", async () => {
+  it("sin seco: propone el PR y no relanza ningún workflow (la corrección aún no está en main)", async () => {
     const gh = ghFlujo();
     const aplicar = async () => ({ ok: true, url: "https://github.com/x/pull/9", archivos: ["scripts/x.js"] });
     const salida = await ejecutarReparador(env, { gh, pedir, fetchImpl, comprobarAplica: aplicaOk, aplicar });
-    assert.ok(salida.includes("https://github.com/x/pull/9"), salida);
-    assert.ok(gh.llamadas.some(l => l === "workflow run smv.yml"));
+    assert.strictEqual(salida, "Reparación propuesta en PR (pendiente de revisión humana): Arreglo de prueba (https://github.com/x/pull/9)");
+    assert.ok(!gh.llamadas.some(l => l.startsWith("workflow run")), gh.llamadas.join(" | "));
   });
 
-  it("si el workflow es alertas.yml, relanza con -f dry=false", async () => {
-    const gh = ghFlujo();
-    const aplicar = async () => ({ ok: true, url: "https://github.com/x/pull/12", archivos: ["scripts/x.js"] });
-    const salida = await ejecutarReparador({ ...env, WORKFLOW: "alertas.yml" }, { gh, pedir, fetchImpl, comprobarAplica: aplicaOk, aplicar });
-    assert.ok(salida.includes("https://github.com/x/pull/12"), salida);
-    assert.ok(gh.llamadas.some(l => l === "workflow run alertas.yml -f dry=false"));
-  });
-
-  it("si el workflow no admite workflow_dispatch (ci.yml), no falla tras fusionar y sí lanza deploy si toca api/", async () => {
-    assert.strictEqual(workflowAdmiteDispatch("ci.yml"), false);
-    assert.strictEqual(workflowAdmiteDispatch("smv.yml"), true);
+  it("un parche que toca api/ tampoco lanza deploy.yml: pasa por revisión humana", async () => {
     const gh = ghFalso([
       ["per_page=100", "[]"],
+      ["pr list", "[]"],
       ["per_page=1", JSON.stringify([COMMIT_NORMAL])],
       ["run view", "error en api/forecast.js:1: fallo " + "q".repeat(120)],
-      ["workflow run deploy.yml", ""]
+      ["workflow run", ""]
     ]);
     const diffApi = diffArchivo("api/forecast.js", { añadir: ["// arreglo"] });
     const pedirApi = async (modelo) => ({ modelo, respuesta: diffApi + "---MOTIVO---\nArreglo api" });
     const aplicar = async () => ({ ok: true, url: "https://github.com/x/pull/10", archivos: ["api/forecast.js"] });
     const salida = await ejecutarReparador({ ...env, CODIGO: "CI_ROJO", WORKFLOW: "ci.yml" }, { gh, pedir: pedirApi, fetchImpl, comprobarAplica: aplicaOk, aplicar });
     assert.ok(salida.includes("https://github.com/x/pull/10"), salida);
-    assert.ok(!gh.llamadas.some(l => l === "workflow run ci.yml"));
-    assert.ok(gh.llamadas.some(l => l === "workflow run deploy.yml"));
+    assert.ok(!gh.llamadas.some(l => l.startsWith("workflow run")), gh.llamadas.join(" | "));
   });
 
-  it("si gh workflow run falla porque el workflow no tiene workflow_dispatch, no falla tras fusionar", async () => {
-    const gh = ghFalso([
-      ["per_page=100", "[]"],
-      ["per_page=1", JSON.stringify([COMMIT_NORMAL])],
-      ["run view", "error en scripts/x.js:1: fallo " + "q".repeat(120)],
-      ["workflow run inexistente-dispatch.yml", new Error("HTTP 422: Workflow does not have 'workflow_dispatch' trigger")]
-    ]);
-    const aplicar = async () => ({ ok: true, url: "https://github.com/x/pull/11", archivos: ["scripts/x.js"] });
-    const salida = await ejecutarReparador({ ...env, WORKFLOW: "inexistente-dispatch.yml" }, { gh, pedir, fetchImpl, comprobarAplica: aplicaOk, aplicar });
-    assert.ok(salida.includes("https://github.com/x/pull/11"), salida);
+  it("workflowAdmiteDispatch distingue ci.yml (sin workflow_dispatch) de smv.yml", () => {
+    assert.strictEqual(workflowAdmiteDispatch("ci.yml"), false);
+    assert.strictEqual(workflowAdmiteDispatch("smv.yml"), true);
   });
 
   it("con seco: no relanza nada y devuelve el detalle del diff", async () => {
@@ -955,6 +966,7 @@ describe("reparador - asesor de decisiones", () => {
   const env = { CODIGO: "SMV_BLOQUEO", WORKFLOW: "smv.yml", RUN_ID: "88", NVIDIA_API_KEY: "nvapi-claveprueba123", GH_TOKEN: "ghp_tokenprueba123" };
   const ghFlujo = () => ghFalso([
     ["per_page=100", "[]"],
+      ["pr list", "[]"],
     ["per_page=1", JSON.stringify([COMMIT_NORMAL])],
     ["run view", "error en scripts/x.js:1: fallo " + "q".repeat(120)],
     ["workflow run", ""]
