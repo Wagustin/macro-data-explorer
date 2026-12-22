@@ -217,6 +217,9 @@ function isIndexableBody(html) {
   return /<body[^>]*\bdata-indexable=["']?1["']?/i.test(html);
 }
 
+// Clave fija de la caché del borde para /api/status (la query string no cambia la respuesta).
+const STATUS_CACHE_KEY = "https://perdata.site/__cache/api-status";
+
 const API_CACHE_TTLS = new Map([
   ["/api/historical", 300],
   ["/api/forecast", 1800],
@@ -399,6 +402,26 @@ export default {
     const geoQuery = url.searchParams.get("geo");
     const isEea = geoQuery ? geoQuery.toLowerCase() === "eea" : EEA_COUNTRIES.has(country.toUpperCase());
     const geo = isEea ? "eea" : "otro";
+
+    // /api/status: una copia en la caché del borde durante 45 s (la memo del módulo cubre el caso sin caché).
+    // La respuesta al cliente sigue sin caché; X-Status-Cache indica hit o miss.
+    if (url.pathname === "/api/status" && request.method === "GET" && globalThis.caches?.default) {
+      const cache = globalThis.caches.default;
+      const clave = new Request(STATUS_CACHE_KEY);
+      let hit = null;
+      try { hit = await cache.match(clave); } catch { /* La caché de Cloudflare es solo una optimización. */ }
+      const origen = hit || await this.route(request, env, ctx);
+      if (!hit && origen.ok) {
+        const copia = new Response(origen.clone().body, { status: 200, headers: { "Content-Type": origen.headers.get("Content-Type") || "application/json; charset=utf-8", "Cache-Control": "public, max-age=45" } });
+        const guardado = cache.put(clave, copia).catch(() => {});
+        if (ctx?.waitUntil) ctx.waitUntil(guardado);
+      }
+      const r = new Response(origen.body, { status: origen.status, headers: origen.headers });
+      r.headers.set("Cache-Control", "no-store");
+      r.headers.set("X-Status-Cache", hit ? "hit" : "miss");
+      for (const [k, v] of Object.entries(SECURITY_HEADERS)) if (!r.headers.has(k)) r.headers.set(k, v);
+      return r;
+    }
 
     const ttl = API_CACHE_TTLS.get(url.pathname);
     const canCache = ttl && request.method === "GET" && !request.headers.has("Authorization") && globalThis.caches?.default;
