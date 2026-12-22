@@ -115,11 +115,20 @@ export async function askJSON(prompt, { budgetMs = 5 * 60 * 1000, maxTokens = 40
   return null;
 }
 
-// Drops sentences whose numbers do not appear in the source text (days of the month excepted)
-export function grounded(text, sourceText) {
+// Drops sentences with a figure that is not in the source text. Only these are
+// accepted besides the source figures (same criterion as cifrasEnHechos in
+// dolar-lectura.js): a whole day of the month (integer 1..31, no decimals) and a
+// 4-digit year between 2024 and anio + 1. Any other number, such as an invented
+// "9.99 %", is dropped. `anio` defaults to the current UTC year.
+export function grounded(text, sourceText, { anio } = {}) {
   const known = new Set((String(sourceText).match(/\d+(?:[.,]\d+)?/g) || []).map((n) => n.replace(",", ".")));
+  const anioMax = (Number.isInteger(anio) ? anio : new Date().getUTCFullYear()) + 1;
   return String(text || "").split(/(?<=[.!?])\s+/).filter((sentence) => {
     const nums = (sentence.match(/\d+(?:[.,]\d+)?/g) || []).map((n) => n.replace(",", "."));
-    return nums.every((n) => known.has(n) || known.has(String(Number(n))) || Number(n) < 32);
+    return nums.every((n) => {
+      if (known.has(n) || known.has(String(Number(n)))) return true;
+      if (/^\d{4}$/.test(n)) return Number(n) >= 2024 && Number(n) <= anioMax;
+      return /^\d{1,2}$/.test(n) && Number(n) >= 1 && Number(n) <= 31;
+    });
   }).join(" ");
 }

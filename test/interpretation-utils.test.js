@@ -37,3 +37,23 @@ test("topic fallback selects recent asset-class coverage when no direct story ex
 test("grounded drops sentences with figures absent from the context", () => {
   assert.equal(grounded("El dólar marcaría 3.75. La inflación sería 84.6%.", "3.75"), "El dólar marcaría 3.75.");
 });
+
+test("grounded drops an invented decimal figure below 32", () => {
+  assert.equal(grounded("Subió 9.99 %.", "3.75"), "");
+});
+
+test("grounded keeps a day of the month", () => {
+  assert.equal(grounded("El 15 de diciembre.", "3.75"), "El 15 de diciembre.");
+});
+
+test("grounded keeps a recent year when anio is given", () => {
+  assert.equal(grounded("En 2026 cerró en 3.75.", "3.75", { anio: 2026 }), "En 2026 cerró en 3.75.");
+});
+
+test("grounded drops a year beyond anio + 1", () => {
+  assert.equal(grounded("En 2031.", "3.75", { anio: 2026 }), "");
+});
+
+test("grounded drops a non-integer figure between 1 and 31", () => {
+  assert.equal(grounded("Ganó 31.5 puntos.", "3.75"), "");
+});
