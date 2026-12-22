@@ -26,14 +26,29 @@ retroceso posible es disparar `rollback.yml` (ver RUNBOOK). El script no lee nin
    Si el `nodejs` de Debian sale por debajo de la 20, instalar Node 20 o 22 por otra vía (NodeSource o nvm)
    y usar esa ruta en el cron.
 
-2. Carpeta y script. Desde el repo, copiar el script y su módulo del asesor (los dos únicos archivos que hacen falta):
+2. Carpeta y script, desde una etiqueta de git. Así la máquina ejecuta exactamente un commit revisado, no lo
+   que haya en `main`. Desde el clon, crear y publicar la etiqueta sobre el commit revisado:
+
+   ```
+   git tag vigia-AAAA-MM-DD <sha> && git push origin vigia-AAAA-MM-DD
+   ```
+
+   En la máquina, copiar una vez el instalador y ejecutarlo con esa etiqueta. Instala `vigia.mjs` y
+   `nim-decision.mjs` (los dos únicos archivos que hacen falta), guarda la versión anterior en
+   `~/perdata-vigia/anterior/` y escribe la etiqueta y el SHA en `~/perdata-vigia/VERSION`:
 
    ```
    mkdir -p ~/perdata-vigia && chmod 700 ~/perdata-vigia
-   scp scripts/vigia.mjs scripts/nim-decision.mjs <usuario>@<maquina>:~/perdata-vigia/
+   scp scripts/instalar-vigia.sh <usuario>@<maquina>:~/perdata-vigia/
+   # en la máquina, con gh autenticado o GH_TOKEN con lectura del repo:
+   cd ~/perdata-vigia && bash instalar-vigia.sh vigia-AAAA-MM-DD
    ```
 
-   Si falta `nim-decision.mjs`, el vigía no arranca: copiar siempre los dos.
+   Si la etiqueta no existe o un archivo no pasa `node --check`, el script sale con error y no toca la
+   instalación. Alternativa sin etiqueta, no recomendada (copia lo que haya en local):
+   `scp scripts/vigia.mjs scripts/nim-decision.mjs <usuario>@<maquina>:~/perdata-vigia/`.
+
+   Si falta `nim-decision.mjs`, el vigía no arranca: instalar siempre los dos.
 
 3. Archivo de entorno `~/perdata-vigia/env` con permisos 600. Formato `CLAVE=valor`, una por línea;
    se admiten comentarios (`#`), líneas vacías y valores entre comillas:
