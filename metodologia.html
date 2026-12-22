@@ -270,16 +270,106 @@
       <p class="text-ink-soft leading-relaxed" style="font-family: var(--pd-font-read); font-size:18px; line-height:1.55;">El tipo de cambio y los metales proceden de las <a class="underline" href="https://estadisticas.bcrp.gob.pe/estadisticas/series/" target="_blank" rel="noopener">series estadísticas del Banco Central de Reserva del Perú (BCRP)</a>. El petróleo usa datos de la <a class="underline" href="https://www.eia.gov/opendata/" target="_blank" rel="noopener">Administración de Información Energética de EE. UU. (EIA)</a>, de dominio público. Los precios de referencia de materias primas vienen del <a class="underline" href="https://www.worldbank.org/en/research/commodity-markets" target="_blank" rel="noopener">Commodity Price Data (Pink Sheet) del Banco Mundial</a>, con licencia <a class="underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Las divisas y tasas de interés usan datos H.10 y H.15 de la <a class="underline" href="https://www.federalreserve.gov/data.htm" target="_blank" rel="noopener">Junta de la Reserva Federal</a>. Los precios de cierre de acciones de Lima y los hechos de importancia proceden de la <a class="underline" href="https://www.smv.gob.pe/simv/" target="_blank" rel="noopener">Superintendencia del Mercado de Valores (SMV)</a>. Los accionistas principales se consultan en el conjunto de <a class="underline" href="https://www.datosabiertos.gob.pe/dataset/listado-de-accionistas-mayores-al-4-vigentes-comunicados-la-superintendencia-del-mercado-de" target="_blank" rel="noopener">datos abiertos de la SMV</a>, publicado bajo la licencia <a class="underline" href="https://opendefinition.org/licenses/odc-by/" target="_blank" rel="noopener">Open Data Commons Attribution (ODC-BY)</a>. El índice Economic Policy Uncertainty (Baker, Bloom y Davis), incluidos Perú, Latinoamérica y la serie global, se distribuye bajo licencia <a class="underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; fuente: <a class="underline" href="https://www.policyuncertainty.com/" target="_blank" rel="noopener">Economic Policy Uncertainty</a> y <a class="underline" href="https://www.bde.es/f/webbe/SES/AnalisisEconomico/AnalisisEconomico/America_latina/Publicaciones/EPU_LATAM.xlsx" target="_blank" rel="noopener">Banco de España, EPU Latinoamérica</a>. Las noticias se resumen a partir de titulares de varios medios, con enlace a cada uno. No corregimos ni ajustamos los valores que publica cada fuente; si una no responde, mostramos la última copia guardada.</p>
     </section>
     <section class="space-y-3 border-t border-rule pt-8" data-reveal>
-      <h2 class="text-2xl font-bold tracking-tight text-ink">Cómo proyectamos</h2>
-      <p class="text-ink-soft leading-relaxed" style="font-family: var(--pd-font-read); font-size:18px; line-height:1.55;">Si un activo no tiene proyección publicada, la calculamos en el momento con un modelo estadístico propio, que suma cuatro piezas:</p>
-      <ul class="text-sm"><li class="py-3 border-t border-rule first:border-t-0"><strong class="text-ink">Tendencia reciente.</strong> <span class="text-ink-soft">Dos medias móviles exponenciales estiman hacia dónde va la serie; esa tendencia se amortigua con el tiempo (vida media de 6 meses) para no extrapolarla sin fin.</span></li><li class="py-3 border-t border-rule first:border-t-0"><strong class="text-ink">Vuelta al nivel de largo plazo.</strong> <span class="text-ink-soft">Una recta ajustada sobre hasta 120 meses (en logaritmos) marca el nivel de referencia; la distancia actual a esa recta se va cerrando (vida media de 15 meses).</span></li><li class="py-3 border-t border-rule first:border-t-0"><strong class="text-ink">Deriva estructural.</strong> <span class="text-ink-soft">La pendiente de esa recta, limitada a ±0,6 % al mes, es lo que sigue la proyección a 2 o 3 años.</span></li><li class="py-3 border-t border-rule first:border-t-0"><strong class="text-ink">Estacionalidad.</strong> <span class="text-ink-soft">Patrones que se repiten a lo largo del año, estimados con armónicos y atenuados si no son claros.</span></li>
-      </ul>
-    </section>
-    <section class="space-y-3 border-t border-rule pt-8" data-reveal>
       <h2 class="text-2xl font-bold tracking-tight text-ink">Qué significan P10, P50 y P90</h2>
-      <p class="text-ink-soft leading-relaxed" style="font-family: var(--pd-font-read); font-size:18px; line-height:1.55;">Alrededor de la proyección central simulamos 400 trayectorias posibles. La incertidumbre crece con el horizonte y luego se estabiliza, como en los abanicos que publican los bancos centrales. P50 es el valor central: la mitad de las trayectorias termina por encima y la otra mitad por debajo. Entre P10 y P90 queda el 80 % de las trayectorias. La «probabilidad de alza» es la parte de las trayectorias que termina por encima del último cierre. Entre un mes proyectado y otro, el gráfico dibuja una curva suave; los valores exactos son los de cada mes.</p>
-      <p class="text-ink-soft leading-relaxed" style="font-family: var(--pd-font-read); font-size:18px; line-height:1.55;">En pruebas con datos que el modelo no había visto (validación fuera de muestra sobre los activos con historia suficiente del catálogo con más de 800 evaluaciones por horizonte), el rango calibrado P10–P90 contuvo el valor real el 80,0 % de las veces a 1 mes, el 80,1 % a 3 meses, el 80,0 % a 6 meses, el 82,2 % a 12 meses, el 81,6 % a 24 meses y el 75,0 % a 36 meses. El rango intercuartil P25–P75 contuvo el valor real el 50,1 % a 1 mes, el 50,0 % a 3 meses y el 53,6 % a 6 meses.</p>
+      <p class="text-ink-soft leading-relaxed" style="font-family: var(--pd-font-read); font-size:18px; line-height:1.55;">P50 es el valor central. P10–P90 es el rango donde el modelo apunta a que caiga el valor real 8 de cada 10 veces; P25–P75 es la mitad central de ese rango. La «probabilidad de alza» es la probabilidad que implica la banda de que el precio termine por encima del último cierre; se muestra como «—» cuando la banda no tiene ancho. Entre un mes proyectado y otro, el gráfico dibuja una curva suave; los valores exactos son los de cada mes.</p>
       <p class="text-ink-soft leading-relaxed" style="font-family: var(--pd-font-read); font-size:18px; line-height:1.55;">El escenario del modelo es una trayectoria mensual plausible, con subidas y bajadas, que se calcula una vez por símbolo y corte para que no cambie al recargar. No sustituye al P50 ni a la banda P10–P90: sirve para ver cómo podría moverse el precio entre meses, y es menos fiable que el valor central.</p>
+    </section>
+    <section id="cobertura" class="space-y-3 border-t border-rule pt-8" data-reveal>
+      <h2 class="text-2xl font-bold tracking-tight text-ink">Cobertura medida fuera de muestra</h2>
+      <p class="text-ink-soft leading-relaxed" style="font-family: var(--pd-font-read); font-size:18px; line-height:1.55;">Medimos cuántas veces el valor real cayó dentro de la banda P10–P90, con datos que el modelo no había visto. La meta es 80 %.</p>
+      <div class="overflow-x-auto my-3">
+        <table class="w-full text-left text-sm border border-rule">
+          <thead class="bg-paper border-b border-rule font-mono text-xs text-ink uppercase">
+            <tr>
+              <th class="py-2.5 px-4 font-semibold">Grupo</th>
+              <th class="py-2.5 px-4 font-semibold">Plazo</th>
+              <th class="py-2.5 px-4 font-semibold">Cobertura P10–P90</th>
+              <th class="py-2.5 px-4 font-semibold">n</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-rule font-mono tnum text-ink">
+            <tr>
+              <td class="py-2.5 px-4 font-sans font-medium">Lima</td>
+              <td class="py-2.5 px-4">1 mes</td>
+              <td class="py-2.5 px-4">85 %</td>
+              <td class="py-2.5 px-4">1.490</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 font-sans font-medium">Lima</td>
+              <td class="py-2.5 px-4">12 meses</td>
+              <td class="py-2.5 px-4">74 %</td>
+              <td class="py-2.5 px-4">1.170</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 font-sans font-medium">Lima</td>
+              <td class="py-2.5 px-4">24 meses</td>
+              <td class="py-2.5 px-4">72 %</td>
+              <td class="py-2.5 px-4">727</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 font-sans font-medium">Lima</td>
+              <td class="py-2.5 px-4">36 meses</td>
+              <td class="py-2.5 px-4">69 %</td>
+              <td class="py-2.5 px-4">275</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 font-sans font-medium">Materias primas</td>
+              <td class="py-2.5 px-4">3 meses</td>
+              <td class="py-2.5 px-4">79 %</td>
+              <td class="py-2.5 px-4">247</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 font-sans font-medium">Materias primas</td>
+              <td class="py-2.5 px-4">6 meses</td>
+              <td class="py-2.5 px-4">82 %</td>
+              <td class="py-2.5 px-4">233</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 font-sans font-medium">Materias primas</td>
+              <td class="py-2.5 px-4">12 meses</td>
+              <td class="py-2.5 px-4">85 %</td>
+              <td class="py-2.5 px-4">195</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 font-sans font-medium">Materias primas</td>
+              <td class="py-2.5 px-4">24 meses</td>
+              <td class="py-2.5 px-4">88 %</td>
+              <td class="py-2.5 px-4">119</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 font-sans font-medium">Materias primas</td>
+              <td class="py-2.5 px-4">36 meses</td>
+              <td class="py-2.5 px-4">72 %</td>
+              <td class="py-2.5 px-4">43</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 font-sans font-medium">Divisas</td>
+              <td class="py-2.5 px-4">3 meses</td>
+              <td class="py-2.5 px-4">87 %</td>
+              <td class="py-2.5 px-4">143</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 font-sans font-medium">Divisas</td>
+              <td class="py-2.5 px-4">12 meses</td>
+              <td class="py-2.5 px-4">93 %</td>
+              <td class="py-2.5 px-4">121</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 font-sans font-medium">Divisas</td>
+              <td class="py-2.5 px-4">24 meses</td>
+              <td class="py-2.5 px-4">94 %</td>
+              <td class="py-2.5 px-4">77</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 font-sans font-medium">Divisas</td>
+              <td class="py-2.5 px-4">36 meses</td>
+              <td class="py-2.5 px-4">94 %</td>
+              <td class="py-2.5 px-4">33</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-ink-soft leading-relaxed" style="font-family: var(--pd-font-read); font-size:18px; line-height:1.55;">La meta es 80 %. En Lima, a plazos largos, el rango queda corto; en divisas, sobra. A 48 meses aún no hay evaluación fuera de muestra. Repetimos esta prueba cada trimestre.</p>
     </section>
     <section class="space-y-3 border-t border-rule pt-8" data-reveal>
       <h2 class="text-2xl font-bold tracking-tight text-ink">La lectura automática</h2>
@@ -291,12 +381,12 @@
     </section>
     <section class="space-y-3 border-t border-rule pt-8" data-reveal>
       <h2 class="text-2xl font-bold tracking-tight text-ink">PerData Engine v6</h2>
-      <p class="text-ink-soft leading-relaxed" style="font-family: var(--pd-font-read); font-size:18px; line-height:1.55;">PerData Engine v6 aplica una regla directa y calibrada según el tipo de activo y el plazo. Para las acciones de Lima, el centro de la proyección es el último precio de cierre porque ningún modelo lo batió en las pruebas fuera de muestra. Para los demás activos, el centro parte del último precio y transiciona hacia TimesFM según avanza el plazo. La banda P10–P90 se obtiene de la dispersión de TimesFM y está calibrada para contener el valor real el 80% de las veces.</p>
+      <p class="text-ink-soft leading-relaxed" style="font-family: var(--pd-font-read); font-size:18px; line-height:1.55;">PerData Engine v6 aplica una regla directa y calibrada según el tipo de activo y el plazo. Para las acciones de Lima, el centro de la proyección es el último precio de cierre porque ningún modelo lo batió en las pruebas fuera de muestra. Para los demás activos, el centro parte del último precio y transiciona hacia TimesFM según avanza el plazo. La banda P10–P90 se obtiene de la dispersión de TimesFM y se calibra con un factor por grupo para apuntar al 80 %; la cobertura medida está en la sección «Cobertura medida fuera de muestra».</p>
       <ul class="text-sm">
         <li class="py-3 border-t border-rule first:border-t-0"><strong class="text-ink">Regla de centro diferenciada.</strong> <span class="text-ink-soft">En acciones peruanas (.LM), la referencia central permanece anclada al último cierre. En materias primas, divisas y series internacionales, el peso se traslada linealmente del último precio hacia TimesFM 2.5 hasta completarse a 36 meses.</span></li>
-        <li class="py-3 border-t border-rule first:border-t-0"><strong class="text-ink">Banda calibrada al 80%.</strong> <span class="text-ink-soft">La amplitud de los cuantiles P10–P90 proviene de TimesFM y se ajusta con factores de escala por grupo (Lima y resto) que aseguran una cobertura empírica del 80% sin decrecer con el horizonte.</span></li>
+        <li class="py-3 border-t border-rule first:border-t-0"><strong class="text-ink">Banda calibrada para apuntar al 80 %.</strong> <span class="text-ink-soft">La amplitud de los cuantiles P10–P90 proviene de TimesFM y se ajusta con factores de escala por grupo (Lima y resto) que apuntan a una cobertura del 80 %; medida fuera de muestra, va de 69 % a 94 % según el grupo y el plazo.</span></li>
         <li class="py-3 border-t border-rule first:border-t-0"><strong class="text-ink">Cálculo diario y contingencia.</strong> <span class="text-ink-soft">Cada madrugada se proyectan todos los horizontes de 1 a 48 meses. Si TimesFM no está disponible para un activo, el centro adopta el último cierre y los cuantiles se obtienen de Chronos-2 con la misma calibración; si ninguno está disponible, la serie no se publica.</span></li>
-        <li class="py-3 border-t border-rule first:border-t-0"><strong class="text-ink">Lectura en lenguaje claro.</strong> <span class="text-ink-soft">Las notas que acompañan cada proyección las redacta PerData Engine v6 con ayuda de IA, solo a partir de las cifras de la proyección y de hechos publicados; las cifras se comprueban contra los datos.</span></li>
+        <li class="py-3 border-t border-rule first:border-t-0"><strong class="text-ink">Lectura en lenguaje claro.</strong> <span class="text-ink-soft">Las notas que acompañan cada proyección las redacta un modelo de lenguaje solo a partir de las cifras de la proyección y de hechos publicados; una comprobación automática descarta las frases con cifras que no estén en los datos.</span></li>
       </ul>
     </section>
     <!-- PUBLICIDAD: espacio reservado entre secciones (solo visible con ?anuncios=vista) -->
