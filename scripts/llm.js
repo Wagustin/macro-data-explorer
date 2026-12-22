@@ -42,14 +42,27 @@ async function nimRequest(model, prompt, { timeoutMs = 60000, maxTokens = 4000 }
   return { model, out: parseJson(msg.content || msg.reasoning_content) };
 }
 
+// Models that timed out or answered HTTP 429/5xx earlier in this process. Later calls skip them, so a slow
+// model costs its timeout once per job instead of once per story (news.yml 22-Dec-2026 15:31 UTC: 12 reviewer
+// timeouts in a row, 6 minutes, 0 stories reviewed). Each job is its own process, so the next run retries.
+const sinRespuesta = new Set();
+export const modelosSinRespuesta = () => [...sinRespuesta];
+export function olvidarModelosSinRespuesta() { sinRespuesta.clear(); }
+function anotarFallo(model, e) {
+  if (e?.name === "TimeoutError" || e?.name === "AbortError" || /^HTTP (429|5\d\d)\b/.test(String(e?.message))) sinRespuesta.add(model);
+}
+
 // Single-model NIM call without the list/Gemini fallback: for callers that must pin one model
 // (e.g. a reviewer distinct from the writer). Returns null when there is no key or it did not answer.
 export async function askNIM(model, prompt, opts = {}) {
   if (!process.env.NVIDIA_API_KEY) return null;
+  if (sinRespuesta.has(model)) return null;
+  const t0 = Date.now();
   try {
     return await nimRequest(model, prompt, opts);
   } catch (e) {
-    console.error(`NIM ${model}: ${e.message}`);
+    anotarFallo(model, e);
+    console.error(`NIM ${model}: ${e.message} (${Math.round((Date.now() - t0) / 1000)} s)`);
     return null;
   }
 }
@@ -60,59 +73,75 @@ export function modelosRevisor({ excluir } = {}) {
   return [...new Set([process.env.NIM_REVIEW_MODEL, ...REVISORES].filter(Boolean))].filter((m) => m !== excluir);
 }
 
-// Second-opinion review through NIM. Returns { modelo, ok, motivo } from the first reviewer that answers
-// with a boolean `ok`, or null when there is no key or none answered.
-export async function revisarNIM(prompt, { excluir, timeoutMs = 30000, maxTokens = 1000 } = {}) {
-  if (!process.env.NVIDIA_API_KEY) return null;
-  for (const model of modelosRevisor({ excluir })) {
-    const res = await askNIM(model, prompt, { timeoutMs, maxTokens });
-    if (typeof res?.out?.ok === "boolean") return { modelo: res.model, ok: res.out.ok, motivo: String(res.out.motivo || "") };
+// Second-opinion review. Returns { modelo, ok, motivo } from the first reviewer that answers with a boolean
+// `ok`, or null when none answered. NIM reviewers first; with `gemini: true` Gemini is the last resort, never
+// when Gemini wrote the text (excluir starts with "Gemini"). Since 16-Dec-2026 only Nemotron Ultra ever
+// answered as reviewer (MiniMax: timeouts and 429 in every run), so when Ultra writes no NIM reviewer is left.
+export async function revisarNIM(prompt, { excluir, timeoutMs = 30000, maxTokens = 1000, gemini = false } = {}) {
+  const leer = (res) => (typeof res?.out?.ok === "boolean" ? { modelo: res.model, ok: res.out.ok, motivo: String(res.out.motivo || "") } : null);
+  if (process.env.NVIDIA_API_KEY) {
+    for (const model of modelosRevisor({ excluir })) {
+      const r = leer(await askNIM(model, prompt, { timeoutMs, maxTokens }));
+      if (r) return r;
+    }
+  }
+  if (gemini && !String(excluir || "").startsWith("Gemini")) return leer(await askGemini(prompt, { deadline: Date.now() + timeoutMs + 5000, timeoutMs }));
+  return null;
+}
+
+// Gemini model names to try, GEMINI_FIRST first, listed once per process.
+let nombresGemini = null;
+async function modelosGemini(gKey) {
+  if (!nombresGemini) {
+    nombresGemini = (async () => {
+      try {
+        const list = await (await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${gKey}`, { signal: AbortSignal.timeout(15000) })).json();
+        const ok = new Set((list.models || []).filter((m) => (m.supportedGenerationMethods || []).includes("generateContent")).map((m) => m.name));
+        return GEMINI_FIRST.filter((n) => ok.has(n)).concat([...ok].filter((n) => /flash/.test(n) && !GEMINI_FIRST.includes(n) && !/image|tts|audio|live|embedding/i.test(n)));
+      } catch (e) {
+        return GEMINI_FIRST;
+      }
+    })();
+  }
+  return nombresGemini;
+}
+
+// Gemini flash models in order until one answers with JSON before `deadline`. Null without key.
+async function askGemini(prompt, { deadline, timeoutMs = 90000 }) {
+  const gKey = process.env.GEMINI_API_KEY;
+  if (!gKey) return null;
+  for (const model of (await modelosGemini(gKey)).slice(0, 6)) {
+    const left = deadline - Date.now();
+    if (left < 15000) break;
+    try {
+      const g = await fetch(`https://generativelanguage.googleapis.com/v1beta/${model}:generateContent?key=${gKey}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.2, responseMimeType: "application/json" } }),
+        signal: AbortSignal.timeout(Math.min(timeoutMs, left)),
+      });
+      if (!g.ok) throw new Error(`HTTP ${g.status}`);
+      const text = (await g.json()).candidates?.[0]?.content?.parts?.map((x) => x.text).join("") || "";
+      return { model: `Gemini ${model}`, out: parseJson(text) };
+    } catch (e) {
+      console.error(`Gemini ${model}: ${e.message}`);
+    }
   }
   return null;
 }
 
 export async function askJSON(prompt, { budgetMs = 5 * 60 * 1000, maxTokens = 4000 } = {}) {
   const deadline = Date.now() + budgetMs;
-  const nimKey = process.env.NVIDIA_API_KEY;
-  if (nimKey) {
+  if (process.env.NVIDIA_API_KEY) {
     for (const model of NIM_MODELOS) {
       const left = deadline - Date.now();
       if (left < 20000) break;
-      try {
-        // A minute per model, so a slow or overloaded one still leaves time for the next and for Gemini
-        return await nimRequest(model, prompt, { timeoutMs: Math.min(60000, left), maxTokens });
-      } catch (e) {
-        console.error(`NIM ${model}: ${e.message}`);
-      }
+      // A minute per model, so a slow or overloaded one still leaves time for the next and for Gemini
+      const res = await askNIM(model, prompt, { timeoutMs: Math.min(60000, left), maxTokens });
+      if (res) return res;
     }
   }
-  const gKey = process.env.GEMINI_API_KEY;
-  if (gKey) {
-    let names = GEMINI_FIRST;
-    try {
-      const list = await (await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${gKey}`, { signal: AbortSignal.timeout(15000) })).json();
-      const ok = new Set((list.models || []).filter((m) => (m.supportedGenerationMethods || []).includes("generateContent")).map((m) => m.name));
-      names = GEMINI_FIRST.filter((n) => ok.has(n)).concat([...ok].filter((n) => /flash/.test(n) && !GEMINI_FIRST.includes(n) && !/image|tts|audio|live|embedding/i.test(n)));
-    } catch (e) {}
-    for (const model of names.slice(0, 6)) {
-      const left = deadline - Date.now();
-      if (left < 15000) break;
-      try {
-        const g = await fetch(`https://generativelanguage.googleapis.com/v1beta/${model}:generateContent?key=${gKey}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.2, responseMimeType: "application/json" } }),
-          signal: AbortSignal.timeout(Math.min(90000, left)),
-        });
-        if (!g.ok) throw new Error(`HTTP ${g.status}`);
-        const text = (await g.json()).candidates?.[0]?.content?.parts?.map((x) => x.text).join("") || "";
-        return { model: `Gemini ${model}`, out: parseJson(text) };
-      } catch (e) {
-        console.error(`Gemini ${model}: ${e.message}`);
-      }
-    }
-  }
-  return null;
+  return askGemini(prompt, { deadline });
 }
 
 // Drops sentences with a figure that is not in the source text. Only these are

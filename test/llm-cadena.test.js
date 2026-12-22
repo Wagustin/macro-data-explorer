@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { cuerpoNIM, NIM_MODELOS, REVISORES, askJSON, modelosRevisor, revisarNIM } from "../scripts/llm.js";
+import { cuerpoNIM, NIM_MODELOS, REVISORES, askJSON, modelosRevisor, revisarNIM, modelosSinRespuesta, olvidarModelosSinRespuesta } from "../scripts/llm.js";
 import { modelosFaltantes } from "../scripts/check-nim-models.js";
 
 const RETIRADOS = [
@@ -132,6 +132,93 @@ test("revisarNIM: sin NVIDIA_API_KEY devuelve null sin llamar a la red", async (
   } finally {
     globalThis.fetch = original;
     if (previa !== undefined) process.env.NVIDIA_API_KEY = previa;
+  }
+});
+
+// Respuesta de chat con el JSON dado, o error de timeout como el de AbortSignal.timeout()
+const chatOk = (json) => new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(json) } }] }), { status: 200 });
+const timeout = () => { const e = new Error("The operation was aborted due to timeout"); e.name = "TimeoutError"; throw e; };
+
+test("revisarNIM: un modelo que agota el tiempo o da 429 no se vuelve a llamar en el mismo proceso", async () => {
+  const original = globalThis.fetch;
+  const previo = process.env.NIM_REVIEW_MODEL;
+  delete process.env.NIM_REVIEW_MODEL;
+  olvidarModelosSinRespuesta();
+  const llamadas = [];
+  globalThis.fetch = async (url, opts) => {
+    const { model } = JSON.parse(opts.body);
+    llamadas.push(model);
+    if (model === "minimaxai/minimax-m3.1-flash") timeout();
+    if (model === "qwen/qwen4-35b-a3b") return new Response("busy", { status: 429 });
+    return chatOk({ ok: true, motivo: "" });
+  };
+  try {
+    // Como el 22-dic: redactó Ultra, revisan MiniMax y Qwen. Seis historias.
+    for (let i = 0; i < 6; i++) assert.equal(await conClaves(() => revisarNIM("p", { excluir: "nvidia/nemotron-3-ultra-550b-a55b" })), null);
+    assert.deepEqual(llamadas, ["minimaxai/minimax-m3.1-flash", "qwen/qwen4-35b-a3b"]);
+    assert.deepEqual(modelosSinRespuesta().sort(), ["minimaxai/minimax-m3.1-flash", "qwen/qwen4-35b-a3b"]);
+    // Un HTTP 400 o un JSON roto no apagan el modelo: puede ser cosa de esa petición
+    olvidarModelosSinRespuesta();
+    globalThis.fetch = async () => new Response("bad", { status: 400 });
+    await conClaves(() => revisarNIM("p"));
+    assert.deepEqual(modelosSinRespuesta(), []);
+  } finally {
+    globalThis.fetch = original;
+    olvidarModelosSinRespuesta();
+    if (previo === undefined) delete process.env.NIM_REVIEW_MODEL; else process.env.NIM_REVIEW_MODEL = previo;
+  }
+});
+
+test("askJSON: el redactor que agotó el tiempo se salta en la siguiente llamada", async () => {
+  const original = globalThis.fetch;
+  olvidarModelosSinRespuesta();
+  const llamadas = [];
+  globalThis.fetch = async (url, opts) => {
+    const { model } = JSON.parse(opts.body);
+    llamadas.push(model);
+    if (model === "qwen/qwen4-35b-a3b") timeout();
+    return chatOk({ ok: true });
+  };
+  try {
+    assert.equal((await conClaves(() => askJSON("a"))).model, "nvidia/nemotron-3-ultra-550b-a55b");
+    assert.equal((await conClaves(() => askJSON("b"))).model, "nvidia/nemotron-3-ultra-550b-a55b");
+    assert.deepEqual(llamadas, ["qwen/qwen4-35b-a3b", "nvidia/nemotron-3-ultra-550b-a55b", "nvidia/nemotron-3-ultra-550b-a55b"]);
+  } finally {
+    globalThis.fetch = original;
+    olvidarModelosSinRespuesta();
+  }
+});
+
+test("revisarNIM con gemini: si ningún NIM revisa responde Gemini, salvo que Gemini haya redactado", async () => {
+  const original = globalThis.fetch;
+  const previo = process.env.NIM_REVIEW_MODEL;
+  delete process.env.NIM_REVIEW_MODEL;
+  olvidarModelosSinRespuesta();
+  const urls = [];
+  globalThis.fetch = async (url) => {
+    urls.push(String(url));
+    if (String(url).includes("nvidia.com")) timeout();
+    if (String(url).endsWith("/models?key=g")) return new Response(JSON.stringify({ models: [{ name: "models/gemini-2.5-flash", supportedGenerationMethods: ["generateContent"] }] }), { status: 200 });
+    return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"ok":false,"motivo":"añade una cifra"}' }] } }] }), { status: 200 });
+  };
+  try {
+    const res = await conClaves(async () => {
+      process.env.GEMINI_API_KEY = "g";
+      return revisarNIM("p", { excluir: "nvidia/nemotron-3-ultra-550b-a55b", gemini: true });
+    });
+    assert.deepEqual(res, { modelo: "Gemini models/gemini-2.5-flash", ok: false, motivo: "añade una cifra" });
+    // Sin la opción, o si redactó Gemini, no se pregunta a Gemini
+    urls.length = 0;
+    olvidarModelosSinRespuesta();
+    const sinOpcion = await conClaves(async () => { process.env.GEMINI_API_KEY = "g"; return revisarNIM("p"); });
+    const redactoGemini = await conClaves(async () => { process.env.GEMINI_API_KEY = "g"; return revisarNIM("p", { excluir: "Gemini models/gemini-2.5-flash", gemini: true }); });
+    assert.equal(sinOpcion, null);
+    assert.equal(redactoGemini, null);
+    assert.equal(urls.some((u) => u.includes("generativelanguage")), false);
+  } finally {
+    globalThis.fetch = original;
+    olvidarModelosSinRespuesta();
+    if (previo === undefined) delete process.env.NIM_REVIEW_MODEL; else process.env.NIM_REVIEW_MODEL = previo;
   }
 });
 

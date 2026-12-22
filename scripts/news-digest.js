@@ -5,7 +5,7 @@
 // Every title and note goes through textoValido() before it is published: if a block fails, the
 // model rewrites that block once; if it fails again, the story keeps only the headline of its
 // first source, with no note of our own.
-// A second model (another NVIDIA NIM model, from modelosRevisor() in llm.js) then reviews each drafted block
+// A second model (another NVIDIA NIM model from modelosRevisor() in llm.js, Gemini as last resort) reviews each drafted block
 // against the headlines of its sources; a rejected block is rewritten once with the reason and
 // reviewed again. The verdict is kept in each block's "revision" field for auditing (not shown
 // in the email). If the reviewer is unavailable, a block is published only if it passes
@@ -140,7 +140,8 @@ async function redactarConModelo(h, used, recent, motivo) {
 
 // Segundo control: tras redactar cada bloque, OTRO modelo de NVIDIA NIM (distinto del redactor)
 // compara el título y la nota con los titulares de sus fuentes. 30 s por modelo; si el primero no
-// responde, el siguiente de REVISORES. Sin clave o si ninguno responde devuelve null (revisor no disponible).
+// responde, el siguiente de REVISORES y, como último recurso, Gemini (nunca si redactó Gemini). Si ninguno
+// responde devuelve null (revisor no disponible).
 // El modelo que redactó la historia queda fuera del revisor (modeloRedactor, fijado en main()).
 let modeloRedactor = null;
 
@@ -165,7 +166,7 @@ Devuelve SOLO este JSON:
 }
 
 function revisorNIM(titulo, nota, used, recent) {
-  return revisarNIM(promptRevision(titulo, nota, used, recent), { excluir: modeloRedactor });
+  return revisarNIM(promptRevision(titulo, nota, used, recent), { excluir: modeloRedactor, gemini: true });
 }
 
 export async function construirHistoria(h, recent, clasif, redactar = redactarConModelo, revisar = revisorNIM) {
