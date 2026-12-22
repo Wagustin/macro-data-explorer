@@ -86,7 +86,7 @@ jobs:
       - name: Precomputar PerData Engine (1 a 48 meses)
         timeout-minutes: 10
         env:
-          ENGINE_SOMBRA_K_LIMA: "0" # Sombra del K de Lima recalibrado; "1" la activa (no publica nada)
+          ENGINE_SOMBRA_K_LIMA: "1" # Sombra del K de Lima recalibrado: activa; solo escribe data/sombra/k-lima.json, no publica nada
         run: node scripts/precompute-engine.js
 
       - name: Validar proyecciones antes de publicar
