@@ -457,3 +457,46 @@ test("validateForecasts añade saltos_sospechosos al informe sin cambiar la deci
   assert.equal(exito, true);
   assert.equal(validRows.length, 96);
 });
+
+// PEN=X con 48 filas válidas y AAA.LM con 47 válidas y una inválida (p50 NaN en el plazo 48).
+function casoParcial(opciones = {}) {
+  const history = { "PEN=X": serieLima(), "AAA.LM": serieLima() };
+  const rows = [
+    ...Array.from({ length: 48 }, (_, i) => makeRow("PEN=X", i + 1, 10)),
+    ...Array.from({ length: 47 }, (_, i) => makeRow("AAA.LM", i + 1, 10)),
+    makeRow("AAA.LM", 48, 10, { p50: NaN }),
+  ];
+  return validateForecasts({ rows, history, previousCount: 96, now: NOW, ...opciones });
+}
+
+test("con porSimbolo, una fila inválida aparta todas las filas de su símbolo", () => {
+  const { validRows, report, exito } = casoParcial({ porSimbolo: true });
+  assert.equal(validRows.some((r) => r.symbol === "AAA.LM"), false);
+  assert.equal(validRows.length, 48);
+  assert.deepEqual(report.simbolos_incompletos, ["AAA.LM"]);
+  assert.equal(report.filas_arrastradas, 47);
+  assert.ok(report.detalles_arrastradas.every((d) => d.reason === "simbolo_incompleto" && d.symbol === "AAA.LM"));
+  assert.equal(report.descartadas, 1);
+  assert.deepEqual(report.simbolos_faltantes, []);
+  assert.equal(report.cobertura_ok, true);
+  assert.equal(exito, true);
+});
+
+test("con porSimbolo la decisión de publicar es la misma que sin la opción", () => {
+  const sin = casoParcial();
+  const con = casoParcial({ porSimbolo: true });
+  assert.equal(con.exito, sin.exito);
+  assert.equal(con.report.cobertura_ok, sin.report.cobertura_ok);
+  assert.equal(con.report.frescura_ok, sin.report.frescura_ok);
+  assert.equal(con.report.descartadas, sin.report.descartadas);
+  assert.deepEqual(con.report.simbolos_incompletos, ["AAA.LM"]);
+});
+
+test("sin porSimbolo (interruptor apagado) se publican las filas válidas de AAA.LM como hoy", () => {
+  const { validRows, report, exito } = casoParcial();
+  assert.equal(validRows.filter((r) => r.symbol === "AAA.LM").length, 47);
+  assert.equal(validRows.length, 95);
+  assert.deepEqual(report.simbolos_incompletos, []);
+  assert.equal(report.filas_arrastradas, 0);
+  assert.equal(exito, true);
+});

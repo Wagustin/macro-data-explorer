@@ -124,7 +124,7 @@ export function validateRow(row) {
   return { valid: true, suspicious, logRatio, threshold };
 }
 
-export function validateForecasts({ rows, history = {}, previousCount = null, previousModel = ENGINE.id, now = Date.now(), timesfm = undefined, estados = {} }) {
+export function validateForecasts({ rows, history = {}, previousCount = null, previousModel = ENGINE.id, now = Date.now(), timesfm = undefined, estados = {}, porSimbolo = false }) {
   const t0 = Date.now();
   const totalRows = Array.isArray(rows) ? rows.length : 0;
   const validRows = [];
@@ -158,6 +158,14 @@ export function validateForecasts({ rows, history = {}, previousCount = null, pr
     .map(([sym]) => sym);
 
   const symbolsWithRows = new Set(validRows.map((r) => r.symbol));
+
+  // Validación por símbolo (opcional): si una fila de un símbolo se descarta, se apartan todas sus filas.
+  // Esas filas ya están contadas como cumplidas en la cobertura y el símbolo no pasa a faltante,
+  // así que la decisión de publicar es la misma que sin la opción; solo cambia qué se publica.
+  const simbolosIncompletos = new Set(porSimbolo ? discarded.map((d) => d.symbol) : []);
+  const arrastradas = validRows
+    .filter((r) => simbolosIncompletos.has(r.symbol))
+    .map((r) => ({ symbol: r.symbol, horizon: r.horizon, reason: "simbolo_incompleto" }));
   const missingSymbols = sufficientSymbols.filter((sym) => !symbolsWithRows.has(sym) && !sinNegociacion.has(sym));
   const sinDatos = sufficientSymbols.filter((sym) => !rows.some((r) => r.symbol === sym));
 
@@ -169,7 +177,7 @@ export function validateForecasts({ rows, history = {}, previousCount = null, pr
   const sameModelPreviousCount = previousModel === ENGINE.id && previousCount > 0 ? previousCount : null;
   const benchmarkCount = sameModelPreviousCount || (sufficientSymbols.length > 0 ? sufficientSymbols.length * 48 : totalRows);
   // Set-aside rows count as accounted for, so the first day of the exclusion does not fail coverage
-  if (benchmarkCount > 0 && validRows.length + filasSinNegociacion < 0.9 * benchmarkCount) {
+  if (benchmarkCount > 0 && validRows.length + filasSinNegociacion + arrastradas.length < 0.9 * benchmarkCount) {
     cobertura_ok = false;
   }
 
@@ -190,7 +198,7 @@ export function validateForecasts({ rows, history = {}, previousCount = null, pr
     if (stale) staleSymbols.push({ symbol: sym, lastDate, ageDays: Number(ageDays.toFixed(1)), thresholdDays });
   }
   const frescura_ok = symbolsWithRows.size === 0 || staleSymbols.length <= symbolsWithRows.size * 0.2;
-  const publishableRows = validRows.filter((row) => !sinNegociacion.has(row.symbol) && freshnessBySymbol.get(row.symbol) !== false);
+  const publishableRows = validRows.filter((row) => !sinNegociacion.has(row.symbol) && !simbolosIncompletos.has(row.symbol) && freshnessBySymbol.get(row.symbol) !== false);
 
   const filasEvaluadas = totalRows - filasSinNegociacion;
   const pctDescartadas = filasEvaluadas > 0 ? (discarded.length / filasEvaluadas) * 100 : 0;
@@ -223,6 +231,9 @@ export function validateForecasts({ rows, history = {}, previousCount = null, pr
     simbolos_viejos: staleSymbols,
     simbolos_sin_negociacion: [...sinNegociacion].sort(),
     sin_negociacion: sinNegociacion.size,
+    simbolos_incompletos: [...simbolosIncompletos].sort(),
+    filas_arrastradas: arrastradas.length,
+    detalles_arrastradas: arrastradas.slice(0, 50),
     saltos_sospechosos: {
       total: saltos.length,
       simbolos: [...new Set(saltos.map((s) => s.symbol))].sort(),
@@ -296,7 +307,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.warn(`Aviso: no existe ${estadosPath}; no se excluyen acciones sin negociación.`);
   }
 
-  const { validRows, report, exito } = validateForecasts({ rows, history, previousCount, timesfm, estados });
+  // Interruptores apagados por defecto; solo se leen aquí, en el punto de entrada CLI.
+  const porSimbolo = process.env.PERDATA_VALIDAR_POR_SIMBOLO === "1";
+  const { validRows, report, exito } = validateForecasts({ rows, history, previousCount, timesfm, estados, porSimbolo });
 
   fs.writeFileSync(reportPath, JSON.stringify(report, null, 2));
 
