@@ -1,18 +1,19 @@
 {
-  "actualizado": "2026-12-21T20:15:07.860Z",
+  "actualizado": "2026-12-22T11:28:23.152Z",
   "timesfm": {
     "ok": true,
     "error": null
   },
+  "timesfm_ok": true,
   "model": "perdata-engine-v6",
   "filas": 7536,
-  "validas": 7379,
-  "descartadas": 157,
-  "pct_descartadas": 2.08,
+  "validas": 4341,
+  "descartadas": 123,
+  "pct_descartadas": 2.76,
   "sospechosas": 0,
   "simbolos_sin_datos": 0,
   "simbolos_totales": 157,
-  "tiempo_ms": 59,
+  "tiempo_ms": 57,
   "cobertura_ok": true,
   "frescura_ok": true,
   "exito": true,
@@ -29,7 +30,7 @@
       "symbol": "AENZAC1.LM",
       "horizon": 27,
       "reason": "absurd_width",
-      "width": 45.375
+      "width": 45.37760416666667
     },
     {
       "index": 555,
@@ -263,112 +264,377 @@
       "width": 86.77692307692308
     },
     {
-      "index": 1198,
+      "index": 1177,
       "symbol": "IPCHBC1.LM",
-      "horizon": 47,
+      "horizon": 26,
       "reason": "absurd_width",
-      "width": 45.723214285714285
+      "width": 66.38
     },
     {
-      "index": 1199,
+      "index": 1178,
       "symbol": "IPCHBC1.LM",
-      "horizon": 48,
+      "horizon": 27,
       "reason": "absurd_width",
-      "width": 59.913043478260875
+      "width": 69.50000000000001
     },
     {
-      "index": 2240,
-      "symbol": "MOROCOC1.LM",
+      "index": 1179,
+      "symbol": "IPCHBC1.LM",
+      "horizon": 28,
+      "reason": "absurd_width",
+      "width": 97.28571428571429
+    },
+    {
+      "index": 1180,
+      "symbol": "IPCHBC1.LM",
+      "horizon": 29,
+      "reason": "absurd_width",
+      "width": 107.09375
+    },
+    {
+      "index": 1181,
+      "symbol": "IPCHBC1.LM",
+      "horizon": 30,
+      "reason": "absurd_width",
+      "width": 225.8125
+    },
+    {
+      "index": 1182,
+      "symbol": "IPCHBC1.LM",
+      "horizon": 31,
+      "reason": "absurd_width",
+      "width": 164.95454545454544
+    },
+    {
+      "index": 1183,
+      "symbol": "IPCHBC1.LM",
+      "horizon": 32,
+      "reason": "absurd_width",
+      "width": 107.30303030303031
+    },
+    {
+      "index": 1184,
+      "symbol": "IPCHBC1.LM",
       "horizon": 33,
       "reason": "absurd_width",
-      "width": 54.15766738660907
+      "width": 87.8
     },
     {
-      "index": 2241,
-      "symbol": "MOROCOC1.LM",
+      "index": 1185,
+      "symbol": "IPCHBC1.LM",
       "horizon": 34,
       "reason": "absurd_width",
-      "width": 52.36434108527132
+      "width": 92.97368421052632
     },
     {
-      "index": 2242,
-      "symbol": "MOROCOC1.LM",
+      "index": 1186,
+      "symbol": "IPCHBC1.LM",
       "horizon": 35,
       "reason": "absurd_width",
-      "width": 67.86529126213593
+      "width": 89.43589743589745
     },
     {
-      "index": 2243,
-      "symbol": "MOROCOC1.LM",
+      "index": 1187,
+      "symbol": "IPCHBC1.LM",
       "horizon": 36,
       "reason": "absurd_width",
-      "width": 80.8
+      "width": 100.57142857142857
     },
     {
-      "index": 2244,
-      "symbol": "MOROCOC1.LM",
+      "index": 1188,
+      "symbol": "IPCHBC1.LM",
       "horizon": 37,
       "reason": "absurd_width",
-      "width": 146.6990291262136
+      "width": 106.51515151515152
     },
     {
-      "index": 2245,
-      "symbol": "MOROCOC1.LM",
+      "index": 1189,
+      "symbol": "IPCHBC1.LM",
       "horizon": 38,
       "reason": "absurd_width",
-      "width": 167.19565217391306
+      "width": 134.7037037037037
     },
     {
-      "index": 2246,
-      "symbol": "MOROCOC1.LM",
+      "index": 1190,
+      "symbol": "IPCHBC1.LM",
       "horizon": 39,
       "reason": "absurd_width",
-      "width": 156.06965174129354
+      "width": 129.92857142857144
     },
     {
-      "index": 2247,
-      "symbol": "MOROCOC1.LM",
+      "index": 1191,
+      "symbol": "IPCHBC1.LM",
       "horizon": 40,
       "reason": "absurd_width",
-      "width": 179.89014084507045
-    },
-    {
-      "index": 2248,
-      "symbol": "MOROCOC1.LM",
-      "horizon": 41,
-      "reason": "absurd_width",
-      "width": 220.2622950819672
-    },
-    {
-      "index": 2249,
-      "symbol": "MOROCOC1.LM",
-      "horizon": 42,
-      "reason": "absurd_width",
-      "width": 372.3259668508287
-    },
-    {
-      "index": 2250,
-      "symbol": "MOROCOC1.LM",
-      "horizon": 43,
-      "reason": "absurd_width",
-      "width": 574.225
-    },
-    {
-      "index": 2251,
-      "symbol": "MOROCOC1.LM",
-      "horizon": 44,
-      "reason": "absurd_width",
-      "width": 648.0280373831777
-    },
-    {
-      "index": 2252,
-      "symbol": "MOROCOC1.LM",
-      "horizon": 45,
-      "reason": "absurd_width",
-      "width": 632.2612612612612
+      "width": 75.04081632653062
     }
   ],
   "detalles_sospechosas": [],
   "simbolos_faltantes": [],
-  "simbolos_viejos": []
+  "simbolos_viejos": [],
+  "simbolos_sin_negociacion": [
+    "ALICORI1.LM",
+    "ANDAHUC1.LM",
+    "ANDEXBC1.LM",
+    "ASJUANC1.LM",
+    "ATACOAC1.LM",
+    "AUSTRAC1.LM",
+    "BPICHC1.LM",
+    "BPICHPC1.LM",
+    "CAVALIC1.LM",
+    "CAYALTC1.LM",
+    "CHUCARC1.LM",
+    "COCESUC1.LM",
+    "COCESUI1.LM",
+    "CRECAPC1.LM",
+    "CRETEXC1.LM",
+    "CRETEXI1.LM",
+    "EGEPIBC1.LM",
+    "ELCOMEI1.LM",
+    "ENPACIC1.LM",
+    "ENPACII1.LM",
+    "ESUREBC1.LM",
+    "ETERNII1.LM",
+    "ETNAI1.LM",
+    "FCONFIC1.LM",
+    "FCREDIC1.LM",
+    "FIBCCAP.LM",
+    "FILAMEI1.LM",
+    "FOSSALC1.LM",
+    "FPROEMC1.LM",
+    "FUTURAC1.LM",
+    "FUTURAI1.LM",
+    "GBVLAC1.LM",
+    "GBVLBC1.LM",
+    "GRHOLDC1.LM",
+    "HERMESC1.LM",
+    "HIDROSI1.LM",
+    "IEQSAI1.LM",
+    "IIDEI1.LM",
+    "INDECOI1.LM",
+    "INVCENC1.LM",
+    "INVCORI1.LM",
+    "INVERTC1.LM",
+    "INVFALC1.LM",
+    "ISICC1.LM",
+    "LAIVEBC1.LM",
+    "MIBANC1.LM",
+    "PACIFIC1.LM",
+    "PARAMOC1.LM",
+    "PERENBC1.LM",
+    "PHTBC1.LM",
+    "PIURAC1.LM",
+    "PIURAI1.LM",
+    "POSITIC1.LM",
+    "PUCALAC1.LM",
+    "QUIMPAC1.LM",
+    "QUIMPAI1.LM",
+    "RECORDI1.LM",
+    "SAGAC1.LM",
+    "SEALDC1.LM",
+    "SHOUGEC1.LM",
+    "SNJACIC1.LM",
+    "TUMANC1.LM",
+    "UNITEXC1.LM",
+    "UNITEXI1.LM"
+  ],
+  "sin_negociacion": 64,
+  "simbolos_incompletos": [],
+  "excluidos_por_salto": [],
+  "filas_arrastradas": 0,
+  "detalles_arrastradas": [],
+  "saltos_sospechosos": {
+    "total": 24,
+    "simbolos": [
+      "AIHC1.LM",
+      "ATACOAC1.LM",
+      "CHUCARC1.LM",
+      "EGEPIBC1.LM",
+      "ENPACIC1.LM",
+      "ENPACII1.LM",
+      "ETNAI1.LM",
+      "FOSSALC1.LM",
+      "HIDROSI1.LM",
+      "IIDEI1.LM",
+      "INVCORI1.LM",
+      "INVFALC1.LM",
+      "IPCHAC1.LM",
+      "MICHEI1.LM",
+      "PERENBC1.LM",
+      "PIURAC1.LM",
+      "PIURAI1.LM",
+      "SHPC1.LM",
+      "UNITEXI1.LM"
+    ],
+    "detalle": [
+      {
+        "symbol": "AIHC1.LM",
+        "fecha": "2018-09-01",
+        "anterior": 2.8,
+        "actual": 1,
+        "ratio": 0.3571
+      },
+      {
+        "symbol": "AIHC1.LM",
+        "fecha": "2021-06-01",
+        "anterior": 0.52,
+        "actual": 0.2,
+        "ratio": 0.3846
+      },
+      {
+        "symbol": "CHUCARC1.LM",
+        "fecha": "2018-08-01",
+        "anterior": 3,
+        "actual": 11,
+        "ratio": 3.6667
+      },
+      {
+        "symbol": "CHUCARC1.LM",
+        "fecha": "2019-12-01",
+        "anterior": 11,
+        "actual": 2.8,
+        "ratio": 0.2545
+      },
+      {
+        "symbol": "UNITEXI1.LM",
+        "fecha": "2017-05-01",
+        "anterior": 0.04,
+        "actual": 0.13,
+        "ratio": 3.25
+      },
+      {
+        "symbol": "EGEPIBC1.LM",
+        "fecha": "2023-10-01",
+        "anterior": 22.1,
+        "actual": 7.18,
+        "ratio": 0.3249
+      },
+      {
+        "symbol": "ENPACIC1.LM",
+        "fecha": "2019-02-01",
+        "anterior": 1.38,
+        "actual": 0.27,
+        "ratio": 0.1957
+      },
+      {
+        "symbol": "ENPACII1.LM",
+        "fecha": "2019-01-01",
+        "anterior": 1,
+        "actual": 0.2,
+        "ratio": 0.2
+      },
+      {
+        "symbol": "ETNAI1.LM",
+        "fecha": "2020-04-01",
+        "anterior": 1.4,
+        "actual": 0.5,
+        "ratio": 0.3571
+      },
+      {
+        "symbol": "FOSSALC1.LM",
+        "fecha": "2021-08-01",
+        "anterior": 0.05,
+        "actual": 0.25,
+        "ratio": 5
+      },
+      {
+        "symbol": "FOSSALC1.LM",
+        "fecha": "2021-10-01",
+        "anterior": 0.25,
+        "actual": 1,
+        "ratio": 4
+      },
+      {
+        "symbol": "HIDROSI1.LM",
+        "fecha": "2024-05-01",
+        "anterior": 0.35,
+        "actual": 1,
+        "ratio": 2.8571
+      },
+      {
+        "symbol": "PIURAC1.LM",
+        "fecha": "2018-06-01",
+        "anterior": 0.2,
+        "actual": 0.04,
+        "ratio": 0.2
+      },
+      {
+        "symbol": "PIURAI1.LM",
+        "fecha": "2018-06-01",
+        "anterior": 0.39,
+        "actual": 0.02,
+        "ratio": 0.0513
+      },
+      {
+        "symbol": "IIDEI1.LM",
+        "fecha": "2025-06-01",
+        "anterior": 0.42,
+        "actual": 1.2,
+        "ratio": 2.8571
+      },
+      {
+        "symbol": "INVFALC1.LM",
+        "fecha": "2023-07-01",
+        "anterior": 0.15,
+        "actual": 0.73,
+        "ratio": 4.8667
+      },
+      {
+        "symbol": "INVFALC1.LM",
+        "fecha": "2024-11-01",
+        "anterior": 0.73,
+        "actual": 0.07,
+        "ratio": 0.0959
+      },
+      {
+        "symbol": "INVFALC1.LM",
+        "fecha": "2026-02-01",
+        "anterior": 0.07,
+        "actual": 0.25,
+        "ratio": 3.5714
+      },
+      {
+        "symbol": "INVCORI1.LM",
+        "fecha": "2025-04-01",
+        "anterior": 1,
+        "actual": 3,
+        "ratio": 3
+      },
+      {
+        "symbol": "IPCHAC1.LM",
+        "fecha": "2024-06-01",
+        "anterior": 0.87,
+        "actual": 2.9,
+        "ratio": 3.3333
+      },
+      {
+        "symbol": "MICHEI1.LM",
+        "fecha": "2022-10-01",
+        "anterior": 2.41,
+        "actual": 6.99,
+        "ratio": 2.9004
+      },
+      {
+        "symbol": "ATACOAC1.LM",
+        "fecha": "2026-01-01",
+        "anterior": 0.09,
+        "actual": 0.5,
+        "ratio": 5.5556
+      },
+      {
+        "symbol": "PERENBC1.LM",
+        "fecha": "2018-02-01",
+        "anterior": 1.34,
+        "actual": 14,
+        "ratio": 10.4478
+      },
+      {
+        "symbol": "SHPC1.LM",
+        "fecha": "2021-06-01",
+        "anterior": 5.46,
+        "actual": 25,
+        "ratio": 4.5788
+      }
+    ]
+  }
 }
