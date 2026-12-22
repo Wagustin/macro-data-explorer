@@ -1,11 +1,42 @@
 {
- "actualizado": "2026-12-22T09:38:37.387Z",
+ "actualizado": "2026-12-22T12:33:15.064Z",
  "modelo": "qwen/qwen4-35b-a3b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "SBS e Indecopi investigan a Interbank por caída de servicios",
-   "nota": "La interrupción en los sistemas de Interbank desató investigaciones simultáneas de la SBS y de Indecopi, que podría imponer multas de hasta 2,5 millones de soles. El banco atribuyó la falla a una decisión preventiva ante riesgos tecnológicos y aseguró que los ahorros de sus clientes están seguros, aunque advirtió sobre información falsa que circuló entre usuarios.",
+   "titulo": "BCRP ante posible nueva alza de tasa de interés",
+   "nota": "El BCRP evaluaría subir su tasa de referencia una vez más ante señales de sobrecalentamiento de la economía peruana. Además, el organismo ha elevado la estimación del impacto de El Niño, que podría restar 2,3 puntos al PIB en 2026 y 2027.",
+   "tema": "Dólar y BCRP",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Subir o no subir la tasa: esa es la cuestión",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/subir-o-no-subir-la-tasa-esa-es-la-cuestion-por-hugo-perea-opinion-bbva-research-bcr-noticia/",
+     "fecha": "2026-12-22T12:00:00.000Z"
+    },
+    {
+     "titulo": "BCRP subiría su tasa clave una vez más: ¿la economía peruana se sobrecalienta?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/tu-dinero/bcrp-subiria-su-tasa-clave-una-vez-mas-la-economia-peruana-se-sobrecalienta-noticia/",
+     "fecha": "2026-12-22T10:45:00.000Z"
+    },
+    {
+     "titulo": "BCRP eleva el impacto de El Niño en la economía peruana: restaría 2.3 puntos en 2026 y 2027",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/el-nino-extraordinario-le-restaria-23-puntos-al-crecimiento-del-peru-en-2026-y-2027-segun-el-bcrp-noticia/",
+     "fecha": "2026-12-21T20:40:00.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Interbank bajo investigación por caída de servicios",
+   "nota": "La SBS y el Indecopi investigan a Interbank tras una interrupción en sus servicios digitales. El banco afirmó que la falla no tiene relación con eventos anteriores y ya normalizó su aplicación móvil.",
    "tema": "Bolsa y empresas",
    "empresas": [
     "INTERBC1"
@@ -40,54 +71,6 @@
      "fuente": "Agencia Andina",
      "url": "https://andina.pe/agencia/noticia-sbs-realiza-seguimiento-a-interrupcion-servicios-interbank-1104567.aspx",
      "fecha": "2026-12-21T19:49:24.000Z"
-    },
-    {
-     "titulo": "SBS anuncia seguimiento a la interrupción de servicios financieros de Interbank",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/sbs-anuncia-seguimiento-a-la-interrupcion-de-servicios-financieros-de-interbank-l-ultimas-noticia/",
-     "fecha": "2026-12-21T19:05:40.000Z"
-    },
-    {
-     "titulo": "Interbank: ¿qué pasó con la caída de sus servicios, qué canales siguen afectados y cuándo volverán a operar?",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/21/interbank-que-paso-con-la-caida-de-sus-servicios-que-canales-siguen-afectados-y-cuando-volveran-a-operar/",
-     "fecha": "2026-12-21T18:56:35.000Z"
-    },
-    {
-     "titulo": "Interbank advierte de información falsa: banco garantiza seguridad de ahorros y productos",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-interbank-advierte-informacion-falsa-banco-garantiza-seguridad-ahorros-y-productos-1104558.aspx",
-     "fecha": "2026-12-21T18:13:30.000Z"
-    },
-    {
-     "titulo": "Indecopi investiga a Interbank tras caída de sus servicios y advierte posibles sanciones de hasta S/ 2,4 millones",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/21/indecopi-investiga-a-interbank-tras-caida-de-sus-servicios-y-advierte-posibles-sanciones-de-hasta-s-24-millones/",
-     "fecha": "2026-12-21T17:58:55.000Z"
-    },
-    {
-     "titulo": "Caída de Interbank: todo lo que se sabe sobre el mensaje falso que circula entre clientes",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/21/caida-de-interbank-todo-lo-que-se-sabe-sobre-el-mensaje-falso-que-circula-entre-clientes/",
-     "fecha": "2026-12-21T17:55:40.000Z"
-    },
-    {
-     "titulo": "Indecopi investiga si Interbank brindó un servicio idóneo e informó oportunamente a sus usuarios sobre fallas en sus servicios",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/indecopi-investiga-si-interbank-brindo-un-servicio-idoneo-e-informo-oportunamente-a-sus-usuarios-sobre-fallas-en-sus-servicios-l-ultimas-noticia/",
-     "fecha": "2026-12-21T17:52:15.000Z"
-    },
-    {
-     "titulo": "Interbank atribuye caída de sus servicios a una decisión preventiva: banco asegura que ahorros están seguros",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/21/interbank-atribuye-caida-de-sus-servicios-a-una-decision-preventiva-banco-asegura-que-ahorros-estan-seguros-hnews-1066884",
-     "fecha": "2026-12-21T17:40:56.000Z"
-    },
-    {
-     "titulo": "Interbank justifica caída de sus servicios por “decisión preventiva” ante riesgos tecnológicos: Indecopi podría multarla con hasta S/2,5 millones",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/economia/economia/interbank-justifica-caida-de-sus-servicios-por-decision-preventiva-ante-riesgos-tecnologicos-indecopi-podria-multarla-con-hasta-s-25-millones-noticia-1723778",
-     "fecha": "2026-12-21T17:39:43.000Z"
     }
    ],
    "revision": {
@@ -97,66 +80,8 @@
    }
   },
   {
-   "titulo": "BCRP eleva impacto de El Niño en la economía peruana",
-   "nota": "El BCRP estimó que el Fenómeno El Niño podría restar 2,3 puntos al crecimiento económico en 2026 y 2027. Aun así, el BCP proyecta que la economía peruana mantendría una expansión de 3% anual en ese período, aunque enfrenta mayores riesgos por el fenómeno.",
-   "tema": "Dólar y BCRP",
-   "empresas": [
-    "CREDITC1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "BCRP eleva el impacto de El Niño en la economía peruana: restaría 2.3 puntos en 2026 y 2027",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/el-nino-extraordinario-le-restaria-23-puntos-al-crecimiento-del-peru-en-2026-y-2027-segun-el-bcrp-noticia/",
-     "fecha": "2026-12-21T20:40:00.000Z"
-    },
-    {
-     "titulo": "BCP: economía peruana crecería 3% en 2027, pero enfrenta mayores riesgos por Fenómeno El Niño",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/bcp-economia-peruana-creceria-3-en-2027-pero-enfrenta-mayores-riesgos-por-fenomeno-el-nino-l-ultimas-noticia/",
-     "fecha": "2026-12-21T19:52:19.000Z"
-    },
-    {
-     "titulo": "BCP proyecta que economía peruana mantendría expansión y crecería 3% en 2026 y 2027",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-bcp-proyecta-economia-peruana-mantendria-expansion-y-creceria-3-2026-y-2027-1104519.aspx",
-     "fecha": "2026-12-21T18:35:25.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Inflación cerraría 2026 en torno a 7% y se aceleraría",
-   "nota": "Los precios al alza presionarían la inflación, que cerraría el año alrededor de 7% y tendería a acelerarse durante el verano. En paralelo, el precio promedio de la papa única registró un aumento de 97,9% en los últimos 30 días.",
-   "tema": "Economía y fiscal",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Precio promedio de la papa al alza: Aumento en papa única es de 97,9% en los últimos 30 días, ¿qué está pasando y por qué?",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/precio-promedio-de-la-papa-al-alza-aumento-en-papa-unica-es-de-979-en-los-ultimos-30-dias-que-esta-pasando-y-por-que-noticia/",
-     "fecha": "2026-12-22T00:15:45.000Z"
-    },
-    {
-     "titulo": "Precios al alza: inflación cerraría el 2026 en alrededor de 7% y se aceleraría en verano",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/precios-al-alza-inflacion-cerraria-el-2026-en-alrededor-de-7-y-se-aceleraria-en-verano-segun-proyecciones-del-bcp-noticia/",
-     "fecha": "2026-12-21T18:19:18.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Chavimochic III: proyectos de infraestructura avanzan con fuerza",
-   "nota": "El proyecto Chavimochic III, paralizado durante una década, alista la adjudicación total para 2027 y podría generar entre 400.000 y 500.000 empleos en La Libertad según distintas autoridades. En el mismo frente de infraestructura, ProInversión informó que el nuevo terminal portuario de Chimbote atraerá una inversión de 286,2 millones de dólares.",
+   "titulo": "Chavimochic III avanza con promesas de empleo masivo",
+   "nota": "El proyecto Chavimochic III, paralizado por una década, genera expectativas de entre 400.000 y 500.000 empleos en La Libertad según distintas autoridades. La adjudicación total se prevén para 2027, con la presa como paso clave.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
@@ -179,12 +104,6 @@
      "fecha": "2026-12-22T01:20:53.000Z"
     },
     {
-     "titulo": "ProInversión: nuevo terminal portuario de Chimbote atraerá inversión de US$ 286.2 millones",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-proinversion-nuevo-terminal-portuario-chimbote-atraera-inversion-2862-millones-1104577.aspx",
-     "fecha": "2026-12-21T22:00:00.000Z"
-    },
-    {
      "titulo": "Chavimochic alista adjudicación total en 2027: da paso clave con presa y esto es lo que viene",
      "fuente": "Gestión",
      "url": "https://gestion.pe/economia/chavimochic-da-paso-con-presa-palo-redondo-mientras-se-alista-para-adjudicacion-total-en-el-2027-lo-que-viene-en-peru-segun-el-midagri-noticia/",
@@ -198,22 +117,30 @@
    }
   },
   {
-   "titulo": "Oro cae ante temores inflacionarios y expectativas de la Fed",
-   "nota": "El precio del oro retrocedió en los mercados internacionales presionado por temores de inflación y expectativas de nuevas alzas de tasas por parte de la Reserva Federal. En contraste, el cobre subió 0,8% y el estaño avanzó 2,3% en la cotización internacional.",
+   "titulo": "Cobre y metales internacionales bajo presión geopolítica",
+   "nota": "El cobre se mantiene cerca de los 12.000 dólares por tonelada ante riesgos de suministro en Chile y el Congo. En el frente local, Simsa renovó un contrato de diez años con Korea Zinc para zinc peruano.",
    "tema": "Minería y metales",
-   "empresas": [],
+   "empresas": [
+    "MOROCOC1"
+   ],
    "fuentes": [
     {
-     "titulo": "El oro cae ante temores de inflación y expectativas de nuevas alzas de tasas de la Fed",
+     "titulo": "El cobre oscila cerca de US$12.000 por tonelada ante riesgos de suministro en Chile y el Congo",
      "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mercados/el-oro-cae-ante-temores-de-inflacion-y-expectativas-de-nuevas-alzas-de-tasas-de-la-fed/",
-     "fecha": "2026-12-22T05:17:56.000Z"
+     "url": "https://www.bloomberglinea.com/mercados/el-cobre-oscila-cerca-de-us12000-por-tonelada-ante-riesgos-de-suministro-en-chile-y-el-congo/",
+     "fecha": "2026-12-22T09:55:36.000Z"
     },
     {
      "titulo": "Minem: cobre sube 0.8% y estaño avanza 2.3% en cotización internacional",
      "fuente": "Agencia Andina",
      "url": "https://andina.pe/agencia/noticia-minem-cobre-sube-08-y-estano-avanza-23-cotizacion-internacional-1104589.aspx",
      "fecha": "2026-12-22T03:00:00.000Z"
+    },
+    {
+     "titulo": "Zinc peruano para Corea: Simsa renueva contrato de diez años con Korea Zinc",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/empresas/simsa-firma-contrato-por-diez-anos-con-korea-zinc-tras-reactivar-la-mina-san-vicente-noticia/",
+     "fecha": "2026-12-21T23:19:55.000Z"
     }
    ],
    "revision": {
@@ -223,8 +150,8 @@
    }
   },
   {
-   "titulo": "Producción eléctrica repunta pero distribución está al límite",
-   "nota": "La generación eléctrica en el Perú muestra un repunte, aunque la distribución de energía se encuentra al tope de su capacidad, lo que abre riesgos en el horizonte operativo del sector.",
+   "titulo": "Producción eléctrica repunta pero distribución llega al límite",
+   "nota": "La generación eléctrica en el país muestra un repunte, aunque la distribución opera al tope de su capacidad, lo que abre riesgos en el horizonte del sector.",
    "tema": "Energía",
    "empresas": [],
    "fuentes": [
@@ -233,6 +160,31 @@
      "fuente": "Gestión",
      "url": "https://gestion.pe/economia/produccion-electrica-repunta-en-noviembre-pero-su-distribucion-esta-al-tope-peru-podria-enfrentar-apagones-u-otros-riesgos-noticia/",
      "fecha": "2026-12-22T01:18:00.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Geopolítica tensa: Irán ataca base en Kuwait",
+   "nota": "Irán lanzó un ataque contra una base militar en Kuwait para destruir sistemas antimisiles estadounidenses. En paralelo, Wall Street cerró al alza en una sesión mitigada por el sector de semiconductores.",
+   "tema": "Mundo",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Irán ataca una base militar en Kuwait para destruir sistemas antimisiles de EE. UU.",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/mundo/actualidad/iran-ataca-una-base-militar-en-kuwait-para-destruir-sistemas-antimisiles-de-ee-uu-noticia-1723849",
+     "fecha": "2026-12-22T04:14:04.000Z"
+    },
+    {
+     "titulo": "Wall Street cierra al alza en una sesión mitigada por los semiconductores",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/mercados/wall-street-cierra-al-alza-en-una-sesion-mitigada-por-los-semiconductores-l-mercados-l-wall-street-l-ultimas-noticia/",
+     "fecha": "2026-12-21T22:13:34.000Z"
     }
    ],
    "revision": {
