@@ -876,7 +876,8 @@ const SECTOR_ACTIVIDAD = {
   "DIVERSAS": "actividades empresariales multisectoriales o holding de inversiones corporativas en diversos rubros comerciales y de servicios en el Perú."
 };
 
-function generateCompanyTextBlock(e, primaryValor) {
+// tieneRango: the page shows PerData Engine's expected range for this security (same source as the range block).
+function generateCompanyTextBlock(e, primaryValor, tieneRango = false) {
   const status = issuerStatuses[e.codigoBVL] || {};
   const ruc = rucs[e.codigoBVL] || null;
   const rawSector = String(e.sector || "DIVERSAS").toUpperCase();
@@ -963,7 +964,12 @@ function generateCompanyTextBlock(e, primaryValor) {
   // 6. Si tiene proyección en PerData
   const hasProyeccion = status.estado ? status.estado === "con_proyeccion" : Boolean(primaryValor.simbolo_proyeccion);
   let p6 = "";
-  if (hasProyeccion && primaryValor.simbolo_proyeccion) {
+  if (tieneRango) {
+    const serie = primaryValor.simbolo_proyeccion
+      ? ` bajo el identificador de serie ${primaryValor.simbolo_proyeccion}`
+      : "";
+    p6 = `Esta página muestra el rango esperado de PerData Engine para este valor${serie}, que estima rangos probables de precio a distintos horizontes a partir de la serie histórica de cierres.`;
+  } else if (hasProyeccion && primaryValor.simbolo_proyeccion) {
     p6 = `Esta compañía cuenta con cobertura estadística y proyección cuantitativa en el motor analítico de PerData Engine bajo el identificador de serie ${primaryValor.simbolo_proyeccion}, lo que permite modelar rangos probables de precio a diferentes horizontes mediante distribución empírica y calibración probabilística sin supuestos arbitrarios.`;
   } else {
     p6 = `Actualmente esta empresa no dispone de estimación de proyección algorítmica en PerData Engine debido a que no cumple con el umbral mínimo de liquidez continua e historial diario ininterrumpido requerido para calibrar los modelos predictivos del sistema.`;
@@ -1013,10 +1019,24 @@ function buildFichas() {
     for (const v of e.valores) {
       totalFichas++;
       const nemo = v.nemonico;
-      const textInfo = generateCompanyTextBlock(e, v);
-
       const dateStr = issuerStatus.ultima_fecha || v.fechaUltimaNegociacion || e.fechaUltimaNegociacion;
       const hasPrice = issuerStatus.ultimo_cierre != null;
+      const currency = issuerStatus.moneda || v.moneda || "S/";
+      const close = Number(issuerStatus.ultimo_cierre);
+
+      // Rango esperado de PerData Engine: solo en los valores que ya muestran precio.
+      // Se calcula antes del perfil para que perfil, datos y estado usen la misma fuente.
+      let rangoHtml = null;
+      if (rangos && rangos.valores && hasPrice && Number.isFinite(close) && close > 0) {
+        rangoHtml = bloqueRango(rangos.valores[nemo], {
+          moneda: currency,
+          hoy,
+          ultimoDia: rangos.ultimo_dia,
+        }) || null;
+      }
+      const tieneRango = Boolean(rangoHtml && rangoHtml.includes("rango-linea"));
+      const textInfo = generateCompanyTextBlock(e, v, tieneRango);
+
       const isRecent = dateStr && (now - new Date(dateStr + "T00:00:00Z").getTime()) <= days30;
       const isIndexable = textInfo.wordCount > 300 && hasPrice && isRecent;
 
@@ -1032,8 +1052,6 @@ function buildFichas() {
       const desc = buildDesc(name, nemo);
       const canonical = `https://perdata.site/empresa/${encodeURIComponent(nemo)}`;
       const hasProyeccion = Boolean(v.simbolo_proyeccion);
-      const currency = issuerStatus.moneda || v.moneda || "S/";
-      const close = Number(issuerStatus.ultimo_cierre);
       const priceText = Number.isFinite(close) ? `${currency} ${close.toFixed(close < 1 ? 3 : 2)}` : "—";
       const validDate = dateStr ? new Date(`${dateStr}T00:00:00Z`) : null;
       const dateParts = validDate && !Number.isNaN(validDate.getTime())
@@ -1042,7 +1060,7 @@ function buildFichas() {
       const priceDateText = Number.isFinite(close) ? `Cierre del ${dateParts}` : (dateStr ? `Última negociación: ${dateParts}` : "Sin operaciones recientes");
 
       let statusMsg = "";
-      if (hasProyeccion) {
+      if (hasProyeccion || tieneRango) {
         statusMsg = "Con proyección PerData Engine";
       } else if (issuerStatus.estado === "poca_liquidez") {
         statusMsg = `Cotiza poco · último cierre ${priceText} (${dateParts})`;
@@ -1132,24 +1150,17 @@ function buildFichas() {
       }
 
       // Rango esperado de PerData Engine: solo en los valores que ya muestran precio
-      if (rangos && rangos.valores && hasPrice && Number.isFinite(close) && close > 0) {
-        const rangoHtml = bloqueRango(rangos.valores[nemo], {
-          moneda: currency,
-          hoy,
-          ultimoDia: rangos.ultimo_dia,
-        });
-        if (rangoHtml) {
+      if (rangoHtml) {
+        fichaHtml = fichaHtml.replace(
+          '<div class="section hidden" id="rangoSection"></div>',
+          () => `<div class="section" id="rangoSection">${rangoHtml}</div>`
+        );
+        // Con rango a la vista no se contradice: el aviso «Sin proyección: …» se oculta.
+        if (tieneRango) {
           fichaHtml = fichaHtml.replace(
-            '<div class="section hidden" id="rangoSection"></div>',
-            () => `<div class="section" id="rangoSection">${rangoHtml}</div>`
+            '<p id="proyeccionDisabled" class="text-xs text-ink-soft mt-2 text-center">',
+            '<p id="proyeccionDisabled" class="hidden text-xs text-ink-soft mt-2 text-center">'
           );
-          // Con rango a la vista no se contradice: el aviso «Sin proyección: …» se oculta.
-          if (rangoHtml.includes("rango-linea")) {
-            fichaHtml = fichaHtml.replace(
-              '<p id="proyeccionDisabled" class="text-xs text-ink-soft mt-2 text-center">',
-              '<p id="proyeccionDisabled" class="hidden text-xs text-ink-soft mt-2 text-center">'
-            );
-          }
         }
       }
 
@@ -1169,8 +1180,8 @@ function buildFichas() {
       fichaHtml = fichaHtml.replace(/<p class="dato-val" id="datoNemonico">—<\/p>/, `<p class="dato-val" id="datoNemonico">${escapeHtml(nemo)}</p>`);
       fichaHtml = fichaHtml.replace(/<p class="dato-val" id="datoMoneda">—<\/p>/, `<p class="dato-val" id="datoMoneda">${escapeHtml(v.moneda || "S/")}</p>`);
       fichaHtml = fichaHtml.replace(/<p class="dato-val" id="datoSimboloProyeccion">—<\/p>/, `<p class="dato-val" id="datoSimboloProyeccion">${escapeHtml(v.simbolo_proyeccion || "—")}</p>`);
-      fichaHtml = fichaHtml.replace(/<p class="dato-val" id="datoProyeccion">—<\/p>/, `<p class="dato-val" id="datoProyeccion">${hasProyeccion ? "Sí (calibrada)" : "No"}</p>`);
-      fichaHtml = fichaHtml.replace(/<p class="dato-val" id="datoFecha">—<\/p>/, `<p class="dato-val" id="datoFecha">${escapeHtml(v.fechaUltimaNegociacion || "—")}</p>`);
+      fichaHtml = fichaHtml.replace(/<p class="dato-val" id="datoProyeccion">—<\/p>/, `<p class="dato-val" id="datoProyeccion">${hasProyeccion || tieneRango ? "Sí (calibrada)" : "No"}</p>`);
+      fichaHtml = fichaHtml.replace(/<p class="dato-val" id="datoFecha">—<\/p>/, `<p class="dato-val" id="datoFecha">${escapeHtml(dateStr || "—")}</p>`);
       fichaHtml = fichaHtml.replace(/<p class="dato-val" id="datoActiva">—<\/p>/, `<p class="dato-val" id="datoActiva">${isActivaIssuer ? "Sí" : "No"}</p>`);
 
       // Perfil Empresa content
