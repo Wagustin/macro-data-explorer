@@ -1,5 +1,5 @@
 const PREFIX = "backups/";
-const TABLES = [
+export const TABLES = [
   "users",
   "boletin_suscriptores",
   "seguimiento",
@@ -10,9 +10,22 @@ const TABLES = [
   "sentimiento_diario",
   "forecast_history",
 ];
+// Orden estable por clave primaria: PostgREST pagina con Range y sin order el
+// resultado puede repetir o saltar filas entre páginas.
+export const PRIMARY_KEYS = {
+  users: ["id"],
+  boletin_suscriptores: ["email"],
+  seguimiento: ["user_id", "simbolo"],
+  trial_tarjetas: ["fingerprint"],
+  alertas_enviadas: ["user_id", "simbolo", "tipo", "nivel"],
+  etiquetas_noticias: ["id"],
+  boletin_envios: ["fecha", "email"],
+  sentimiento_diario: ["fecha", "clave"],
+  forecast_history: ["symbol", "horizon", "run_date"],
+};
 const MISSING_TABLE_RE = /relation .* does not exist|could not find the table|PGRST205/i;
 const PAGE_SIZE = 1000;
-const MAX_PAGES_PER_TABLE = 20;
+const MAX_PAGES_PER_TABLE = 200;
 const BACKUP_INFO = "perdata-backup-v2";
 const MIN_BACKUP_KEY_LENGTH = 32;
 const encoder = new TextEncoder();
@@ -40,13 +53,17 @@ export async function encryptBackup(value, secret) {
   return JSON.stringify({ v: 2, salt: base64(salt), iv: base64(iv), datos: base64(new Uint8Array(encrypted)) });
 }
 
+// Devuelve null si la tabla no existe; si no, { rows, completa }. completa es false
+// cuando se alcanza MAX_PAGES_PER_TABLE con la última página llena (puede haber más filas).
 export async function fetchTable(env, table) {
   const base = (env.SUPABASE_URL || "").replace(/\/+$/, "");
   const key = env.SUPABASE_SERVICE_KEY;
   if (!base || !key) throw new Error("Supabase backup credentials are unavailable");
+  const clave = PRIMARY_KEYS[table];
+  const order = clave ? `&order=${clave.map((columna) => `${columna}.asc`).join(",")}` : "";
   const rows = [];
   for (let offset = 0, pageCount = 0; pageCount < MAX_PAGES_PER_TABLE; offset += PAGE_SIZE, pageCount++) {
-    const url = `${base}/rest/v1/${table}?select=*`;
+    const url = `${base}/rest/v1/${table}?select=*${order}`;
     const response = await fetch(url, {
       headers: { apikey: key, Authorization: `Bearer ${key}`, Range: `${offset}-${offset + PAGE_SIZE - 1}`, Prefer: "count=none" },
       signal: AbortSignal.timeout(20000),
@@ -59,17 +76,16 @@ export async function fetchTable(env, table) {
     const page = await response.json();
     if (!Array.isArray(page)) throw new Error(`Supabase ${table}: invalid response`);
     rows.push(...page);
-    if (page.length < PAGE_SIZE) return rows;
+    if (page.length < PAGE_SIZE) return { rows, completa: true };
   }
-  console.warn(`Supabase ${table}: reached ${MAX_PAGES_PER_TABLE} page cap (${rows.length} rows)`);
-  return rows;
+  return { rows, completa: false };
 }
 
-async function listAll(bucket, prefix) {
+async function listAll(bucket, prefix, opciones = {}) {
   const objects = [];
   let cursor;
   do {
-    const page = await bucket.list({ prefix, ...(cursor ? { cursor } : {}) });
+    const page = await bucket.list({ prefix, ...opciones, ...(cursor ? { cursor } : {}) });
     objects.push(...(page.objects || []));
     cursor = page.truncated ? page.cursor : null;
   } while (cursor);
@@ -88,9 +104,12 @@ export async function runBackup(env, now = new Date()) {
     const key = `${PREFIX}${date}.json.enc`;
     if (await bucket.head(key)) return;
     const tablas = {};
+    const incompletas = [];
     for (const table of TABLES) {
-      const rows = await fetchTable(env, table);
-      if (rows !== null) tablas[table] = rows;
+      const resultado = await fetchTable(env, table);
+      if (resultado === null) continue;
+      tablas[table] = resultado.rows;
+      if (!resultado.completa) incompletas.push(table);
     }
     const db = env?.DB || env?.PERDATA_DB;
     if (db && typeof db.prepare === "function") {
@@ -103,8 +122,13 @@ export async function runBackup(env, now = new Date()) {
         }
       }
     }
-    const encrypted = await encryptBackup({ fecha: date, tablas }, env.BACKUP_KEY);
-    await bucket.put(key, encrypted, { httpMetadata: { contentType: "application/json" } });
+    const payload = incompletas.length ? { fecha: date, tablas, incompletas } : { fecha: date, tablas };
+    if (incompletas.length) console.error(`Backup incompleto (tope de paginas alcanzado): ${incompletas.join(",")}`);
+    const encrypted = await encryptBackup(payload, env.BACKUP_KEY);
+    await bucket.put(key, encrypted, {
+      httpMetadata: { contentType: "application/json" },
+      ...(incompletas.length ? { customMetadata: { incompletas: incompletas.join(",") } } : {}),
+    });
 
     const cutoff = now.getTime() - 14 * 86400000;
     const expired = (await listAll(bucket, PREFIX)).filter((object) => {
@@ -122,7 +146,7 @@ export async function backupStatus(env, now = new Date()) {
     if (typeof env?.BACKUP_KEY !== "string" || env.BACKUP_KEY.length < MIN_BACKUP_KEY_LENGTH) return { error: "falta_BACKUP_KEY" };
     const bucket = env?.BACKUPS || globalThis.PERDATA_BACKUPS;
     if (!bucket) return { error: "r2_unavailable" };
-    const objects = await listAll(bucket, PREFIX);
+    const objects = await listAll(bucket, PREFIX, { include: ["customMetadata"] });
     const latest = objects.filter((object) => /^backups\/\d{4}-\d{2}-\d{2}\.json\.enc$/.test(object.key))
       .sort((a, b) => b.key.localeCompare(a.key))[0];
     if (!latest) return { error: "backup_missing" };
@@ -134,7 +158,10 @@ export async function backupStatus(env, now = new Date()) {
         : NaN;
     const refMs = Number.isFinite(uploadedMs) ? uploadedMs : Date.parse(`${fecha}T00:00:00Z`);
     const nowMs = now instanceof Date ? now.getTime() : Number(now);
-    return { fecha, bytes: latest.size, edadHoras: Math.max(0, Math.round((nowMs - refMs) / 36000) / 100) };
+    const estado = { fecha, bytes: latest.size, edadHoras: Math.max(0, Math.round((nowMs - refMs) / 36000) / 100) };
+    const incompletas = latest.customMetadata?.incompletas;
+    if (incompletas) estado.incompletas = incompletas.split(",").filter(Boolean);
+    return estado;
   } catch {
     return { error: "backup_unavailable" };
   }

@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
-import { backupStatus, decryptBackup, encryptBackup, runBackup } from "../api/_lib/backup.js";
+import { PRIMARY_KEYS, TABLES, backupStatus, decryptBackup, encryptBackup, runBackup } from "../api/_lib/backup.js";
 
 const TEST_BACKUP_KEY = "test-backup-key-with-at-least-32-characters";
 const EXPECTED_WORKER_TABLES = [
@@ -284,4 +284,73 @@ test("backupStatus usa latest.uploaded para calcular edadHoras con precisión", 
   const now = new Date("2026-10-29T00:00:00Z");
   const status = await backupStatus({ BACKUPS: bucket, BACKUP_KEY: TEST_BACKUP_KEY }, now);
   assert.deepEqual(status, { fecha: "2026-10-28", bytes: 1234, edadHoras: 5.5 });
+});
+
+test("cada tabla de la copia tiene orden por clave primaria en la URL de PostgREST", async () => {
+  for (const table of TABLES) assert.ok(PRIMARY_KEYS[table], `falta PRIMARY_KEYS.${table}`);
+  const urls = new Map();
+  const bucket = {
+    async head() { return null; },
+    async put() {},
+    async list() { return { objects: [], truncated: false }; },
+    async delete() {},
+  };
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const table = new URL(url).pathname.split("/").at(-1);
+    urls.set(table, url);
+    return new Response("[]", { status: 200 });
+  };
+  try {
+    await runBackup({ BACKUPS: bucket, SUPABASE_URL: "https://db.example", SUPABASE_SERVICE_KEY: "service-key", BACKUP_KEY: TEST_BACKUP_KEY, BACKUP_AUTH_USERS: "0" }, new Date("2026-11-01T12:00:00Z"));
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+  assert.equal(new URL(urls.get("forecast_history")).searchParams.get("order"), "symbol.asc,horizon.asc,run_date.asc");
+  assert.equal(new URL(urls.get("seguimiento")).searchParams.get("order"), "user_id.asc,simbolo.asc");
+  assert.equal(new URL(urls.get("users")).searchParams.get("order"), "id.asc");
+  for (const table of TABLES) {
+    const expected = PRIMARY_KEYS[table].map((column) => `${column}.asc`).join(",");
+    assert.equal(new URL(urls.get(table)).searchParams.get("order"), expected, table);
+  }
+});
+
+test("una tabla que alcanza el tope de 200 páginas queda marcada como incompleta", async () => {
+  const objects = new Map();
+  const bucket = {
+    async head(key) { return objects.has(key) ? { key } : null; },
+    async put(key, value, options) { objects.set(key, { key, value, size: value.length, uploaded: new Date("2026-11-02T00:05:00Z"), customMetadata: options?.customMetadata }); },
+    async list() { return { objects: [...objects.values()], truncated: false }; },
+    async delete() {},
+  };
+  const originalFetch = globalThis.fetch;
+  const originalError = console.error;
+  const errores = [];
+  console.error = (...args) => errores.push(args.join(" "));
+  let forecastPages = 0;
+  globalThis.fetch = async (url, options) => {
+    const table = new URL(url).pathname.split("/").at(-1);
+    if (table !== "forecast_history") return new Response("[]", { status: 200 });
+    forecastPages++;
+    const start = Number(options.headers.Range.split("-")[0]);
+    const page = Array.from({ length: 1000 }, (_, i) => ({ symbol: "X", horizon: 1, run_date: `r${start + i}` }));
+    return new Response(JSON.stringify(page), { status: 200 });
+  };
+  try {
+    const env = { BACKUPS: bucket, SUPABASE_URL: "https://db.example", SUPABASE_SERVICE_KEY: "service-key", BACKUP_KEY: TEST_BACKUP_KEY, BACKUP_AUTH_USERS: "0" };
+    await runBackup(env, new Date("2026-11-02T12:00:00Z"));
+    assert.equal(forecastPages, 200);
+    const stored = objects.get("backups/2026-11-02.json.enc");
+    assert.deepEqual(stored.customMetadata, { incompletas: "forecast_history" });
+    const decrypted = await decryptBackup(stored.value, TEST_BACKUP_KEY);
+    assert.deepEqual(decrypted.incompletas, ["forecast_history"]);
+    assert.equal(decrypted.tablas.forecast_history.length, 200000);
+    assert.ok(errores.some((linea) => linea.includes("forecast_history")));
+    assert.deepEqual(await backupStatus({ BACKUPS: bucket, BACKUP_KEY: TEST_BACKUP_KEY }, new Date("2026-11-02T13:00:00Z")), {
+      fecha: "2026-11-02", bytes: stored.size, edadHoras: 12.92, incompletas: ["forecast_history"],
+    });
+  } finally {
+    globalThis.fetch = originalFetch;
+    console.error = originalError;
+  }
 });
