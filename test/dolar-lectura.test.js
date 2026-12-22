@@ -364,3 +364,64 @@ test("camino con modelo: un punto con dirección sin factor activo no sale, y el
   }
   assert.equal(out.sin_factor, null);
 });
+
+// ---- Revisor caído de verdad: sin NVIDIA_API_KEY, revisarNIM (el de producción) no llama a la red ----
+async function conSinClaveNIM(fn) {
+  const clave = process.env.NVIDIA_API_KEY;
+  delete process.env.NVIDIA_API_KEY;
+  try {
+    return await fn();
+  } finally {
+    if (clave !== undefined) process.env.NVIDIA_API_KEY = clave;
+  }
+}
+
+test("sin NVIDIA_API_KEY el revisor real devuelve null sin tocar la red y la lectura sale si pasa forma y cifras", async (t) => {
+  const llamadas = [];
+  t.mock.method(globalThis, "fetch", async (url) => {
+    llamadas.push(String(url));
+    throw new Error("red no permitida en tests");
+  });
+  const out = await conSinClaveNIM(() => lecturaDolar(DATOS, {
+    askJSON: async (prompt) => {
+      const h = prompt.includes("el siguiente cierre") ? "manana" : prompt.includes("próxima semana") ? "semana" : "mes";
+      const r = DATOS.rangos[h];
+      return {
+        model: "llm-test",
+        out: {
+          al_alza: [{ texto: "El cobre subió 8.33 % en cinco sesiones, un factor que podría presionar al alza.", hechos: ["cobre-5"] }],
+          a_la_baja: [],
+          resumen: `El rango de ${h} va entre S/ ${r.p10.toFixed(3)} y S/ ${r.p90.toFixed(3)}; es una estadística, no una promesa.`,
+        },
+      };
+    },
+  }));
+  assert.equal(llamadas.length, 0, "sin clave no debe haber llamadas de red al revisor");
+  for (const h of ["manana", "semana", "mes"]) {
+    assert.equal(out.horizontes[h].determinista, false, `${h}: sin revisor sale el texto del modelo que pasó forma y cifras`);
+    assert.equal(out.horizontes[h].revision.motivo, "revisor no disponible", `${h}: el motivo deja constancia del revisor caído`);
+    assert.equal(out.horizontes[h].revision.ok, null, `${h}: no hay aprobación del revisor`);
+  }
+});
+
+test("sin NVIDIA_API_KEY y con una cifra inventada, ningún horizonte sale del modelo: cae a la versión determinista", async (t) => {
+  const llamadas = [];
+  t.mock.method(globalThis, "fetch", async (url) => {
+    llamadas.push(String(url));
+    throw new Error("red no permitida en tests");
+  });
+  const out = await conSinClaveNIM(() => lecturaDolar(DATOS, {
+    askJSON: async () => ({
+      model: "llm-test",
+      out: {
+        al_alza: [{ texto: "El cobre subió 9.99 % en cinco sesiones, un factor que podría presionar al alza.", hechos: ["cobre-5"] }],
+        a_la_baja: [],
+        resumen: "El rango va entre S/ 3.400 y S/ 3.500; es una estadística.",
+      },
+    }),
+  }));
+  assert.equal(llamadas.length, 0, "sin clave no debe haber llamadas de red al revisor");
+  for (const h of ["manana", "semana", "mes"]) {
+    assert.equal(out.horizontes[h].determinista, true, `${h}: la cifra inventada no llega a publicarse aunque el revisor esté caído`);
+  }
+});

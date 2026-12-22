@@ -310,3 +310,77 @@ test("sin tiempo para el modelo (sinModelo), la lectura es la determinista y no 
   assert.equal(out.determinista, true);
   assert.deepEqual(out, await lecturaEmpresa(DATOS, { sinModelo: true }));
 });
+
+// ---- Revisor caído de verdad: sin NVIDIA_API_KEY, revisarNIM (el de producción) no llama a la red ----
+async function conSinClaveNIMEmpresa(fn) {
+  const clave = process.env.NVIDIA_API_KEY;
+  delete process.env.NVIDIA_API_KEY;
+  try {
+    return await fn();
+  } finally {
+    if (clave !== undefined) process.env.NVIDIA_API_KEY = clave;
+  }
+}
+
+test("sin NVIDIA_API_KEY el revisor real devuelve null sin tocar la red y la lectura sale si pasa forma y cifras", async (t) => {
+  const llamadas = [];
+  t.mock.method(globalThis, "fetch", async (url) => {
+    llamadas.push(String(url));
+    throw new Error("red no permitida en tests");
+  });
+  const okOut = {
+    resumen: "La acción de Mineral Peruana cerró en S/ 10.50 el 5 de noviembre de 2026; es una estadística.",
+    que_hay: [{ texto: "La acción de Mineral Peruana cerró en S/ 10.50 el 5 de noviembre de 2026, con una variación de +1.20 % en la última sesión.", hechos: ["precio"] }],
+    podria_mover: { al_alza: [], a_la_baja: [] },
+    contexto: [],
+  };
+  const out = await conSinClaveNIMEmpresa(() => lecturaEmpresa(DATOS, {
+    askJSON: async () => ({ model: "llm-test", out: okOut }),
+  }));
+  assert.equal(llamadas.length, 0, "sin clave no debe haber llamadas de red al revisor");
+  assert.equal(out.determinista, false, "sin revisor sale el texto del modelo que pasó forma y cifras");
+  assert.equal(out.revision.motivo, "revisor no disponible", "el motivo deja constancia del revisor caído");
+  assert.equal(out.revision.ok, null, "no hay aprobación del revisor");
+});
+
+test("sin NVIDIA_API_KEY y con una cifra inventada, la lectura cae a la versión determinista", async (t) => {
+  const llamadas = [];
+  t.mock.method(globalThis, "fetch", async (url) => {
+    llamadas.push(String(url));
+    throw new Error("red no permitida en tests");
+  });
+  const out = await conSinClaveNIMEmpresa(() => lecturaEmpresa(DATOS, {
+    askJSON: async () => ({
+      model: "llm-test",
+      out: {
+        resumen: "La acción de Mineral Peruana cerró en S/ 99.99; es una estadística.",
+        que_hay: [{ texto: "La acción cerró en S/ 99.99 el 5 de noviembre de 2026, según el modelo.", hechos: ["precio"] }],
+        podria_mover: { al_alza: [], a_la_baja: [] },
+        contexto: [],
+      },
+    }),
+  }));
+  assert.equal(llamadas.length, 0, "sin clave no debe haber llamadas de red al revisor");
+  assert.equal(out.determinista, true, "la cifra inventada no llega a publicarse aunque el revisor esté caído");
+});
+
+// HALLAZGO (no corregido aquí): pasaControles (scripts/empresa-lectura.js:379-383) valida la forma
+// del resumen pero no sus cifras. Con el revisor caído, un resumen con una cifra inventada sale.
+// Este test documenta el comportamiento esperado; queda como todo hasta que se corrija el código.
+test("el resumen de la empresa no publica cifras que no están en los hechos (revisor caído)", { todo: "empresa-lectura.js:381 no comprueba cifras del resumen" }, async (t) => {
+  t.mock.method(globalThis, "fetch", async () => {
+    throw new Error("red no permitida en tests");
+  });
+  const out = await conSinClaveNIMEmpresa(() => lecturaEmpresa(DATOS, {
+    askJSON: async () => ({
+      model: "llm-test",
+      out: {
+        resumen: "La acción de Mineral Peruana cerró en S/ 10.50 el 5 de noviembre de 2026, con un alza de 77.77 % en el año.",
+        que_hay: [{ texto: "La acción de Mineral Peruana cerró en S/ 10.50 el 5 de noviembre de 2026, con una variación de +1.20 % en la última sesión.", hechos: ["precio"] }],
+        podria_mover: { al_alza: [], a_la_baja: [] },
+        contexto: [],
+      },
+    }),
+  }));
+  assert.equal(out.resumen.includes("77.77"), false, "el resumen no debe publicar una cifra ausente de los hechos");
+});
