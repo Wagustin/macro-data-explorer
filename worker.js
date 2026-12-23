@@ -695,8 +695,9 @@ export default {
         console.error("D1 schema initialization failed:", error.message);
       }
     }
-    ctx.waitUntil(dispatchDueWorkflows(env));
-    ctx.waitUntil(runBackup(env));
+    // El respaldo va en su propia invocación: el límite de subrequests es por invocación.
+    if (event.cron === "15,45 * * * *") ctx.waitUntil(runBackup(env));
+    else ctx.waitUntil(dispatchDueWorkflows(env));
   }
 };
 

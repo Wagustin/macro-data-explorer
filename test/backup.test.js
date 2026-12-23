@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { MAX_PAGES_PER_TABLE, PRIMARY_KEYS, TABLES, backupStatus, decryptBackup, encryptBackup, runBackup, verificarCopia } from "../api/_lib/backup.js";
+import { SUBREQUEST_BUDGET, PRIMARY_KEYS, TABLES, backupStatus, decryptBackup, encryptBackup, runBackup, verificarCopia } from "../api/_lib/backup.js";
 
 const TEST_BACKUP_KEY = "test-backup-key-with-at-least-32-characters";
 const RESTORE_SCRIPT = fileURLToPath(new URL("../scripts/restore-backup.mjs", import.meta.url));
@@ -18,7 +18,6 @@ const EXPECTED_WORKER_TABLES = [
   "etiquetas_noticias",
   "boletin_envios",
   "sentimiento_diario",
-  "forecast_history",
 ];
 
 test("backup encryption round-trips with the configured backup key", async () => {
@@ -71,7 +70,7 @@ test("runBackup stores encrypted data once per UTC day", async () => {
     await runBackup(env, now);
     await runBackup(env, now);
     assert.equal(uploads, 1);
-    assert.deepEqual(calls, EXPECTED_WORKER_TABLES);
+    assert.deepEqual(calls, [...EXPECTED_WORKER_TABLES, "forecast_history", "forecast_history"]);
     const stored = [...objects.values()][0].value;
     assert.equal(stored.includes("boletin_suscriptores"), false);
     assert.equal(stored.includes("trial_tarjetas"), false);
@@ -84,7 +83,7 @@ test("runBackup stores encrypted data once per UTC day", async () => {
   }
 });
 
-test("runBackup tolerates missing tables but aborts on real Supabase errors", async () => {
+test("runBackup tolerates missing tables and marks failing tables as incomplete", async () => {
   const objects = new Map();
   const bucket = {
     async head(key) { return objects.has(key) ? { key } : null; },
@@ -113,7 +112,6 @@ test("runBackup tolerates missing tables but aborts on real Supabase errors", as
       "alertas_enviadas",
       "boletin_envios",
       "sentimiento_diario",
-      "forecast_history",
     ]);
 
     objects.clear();
@@ -123,7 +121,9 @@ test("runBackup tolerates missing tables but aborts on real Supabase errors", as
       return new Response(JSON.stringify([{ table }]), { status: 200 });
     };
     await runBackup(env, new Date("2026-10-30T12:00:00Z"));
-    assert.equal(objects.size, 0);
+    const parcial = await decryptBackup([...objects.values()][0].value, env.BACKUP_KEY);
+    assert.deepEqual(parcial.incompletas, ["seguimiento"]);
+    assert.ok(parcial.tablas.users);
   } finally {
     globalThis.fetch = originalFetch;
     console.error = originalError;
@@ -308,7 +308,6 @@ test("cada tabla de la copia tiene orden por clave primaria en la URL de PostgRE
   } finally {
     globalThis.fetch = originalFetch;
   }
-  assert.equal(new URL(urls.get("forecast_history")).searchParams.get("order"), "symbol.asc,horizon.asc,run_date.asc");
   assert.equal(new URL(urls.get("seguimiento")).searchParams.get("order"), "user_id.asc,simbolo.asc");
   assert.equal(new URL(urls.get("users")).searchParams.get("order"), "id.asc");
   for (const table of TABLES) {
@@ -317,43 +316,74 @@ test("cada tabla de la copia tiene orden por clave primaria en la URL de PostgRE
   }
 });
 
-test("una tabla que alcanza el tope de MAX_PAGES_PER_TABLE páginas queda marcada como incompleta", async () => {
+function cubeta() {
   const objects = new Map();
-  const bucket = {
-    async head(key) { return objects.has(key) ? { key } : null; },
+  return {
+    objects,
+    async head(key) { return objects.get(key) || null; },
     async put(key, value, options) { objects.set(key, { key, value, size: value.length, uploaded: new Date("2026-11-02T00:05:00Z"), customMetadata: options?.customMetadata }); },
-    async list() { return { objects: [...objects.values()], truncated: false }; },
+    async list({ prefix }) { return { objects: [...objects.values()].filter((object) => object.key.startsWith(prefix)), truncated: false }; },
     async delete() {},
   };
+}
+
+test("una tabla que no cabe en el presupuesto de subrequests queda incompleta y la copia se rehace", async () => {
+  const bucket = cubeta();
   const originalFetch = globalThis.fetch;
   const originalError = console.error;
-  const errores = [];
-  console.error = (...args) => errores.push(args.join(" "));
-  let forecastPages = 0;
-  globalThis.fetch = async (url, options) => {
+  console.error = () => {};
+  let llamadas = 0;
+  let enorme = true;
+  globalThis.fetch = async (url) => {
+    llamadas++;
     const table = new URL(url).pathname.split("/").at(-1);
-    if (table !== "forecast_history") return new Response("[]", { status: 200 });
-    forecastPages++;
-    const start = Number(options.headers.Range.split("-")[0]);
-    const page = Array.from({ length: 1000 }, (_, i) => ({ symbol: "X", horizon: 1, run_date: `r${start + i}` }));
-    return new Response(JSON.stringify(page), { status: 200 });
+    const rows = table === "etiquetas_noticias" && enorme ? Array.from({ length: 1000 }, (_, i) => ({ id: i })) : [];
+    return new Response(JSON.stringify(rows), { status: 200 });
   };
   try {
     const env = { BACKUPS: bucket, SUPABASE_URL: "https://db.example", SUPABASE_SERVICE_KEY: "service-key", BACKUP_KEY: TEST_BACKUP_KEY, BACKUP_AUTH_USERS: "0" };
     await runBackup(env, new Date("2026-11-02T12:00:00Z"));
-    assert.equal(forecastPages, MAX_PAGES_PER_TABLE);
-    const stored = objects.get("backups/2026-11-02.json.enc");
-    assert.deepEqual(stored.customMetadata, { incompletas: "forecast_history" });
-    const decrypted = await decryptBackup(stored.value, TEST_BACKUP_KEY);
-    assert.deepEqual(decrypted.incompletas, ["forecast_history"]);
-    assert.equal(decrypted.tablas.forecast_history.length, MAX_PAGES_PER_TABLE * 1000);
-    assert.ok(errores.some((linea) => linea.includes("forecast_history")));
-    assert.deepEqual(await backupStatus({ BACKUPS: bucket, BACKUP_KEY: TEST_BACKUP_KEY }, new Date("2026-11-02T13:00:00Z")), {
-      fecha: "2026-11-02", bytes: stored.size, edadHoras: 12.92, incompletas: ["forecast_history"],
-    });
+    assert.equal(llamadas, SUBREQUEST_BUDGET);
+    assert.ok(SUBREQUEST_BUDGET < 50);
+    const estado = await backupStatus(env, new Date("2026-11-02T13:00:00Z"));
+    assert.ok(estado.incompletas.includes("etiquetas_noticias"));
+
+    enorme = false;
+    await runBackup(env, new Date("2026-11-02T12:30:00Z"));
+    assert.equal((await backupStatus(env, new Date("2026-11-02T13:00:00Z"))).incompletas, undefined);
   } finally {
     globalThis.fetch = originalFetch;
     console.error = originalError;
+  }
+});
+
+test("forecast_history se copia un archivo por día cerrado y sigue donde quedó", async () => {
+  const bucket = cubeta();
+  const originalFetch = globalThis.fetch;
+  const pedidas = [];
+  globalThis.fetch = async (url) => {
+    const parsed = new URL(url);
+    if (!parsed.pathname.endsWith("/forecast_history")) return new Response("[]", { status: 200 });
+    if (parsed.searchParams.get("select") === "run_date") return new Response(JSON.stringify([{ run_date: "2026-10-01" }]), { status: 200 });
+    pedidas.push(parsed.searchParams.get("run_date"));
+    assert.equal(parsed.searchParams.get("order"), "symbol.asc,horizon.asc,run_date.asc");
+    return new Response(JSON.stringify([{ symbol: "X" }]), { status: 200 });
+  };
+  try {
+    const env = { BACKUPS: bucket, SUPABASE_URL: "https://db.example", SUPABASE_SERVICE_KEY: "service-key", BACKUP_KEY: TEST_BACKUP_KEY, BACKUP_AUTH_USERS: "0" };
+    const now = new Date("2026-11-02T12:00:00Z");
+    await runBackup(env, now);
+    assert.ok(pedidas.length < 45);
+    await runBackup(env, now);
+    assert.equal(new Set(pedidas).size, pedidas.length);
+    assert.equal(pedidas.length, 32);
+    assert.equal(pedidas.at(-1), "eq.2026-11-01");
+    const dia = await decryptBackup(bucket.objects.get("backups/historial/2026-10-01.json.enc").value, TEST_BACKUP_KEY);
+    assert.equal(verificarCopia(dia).ok, true);
+    assert.equal((await backupStatus(env, now)).historialHasta, "2026-11-01");
+    assert.deepEqual((await backupStatus(env, new Date("2026-11-09T12:00:00Z"))).incompletas, ["forecast_history"]);
+  } finally {
+    globalThis.fetch = originalFetch;
   }
 });
 
@@ -512,6 +542,7 @@ function fetchSimulacro({ forecast, usuarios, pedidos }) {
       return new Response(JSON.stringify({ users: usuarios.slice((page - 1) * perPage, page * perPage) }), { status: 200 });
     }
     if (parsed.pathname === "/rest/v1/forecast_history") {
+      if (parsed.searchParams.get("select") === "run_date") return new Response(JSON.stringify([{ run_date: "2026-11-06" }]), { status: 200 });
       const [desde, hasta] = options.headers.Range.split("-").map(Number);
       return new Response(JSON.stringify(forecast.slice(desde, hasta + 1)), { status: 200 });
     }
@@ -552,12 +583,13 @@ test("simulacro: copia sintética paginada y restore --verificar", async () => {
     const env = { BACKUPS: bucketEnMemoria(objects), SUPABASE_URL: "https://db.example", SUPABASE_SERVICE_KEY: "service-key", BACKUP_KEY: TEST_BACKUP_KEY };
     await runBackup(env, new Date("2026-11-07T12:00:00Z"));
 
-    const urlForecast = pedidos.find((url) => url.includes("/rest/v1/forecast_history"));
+    const urlForecast = pedidos.find((url) => url.includes("run_date=eq."));
     assert.equal(new URL(urlForecast).searchParams.get("order"), "symbol.asc,horizon.asc,run_date.asc");
-    assert.equal(pedidos.filter((url) => url.includes("/rest/v1/forecast_history")).length, 3);
+    assert.equal(pedidos.filter((url) => url.includes("run_date=eq.2026-11-06")).length, 3);
 
-    const stored = objects.get("backups/2026-11-07.json.enc").value;
-    const decrypted = await decryptBackup(stored, TEST_BACKUP_KEY);
+    const stored = objects.get("backups/historial/2026-11-06.json.enc").value;
+    const diaria = objects.get("backups/2026-11-07.json.enc").value;
+    const decrypted = await decryptBackup(diaria, TEST_BACKUP_KEY);
     assert.equal(decrypted.tablas.auth_users.length, 1500);
     for (const usuario of decrypted.tablas.auth_users) {
       assert.deepEqual(Object.keys(usuario).filter((campo) => !["id", "email", "identities"].includes(campo)), []);
@@ -569,15 +601,16 @@ test("simulacro: copia sintética paginada y restore --verificar", async () => {
     const ok = ejecutarVerificacion(archivo);
     assert.equal(ok.status, 0, ok.stderr);
     assert.match(ok.stdout, /forecast_history: 2500 filas, 0 duplicados/);
-    assert.match(ok.stdout, /auth_users: 1500 filas, 0 duplicados/);
     assert.match(ok.stdout, /Verificación correcta/);
+    fs.writeFileSync(archivo, diaria);
+    assert.match(ejecutarVerificacion(archivo).stdout, /auth_users: 1500 filas, 0 duplicados/);
 
     const conDuplicado = [...forecast, forecast[10]];
     globalThis.fetch = fetchSimulacro({ forecast: conDuplicado, usuarios, pedidos: [] });
     objects.clear();
     await runBackup(env, new Date("2026-11-08T12:00:00Z"));
     const archivoDuplicado = path.join(dir, "duplicado.json.enc");
-    fs.writeFileSync(archivoDuplicado, objects.get("backups/2026-11-08.json.enc").value);
+    fs.writeFileSync(archivoDuplicado, objects.get("backups/historial/2026-11-06.json.enc").value);
     const fallo = ejecutarVerificacion(archivoDuplicado);
     assert.equal(fallo.status, 1);
     assert.match(fallo.stdout, /forecast_history: 2501 filas, 1 duplicados/);

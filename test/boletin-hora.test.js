@@ -196,5 +196,5 @@ test("scripts/boletin.js: desde las 05:45 Lima (05:45, 05:46 y 06:00) sin FORCE 
 
 test("wrangler.jsonc programa el cron de las 10:50 UTC lunes a sábado además del tick cada 30 min", () => {
   const wrangler = JSON.parse(fs.readFileSync(path.join(rootDir, "wrangler.jsonc"), "utf8"));
-  assert.deepEqual(wrangler.triggers?.crons, ["*/30 * * * *", "50 10 * * 1-6"]);
+  assert.deepEqual(wrangler.triggers?.crons, ["*/30 * * * *", "50 10 * * 1-6", "15,45 * * * *"]);
 });

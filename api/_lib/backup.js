@@ -8,8 +8,14 @@ export const TABLES = [
   "etiquetas_noticias",
   "boletin_envios",
   "sentimiento_diario",
-  "forecast_history",
 ];
+// forecast_history crece ~4.000 filas al día: no cabe en una invocación. Se copia aparte,
+// un archivo por run_date bajo backups/historial/, que no caduca.
+export const HISTORY_TABLE = "forecast_history";
+const HISTORY_PREFIX = `${PREFIX}historial/`;
+const MAX_HISTORY_LAG_DAYS = 4;
+// Plan Free: 50 subrequests externos por invocación. Se deja margen.
+export const SUBREQUEST_BUDGET = 45;
 // Orden estable por clave primaria: PostgREST pagina con Range y sin order el
 // resultado puede repetir o saltar filas entre páginas.
 export const PRIMARY_KEYS = {
@@ -56,7 +62,7 @@ export async function encryptBackup(value, secret) {
 
 // Devuelve null si la tabla no existe; si no, { rows, completa }. completa es false
 // cuando se alcanza MAX_PAGES_PER_TABLE con la última página llena (puede haber más filas).
-export async function fetchTable(env, table) {
+export async function fetchTable(env, table, presupuesto = { restantes: Infinity }, filtro = "") {
   const base = (env.SUPABASE_URL || "").replace(/\/+$/, "");
   const key = env.SUPABASE_SERVICE_KEY;
   if (!base || !key) throw new Error("Supabase backup credentials are unavailable");
@@ -64,7 +70,9 @@ export async function fetchTable(env, table) {
   const order = clave ? `&order=${clave.map((columna) => `${columna}.asc`).join(",")}` : "";
   const rows = [];
   for (let offset = 0, pageCount = 0; pageCount < MAX_PAGES_PER_TABLE; offset += PAGE_SIZE, pageCount++) {
-    const url = `${base}/rest/v1/${table}?select=*${order}`;
+    if (presupuesto.restantes <= 0) return { rows, completa: false };
+    presupuesto.restantes--;
+    const url = `${base}/rest/v1/${table}?select=*${filtro}${order}`;
     const response = await fetch(url, {
       headers: { apikey: key, Authorization: `Bearer ${key}`, Range: `${offset}-${offset + PAGE_SIZE - 1}`, Prefer: "count=none" },
       signal: AbortSignal.timeout(20000),
@@ -72,7 +80,7 @@ export async function fetchTable(env, table) {
     if (!response.ok) {
       const detail = await response.text().catch(() => "");
       if (offset === 0 && (response.status === 404 || MISSING_TABLE_RE.test(detail))) return null;
-      throw new Error(`Supabase ${table}: HTTP ${response.status}`);
+      throw new Error(`Supabase ${table}: HTTP ${response.status} ${detail.slice(0, 200)}`);
     }
     const page = await response.json();
     if (!Array.isArray(page)) throw new Error(`Supabase ${table}: invalid response`);
@@ -101,11 +109,13 @@ function soloCamposAuth(usuario) {
 }
 
 // Devuelve null si la API admin de auth no está autorizada; si no, { rows, completa }.
-async function fetchAuthUsers(env) {
+async function fetchAuthUsers(env, presupuesto) {
   const base = (env.SUPABASE_URL || "").replace(/\/+$/, "");
   const key = env.SUPABASE_SERVICE_KEY;
   const rows = [];
   for (let page = 1, pageCount = 0; pageCount < MAX_PAGES_PER_TABLE; page++, pageCount++) {
+    if (presupuesto.restantes <= 0) return { rows, completa: false };
+    presupuesto.restantes--;
     const response = await fetch(`${base}/auth/v1/admin/users?page=${page}&per_page=${AUTH_USERS_PER_PAGE}`, {
       headers: { apikey: key, Authorization: `Bearer ${key}` },
       signal: AbortSignal.timeout(20000),
@@ -135,6 +145,84 @@ async function listAll(bucket, prefix, opciones = {}) {
   return objects;
 }
 
+const motivo = (error) => `${error?.name || "Error"}: ${error?.message || String(error)}`;
+
+async function copiarDia(env, bucket, date, presupuesto) {
+  const key = `${PREFIX}${date}.json.enc`;
+  // Una copia incompleta se rehace en la siguiente pasada del mismo día.
+  const previa = await bucket.head(key);
+  if (previa && !previa.customMetadata?.incompletas) return;
+  const tablas = {};
+  const incompletas = [];
+  // Interruptor: BACKUP_AUTH_USERS=0 desactiva la copia de auth.users (activa por defecto).
+  if (env.BACKUP_AUTH_USERS !== "0") {
+    try {
+      const auth = await fetchAuthUsers(env, presupuesto);
+      if (auth !== null) tablas.auth_users = auth.rows;
+      if (auth === null || !auth.completa) incompletas.push("auth_users");
+    } catch (error) {
+      console.error(`Backup auth_users fallo: ${motivo(error)}`);
+      incompletas.push("auth_users");
+    }
+  }
+  for (const table of TABLES) {
+    try {
+      const resultado = await fetchTable(env, table, presupuesto);
+      if (resultado === null) continue;
+      tablas[table] = resultado.rows;
+      if (!resultado.completa) incompletas.push(table);
+    } catch (error) {
+      console.error(`Backup ${table} fallo: ${motivo(error)}`);
+      incompletas.push(table);
+    }
+  }
+  // Sin ninguna tabla no se escribe nada: no tapar la falta de copia con un archivo vacío.
+  if (incompletas.length && !Object.keys(tablas).length) return;
+  const db = env?.DB || env?.PERDATA_DB;
+  if (db && typeof db.prepare === "function") {
+    try {
+      const res = await db.prepare("SELECT * FROM interes_funciones").all();
+      tablas.d1_interes_funciones = Array.isArray(res?.results) ? res.results : [];
+    } catch (error) {
+      if (!/no such table/i.test(String(error?.message || error || ""))) {
+        console.error(`D1 interes_funciones backup failed: ${motivo(error)}`);
+      }
+    }
+  }
+  const payload = incompletas.length ? { fecha: date, tablas, incompletas } : { fecha: date, tablas };
+  if (incompletas.length) console.error(`Backup incompleto: ${incompletas.join(",")}`);
+  await bucket.put(key, await encryptBackup(payload, env.BACKUP_KEY), {
+    httpMetadata: { contentType: "application/json" },
+    ...(incompletas.length ? { customMetadata: { incompletas: incompletas.join(",") } } : {}),
+  });
+}
+
+// Copia los días cerrados de forecast_history que falten, hasta agotar el presupuesto.
+// Lo que no quepa queda para la siguiente invocación.
+async function copiarHistorial(env, bucket, hoy, presupuesto) {
+  if (presupuesto.restantes <= 0) return;
+  presupuesto.restantes--;
+  const base = (env.SUPABASE_URL || "").replace(/\/+$/, "");
+  const key = env.SUPABASE_SERVICE_KEY;
+  const response = await fetch(`${base}/rest/v1/${HISTORY_TABLE}?select=run_date&order=run_date.asc&limit=1`, {
+    headers: { apikey: key, Authorization: `Bearer ${key}` },
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!response.ok) throw new Error(`Supabase ${HISTORY_TABLE}: HTTP ${response.status}`);
+  const primera = (await response.json())?.[0]?.run_date;
+  if (!primera) return;
+  const hechas = new Set((await listAll(bucket, HISTORY_PREFIX)).map((object) => object.key));
+  for (let ms = Date.parse(`${primera}T00:00:00Z`); ms < Date.parse(`${hoy}T00:00:00Z`); ms += 86400000) {
+    const date = new Date(ms).toISOString().slice(0, 10);
+    const objeto = `${HISTORY_PREFIX}${date}.json.enc`;
+    if (hechas.has(objeto)) continue;
+    const resultado = await fetchTable(env, HISTORY_TABLE, presupuesto, `&run_date=eq.${date}`);
+    if (!resultado?.completa) return;
+    const payload = { fecha: date, tablas: { [HISTORY_TABLE]: resultado.rows } };
+    await bucket.put(objeto, await encryptBackup(payload, env.BACKUP_KEY), { httpMetadata: { contentType: "application/json" } });
+  }
+}
+
 export async function runBackup(env, now = new Date()) {
   try {
     if (typeof env?.BACKUP_KEY !== "string" || env.BACKUP_KEY.length < MIN_BACKUP_KEY_LENGTH) {
@@ -144,40 +232,8 @@ export async function runBackup(env, now = new Date()) {
     const bucket = env?.BACKUPS;
     if (!bucket) throw new Error("R2 backup binding is unavailable");
     const date = now.toISOString().slice(0, 10);
-    const key = `${PREFIX}${date}.json.enc`;
-    if (await bucket.head(key)) return;
-    const tablas = {};
-    const incompletas = [];
-    for (const table of TABLES) {
-      const resultado = await fetchTable(env, table);
-      if (resultado === null) continue;
-      tablas[table] = resultado.rows;
-      if (!resultado.completa) incompletas.push(table);
-    }
-    // Interruptor: BACKUP_AUTH_USERS=0 desactiva la copia de auth.users (activa por defecto).
-    if (env.BACKUP_AUTH_USERS !== "0") {
-      const auth = await fetchAuthUsers(env);
-      if (auth !== null) tablas.auth_users = auth.rows;
-      if (auth === null || !auth.completa) incompletas.push("auth_users");
-    }
-    const db = env?.DB || env?.PERDATA_DB;
-    if (db && typeof db.prepare === "function") {
-      try {
-        const res = await db.prepare("SELECT * FROM interes_funciones").all();
-        tablas.d1_interes_funciones = Array.isArray(res?.results) ? res.results : [];
-      } catch (error) {
-        if (!/no such table/i.test(String(error?.message || error || ""))) {
-          console.error("D1 interes_funciones backup failed:", error);
-        }
-      }
-    }
-    const payload = incompletas.length ? { fecha: date, tablas, incompletas } : { fecha: date, tablas };
-    if (incompletas.length) console.error(`Backup incompleto (tope de paginas alcanzado): ${incompletas.join(",")}`);
-    const encrypted = await encryptBackup(payload, env.BACKUP_KEY);
-    await bucket.put(key, encrypted, {
-      httpMetadata: { contentType: "application/json" },
-      ...(incompletas.length ? { customMetadata: { incompletas: incompletas.join(",") } } : {}),
-    });
+    const presupuesto = { restantes: SUBREQUEST_BUDGET };
+    await copiarDia(env, bucket, date, presupuesto);
 
     const cutoff = now.getTime() - 14 * 86400000;
     const expired = (await listAll(bucket, PREFIX)).filter((object) => {
@@ -185,8 +241,10 @@ export async function runBackup(env, now = new Date()) {
       return match && Date.parse(`${match[1]}T00:00:00Z`) < cutoff;
     }).map((object) => object.key);
     if (expired.length) await bucket.delete(expired);
+
+    await copiarHistorial(env, bucket, date, presupuesto);
   } catch (error) {
-    console.error("Backup failed:", error);
+    console.error(`Backup failed: ${motivo(error)}`, error?.stack || "");
   }
 }
 
@@ -210,6 +268,14 @@ export async function backupStatus(env, now = new Date()) {
     const estado = { fecha, bytes: latest.size, edadHoras: Math.max(0, Math.round((nowMs - refMs) / 36000) / 100) };
     const incompletas = latest.customMetadata?.incompletas;
     if (incompletas) estado.incompletas = incompletas.split(",").filter(Boolean);
+    const historial = objects.map((object) => object.key.match(/^backups\/historial\/(\d{4}-\d{2}-\d{2})\.json\.enc$/)?.[1])
+      .filter(Boolean).sort().at(-1);
+    if (historial) {
+      estado.historialHasta = historial;
+      if (nowMs - Date.parse(`${historial}T00:00:00Z`) > MAX_HISTORY_LAG_DAYS * 86400000) {
+        estado.incompletas = [...(estado.incompletas || []), HISTORY_TABLE];
+      }
+    }
     return estado;
   } catch {
     return { error: "backup_unavailable" };
