@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-23T20:01:38.423Z",
+  "actualizado": "2026-12-23T20:40:51.417Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,17 +24,17 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 79
+      "items": 77
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 78
+      "items": 79
     },
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 10
+      "items": 8
     },
     "la_republica": {
       "nombre": "La República Economía",
@@ -54,7 +54,7 @@
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 20
+      "items": 21
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -64,12 +64,75 @@
   },
   "noticias": [
     {
+      "id": "andina-c1f72b3b1d",
+      "titulo": "Más de 9,000 pacientes acceden a hemodiálisis mediante contrataciones ágiles",
+      "url": "https://andina.pe/agencia/noticia-mas-9000-pacientes-acceden-a-hemodialisis-mediante-contrataciones-agiles-1104876.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-23T20:39:31.000Z",
+      "categoria": "Otros",
+      "semaforo": "VERDE"
+    },
+    {
       "id": "infobae-ac2da87a44",
       "titulo": "Cortes de luz crecen en Miraflores, San Isidro y distritos de Lima Sur: ¿qué dijo Pluz, que atiende a 1,6 millones de usuarios al norte?",
       "url": "https://www.infobae.com/peru/2026/12/23/cortes-de-luz-crecen-en-miraflores-san-isidro-y-distritos-de-lima-sur-que-dijo-pluz-que-atiende-a-16-millones-de-usuarios-al-norte/",
       "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-23T19:56:56.000Z",
+      "fecha_iso": "2026-12-23T20:28:54.000Z",
       "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-669107325b",
+      "titulo": "Emergencia eléctrica nacional: distribuidoras estarían operando al límite de lo que exige el Estado",
+      "url": "https://www.infobae.com/peru/2026/12/23/emergencia-electrica-nacional-distribuidoras-estarian-operando-al-limite-de-lo-que-exige-el-estado/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-23T20:26:45.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-75b226b558",
+      "titulo": "Magistrado Gutiérrez Ticse: Fallo del TC no impide a jueces inaplicar la Ley de Amnistía",
+      "url": "https://www.infobae.com/peru/2026/12/23/magistrado-gutierrez-ticse-fallo-del-tc-no-impide-a-jueces-inaplicar-la-ley-de-amnistia/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-23T20:22:23.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-a8c01ede76",
+      "titulo": "Homicidios vinculados al narcotráfico se cuadruplican en Bolivia en medio de ofensiva respaldada por EE.UU.",
+      "url": "https://www.bloomberglinea.com/latinoamerica/bolivia/homicidios-vinculados-al-narcotrafico-se-cuadruplican-en-bolivia-en-medio-de-ofensiva-respaldada-por-eeuu/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-23T20:21:39.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-5e2ec2222f",
+      "titulo": "Llegada de turistas peruanos a Brasil crecieron 13.6% con gasto cercano a US$ 88 millones",
+      "url": "https://andina.pe/agencia/noticia-llegada-turistas-peruanos-a-brasil-crecieron-136-gasto-cercano-a-88-millones-1104871.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-23T20:14:50.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "el_comercio-a322123cec",
+      "titulo": "Precio del dólar hoy en Perú: ¿a cuánto cerró el tipo de cambio este miércoles 23 de diciembre?",
+      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-hoy-en-peru-a-cuanto-esta-el-dolar-este-miercoles-23-de-diciembre-de-2026-tipo-de-cambio-segun-el-bcrp-sbs-cotizacion-lbposting-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-23T20:10:11.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-37584931f9",
+      "titulo": "El dólar supera los S/3,50 durante la jornada y cierra en S/3,494",
+      "url": "https://elcomercio.pe/economia/peru/el-dolar-supera-los-s350-durante-la-jornada-y-cierra-en-s3494-l-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-23T20:02:47.000Z",
+      "categoria": "Dólar y BCRP",
       "semaforo": "AMARILLO"
     },
     {
@@ -133,15 +196,6 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-12-23T19:41:23.000Z",
       "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-a322123cec",
-      "titulo": "Precio del dólar hoy en Perú: ¿a cuánto cerró el tipo de cambio este miércoles 23 de diciembre?",
-      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-hoy-en-peru-a-cuanto-esta-el-dolar-este-miercoles-23-de-diciembre-de-2026-tipo-de-cambio-segun-el-bcrp-sbs-cotizacion-lbposting-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-23T19:30:06.000Z",
-      "categoria": "Dólar y BCRP",
       "semaforo": "AMARILLO"
     },
     {
@@ -640,15 +694,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "rpp-0cd2e7ea24",
-      "titulo": "\"Extraño a mi mamá\": una familia mexicana en EE.UU. pasará una triste Navidad separada tras detenciones de ICE",
-      "url": "https://rpp.pe/mundo/estados-unidos/familia-mexicana-en-estados-unidos-pasara-una-triste-navidad-separada-tras-detenciones-de-ice-noticia-1724057",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-23T14:45:40.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "el_comercio-68b883dfb6",
       "titulo": "Navidad 2026: demanda de movilidad en Lima podría incrementarse hasta en 210%",
       "url": "https://elcomercio.pe/economia/peru/navidad-2026-demanda-de-movilidad-en-lima-podria-incrementarse-hasta-en-210-l-ultimas-noticia/",
@@ -682,15 +727,6 @@
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-23T14:16:56.000Z",
       "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-02632b34dc",
-      "titulo": "Interbank admite que detectó una amenaza digital potenciada por IA y pide disculpas por fallas en la comunicación a sus clientes",
-      "url": "https://rpp.pe/economia/economia/interbank-admite-que-detecto-una-amenaza-digital-potenciada-por-ia-y-pide-disculpas-por-fallas-en-la-comunicacion-a-sus-clientes-noticia-1724059",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-23T14:15:47.000Z",
-      "categoria": "Bolsa y empresas",
       "semaforo": "AMARILLO"
     },
     {
@@ -910,24 +946,6 @@
       "semaforo": "VERDE"
     },
     {
-      "id": "infobae-8bb769ab3a",
-      "titulo": "Bono FEN de S/200 y S/500: ¿Cuándo se pagarán los apoyos económicos, según el MEF?",
-      "url": "https://www.infobae.com/peru/2026/12/22/bono-fen-de-s200-y-s500-cuando-se-pagaran-los-apoyos-economicos-segun-el-mef/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-23T11:34:37.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-badcde507f",
-      "titulo": "Aumento salarial para el sector público entra en vigencia el 1 de enero: MEF publico los decretos",
-      "url": "https://www.infobae.com/peru/2026/12/22/aumento-salarial-para-el-sector-publico-entra-en-vigencia-el-1-de-enero-mef-publica-decretos/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-23T11:34:21.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "la_republica-1d9a9b5003",
       "titulo": "Precio del dólar hoy en Perú, miércoles 23 de diciembre: revisa el tipo de cambio en bancos y casas de cambio",
       "url": "https://larepublica.pe/economia/precio-del-dolar/2026/12/23/precio-del-dolar-hoy-en-peru-miercoles-23-de-diciembre-revisa-el-tipo-de-cambio-en-bancos-y-casas-de-cambio-404096",
@@ -1041,24 +1059,6 @@
       "url": "https://www.bloomberglinea.com/mundo/estados-unidos/trump-busca-convertir-la-sede-de-la-cruz-roja-en-un-anexo-de-la-casa-blanca-y-desata-polemica/",
       "fuente": "Bloomberg Línea",
       "fecha_iso": "2026-12-23T09:36:12.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-18753f5818",
-      "titulo": "Cómo las nuevas restricciones de EE.UU. a los chips amenazan la tregua comercial con China",
-      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/como-las-nuevas-restricciones-de-eeuu-a-los-chips-amenazan-la-tregua-comercial-con-china/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-23T09:15:12.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-fb39a7b735",
-      "titulo": "Trump queda acorralado entre la presión del Congreso y el riesgo de represalias de China por restricciones a chips",
-      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/trump-queda-acorralado-entre-la-presion-del-congreso-y-el-riesgo-de-represalias-por-restricciones-a-chips-de-china/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-23T08:48:25.000Z",
       "categoria": "Mundo",
       "semaforo": "AMARILLO"
     }
