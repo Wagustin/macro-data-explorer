@@ -34,7 +34,7 @@ Límites: como mucho 2 RELANZAR por workflow y día; 1 DESPLEGAR y 1 VOLVER_ATRA
 - **Despliegue y vigilancia**: `ci.yml` (CI), `deploy.yml` (Despliegue del Worker; manual, y también al terminar Datos oficiales, Cotizaciones de Lima o Boletín), `watchdog.yml` (cada hora en el minuto 17, y pruebas completas a las 12:41 UTC).
 - **Fuera del vigía** (investigación, pruebas y reportes): `backtest.yml`, `css-coverage.yml`, `cls-trace.yml`, `exportar-cotizaciones.yml`, `lighthouse.yml`, `torneo.yml`, `v7-gdeltserie.yml`, `v7-harness.yml`, `visual.yml`.
 
-**Cron del Worker**: `wrangler.jsonc` declara `*/30 * * * *`; `scheduled()` en `worker.js` (línea 661) llama a `dispatchDueWorkflows` y a `runBackup` (copia diaria del Worker). La lista `JOBS` (`worker.js`, línea 689) relanza los workflows atrasados: `watchdog`, `news`, `smv`, `smv-precios`, `timesfm`, `official-data`, `noticias-dia`, `cierre-ayer`, `alertas`, `boletin` y `cierre-tarde`. Cada entrada tiene `due()` (ventana horaria), `minGapMin` (no relanza si la última ejecución es más reciente) y, en algunos casos, `check()` (solo si falta el dato del día). Usa el secreto `GH_DISPATCH_TOKEN`.
+**Cron del Worker**: `wrangler.jsonc` declara `*/30 * * * *` y `15,45 * * * *`; `scheduled()` en `worker.js` llama a `dispatchDueWorkflows` en el primero y a `runBackup` (copia del Worker) en el segundo. La lista `JOBS` (`worker.js`, línea 689) relanza los workflows atrasados: `watchdog`, `news`, `smv`, `smv-precios`, `timesfm`, `official-data`, `noticias-dia`, `cierre-ayer`, `alertas`, `boletin` y `cierre-tarde`. Cada entrada tiene `due()` (ventana horaria), `minGapMin` (no relanza si la última ejecución es más reciente) y, en algunos casos, `check()` (solo si falta el dato del día). Usa el secreto `GH_DISPATCH_TOKEN`.
 
 **Cron del servidor**: `scripts/dispatch-backup.sh <workflow.yml> <max_age_minutes>` relanza un workflow solo si su última ejecución es más antigua que el umbral. Es la red de seguridad cuando GitHub retrasa o salta sus cron. La crontab del servidor no está en el repo.
 
@@ -144,7 +144,7 @@ Cada código tiene su detección, ejemplos reales, comprobación a mano y direct
   ```
 - **Relación bloque → workflow**: `forecasts` → `timesfm.yml`; `news` → `news.yml`; `smv` → `smv-precios.yml`; `bcrp` y `eia` → `official-data.yml`; `d1Sync` → `d1-backfill.yml`.
 - **Procesos del watchdog** (`FALLA  <proceso>: … hace N h`): «Proyecciones diarias» y «Motor» → `timesfm.yml`; «Noticias» y «Resumen de noticias (IA)» → `news.yml`; «Datos oficiales» → `official-data.yml`; «Hechos de importancia (SMV)» → `smv.yml` (SMV_BLOQUEO, ver arriba). «Copia de seguridad», «Boletín» y el resto no tienen dueño: solo AVISAR.
-- **Directiva**: RELANZAR el workflow dueño. Si sigue viejo 6 h después, AVISAR. Backup viejo (`backup.fecha`): solo AVISAR, porque la copia diaria la hace el Worker (`runBackup`) y relanzar `backup.yml` no la arregla.
+- **Directiva**: RELANZAR el workflow dueño. Si sigue viejo 6 h después, AVISAR. Backup viejo o incompleto (`backup.fecha`, o la línea «Copia de seguridad» del watchdog): solo AVISAR, porque la copia la hace el Worker (`runBackup`, cron `15,45 * * * *`) y se reintenta sola; relanzar `backup.yml` no la arregla. Si persiste más de 1 h, buscar «Backup» en los logs del Worker: «Too many subrequests» (no cabe en una pasada) o «Backup <tabla> fallo» (error de Supabase). Ver `docs/BACKUP.md`.
 
 ### PAGINA_CAIDA
 

@@ -499,7 +499,7 @@ test("k) gh 401: avisa una vez al día y no repite en la misma jornada", async (
 test("l) aviso a las 02:00 de Lima se acumula, sale en el resumen de las 08:00 y el resumen sale una sola vez", async (t) => {
   const m = new Mundo("2026-11-25T07:00:00Z", { telegramToken: "token-simulado", telegramChat: "chat-simulado" });
   t.after(() => m.limpiar());
-  m.falla("FALLA  Copia de seguridad: copia de ayer");
+  m.falla("FALLA  Boletín: sin envío");
   assert.deepEqual(await m.pasada(), []); // DESCONOCIDO de noche: silencio, sin envío
   assert.equal(m.memoria().silencio.length, 1);
   assert.equal(m.resumenes.length, 0);

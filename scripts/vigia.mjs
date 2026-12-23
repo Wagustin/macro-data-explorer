@@ -129,6 +129,8 @@ const QUE_HACER = {
   SERVIDOR_CASA: "tailscale status | grep wagus-server ; timeout 5 bash -c '</dev/tcp/100.120.75.115/22' && echo puerto 22 abierto",
   VIGIA_ROTO: "cd ~/perdata-vigia && node vigia.mjs --seco ; tail -n 5 ~/.local/state/perdata-vigia.log",
 };
+// El respaldo lo hace el Worker (cron 15,45) y se reintenta solo: no hay nada que relanzar ni que reparar con IA.
+const QUE_HACER_RESPALDO = "el Worker reintenta solo a las :15 y :45; si en 1 h sigue igual: curl -s https://perdata.site/api/status | jq .backup y buscar «Backup» en los logs del Worker perdata-cf (panel de Cloudflare, Observability). «Too many subrequests» = una tabla ya no cabe en la pasada; «Backup <tabla> fallo» = error de Supabase en esa tabla; historialHasta atrasado = revisar forecast_history (docs/BACKUP.md)";
 const QUE_HACER_DEFECTO = "leer el final del log y docs/RUNBOOK.md";
 const SMOKE_RE = /FALLA\s+Pruebas completas \(smoke\)|Error fatal en smoke test/;
 const HACE_RE = /hace (\d+(?:[.,]\d+)?) (h|días?)\b/i;
@@ -141,6 +143,7 @@ const senales = new Set();
 const nombreArchivo = (p = "") => path.posix.basename(String(p));
 const esFallo = (run) => run?.status === "completed" && ["failure", "timed_out", "startup_failure"].includes(run.conclusion);
 const queHacer = (codigo, inc = {}) => {
+  if (inc?.bloque === "backup") return QUE_HACER_RESPALDO;
   const tpl = QUE_HACER[codigo] ?? QUE_HACER_DEFECTO;
   const wfFlag = inc?.workflow ? ` --workflow ${inc.workflow}` : "";
   const fallbackList = `gh run list -R ${REPO}${wfFlag} --limit 3 --json databaseId,workflowName,conclusion,createdAt`;
@@ -210,6 +213,9 @@ export function clasificarWatchdog(logTail) {
   }
   if (!procesos.length) return [{ codigo: "DESCONOCIDO", clave: "DESCONOCIDO:watchdog" }];
   return procesos.map(({ proceso, detalle, aviso }) => {
+    if (proceso === "Copia de seguridad") {
+      return { codigo: "DATO_VIEJO", bloque: "backup", proceso, origen: "watchdog", motivo: `${proceso}: ${detalle}`, clave: "DATO_VIEJO:backup" };
+    }
     const workflow = PROCESO_DUENO.find(([re]) => re.test(proceso))?.[1];
     const motivo = `${proceso}: ${detalle}`;
     // Cotizaciones con la fuente sin datos: el watchdog ya sondó a la SMV y confirmó que tampoco

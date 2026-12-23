@@ -78,7 +78,7 @@ test("watchdog: «Error fatal en smoke test» cuenta como fallo del smoke aunque
 });
 
 test("watchdog: proceso sin dueño o sin edad, o log sin FALLA, es DESCONOCIDO", () => {
-  assert.equal(clasificarWatchdog("FALLA  Copia de seguridad: última copia de 2026-11-20, hace 40 h")[0].codigo, "DESCONOCIDO");
+  assert.equal(clasificarWatchdog("FALLA  Boletín: sin envío, hace 40 h")[0].codigo, "DESCONOCIDO");
   assert.equal(clasificarWatchdog("FALLA  Motor: descartadas: 7.0% (70/1000)")[0].codigo, "DESCONOCIDO");
   assert.equal(clasificarWatchdog("read ECONNRESET")[0].codigo, "DESCONOCIDO");
 });
@@ -1026,7 +1026,7 @@ test("resumen diario añade línea de aviso cuando smv-accionistas.json supera 5
 test("FUENTE_EXTERNA_CAIDA: avisa como máximo una vez al día y no oculta fallos distintos", async () => {
   const logMixto = [
     "FALLA  Accionistas (SMV): actualizado hace 6 días (2026-11-14T12:00:00Z)",
-    "FALLA  Copia de seguridad: última copia de 2026-11-19, hace 40 h",
+    "FALLA  Boletín: sin envío, hace 40 h",
   ].join("\n");
   const incs = clasificarWatchdog(logMixto);
   assert.deepEqual(incs.map((i) => i.codigo), ["FUENTE_EXTERNA_CAIDA", "DESCONOCIDO"]);
@@ -1388,4 +1388,12 @@ test("consultarAsesor sin apiKey devuelve null sin llamar al fetch", async () =>
   const r = await consultarAsesor({ workflow: "news.yml", paso: "x", logTail: LOG_RED }, { apiKey: undefined, fetchImpl });
   assert.equal(r, null);
   assert.equal(llamadas.decisiones.length, 0);
+});
+
+test("watchdog: «Copia de seguridad» es el incidente del backup, sin relanzar y con qué hacer propio", () => {
+  const [inc] = clasificarWatchdog("FALLA  Copia de seguridad: última copia de 2026-12-22, hace 34.5 h");
+  assert.equal(inc.codigo, "DATO_VIEJO");
+  assert.equal(inc.bloque, "backup");
+  assert.equal(inc.clave, "DATO_VIEJO:backup");
+  assert.equal(inc.workflow, undefined);
 });
