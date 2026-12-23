@@ -1,14 +1,24 @@
 {
-  "actualizado": "2026-12-22",
+  "actualizado": "2026-12-23",
   "horizontes": {
     "manana": {
       "desde": "2026-11-04",
-      "n": 31,
+      "n": 32,
       "dentro": 24,
-      "cobertura": 77.4,
-      "error_medio_centro": 0.0097,
-      "error_medio_paseo_aleatorio": 0.01,
+      "cobertura": 75,
+      "error_medio_centro": 0.0098,
+      "error_medio_paseo_aleatorio": 0.0101,
       "casos": [
+        {
+          "fecha_publicacion": "2026-12-22",
+          "fecha_base": "2026-12-21",
+          "fecha_objetivo": "2026-12-22",
+          "p10": 3.47,
+          "p50": 3.481,
+          "p90": 3.491,
+          "cierre": 3.494,
+          "dentro": false
+        },
         {
           "fecha_publicacion": "2026-12-19",
           "fecha_base": "2026-12-18",
@@ -323,12 +333,22 @@
     },
     "semana": {
       "desde": "2026-11-04",
-      "n": 28,
-      "dentro": 18,
-      "cobertura": 64.3,
-      "error_medio_centro": 0.0227,
-      "error_medio_paseo_aleatorio": 0.0227,
+      "n": 29,
+      "dentro": 19,
+      "cobertura": 65.5,
+      "error_medio_centro": 0.0225,
+      "error_medio_paseo_aleatorio": 0.0225,
       "casos": [
+        {
+          "fecha_publicacion": "2026-12-16",
+          "fecha_base": "2026-12-15",
+          "fecha_objetivo": "2026-12-22",
+          "p10": 3.446,
+          "p50": 3.478,
+          "p90": 3.506,
+          "cierre": 3.494,
+          "dentro": true
+        },
         {
           "fecha_publicacion": "2026-12-15",
           "fecha_base": "2026-12-14",
@@ -676,12 +696,12 @@
   },
   "backtest_motor": {
     "manana": {
-      "cobertura_80_k_expansivo": 81.12,
-      "cortes_evaluados": 1986
+      "cobertura_80_k_expansivo": 80.35,
+      "cortes_evaluados": 1988
     },
     "semana": {
-      "cobertura_80_k_expansivo": 83.91,
-      "cortes_evaluados": 1982
+      "cobertura_80_k_expansivo": 82.85,
+      "cortes_evaluados": 1984
     }
   }
 }
