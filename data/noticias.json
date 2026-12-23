@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-23T05:01:58.005Z",
+  "actualizado": "2026-12-23T05:59:31.642Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,7 +24,7 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 82
+      "items": 81
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
@@ -34,12 +34,12 @@
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 16
+      "items": 17
     },
     "la_republica": {
       "nombre": "La República Economía",
       "ok": true,
-      "items": 15
+      "items": 16
     },
     "infobae": {
       "nombre": "Infobae Perú",
@@ -54,7 +54,7 @@
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 18
+      "items": 19
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -63,6 +63,42 @@
     }
   },
   "noticias": [
+    {
+      "id": "rpp-36e6d0164e",
+      "titulo": "Intensa lluvia con tormenta eléctrica inunda Piura, Castilla y Veintiséis de Octubre",
+      "url": "https://rpp.pe/peru/piura/lluvia-en-piura-tormenta-electrica-e-inundaciones-en-varios-distritos-noticia-1724019",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-23T05:26:04.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-30f90093e0",
+      "titulo": "De los chatbots a los robots: cómo cambió la relación de los seres humanos con la IA en 2026",
+      "url": "https://www.bloomberglinea.com/tecnologia/de-los-chatbots-a-los-robots-como-cambio-la-relacion-de-los-seres-humanos-con-la-ia-en-2026/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-23T05:03:22.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-1d9a9b5003",
+      "titulo": "Precio del dólar hoy en Perú, miércoles 23 de diciembre: revisa el tipo de cambio en bancos y casas de cambio",
+      "url": "https://larepublica.pe/economia/precio-del-dolar/2026/12/23/precio-del-dolar-hoy-en-peru-miercoles-23-de-diciembre-revisa-el-tipo-de-cambio-en-bancos-y-casas-de-cambio-404096",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-23T05:00:00.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-ea13735d09",
+      "titulo": "TC no alcanzó los cinco votos para declarar inconstitucional la ley de amnistía para policías y militares",
+      "url": "https://rpp.pe/peru/actualidad/tc-no-alcanzo-los-cinco-votos-para-declarar-inconstitucional-la-ley-de-amnistia-para-policias-y-militares-noticia-1724016",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-23T04:56:59.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
     {
       "id": "gestion-68c1a9f002",
       "titulo": "Congreso aprueba cambios a reglas fiscales, pero retira “candado” clave vinculado a El Niño",
@@ -962,42 +998,6 @@
       "fecha_iso": "2026-12-22T17:49:41.000Z",
       "categoria": "Otros",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "gestion-166a7c0ebd",
-      "titulo": "Hoteles y restaurantes: Sunat da giro sobre quiénes pueden mantener el IGV de 8%",
-      "url": "https://gestion.pe/economia/hoteles-y-restaurantes-quienes-podran-mantener-el-igv-de-8-tras-nuevo-informe-de-sunat-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-22T17:47:15.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-c21e33eb6c",
-      "titulo": "El Niño: MEF dice que este es el peor fenómeno y restaría 2.7 puntos al PBI entre 2026 y 2027",
-      "url": "https://gestion.pe/economia/el-nino-mef-dice-que-este-es-el-peor-fenomeno-y-restaria-27-puntos-al-pbi-entre-2026-y-2027-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-22T17:45:36.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-454f8dd07e",
-      "titulo": "MEF vs. El Niño: bonos y otras tres medidas para enfrentar el golpe del fenómeno",
-      "url": "https://gestion.pe/economia/mef-contra-el-nino-las-cuatro-medidas-para-enfrentar-el-golpe-del-fenomeno-climatico-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-22T17:43:20.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-b7b9d9f381",
-      "titulo": "Cobre en Apurímac: Panoro reporta hallazgo en su proyecto Cotabambas",
-      "url": "https://gestion.pe/economia/empresas/cobre-en-apurimac-panoro-minerals-reporta-hallazgo-de-245-metros-en-su-proyecto-cotabambas-que-tambien-contiene-oro-y-plata-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-22T17:40:57.000Z",
-      "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
     }
   ]
 }
