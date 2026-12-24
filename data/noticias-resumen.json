@@ -1,11 +1,11 @@
 {
- "actualizado": "2026-12-24T16:38:43.981Z",
- "modelo": "Gemini models/gemini-3-flash-preview",
+ "actualizado": "2026-12-24T18:46:47.320Z",
+ "modelo": "qwen/qwen4-35b-a3b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Banco Central aprueba medidas de austeridad para el año 2027",
-   "nota": "El Banco Central de Reserva aprobó medidas de austeridad para el año 2027. Estas disposiciones incluyen restricciones en el gasto público y en la contratación de personal dentro de la entidad.",
+   "titulo": "BCRP aprueba medidas de austeridad para 2027",
+   "nota": "El Banco Central de Reserva del Perú aprobó una serie de medidas de austeridad que entrarán en vigor en 2027, restringiendo ciertos gastos y contrataciones dentro de la entidad.",
    "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
@@ -23,138 +23,34 @@
     }
    ],
    "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
    }
   },
   {
-   "titulo": "Autoridades evalúan elevar multas a bancos tras recientes incidentes de seguridad",
-   "nota": "La Superintendencia de Banca y Seguros evalúa elevar las multas contra entidades financieras tras el incidente de seguridad en un banco local. El Banco Central analiza posibles sanciones mientras se descarta preliminarmente la afectación de cuentas de los usuarios.",
+   "titulo": "SBS alista proyecto de ley para elevar multas a bancos tras caso Interbank: “El tope actual de 200 UIT no es el adecuado”",
    "tema": "Bolsa y empresas",
    "empresas": [
     "INTERBC1"
    ],
    "fuentes": [
     {
-     "titulo": "El verdadero objetivo del ciberataque a Interbank: hacerse con las llaves que controlan todas las transacciones, según la SBS",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/24/el-verdadero-objetivo-del-ciberataque-a-interbank-hacerse-con-las-llaves-que-controlan-todas-las-transacciones-segun-la-sbs/",
-     "fecha": "2026-12-24T13:34:37.000Z"
-    },
-    {
      "titulo": "SBS alista proyecto de ley para elevar multas a bancos tras caso Interbank: “El tope actual de 200 UIT no es el adecuado”",
      "fuente": "RPP Noticias",
      "url": "https://rpp.pe/economia/economia/tras-caso-interbank-sbs-alista-proyecto-de-ley-para-elevar-multas-a-bancos-el-tope-no-es-adecuado-senala-sergio-espinosa-noticia-1724222",
      "fecha": "2026-12-24T13:20:32.000Z"
-    },
-    {
-     "titulo": "BCRP evalúa respuesta de Interbank tras ciberataque y determinará si corresponde sancionarlo",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/23/bcrp-evalua-respuesta-de-interbank-tras-ciberataque-y-determinara-si-corresponde-sancionarlo-hnews-1807432",
-     "fecha": "2026-12-24T01:43:28.000Z"
-    },
-    {
-     "titulo": "Sergio Espinosa, superintendente de la SBS sobre caso Interbank: “[Según información preliminar] no ha habido afectación de la información ni de las cuentas de las personas”",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/sergio-espinoza-superintendente-de-la-sbs-sobre-caso-interbank-no-ha-habido-afectacion-de-la-informacion-ni-de-las-cuentas-de-las-personas-noticia/",
-     "fecha": "2026-12-24T00:41:08.000Z"
-    },
-    {
-     "titulo": "Caída de Interbank: qué pueden reclamar los clientes por intereses y penalidades",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/tu-dinero/finanzas-personales/caida-de-interbank-que-pueden-exigir-los-clientes-por-no-disponer-de-su-dinero-noticia/",
-     "fecha": "2026-12-23T23:21:00.000Z"
     }
    ],
    "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": false,
+    "motivo": "La nota añade el hecho del 'incidente cibernético ocurrido en Interbank', el cual no se menciona explícitamente en el titular de la fuente."
    }
   },
   {
-   "titulo": "Sistema eléctrico entra en emergencia por demanda y fenómeno El Niño",
-   "nota": "El sistema eléctrico peruano entró en estado de emergencia debido al incremento de la demanda y los efectos climáticos. Las empresas distribuidoras realizan cortes programados y refuerzan la infraestructura para mitigar riesgos en el suministro.",
-   "tema": "Energía",
-   "empresas": [
-    "PLUZENC1",
-    "LUSURC1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "Pluz Energía ante emergencia eléctrica por El Niño: “El desafío no es solo el mayor uso de electricidad, sino que muchos equipos funcionen al mismo tiempo”",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/pluz-energia-explica-cortes-de-luz-la-demanda-electrica-se-incremento-en-un-17-y-la-tendencia-es-que-siga-creciendo-que-acciones-toma-noticia/",
-     "fecha": "2026-12-24T12:55:21.000Z"
-    },
-    {
-     "titulo": "¿Por qué el sistema eléctrico en Perú entra en emergencia y cómo la distribución eléctrica se afecta por El Niño?",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/sistema-electrico-en-emergencia-como-ha-aumentado-la-demanda-de-la-energia-y-que-area-se-ha-visto-afectada-por-el-nino-noticia/",
-     "fecha": "2026-12-24T12:23:47.000Z"
-    },
-    {
-     "titulo": "Emergencia eléctrica en Perú: La demanda crece en Perú y eleva los riesgos para las empresas",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/24/emergencia-electrica-en-peru-la-demanda-crece-en-peru-y-eleva-los-riesgos-para-las-empresas/",
-     "fecha": "2026-12-24T11:32:49.000Z"
-    },
-    {
-     "titulo": "Demanda de electricidad se “dispara” en el norte, mientras esta limitación afecta el sistema",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/demanda-de-electricidad-se-dispara-en-el-norte-mientras-esta-limitacion-afecta-el-sistema-en-peru-noticia/",
-     "fecha": "2026-12-24T11:28:00.000Z"
-    },
-    {
-     "titulo": "Luz del Sur sobre emergencia eléctrica por El Niño: “Los cortes programados están en aumento por las obras de reforzamiento que estamos realizando”",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/dia-1/luz-del-sur-sobre-emergencia-electrica-por-el-nino-los-cortes-de-luz-estan-en-aumento-por-las-obras-de-reforzamiento-que-estamos-realizando-noticia/",
-     "fecha": "2026-12-24T00:51:28.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
-   }
-  },
-  {
-   "titulo": "Tribunal Constitucional respalda gestión privada de activos en empresa estatal petrolera",
-   "nota": "El Tribunal Constitucional respaldó la gestión privada de los activos de la petrolera estatal al rechazar demandas contra el decreto vigente. La empresa implementará reglas de austeridad para facilitar la incorporación de socios estratégicos.",
-   "tema": "Bolsa y empresas",
-   "empresas": [
-    "PETROBC1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
-     "fecha": "2026-12-24T15:34:00.000Z"
-    },
-    {
-     "titulo": "Petroperú: ordenar sus finanzas es el punto de partida para incorporar socios estratégicos",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/petroperu-ordenar-sus-finanzas-es-el-punto-de-partida-para-incorporar-socios-estrategicos-noticia/",
-     "fecha": "2026-12-24T13:18:47.000Z"
-    },
-    {
-     "titulo": "Petroperú: TC rechaza demandas contra decreto que abre paso a la gestión privada de sus activos",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/23/petroperu-tc-rechaza-demandas-contra-decreto-que-abre-paso-a-la-gestion-privada-de-sus-activos-hnews-830990",
-     "fecha": "2026-12-23T23:13:57.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
-   }
-  },
-  {
-   "titulo": "Empresa cervecera invertirá 425 millones de dólares en el Perú",
-   "nota": "La compañía anunció una inversión millonaria en el país para impulsar nuevas oportunidades de negocio. Este capital busca fortalecer su presencia en el mercado nacional y generar crecimiento durante los próximos periodos.",
+   "titulo": "Backus invertirá 425 millones de dólares en Perú",
+   "nota": "La empresa cervecera anunció una inversión de 425 millones de dólares para el mercado peruano, con el objetivo de impulsar nuevas oportunidades de negocio en el país.",
    "tema": "Bolsa y empresas",
    "empresas": [
     "BACKUAC1"
@@ -168,14 +64,14 @@
     }
    ],
    "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
    }
   },
   {
-   "titulo": "Minera asegura venta de zinc por diez años a firma extranjera",
-   "nota": "La empresa minera garantizó el suministro de zinc a una firma coreana por un periodo de una década. Este acuerdo se produce tras la reactivación de las operaciones en la mina San Vicente.",
+   "titulo": "Simsa vende zinc a surcoreano tras reactivar mina San Vicente",
+   "nota": "La minera Simsa aseguró la venta de zinc a la firma surcoreana Korea Zinc por un contrato a diez años, tras haber reactivado la mina San Vicente.",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
@@ -183,13 +79,50 @@
      "titulo": "Simsa asegura venta de zinc a Korea Zinc por diez años tras reactivar la mina San Vicente",
      "fuente": "Gestión",
      "url": "https://gestion.pe/economia/empresas/simsa-firma-contrato-por-diez-anos-con-korea-zinc-tras-reactivar-la-mina-san-vicente-noticia/",
-     "fecha": "2026-12-24T11:30:00.000Z"
+     "fecha": "2026-12-24T18:11:18.000Z"
     }
    ],
    "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
+   "tema": "Energía",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/24/sheput-advierte-que-sobrecarga-electrica-podria-provocar-apagones-de-hasta-10-dias-en-algunas-zonas-del-pais-hnews-2120952",
+     "fecha": "2026-12-24T17:19:33.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": false,
+    "motivo": "La nota y el título atribuyen el cargo de titular de la cartera de Energía a Sheput, información que no figura en el titular de la fuente."
+   }
+  },
+  {
+   "titulo": "Deuda peruana es la más baja de la región",
+   "nota": "El Perú mantiene la posición de menor deuda pública entre los países de la región, aunque se consulta si el impacto del Fenómeno El Niño podría alterar esa ventaja.",
+   "tema": "Economía y fiscal",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Deuda del Perú es la más baja de la región, ¿el impacto de El Niño podría cambiar posición?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/deuda-del-peru-es-la-mas-baja-de-la-region-el-impacto-de-el-nino-podria-cambiar-su-posicion-noticia/",
+     "fecha": "2026-12-24T10:18:00.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
    }
   }
  ]
