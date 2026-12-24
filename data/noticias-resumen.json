@@ -1,73 +1,41 @@
 {
- "actualizado": "2026-12-24T10:21:47.331Z",
- "modelo": "qwen/qwen4-35b-a3b",
+ "actualizado": "2026-12-24T13:37:13.860Z",
+ "modelo": "Gemini models/gemini-flash-lite-latest",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Tras amenaza a Interbank, estudio revela que banca lidera datos expuestos en la Dark Web",
-   "tema": "Bolsa y empresas",
-   "empresas": [
-    "INTERBC1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "Tras amenaza a Interbank, estudio revela que banca lidera datos expuestos en la Dark Web",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/empresas/teletrabajo-como-punto-de-entrada-asi-roban-datos-de-empresas-y-cuanto-valen-en-dark-web-noticia/",
-     "fecha": "2026-12-24T10:00:00.000Z"
-    },
-    {
-     "titulo": "BCRP evalúa respuesta de Interbank tras ciberataque y determinará si corresponde sancionarlo",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/23/bcrp-evalua-respuesta-de-interbank-tras-ciberataque-y-determinara-si-corresponde-sancionarlo-hnews-1807432",
-     "fecha": "2026-12-24T01:43:28.000Z"
-    },
-    {
-     "titulo": "Sergio Espinosa, superintendente de la SBS sobre caso Interbank: “[Según información preliminar] no ha habido afectación de la información ni de las cuentas de las personas”",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/sergio-espinoza-superintendente-de-la-sbs-sobre-caso-interbank-no-ha-habido-afectacion-de-la-informacion-ni-de-las-cuentas-de-las-personas-noticia/",
-     "fecha": "2026-12-24T00:41:08.000Z"
-    },
-    {
-     "titulo": "Caída de Interbank: qué pueden reclamar los clientes por intereses y penalidades",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/tu-dinero/finanzas-personales/caida-de-interbank-que-pueden-exigir-los-clientes-por-no-disponer-de-su-dinero-noticia/",
-     "fecha": "2026-12-23T23:21:00.000Z"
-    },
-    {
-     "titulo": "SBS sobre ciberataque a Interbank: “Querían capturar las claves de manejo del banco que mueven todas las transacciones agregadas”",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/economia/economia/sbs-sobre-ciberataque-a-interbank-querian-capturar-las-claves-de-manejo-del-banco-que-mueven-todas-las-transacciones-agregadas-noticia-1724168",
-     "fecha": "2026-12-23T23:18:46.000Z"
-    },
-    {
-     "titulo": "BCR sobre caso Interbank: “Sí hubo una amenaza de ciberataque”",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/bcr-sobre-caso-interbank-si-hubo-un-ciberataque-noticia/",
-     "fecha": "2026-12-23T22:34:27.000Z"
-    },
-    {
-     "titulo": "Interbank explica interrupción de servicios por amenaza digital y devolverá comisiones",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-interbank-explica-interrupcion-servicios-amenaza-digital-y-devolvera-comisiones-1104880.aspx",
-     "fecha": "2026-12-23T20:52:52.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": false,
-    "motivo": "El texto de la nota termina de manera abrupta y trunca a media frase: 'El banco se comprometió a devolver comisiones a '."
-   }
-  },
-  {
-   "titulo": "Gobierno declarará emergencia eléctrica por El Niño",
-   "nota": "El sistema eléctrico peruano se encuentra en emergencia ante el aumento de la demanda generado por las altas temperaturas del Fenómeno El Niño, y el Gobierno está por declarar formalmente la medida. Expertos advierten que el país no está preparado para este incremento de demanda y que las distribuidoras ya operan al límite de lo exigido por el Estado. Distribuidoras como Luz del Sur reportan cortes programados crecientes por obras de reforzamiento.",
+   "titulo": "El Gobierno declara emergencia eléctrica por aumento de demanda y El Niño",
+   "nota": "El sistema eléctrico nacional atraviesa una situación de emergencia debido al incremento de la demanda impulsado por las altas temperaturas. Diversas empresas del sector y expertos advierten sobre riesgos en la distribución y la necesidad de adoptar medidas de ahorro.",
    "tema": "Energía",
    "empresas": [
-    "LUSURC1",
-    "PLUZENC1"
+    "PLUZENC1",
+    "LUSURC1"
    ],
    "fuentes": [
+    {
+     "titulo": "Pluz Energía ante emergencia eléctrica por El Niño: “El desafío no es solo el mayor uso de electricidad, sino que muchos equipos funcionen al mismo tiempo”",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/pluz-energia-explica-cortes-de-luz-la-demanda-electrica-se-incremento-en-un-17-y-la-tendencia-es-que-siga-creciendo-que-acciones-toma-noticia/",
+     "fecha": "2026-12-24T12:55:21.000Z"
+    },
+    {
+     "titulo": "¿Por qué el sistema eléctrico en Perú entra en emergencia y cómo la distribución eléctrica se afecta por El Niño?",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/sistema-electrico-en-emergencia-como-ha-aumentado-la-demanda-de-la-energia-y-que-area-se-ha-visto-afectada-por-el-nino-noticia/",
+     "fecha": "2026-12-24T12:23:47.000Z"
+    },
+    {
+     "titulo": "Emergencia eléctrica en Perú: La demanda crece en Perú y eleva los riesgos para las empresas",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/24/emergencia-electrica-en-peru-la-demanda-crece-en-peru-y-eleva-los-riesgos-para-las-empresas/",
+     "fecha": "2026-12-24T11:32:49.000Z"
+    },
+    {
+     "titulo": "Demanda de electricidad se “dispara” en el norte, mientras esta limitación afecta el sistema",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/demanda-de-electricidad-se-dispara-en-el-norte-mientras-esta-limitacion-afecta-el-sistema-en-peru-noticia/",
+     "fecha": "2026-12-24T11:28:00.000Z"
+    },
     {
      "titulo": "Sistema eléctrico en emergencia: experto en temas de energía señala que el país no está preparado para un incremento de demanda",
      "fuente": "RPP Noticias",
@@ -91,36 +59,6 @@
      "fuente": "La República Economía",
      "url": "https://larepublica.pe/economia/2026/12/23/gobierno-declarara-emergencia-electrica-por-que-las-redes-no-dan-abasto-ante-el-aumento-de-la-demanda-hnews-822204",
      "fecha": "2026-12-23T22:41:19.000Z"
-    },
-    {
-     "titulo": "Pluz Energía ante emergencia eléctrica por El Niño: “El desafío no es solo el mayor uso de electricidad, sino que muchos equipos funcionen al mismo tiempo”",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/pluz-energia-explica-cortes-de-luz-la-demanda-electrica-se-incremento-en-un-17-y-la-tendencia-es-que-siga-creciendo-que-acciones-toma-noticia/",
-     "fecha": "2026-12-23T21:20:14.000Z"
-    },
-    {
-     "titulo": "Sistema eléctrico en emergencia por altas temperaturas: ¿Qué implica esta medida?",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/sistema-electrico-en-emergencia-por-altas-temperaturas-que-implica-esta-medida-l-ultimas-noticia/",
-     "fecha": "2026-12-23T20:58:07.000Z"
-    },
-    {
-     "titulo": "Cortes de luz crecen en Miraflores, San Isidro y distritos de Lima Sur: ¿qué dijo Pluz, que atiende a 1,6 millones de usuarios al norte?",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/23/cortes-de-luz-crecen-en-miraflores-san-isidro-y-distritos-de-lima-sur-que-dijo-pluz-que-atiende-a-16-millones-de-usuarios-al-norte/",
-     "fecha": "2026-12-23T20:28:54.000Z"
-    },
-    {
-     "titulo": "Emergencia eléctrica nacional: distribuidoras estarían operando al límite de lo que exige el Estado",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/23/emergencia-electrica-nacional-distribuidoras-estarian-operando-al-limite-de-lo-que-exige-el-estado/",
-     "fecha": "2026-12-23T20:26:45.000Z"
-    },
-    {
-     "titulo": "Sociedad Peruana de Energías Renovables: “La emergencia revela los retrasos en inversión y planificación eléctrica”",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/23/sociedad-peruana-de-energias-renovables-la-emergencia-revela-los-retrasos-en-inversion-y-planificacion-electrica/",
-     "fecha": "2026-12-23T19:56:24.000Z"
     }
    ],
    "revision": {
@@ -130,54 +68,63 @@
    }
   },
   {
-   "titulo": "Tipo de cambio toca los S/ 3,50 antes de cerrar la jornada",
-   "nota": "El dólar alcanzó los S/ 3,50 durante la sesión cambiaria y terminó ubicándose en S/ 3,494. Por otra parte, el Banco Central de Reserva podría elevar su tasa de referencia nuevamente ante indicios de que la actividad económica del país se sobrecalienta.",
-   "tema": "Dólar y BCRP",
-   "empresas": [],
+   "titulo": "Superintendencia se pronuncia sobre intento de ciberataque a Interbank",
+   "nota": "Las autoridades financieras y de regulación confirmaron la existencia de una amenaza de ciberataque contra la entidad bancaria. El superintendente de la SBS aseguró que la información y las cuentas de los usuarios no sufrieron afectaciones.",
+   "tema": "Bolsa y empresas",
+   "empresas": [
+    "INTERBC1"
+   ],
    "fuentes": [
     {
-     "titulo": "Dólar supera los S/ 3.50 durante la jornada y cierra en S/ 3.494",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-dolar-supera-los-s-350-durante-jornada-y-cierra-s-3494-1104885.aspx",
-     "fecha": "2026-12-23T22:00:00.000Z"
-    },
-    {
-     "titulo": "Dólar se acerca al rango de S/ 3.50: ¿en cuánto cerró el tipo de cambio este miércoles?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/mercados/tipo-de-cambio-dolar-hoy-en-peru-cuanto-esta-el-precio-del-dolar-este-miercoles-23-de-diciembre-dolares-a-soles-compra-y-venta-bcrp-noticia/",
-     "fecha": "2026-12-23T20:37:29.000Z"
-    },
-    {
-     "titulo": "El dólar supera los S/3,50 durante la jornada y cierra en S/3,494",
+     "titulo": "Sergio Espinosa, superintendente de la SBS sobre caso Interbank: “[Según información preliminar] no ha habido afectación de la información ni de las cuentas de las personas”",
      "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/el-dolar-supera-los-s350-durante-la-jornada-y-cierra-en-s3494-l-ultimas-noticia/",
-     "fecha": "2026-12-23T20:02:47.000Z"
+     "url": "https://elcomercio.pe/economia/peru/sergio-espinoza-superintendente-de-la-sbs-sobre-caso-interbank-no-ha-habido-afectacion-de-la-informacion-ni-de-las-cuentas-de-las-personas-noticia/",
+     "fecha": "2026-12-24T00:41:08.000Z"
     },
     {
-     "titulo": "BCRP subiría su tasa clave una vez más: ¿la economía peruana se sobrecalienta?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/tu-dinero/bcrp-subiria-su-tasa-clave-una-vez-mas-la-economia-peruana-se-sobrecalienta-noticia/",
-     "fecha": "2026-12-23T18:30:51.000Z"
+     "titulo": "SBS sobre ciberataque a Interbank: “Querían capturar las claves de manejo del banco que mueven todas las transacciones agregadas”",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/economia/economia/sbs-sobre-ciberataque-a-interbank-querian-capturar-las-claves-de-manejo-del-banco-que-mueven-todas-las-transacciones-agregadas-noticia-1724168",
+     "fecha": "2026-12-23T23:18:46.000Z"
+    },
+    {
+     "titulo": "BCR sobre caso Interbank: “Sí hubo una amenaza de ciberataque”",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/bcr-sobre-caso-interbank-si-hubo-un-ciberataque-noticia/",
+     "fecha": "2026-12-23T22:34:27.000Z"
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
+    "modelo": null,
+    "ok": null,
+    "motivo": "revisor no disponible"
    }
   },
   {
-   "titulo": "Estados Unidos y China prorrogan tregua comercial",
-   "nota": "Estados Unidos y China acordaron extender por seis meses la tregua comercial entre ambas potencias, un alivio para los mercados globales. Wall Street reaccionó con subas impulsadas por el sector tecnológico, recuperando terreno antes de las fiestas de fin de año. Trump, por su parte, expresó dudas sobre las restricciones a la exportación de chips avanzados mientras China baraja represalias.",
-   "tema": "Mundo",
+   "titulo": "Tribunal Constitucional anula la prórroga del Reinfo en minería",
+   "nota": "El máximo tribunal del país declaró la nulidad de la prórroga del registro integral de formalización minera y retiró la protección penal a los mineros ilegales. La medida busca ordenar un sector clave para la economía nacional.",
+   "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Trump dice que EE. UU. conservará los chips más avanzados pero exportará los de \"menor nivel\"",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/mundo/estados-unidos/trump-dice-que-eeuu-conservara-los-chips-mas-avanzados-pero-exportara-los-de-menor-nivel-noticia-1724188",
-     "fecha": "2026-12-24T05:00:55.000Z"
-    },
+     "titulo": "Reinfo: Tribunal Constitucional anula prórroga y elimina protección penal a mineros ilegales",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/23/reinfo-tribunal-constitucional-anula-prorroga-y-elimina-proteccion-penal-a-mineros-ilegales-hnews-1116006",
+     "fecha": "2026-12-23T21:57:43.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": null,
+    "ok": null,
+    "motivo": "revisor no disponible"
+   }
+  },
+  {
+   "titulo": "Estados Unidos y China prorrogan tregua comercial por seis meses",
+   "nota": "Ambas potencias acordaron extender su tregua comercial por medio año adicional. Este entendimiento internacional impacta positivamente en los mercados globales y en el desempeño bursátil de Wall Street.",
+   "tema": "Mundo",
+   "empresas": [],
+   "fuentes": [
     {
      "titulo": "Estados Unidos y China acuerdan prorrogar la tregua comercial por otros seis meses",
      "fuente": "Bloomberg Línea",
@@ -195,70 +142,45 @@
      "fuente": "Bloomberg Línea",
      "url": "https://www.bloomberglinea.com/mercados/wall-street-opera-mixto-mientras-inversionistas-evaluan-datos-de-inflacion-y-restricciones-a-chips/",
      "fecha": "2026-12-23T21:02:50.000Z"
-    },
-    {
-     "titulo": "Trump expresa sus dudas sobre las restricciones a los chips mientras China baraja tomar represalias",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mundo/estados-unidos/trump-expresa-sus-dudas-sobre-las-restricciones-a-los-chips-mientras-china-baraja-tomar-represalias/",
-     "fecha": "2026-12-23T18:36:24.000Z"
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
+    "modelo": null,
+    "ok": null,
+    "motivo": "revisor no disponible"
    }
   },
   {
-   "titulo": "Simsa pacta suministro de zinc con Korea Zinc por una década",
-   "nota": "La empresa minera Simsa concretó un acuerdo de abastecimiento de zinc con la compañía surcoreana Korea Zinc, el cual contempla un plazo de diez años. Este compromiso comercial se hizo posible luego de que la compañía reactivara sus operaciones en la mina San Vicente.",
-   "tema": "Minería y metales",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Simsa asegura venta de zinc a Korea Zinc por diez años tras reactivar la mina San Vicente",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/empresas/simsa-firma-contrato-por-diez-anos-con-korea-zinc-tras-reactivar-la-mina-san-vicente-noticia/",
-     "fecha": "2026-12-24T01:59:14.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "COFIDE adjudica S/ 470,9 millones en garantías",
-   "nota": "COFIDE realizó cinco nuevas subastas y adjudicó S/ 470,9 millones en garantías para créditos, fortaleciendo el acceso al financiamiento. Por otro lado, el Banco Central de Reserva inició las pruebas de su nueva plataforma de pagos digitales TAPP.",
-   "tema": "Economía y fiscal",
+   "titulo": "Petroperú reestructura sus finanzas bajo nuevas normas de austeridad",
+   "nota": "La empresa estatal implementa reglas de austeridad y ordena sus finanzas como paso previo para atraer socios estratégicos. En paralelo, el Tribunal Constitucional rechazó demandas contra el decreto que facilita la gestión privada de sus activos.",
+   "tema": "Energía",
    "empresas": [
-    "COFIDCC1"
+    "PETROBC1"
    ],
    "fuentes": [
     {
-     "titulo": "El BCR inició pruebas de TAPP, su nueva plataforma de pagos digitales: ¿en qué consiste y cómo funcionará?",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/economia/economia/bcrp-inicia-piloto-de-tapp-que-es-y-como-funciona-la-plataforma-63-caracteres-noticia-1724192",
-     "fecha": "2026-12-24T05:57:50.000Z"
+     "titulo": "Petroperú: ordenar sus finanzas es el punto de partida para incorporar socios estratégicos",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/petroperu-ordenar-sus-finanzas-es-el-punto-de-partida-para-incorporar-socios-estrategicos-noticia/",
+     "fecha": "2026-12-24T13:18:47.000Z"
     },
     {
-     "titulo": "COFIDE realiza cinco nuevas subastas y adjudica S/ 470,9 millones en garantías para créditos",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/23/cofide-realiza-cinco-nuevas-subastas-y-adjudica-s-4709-millones-en-garantias-para-creditos/",
-     "fecha": "2026-12-23T23:23:09.000Z"
+     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
+     "fecha": "2026-12-24T13:09:50.000Z"
     },
     {
-     "titulo": "Hoy inició piloto de Tapp, la plataforma de pagos del BCR",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-hoy-inicio-piloto-tapp-plataforma-pagos-del-bcr-1104860.aspx",
-     "fecha": "2026-12-23T19:27:07.000Z"
+     "titulo": "Petroperú: TC rechaza demandas contra decreto que abre paso a la gestión privada de sus activos",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/23/petroperu-tc-rechaza-demandas-contra-decreto-que-abre-paso-a-la-gestion-privada-de-sus-activos-hnews-830990",
+     "fecha": "2026-12-23T23:13:57.000Z"
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
+    "modelo": null,
+    "ok": null,
+    "motivo": "revisor no disponible"
    }
   }
  ]
