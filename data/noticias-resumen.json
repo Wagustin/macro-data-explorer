@@ -1,11 +1,53 @@
 {
- "actualizado": "2026-12-24T04:36:12.001Z",
- "modelo": "Gemini models/gemini-2.5-flash",
+ "actualizado": "2026-12-24T07:36:45.821Z",
+ "modelo": "qwen/qwen4-35b-a3b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Interbank sufre ciberataque y autoridades evalúan las sanciones",
-   "nota": "El banco reconoció una amenaza digital que causó la interrupción de sus servicios, asegurando que no hubo afectación en las cuentas. Tanto el BCRP como la SBS y la superintendencia evaluarán la respuesta de la entidad y vigilarán las devoluciones de comisiones a los clientes.",
+   "titulo": "Tipo de cambio toca los S/ 3,50 antes de cerrar la jornada",
+   "nota": "El dólar alcanzó los S/ 3,50 durante la operación cambiaria de este miércoles 23 de diciembre, aunque terminó la sesión en S/ 3,494. Por otro lado, el Banco Central de Reserva del Perú podría aplicar un nuevo incremento a su tasa de referencia si la actividad económica muestra señales de sobrecalentamiento.",
+   "tema": "Dólar y BCRP",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Dólar supera los S/ 3.50 durante la jornada y cierra en S/ 3.494",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-dolar-supera-los-s-350-durante-jornada-y-cierra-s-3494-1104885.aspx",
+     "fecha": "2026-12-23T22:00:00.000Z"
+    },
+    {
+     "titulo": "Dólar se acerca al rango de S/ 3.50: ¿en cuánto cerró el tipo de cambio este miércoles?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/mercados/tipo-de-cambio-dolar-hoy-en-peru-cuanto-esta-el-precio-del-dolar-este-miercoles-23-de-diciembre-dolares-a-soles-compra-y-venta-bcrp-noticia/",
+     "fecha": "2026-12-23T20:37:29.000Z"
+    },
+    {
+     "titulo": "El dólar supera los S/3,50 durante la jornada y cierra en S/3,494",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/el-dolar-supera-los-s350-durante-la-jornada-y-cierra-en-s3494-l-ultimas-noticia/",
+     "fecha": "2026-12-23T20:02:47.000Z"
+    },
+    {
+     "titulo": "Precio del dólar se acerca a los S/3,50 hoy en Perú: Así cerró el tipo de cambio este 23 de diciembre",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/23/precio-del-dolar-hoy-en-peru-cotizacion-de-apertura-del-23-de-diciembre/",
+     "fecha": "2026-12-23T19:07:17.000Z"
+    },
+    {
+     "titulo": "BCRP subiría su tasa clave una vez más: ¿la economía peruana se sobrecalienta?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/tu-dinero/bcrp-subiria-su-tasa-clave-una-vez-mas-la-economia-peruana-se-sobrecalienta-noticia/",
+     "fecha": "2026-12-23T18:30:51.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "BCRP evalúa respuesta de Interbank tras ciberataque y determinará si corresponde sancionarlo",
    "tema": "Bolsa y empresas",
    "empresas": [
     "INTERBC1"
@@ -52,23 +94,17 @@
      "fuente": "Infobae Perú",
      "url": "https://www.infobae.com/peru/2026/12/23/interbank-y-sus-antecedentes-de-fallas-y-ciberseguridad-filtracion-de-datos-sanciones-y-una-nueva-amenaza-informatica-con-ia/",
      "fecha": "2026-12-23T19:03:33.000Z"
-    },
-    {
-     "titulo": "Interbank revela qué provocó la caída de sus servicios: detectó amenaza informática con IA",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/23/interbank-explica-caida-de-sus-servicios-detecto-amenaza-digital-potenciada-por-inteligencia-artificial-hnews-638204",
-     "fecha": "2026-12-23T16:26:05.000Z"
     }
    ],
    "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": false,
+    "motivo": "El español es incorrecto y la nota termina con una frase cortada a media ('usuari')."
    }
   },
   {
-   "titulo": "Gobierno declara emergencia eléctrica nacional por alta demanda",
-   "nota": "El sistema eléctrico peruano atraviesa una situación crítica debido al incremento de la demanda provocado por el Fenómeno El Niño y las altas temperaturas. Las distribuidoras operan al límite de su capacidad mientras los expertos advierten sobre los retrasos en las inversiones y la falta de preparación del sector.",
+   "titulo": "Gobierno declarará emergencia eléctrica por El Niño",
+   "nota": "El Gobierno declarará emergencia en el sistema eléctrico ante el aumento de la demanda generado por las altas temperaturas del Fenómeno El Niño. Distribuidoras como Luz del Sur y Pluz Energía reportan cortes crecientes y señalan que las redes operan al límite de capacidad, mientras expertos advierten que el país no está preparado para un mayor consumo.",
    "tema": "Energía",
    "empresas": [
     "LUSURC1",
@@ -86,12 +122,6 @@
      "fuente": "El Comercio Economía",
      "url": "https://elcomercio.pe/economia/dia-1/luz-del-sur-sobre-emergencia-electrica-por-el-nino-los-cortes-de-luz-estan-en-aumento-por-las-obras-de-reforzamiento-que-estamos-realizando-noticia/",
      "fecha": "2026-12-24T00:51:28.000Z"
-    },
-    {
-     "titulo": "Emergencia eléctrica: cuatro medidas para ahorrar energía ante el aumento de temperaturas por el Fenómeno El Niño",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/23/emergencia-electrica-cuatro-medidas-para-ahorrar-energia-ante-el-aumento-de-temperaturas-por-el-fenomeno-el-nino/",
-     "fecha": "2026-12-23T23:16:29.000Z"
     },
     {
      "titulo": "Gobierno declarará emergencia eléctrica: ¿por qué las redes no dan abasto ante el aumento de la demanda?",
@@ -125,14 +155,14 @@
     }
    ],
    "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
    }
   },
   {
-   "titulo": "Tribunal Constitucional anula la prórroga del Reinfo",
-   "nota": "El máximo tribunal declaró nula la ampliación del registro integral de formalización minera, eliminando de esta forma la protección penal para los mineros ilegales en el país.",
+   "titulo": "TC anula protección penal a mineros ilegales",
+   "nota": "El Tribunal Constitucional anuló la prórroga y eliminó la protección penal que amparaba a los mineros ilegales en el marco del régimen Reinfo, un fallo con impacto directo en la formalización minera.",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
@@ -144,58 +174,71 @@
     }
    ],
    "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
    }
   },
   {
-   "titulo": "Tipo de cambio se acerca a los tres soles con cincuenta",
-   "nota": "El precio del dólar en el mercado local superó los tres soles con cincuenta durante las negociaciones y cerró la jornada en tres soles con cuarenta y nueve céntimos. El Banco Central de Reserva mantiene la atención sobre el comportamiento cambiario y la posible subida de su tasa clave.",
-   "tema": "Dólar y BCRP",
+   "titulo": "Estados Unidos y China prorrogan tregua comercial",
+   "nota": "Estados Unidos y China acordaron extender por seis meses la tregua comercial entre ambas potencias. En paralelo, Trump señaló que su país conservará los chips más avanzados pero exportará los de menor nivel, mientras China baraja tomar represalias.",
+   "tema": "Mundo",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Precio del dólar en Perú: cuál fue el tipo de cambio del miércoles 23 de diciembre",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-hoy-en-peru-a-cuanto-esta-el-dolar-este-miercoles-23-de-diciembre-de-2026-tipo-de-cambio-segun-el-bcrp-sbs-cotizacion-lbposting-noticia/",
-     "fecha": "2026-12-24T02:40:46.000Z"
+     "titulo": "Trump dice que EE. UU. conservará los chips más avanzados pero exportará los de \"menor nivel\"",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/mundo/estados-unidos/trump-dice-que-eeuu-conservara-los-chips-mas-avanzados-pero-exportara-los-de-menor-nivel-noticia-1724188",
+     "fecha": "2026-12-24T05:00:55.000Z"
     },
     {
-     "titulo": "Dólar supera los S/ 3.50 durante la jornada y cierra en S/ 3.494",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-dolar-supera-los-s-350-durante-jornada-y-cierra-s-3494-1104885.aspx",
-     "fecha": "2026-12-23T22:00:00.000Z"
+     "titulo": "Estados Unidos y China acuerdan prorrogar la tregua comercial por otros seis meses",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mundo/estados-unidos/estados-unidos-y-china-acuerdan-prorrogar-la-tregua-comercial-por-otros-seis-meses/",
+     "fecha": "2026-12-23T23:05:29.000Z"
     },
     {
-     "titulo": "Dólar se acerca al rango de S/ 3.50: ¿en cuánto cerró el tipo de cambio este miércoles?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/mercados/tipo-de-cambio-dolar-hoy-en-peru-cuanto-esta-el-precio-del-dolar-este-miercoles-23-de-diciembre-dolares-a-soles-compra-y-venta-bcrp-noticia/",
-     "fecha": "2026-12-23T20:37:29.000Z"
-    },
-    {
-     "titulo": "El dólar supera los S/3,50 durante la jornada y cierra en S/3,494",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/el-dolar-supera-los-s350-durante-la-jornada-y-cierra-en-s3494-l-ultimas-noticia/",
-     "fecha": "2026-12-23T20:02:47.000Z"
-    },
-    {
-     "titulo": "Precio del dólar se acerca a los S/3,50 hoy en Perú: Así cerró el tipo de cambio este 23 de diciembre",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/23/precio-del-dolar-hoy-en-peru-cotizacion-de-apertura-del-23-de-diciembre/",
-     "fecha": "2026-12-23T19:07:17.000Z"
-    },
-    {
-     "titulo": "BCRP subiría su tasa clave una vez más: ¿la economía peruana se sobrecalienta?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/tu-dinero/bcrp-subiria-su-tasa-clave-una-vez-mas-la-economia-peruana-se-sobrecalienta-noticia/",
-     "fecha": "2026-12-23T18:30:51.000Z"
+     "titulo": "Trump expresa sus dudas sobre las restricciones a los chips mientras China baraja tomar represalias",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mundo/estados-unidos/trump-expresa-sus-dudas-sobre-las-restricciones-a-los-chips-mientras-china-baraja-tomar-represalias/",
+     "fecha": "2026-12-23T18:36:24.000Z"
     }
    ],
    "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Candamo surge como alternativa para asegurar el gas natural",
+   "nota": "El Ministerio de Energía plantea evaluar el potencial del yacimiento de Candamo para asegurar el abastecimiento de gas natural en el Perú y fortalecer la seguridad energética del país.",
+   "tema": "Energía",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Gas natural en Perú: Minem plantea evaluar el potencial del yacimiento de Candamo para asegurar el abastecimiento energético",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/23/gas-natural-en-peru-minem-plantea-evaluar-el-potencial-del-yacimiento-de-candamo-para-asegurar-el-abastecimiento-energetico/",
+     "fecha": "2026-12-23T21:35:23.000Z"
+    },
+    {
+     "titulo": "Gas natural: “Necesitamos desarrollar nuevas fuentes o reservas y Candamo es una de ellas”",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/gas-natural-necesitamos-desarrollar-nuevas-fuentes-o-reservas-y-candamo-es-una-de-ellas-noticia/",
+     "fecha": "2026-12-23T19:44:56.000Z"
+    },
+    {
+     "titulo": "Perú destaca potencial gasífero de Candamo para fortalecer seguridad energética del país",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-peru-destaca-potencial-gasifero-candamo-para-fortalecer-seguridad-energetica-del-pais-1104852.aspx",
+     "fecha": "2026-12-23T18:44:54.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
    }
   }
  ]
