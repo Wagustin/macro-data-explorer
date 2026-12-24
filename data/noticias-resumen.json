@@ -1,58 +1,21 @@
 {
- "actualizado": "2026-12-24T07:36:45.821Z",
+ "actualizado": "2026-12-24T10:21:47.331Z",
  "modelo": "qwen/qwen4-35b-a3b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Tipo de cambio toca los S/ 3,50 antes de cerrar la jornada",
-   "nota": "El dólar alcanzó los S/ 3,50 durante la operación cambiaria de este miércoles 23 de diciembre, aunque terminó la sesión en S/ 3,494. Por otro lado, el Banco Central de Reserva del Perú podría aplicar un nuevo incremento a su tasa de referencia si la actividad económica muestra señales de sobrecalentamiento.",
-   "tema": "Dólar y BCRP",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Dólar supera los S/ 3.50 durante la jornada y cierra en S/ 3.494",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-dolar-supera-los-s-350-durante-jornada-y-cierra-s-3494-1104885.aspx",
-     "fecha": "2026-12-23T22:00:00.000Z"
-    },
-    {
-     "titulo": "Dólar se acerca al rango de S/ 3.50: ¿en cuánto cerró el tipo de cambio este miércoles?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/mercados/tipo-de-cambio-dolar-hoy-en-peru-cuanto-esta-el-precio-del-dolar-este-miercoles-23-de-diciembre-dolares-a-soles-compra-y-venta-bcrp-noticia/",
-     "fecha": "2026-12-23T20:37:29.000Z"
-    },
-    {
-     "titulo": "El dólar supera los S/3,50 durante la jornada y cierra en S/3,494",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/el-dolar-supera-los-s350-durante-la-jornada-y-cierra-en-s3494-l-ultimas-noticia/",
-     "fecha": "2026-12-23T20:02:47.000Z"
-    },
-    {
-     "titulo": "Precio del dólar se acerca a los S/3,50 hoy en Perú: Así cerró el tipo de cambio este 23 de diciembre",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/23/precio-del-dolar-hoy-en-peru-cotizacion-de-apertura-del-23-de-diciembre/",
-     "fecha": "2026-12-23T19:07:17.000Z"
-    },
-    {
-     "titulo": "BCRP subiría su tasa clave una vez más: ¿la economía peruana se sobrecalienta?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/tu-dinero/bcrp-subiria-su-tasa-clave-una-vez-mas-la-economia-peruana-se-sobrecalienta-noticia/",
-     "fecha": "2026-12-23T18:30:51.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "BCRP evalúa respuesta de Interbank tras ciberataque y determinará si corresponde sancionarlo",
+   "titulo": "Tras amenaza a Interbank, estudio revela que banca lidera datos expuestos en la Dark Web",
    "tema": "Bolsa y empresas",
    "empresas": [
     "INTERBC1"
    ],
    "fuentes": [
+    {
+     "titulo": "Tras amenaza a Interbank, estudio revela que banca lidera datos expuestos en la Dark Web",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/empresas/teletrabajo-como-punto-de-entrada-asi-roban-datos-de-empresas-y-cuanto-valen-en-dark-web-noticia/",
+     "fecha": "2026-12-24T10:00:00.000Z"
+    },
     {
      "titulo": "BCRP evalúa respuesta de Interbank tras ciberataque y determinará si corresponde sancionarlo",
      "fuente": "La República Economía",
@@ -88,23 +51,17 @@
      "fuente": "Agencia Andina",
      "url": "https://andina.pe/agencia/noticia-interbank-explica-interrupcion-servicios-amenaza-digital-y-devolvera-comisiones-1104880.aspx",
      "fecha": "2026-12-23T20:52:52.000Z"
-    },
-    {
-     "titulo": "Interbank y sus antecedentes de fallas y ciberseguridad: filtración de datos, sanciones y una nueva amenaza informática con IA",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/23/interbank-y-sus-antecedentes-de-fallas-y-ciberseguridad-filtracion-de-datos-sanciones-y-una-nueva-amenaza-informatica-con-ia/",
-     "fecha": "2026-12-23T19:03:33.000Z"
     }
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
     "ok": false,
-    "motivo": "El español es incorrecto y la nota termina con una frase cortada a media ('usuari')."
+    "motivo": "El texto de la nota termina de manera abrupta y trunca a media frase: 'El banco se comprometió a devolver comisiones a '."
    }
   },
   {
    "titulo": "Gobierno declarará emergencia eléctrica por El Niño",
-   "nota": "El Gobierno declarará emergencia en el sistema eléctrico ante el aumento de la demanda generado por las altas temperaturas del Fenómeno El Niño. Distribuidoras como Luz del Sur y Pluz Energía reportan cortes crecientes y señalan que las redes operan al límite de capacidad, mientras expertos advierten que el país no está preparado para un mayor consumo.",
+   "nota": "El sistema eléctrico peruano se encuentra en emergencia ante el aumento de la demanda generado por las altas temperaturas del Fenómeno El Niño, y el Gobierno está por declarar formalmente la medida. Expertos advierten que el país no está preparado para este incremento de demanda y que las distribuidoras ya operan al límite de lo exigido por el Estado. Distribuidoras como Luz del Sur reportan cortes programados crecientes por obras de reforzamiento.",
    "tema": "Energía",
    "empresas": [
     "LUSURC1",
@@ -122,6 +79,12 @@
      "fuente": "El Comercio Economía",
      "url": "https://elcomercio.pe/economia/dia-1/luz-del-sur-sobre-emergencia-electrica-por-el-nino-los-cortes-de-luz-estan-en-aumento-por-las-obras-de-reforzamiento-que-estamos-realizando-noticia/",
      "fecha": "2026-12-24T00:51:28.000Z"
+    },
+    {
+     "titulo": "Emergencia eléctrica: cuatro medidas para ahorrar energía ante el aumento de temperaturas por el Fenómeno El Niño",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/23/emergencia-electrica-cuatro-medidas-para-ahorrar-energia-ante-el-aumento-de-temperaturas-por-el-fenomeno-el-nino/",
+     "fecha": "2026-12-23T23:16:29.000Z"
     },
     {
      "titulo": "Gobierno declarará emergencia eléctrica: ¿por qué las redes no dan abasto ante el aumento de la demanda?",
@@ -142,6 +105,12 @@
      "fecha": "2026-12-23T20:58:07.000Z"
     },
     {
+     "titulo": "Cortes de luz crecen en Miraflores, San Isidro y distritos de Lima Sur: ¿qué dijo Pluz, que atiende a 1,6 millones de usuarios al norte?",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/23/cortes-de-luz-crecen-en-miraflores-san-isidro-y-distritos-de-lima-sur-que-dijo-pluz-que-atiende-a-16-millones-de-usuarios-al-norte/",
+     "fecha": "2026-12-23T20:28:54.000Z"
+    },
+    {
      "titulo": "Emergencia eléctrica nacional: distribuidoras estarían operando al límite de lo que exige el Estado",
      "fuente": "Infobae Perú",
      "url": "https://www.infobae.com/peru/2026/12/23/emergencia-electrica-nacional-distribuidoras-estarian-operando-al-limite-de-lo-que-exige-el-estado/",
@@ -155,22 +124,40 @@
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
+    "modelo": null,
+    "ok": null,
+    "motivo": "revisor no disponible"
    }
   },
   {
-   "titulo": "TC anula protección penal a mineros ilegales",
-   "nota": "El Tribunal Constitucional anuló la prórroga y eliminó la protección penal que amparaba a los mineros ilegales en el marco del régimen Reinfo, un fallo con impacto directo en la formalización minera.",
-   "tema": "Minería y metales",
+   "titulo": "Tipo de cambio toca los S/ 3,50 antes de cerrar la jornada",
+   "nota": "El dólar alcanzó los S/ 3,50 durante la sesión cambiaria y terminó ubicándose en S/ 3,494. Por otra parte, el Banco Central de Reserva podría elevar su tasa de referencia nuevamente ante indicios de que la actividad económica del país se sobrecalienta.",
+   "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Reinfo: Tribunal Constitucional anula prórroga y elimina protección penal a mineros ilegales",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/23/reinfo-tribunal-constitucional-anula-prorroga-y-elimina-proteccion-penal-a-mineros-ilegales-hnews-1116006",
-     "fecha": "2026-12-23T21:57:43.000Z"
+     "titulo": "Dólar supera los S/ 3.50 durante la jornada y cierra en S/ 3.494",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-dolar-supera-los-s-350-durante-jornada-y-cierra-s-3494-1104885.aspx",
+     "fecha": "2026-12-23T22:00:00.000Z"
+    },
+    {
+     "titulo": "Dólar se acerca al rango de S/ 3.50: ¿en cuánto cerró el tipo de cambio este miércoles?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/mercados/tipo-de-cambio-dolar-hoy-en-peru-cuanto-esta-el-precio-del-dolar-este-miercoles-23-de-diciembre-dolares-a-soles-compra-y-venta-bcrp-noticia/",
+     "fecha": "2026-12-23T20:37:29.000Z"
+    },
+    {
+     "titulo": "El dólar supera los S/3,50 durante la jornada y cierra en S/3,494",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/el-dolar-supera-los-s350-durante-la-jornada-y-cierra-en-s3494-l-ultimas-noticia/",
+     "fecha": "2026-12-23T20:02:47.000Z"
+    },
+    {
+     "titulo": "BCRP subiría su tasa clave una vez más: ¿la economía peruana se sobrecalienta?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/tu-dinero/bcrp-subiria-su-tasa-clave-una-vez-mas-la-economia-peruana-se-sobrecalienta-noticia/",
+     "fecha": "2026-12-23T18:30:51.000Z"
     }
    ],
    "revision": {
@@ -181,7 +168,7 @@
   },
   {
    "titulo": "Estados Unidos y China prorrogan tregua comercial",
-   "nota": "Estados Unidos y China acordaron extender por seis meses la tregua comercial entre ambas potencias. En paralelo, Trump señaló que su país conservará los chips más avanzados pero exportará los de menor nivel, mientras China baraja tomar represalias.",
+   "nota": "Estados Unidos y China acordaron extender por seis meses la tregua comercial entre ambas potencias, un alivio para los mercados globales. Wall Street reaccionó con subas impulsadas por el sector tecnológico, recuperando terreno antes de las fiestas de fin de año. Trump, por su parte, expresó dudas sobre las restricciones a la exportación de chips avanzados mientras China baraja represalias.",
    "tema": "Mundo",
    "empresas": [],
    "fuentes": [
@@ -198,6 +185,18 @@
      "fecha": "2026-12-23T23:05:29.000Z"
     },
     {
+     "titulo": "Wall Street cierra en verde impulsado por las tecnológicas pese al repunte de la inflación",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/mundo/wall-street-cierra-en-verde-impulsado-por-las-tecnologicas-pese-al-repunte-de-la-inflacion-l-mercados-l-wall-street-l-ultimas-noticia/",
+     "fecha": "2026-12-23T22:08:38.000Z"
+    },
+    {
+     "titulo": "Wall Street sube y recupera terreno antes de Navidad con el impulso de las tecnológicas",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mercados/wall-street-opera-mixto-mientras-inversionistas-evaluan-datos-de-inflacion-y-restricciones-a-chips/",
+     "fecha": "2026-12-23T21:02:50.000Z"
+    },
+    {
      "titulo": "Trump expresa sus dudas sobre las restricciones a los chips mientras China baraja tomar represalias",
      "fuente": "Bloomberg Línea",
      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/trump-expresa-sus-dudas-sobre-las-restricciones-a-los-chips-mientras-china-baraja-tomar-represalias/",
@@ -211,28 +210,49 @@
    }
   },
   {
-   "titulo": "Candamo surge como alternativa para asegurar el gas natural",
-   "nota": "El Ministerio de Energía plantea evaluar el potencial del yacimiento de Candamo para asegurar el abastecimiento de gas natural en el Perú y fortalecer la seguridad energética del país.",
-   "tema": "Energía",
+   "titulo": "Simsa pacta suministro de zinc con Korea Zinc por una década",
+   "nota": "La empresa minera Simsa concretó un acuerdo de abastecimiento de zinc con la compañía surcoreana Korea Zinc, el cual contempla un plazo de diez años. Este compromiso comercial se hizo posible luego de que la compañía reactivara sus operaciones en la mina San Vicente.",
+   "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Gas natural en Perú: Minem plantea evaluar el potencial del yacimiento de Candamo para asegurar el abastecimiento energético",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/23/gas-natural-en-peru-minem-plantea-evaluar-el-potencial-del-yacimiento-de-candamo-para-asegurar-el-abastecimiento-energetico/",
-     "fecha": "2026-12-23T21:35:23.000Z"
-    },
-    {
-     "titulo": "Gas natural: “Necesitamos desarrollar nuevas fuentes o reservas y Candamo es una de ellas”",
+     "titulo": "Simsa asegura venta de zinc a Korea Zinc por diez años tras reactivar la mina San Vicente",
      "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/gas-natural-necesitamos-desarrollar-nuevas-fuentes-o-reservas-y-candamo-es-una-de-ellas-noticia/",
-     "fecha": "2026-12-23T19:44:56.000Z"
+     "url": "https://gestion.pe/economia/empresas/simsa-firma-contrato-por-diez-anos-con-korea-zinc-tras-reactivar-la-mina-san-vicente-noticia/",
+     "fecha": "2026-12-24T01:59:14.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "COFIDE adjudica S/ 470,9 millones en garantías",
+   "nota": "COFIDE realizó cinco nuevas subastas y adjudicó S/ 470,9 millones en garantías para créditos, fortaleciendo el acceso al financiamiento. Por otro lado, el Banco Central de Reserva inició las pruebas de su nueva plataforma de pagos digitales TAPP.",
+   "tema": "Economía y fiscal",
+   "empresas": [
+    "COFIDCC1"
+   ],
+   "fuentes": [
+    {
+     "titulo": "El BCR inició pruebas de TAPP, su nueva plataforma de pagos digitales: ¿en qué consiste y cómo funcionará?",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/economia/economia/bcrp-inicia-piloto-de-tapp-que-es-y-como-funciona-la-plataforma-63-caracteres-noticia-1724192",
+     "fecha": "2026-12-24T05:57:50.000Z"
     },
     {
-     "titulo": "Perú destaca potencial gasífero de Candamo para fortalecer seguridad energética del país",
+     "titulo": "COFIDE realiza cinco nuevas subastas y adjudica S/ 470,9 millones en garantías para créditos",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/23/cofide-realiza-cinco-nuevas-subastas-y-adjudica-s-4709-millones-en-garantias-para-creditos/",
+     "fecha": "2026-12-23T23:23:09.000Z"
+    },
+    {
+     "titulo": "Hoy inició piloto de Tapp, la plataforma de pagos del BCR",
      "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-peru-destaca-potencial-gasifero-candamo-para-fortalecer-seguridad-energetica-del-pais-1104852.aspx",
-     "fecha": "2026-12-23T18:44:54.000Z"
+     "url": "https://andina.pe/agencia/noticia-hoy-inicio-piloto-tapp-plataforma-pagos-del-bcr-1104860.aspx",
+     "fecha": "2026-12-23T19:27:07.000Z"
     }
    ],
    "revision": {
