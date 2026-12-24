@@ -1,66 +1,96 @@
 {
- "actualizado": "2026-12-24T18:46:47.320Z",
+ "actualizado": "2026-12-24T22:04:15.973Z",
  "modelo": "qwen/qwen4-35b-a3b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "BCRP aprueba medidas de austeridad para 2027",
-   "nota": "El Banco Central de Reserva del Perú aprobó una serie de medidas de austeridad que entrarán en vigor en 2027, restringiendo ciertos gastos y contrataciones dentro de la entidad.",
-   "tema": "Dólar y BCRP",
-   "empresas": [],
+   "titulo": "Osinergmin intensifica fiscalización ante interrupciones del servicio eléctrico en Lima y Callao",
+   "tema": "Energía",
+   "empresas": [
+    "LUSURC1",
+    "PLUZENC1"
+   ],
    "fuentes": [
     {
-     "titulo": "BCRP aprueba medidas de austeridad para 2027: ¿qué gastos y contrataciones estarán restringidos?",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/economia/economia/bcrp-aprueba-medidas-de-austeridad-para-2027-que-gastos-y-contrataciones-estaran-restringidos-noticia-1724245",
-     "fecha": "2026-12-24T15:47:51.000Z"
+     "titulo": "Osinergmin intensifica fiscalización ante interrupciones del servicio eléctrico en Lima y Callao",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/osinergmin-intensifica-fiscalizacion-ante-interrupciones-del-servicio-electrico-en-lima-y-callao-l-ultimas-noticia/",
+     "fecha": "2026-12-24T21:51:18.000Z"
     },
     {
-     "titulo": "Banco Central de Reserva aprueba medidas de austeridad para el 2027",
+     "titulo": "Luz del Sur sobre emergencia eléctrica por El Niño: “Los cortes programados están en aumento por las obras de reforzamiento que estamos realizando”",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/dia-1/luz-del-sur-sobre-emergencia-electrica-por-el-nino-los-cortes-de-luz-estan-en-aumento-por-las-obras-de-reforzamiento-que-estamos-realizando-noticia/",
+     "fecha": "2026-12-24T21:42:03.000Z"
+    },
+    {
+     "titulo": "Pluz Energía ante emergencia eléctrica por El Niño: “El desafío no es solo el mayor uso de electricidad, sino que muchos equipos funcionen al mismo tiempo”",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/pluz-energia-explica-cortes-de-luz-la-demanda-electrica-se-incremento-en-un-17-y-la-tendencia-es-que-siga-creciendo-que-acciones-toma-noticia/",
+     "fecha": "2026-12-24T21:41:48.000Z"
+    },
+    {
+     "titulo": "¿Por qué el sistema eléctrico en Perú entra en emergencia y cómo la distribución eléctrica se afecta por El Niño?",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/sistema-electrico-en-emergencia-como-ha-aumentado-la-demanda-de-la-energia-y-que-area-se-ha-visto-afectada-por-el-nino-noticia/",
+     "fecha": "2026-12-24T21:41:33.000Z"
+    },
+    {
+     "titulo": "Demanda de electricidad se “dispara” en el norte peruano, ¿qué esperar ahora en el país?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/demanda-de-electricidad-se-dispara-en-el-norte-mientras-esta-limitacion-afecta-el-sistema-en-peru-noticia/",
+     "fecha": "2026-12-24T20:18:16.000Z"
+    },
+    {
+     "titulo": "Minem afirma que suministro eléctrico está garantizado y descarta alza de tarifas",
      "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-banco-central-reserva-aprueba-medidas-austeridad-para-2027-1104949.aspx",
-     "fecha": "2026-12-24T13:52:42.000Z"
+     "url": "https://andina.pe/agencia/noticia-minem-afirma-suministro-electrico-esta-garantizado-y-descarta-alza-tarifas-1105004.aspx",
+     "fecha": "2026-12-24T19:15:55.000Z"
+    },
+    {
+     "titulo": "Osinergmin intensifica la fiscalización eléctrica en Lima y alerta que la demanda creció hasta 24% por el Fenómeno El Niño",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/24/osinergmin-intensifica-la-fiscalizacion-electrica-en-lima-y-alerta-que-la-demanda-crecio-hasta-24-por-el-fenomeno-el-nino/",
+     "fecha": "2026-12-24T17:40:04.000Z"
+    },
+    {
+     "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/24/sheput-advierte-que-sobrecarga-electrica-podria-provocar-apagones-de-hasta-10-dias-en-algunas-zonas-del-pais-hnews-2120952",
+     "fecha": "2026-12-24T17:19:33.000Z"
     }
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
+    "ok": false,
+    "motivo": "El español es incorrecto y incompleto, ya que la frase final de la nota está cortada a media ('sobrecarga pod')."
    }
   },
   {
-   "titulo": "SBS alista proyecto de ley para elevar multas a bancos tras caso Interbank: “El tope actual de 200 UIT no es el adecuado”",
+   "titulo": "Ciberataque a Interbank expone vulnerabilidades en la banca",
+   "nota": "Un ciberataque contra Interbank tuvo como objetivo principal robar las llaves que controlan las transacciones bancarias, según la Superintendencia de Banca y Seguros. Se Identificó a la herramienta china Artex, impulsada por inteligencia artificial, como el instrumento detrás del ataque. Un estudio adicional revela que la banca peruana lidera los datos expuestos en la dark web.",
    "tema": "Bolsa y empresas",
    "empresas": [
     "INTERBC1"
    ],
    "fuentes": [
     {
-     "titulo": "SBS alista proyecto de ley para elevar multas a bancos tras caso Interbank: “El tope actual de 200 UIT no es el adecuado”",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/economia/economia/tras-caso-interbank-sbs-alista-proyecto-de-ley-para-elevar-multas-a-bancos-el-tope-no-es-adecuado-senala-sergio-espinosa-noticia-1724222",
-     "fecha": "2026-12-24T13:20:32.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": false,
-    "motivo": "La nota añade el hecho del 'incidente cibernético ocurrido en Interbank', el cual no se menciona explícitamente en el titular de la fuente."
-   }
-  },
-  {
-   "titulo": "Backus invertirá 425 millones de dólares en Perú",
-   "nota": "La empresa cervecera anunció una inversión de 425 millones de dólares para el mercado peruano, con el objetivo de impulsar nuevas oportunidades de negocio en el país.",
-   "tema": "Bolsa y empresas",
-   "empresas": [
-    "BACKUAC1"
-   ],
-   "fuentes": [
+     "titulo": "Tras amenaza a Interbank, estudio revela que banca lidera datos expuestos en la Dark Web",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/empresas/teletrabajo-como-punto-de-entrada-asi-roban-datos-de-empresas-y-cuanto-valen-en-dark-web-noticia/",
+     "fecha": "2026-12-24T18:10:30.000Z"
+    },
     {
-     "titulo": "Backus invertirá USD 425 millones en el Perú: así busca impulsar nuevas oportunidades",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/campanas/publirreportaje/backus-invertira-usd-425-millones-en-el-peru-asi-busca-impulsar-nuevas-oportunidades-noticia-1724231",
-     "fecha": "2026-12-24T14:36:12.000Z"
+     "titulo": "El verdadero objetivo del ciberataque a Interbank: hacerse con las llaves que controlan todas las transacciones, según la SBS",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/24/el-verdadero-objetivo-del-ciberataque-a-interbank-hacerse-con-las-llaves-que-controlan-todas-las-transacciones-segun-la-sbs/",
+     "fecha": "2026-12-24T17:14:13.000Z"
+    },
+    {
+     "titulo": "Artex, la herramienta china de IA que potencia ‘hackeos’ a bancos, estuvo detrás del ciberataque a Interbank",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/24/artex-la-herramienta-china-de-ia-que-potencia-hackeos-a-bancos-estuvo-detras-del-ciberataque-a-interbank/",
+     "fecha": "2026-12-24T17:05:27.000Z"
     }
    ],
    "revision": {
@@ -70,8 +100,33 @@
    }
   },
   {
-   "titulo": "Simsa vende zinc a surcoreano tras reactivar mina San Vicente",
-   "nota": "La minera Simsa aseguró la venta de zinc a la firma surcoreana Korea Zinc por un contrato a diez años, tras haber reactivado la mina San Vicente.",
+   "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
+   "tema": "Economía y fiscal",
+   "empresas": [
+    "PETROBC1"
+   ],
+   "fuentes": [
+    {
+     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
+     "fecha": "2026-12-24T21:55:32.000Z"
+    },
+    {
+     "titulo": "Petro-Perú inicia etapa para lograr recuperación financiera mediante estrategia que genera valor compartido",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/petro-peru-inicia-etapa-para-lograr-recuperacion-financiera-mediante-estrategia-que-genera-valor-compartido-l-ultimas-noticia/",
+     "fecha": "2026-12-24T21:31:45.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": false,
+    "motivo": "El titular menciona una estrategia de valor compartido y austeridad, pero los titulares de las fuentes no vinculan la austeridad al título ni mencionan que se haya lanzado conjuntamente."
+   }
+  },
+  {
+   "titulo": "Simsa asegura venta de zinc a Korea Zinc por diez años tras reactivar la mina San Vicente",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
@@ -84,45 +139,57 @@
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": false,
+    "motivo": "El titular menciona la palabra Korea que está en inglés, en lugar de Corea."
+   }
+  },
+  {
+   "titulo": "MEF proyecta repunte económico fuerte desde mayo de 2027",
+   "nota": "El Ministerio de Economía y Finanzas prevé un repunte significativo de la economía peruana a partir de mayo de 2027, una vez superados los efectos más intensos del fenómeno El Niño. El MEF destacó además la resiliencia fiscal del país y su posición entre los mejores manejos de deuda pública en Latinoamérica.",
+   "tema": "Economía y fiscal",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "MEF: Economía peruana mantiene su resiliencia y fortaleza fiscal para afrontar el fenómeno El Niño",
+     "fuente": "Ministerio de Economía y Finanzas",
+     "url": "https://www.gob.pe/institucion/mef/noticias/1480772-mef-economia-peruana-mantiene-su-resiliencia-y-fortaleza-fiscal-para-afrontar-el-fenomeno-el-nino",
+     "fecha": "2026-12-24T22:01:09.884Z"
+    },
+    {
+     "titulo": "MEF: Perú es uno de los países con un mejor manejo de deuda pública de Latinoamérica",
+     "fuente": "Ministerio de Economía y Finanzas",
+     "url": "https://www.gob.pe/institucion/mef/noticias/1474890-mef-peru-es-uno-de-los-paises-con-un-mejor-manejo-de-deuda-publica-de-latinoamerica",
+     "fecha": "2026-12-24T22:01:09.884Z"
+    },
+    {
+     "titulo": "MEF proyecta un fuerte repunte de la economía desde mayo de 2027, tras los efectos más intensos de fenómeno El Niño",
+     "fuente": "Ministerio de Economía y Finanzas",
+     "url": "https://www.gob.pe/institucion/mef/noticias/1491283-mef-proyecta-un-fuerte-repunte-de-la-economia-desde-mayo-de-2027-tras-los-efectos-mas-intensos-de-fenomeno-el-nino",
+     "fecha": "2026-12-24T22:01:09.881Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
    }
   },
   {
-   "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
-   "tema": "Energía",
+   "titulo": "Element 29 extenderá recursos de proyecto Elida y traza plan para Flor de Cobre y Paka",
+   "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/24/sheput-advierte-que-sobrecarga-electrica-podria-provocar-apagones-de-hasta-10-dias-en-algunas-zonas-del-pais-hnews-2120952",
-     "fecha": "2026-12-24T17:19:33.000Z"
+     "titulo": "Element 29 extenderá recursos de proyecto Elida y traza plan para Flor de Cobre y Paka",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/empresas/element-29-traza-plan-para-proyectos-de-cobre-y-plata-en-peru-tendra-su-ano-mas-activo-en-2027-con-proyectos-en-ancash-y-arequipa-noticia/",
+     "fecha": "2026-12-24T14:51:58.000Z"
     }
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
     "ok": false,
-    "motivo": "La nota y el título atribuyen el cargo de titular de la cartera de Energía a Sheput, información que no figura en el titular de la fuente."
-   }
-  },
-  {
-   "titulo": "Deuda peruana es la más baja de la región",
-   "nota": "El Perú mantiene la posición de menor deuda pública entre los países de la región, aunque se consulta si el impacto del Fenómeno El Niño podría alterar esa ventaja.",
-   "tema": "Economía y fiscal",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Deuda del Perú es la más baja de la región, ¿el impacto de El Niño podría cambiar posición?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/deuda-del-peru-es-la-mas-baja-de-la-region-el-impacto-de-el-nino-podria-cambiar-su-posicion-noticia/",
-     "fecha": "2026-12-24T10:18:00.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
+    "motivo": "El titular añade la expansión en Flor de Cobre y Paka que no figuran en el titular de la fuente."
    }
   }
  ],
