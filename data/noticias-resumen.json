@@ -1,16 +1,22 @@
 {
- "actualizado": "2026-12-25T13:33:27.470Z",
+ "actualizado": "2026-12-25T16:35:42.449Z",
  "modelo": "qwen/qwen4-35b-a3b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "¿Por qué el sistema eléctrico en Perú entra en emergencia y cómo la distribución eléctrica se afecta por El Niño?",
+   "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
    "tema": "Energía",
    "empresas": [
     "LUSURC1",
     "PLUZENC1"
    ],
    "fuentes": [
+    {
+     "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/24/sheput-advierte-que-sobrecarga-electrica-podria-provocar-apagones-de-hasta-10-dias-en-algunas-zonas-del-pais-hnews-2120952",
+     "fecha": "2026-12-25T16:18:27.000Z"
+    },
     {
      "titulo": "¿Por qué el sistema eléctrico en Perú entra en emergencia y cómo la distribución eléctrica se afecta por El Niño?",
      "fuente": "El Comercio Economía",
@@ -34,46 +40,71 @@
      "fuente": "El Comercio Economía",
      "url": "https://elcomercio.pe/economia/pluz-energia-explica-cortes-de-luz-la-demanda-electrica-se-incremento-en-un-17-y-la-tendencia-es-que-siga-creciendo-que-acciones-toma-noticia/",
      "fecha": "2026-12-24T22:51:25.000Z"
-    },
-    {
-     "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/24/sheput-advierte-que-sobrecarga-electrica-podria-provocar-apagones-de-hasta-10-dias-en-algunas-zonas-del-pais-hnews-2120952",
-     "fecha": "2026-12-24T17:19:33.000Z"
-    },
-    {
-     "titulo": "Ministro Sheput convocará al Consejo Nacional de Trabajo para evaluar ahorro de energía",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-ministro-sheput-convocara-al-consejo-nacional-trabajo-para-evaluar-ahorro-energia-1105035.aspx",
-     "fecha": "2026-12-25T01:00:00.000Z"
-    },
-    {
-     "titulo": "MTPE convocará a empresarios y sindicatos para acordar medidas de ahorro eléctrico ante el fenómeno El Niño",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/24/mtpe-convocara-a-empresarios-y-sindicatos-para-acordar-medidas-de-ahorro-electrico-ante-el-fenomeno-el-nino/",
-     "fecha": "2026-12-24T22:42:36.000Z"
-    },
-    {
-     "titulo": "MTPE convocará al Consejo Nacional de Trabajo para evaluar medidas en el sector privado ante intenso calor",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/mtpe-convocara-al-consejo-nacional-de-trabajo-para-evaluar-medidas-en-el-sector-privado-ante-intenso-calor-l-ultimas-noticia/",
-     "fecha": "2026-12-24T15:51:04.000Z"
     }
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
     "ok": false,
-    "motivo": "El español no es correcto y completo, ya que la nota termina con una frase cortada a media ('El ministro de Trabajo, Pablo Sheput, advirtió')."
+    "motivo": "El español es incorrecto y la frase queda cortada a media al final de la nota."
    }
   },
   {
-   "titulo": "Petroperú consolida su reorganización y plan de austeridad",
-   "nota": "El Tribunal Constitucional declaró infundadas las demandas que buscaban frenar el proceso de reorganización de Petroperú, allanando el camino para la empresa. Paralelamente, la estatal inicia una etapa orientada a su recuperación financiera y fija reglas de austeridad para 2027, mientras en la comisión consultiva del Fondo de Estabilización queda como única empresa tras la salida de Valero.",
+   "titulo": "Gobierno aprueba paquete de medidas ante El Niño hasta 2027",
+   "nota": "El Gobierno aprobó un conjunto de medidas económicas extraordinarias orientadas a enfrentar los efectos del Fenómeno El Niño, con vigencia hasta diciembre de 2027. En paralelo, se proyecta que veinte de veinticuatro regiones peruanas mantendrían su crecimiento económico durante el año 2026 a pesar de las condiciones climáticas adversas.",
+   "tema": "Economía y fiscal",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Gobierno aprueba medidas económicas extraordinarias para enfrentar el Fenómeno El Niño hasta diciembre de 2027",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/gobierno-aprueba-medidas-economicas-extraordinarias-para-enfrentar-el-fenomeno-el-nino-hasta-diciembre-de-2027-l-ultimas-noticia/",
+     "fecha": "2026-12-25T15:58:13.000Z"
+    },
+    {
+     "titulo": "Pese a El Niño, 20 de 24 regiones crecerían en 2026, ¿“repetirían el plato” en 2027?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/pese-a-el-nino-20-de-24-regiones-del-peru-crecerian-en-2026-repetirian-el-plato-en-2027-noticia/",
+     "fecha": "2026-12-25T15:46:00.000Z"
+    },
+    {
+     "titulo": "Aprueban medidas económicas extraordinarias para enfrentar El Niño hasta diciembre de 2027",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/peru/gobierno-aprueba-medidas-economicas-extraordinarias-para-enfrentar-el-nino-hasta-diciembre-de-2027-noticia/",
+     "fecha": "2026-12-25T14:38:58.000Z"
+    },
+    {
+     "titulo": "¿Bono FEN de S/200 se puede cobrar si tengo deudas en el banco? Las condiciones de pago",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/25/bono-fen-de-s200-se-puede-cobrar-si-tengo-deudas-en-el-banco-las-condiciones-de-pago/",
+     "fecha": "2026-12-25T14:12:09.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Petroperú consolida su reorganización y fija austeridad",
+   "nota": "El Tribunal Constitucional declaró infundadas las demandas que buscaban frenar el proceso de reorganización de Petroperú, mientras la empresa inicia una etapa orientada a su recuperación financiera. En paralelo, la estatal ha establecido reglas de austeridad para 2027 y quedó como única empresa en la comisión consultiva del Fondo de Estabilización tras la salida de Valero.",
    "tema": "Bolsa y empresas",
    "empresas": [
     "PETROBC1"
    ],
    "fuentes": [
+    {
+     "titulo": "Fondo de Estabilización: Petroperú queda como única empresa tras salida de Valero de la comisión consultiva",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/25/fondo-de-estabilizacion-petroperu-queda-como-unica-empresa-tras-salida-de-valero-de-la-comision-consultiva/",
+     "fecha": "2026-12-25T00:30:26.000Z"
+    },
+    {
+     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
+     "fecha": "2026-12-24T23:55:00.000Z"
+    },
     {
      "titulo": "Petro-Perú: Tribunal Constitucional declara infundadas demandas que planteaban frenar el proceso de reorganización de la estatal",
      "fuente": "El Comercio Economía",
@@ -85,29 +116,16 @@
      "fuente": "El Comercio Economía",
      "url": "https://elcomercio.pe/economia/peru/petro-peru-inicia-etapa-para-lograr-recuperacion-financiera-mediante-estrategia-que-genera-valor-compartido-l-ultimas-noticia/",
      "fecha": "2026-12-24T21:31:45.000Z"
-    },
-    {
-     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
-     "fecha": "2026-12-24T23:55:00.000Z"
-    },
-    {
-     "titulo": "Fondo de Estabilización: Petroperú queda como única empresa tras salida de Valero de la comisión consultiva",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/25/fondo-de-estabilizacion-petroperu-queda-como-unica-empresa-tras-salida-de-valero-de-la-comision-consultiva/",
-     "fecha": "2026-12-25T00:30:26.000Z"
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-flash-lite-latest",
+    "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
    }
   },
   {
-   "titulo": "Producción minera registra recuperación de oro y plata",
-   "nota": "La producción minera peruana mostró una recuperación mensual de oro y plata en octubre. En los mercados internacionales, el cobre, el zinc y el plomo registraron alzas en sus cotizaciones.",
+   "titulo": "Producción minera peruana registró recuperación mensual de oro y plata en octubre",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
@@ -118,56 +136,6 @@
      "fecha": "2026-12-24T18:26:08.000Z"
     },
     {
-     "titulo": "Cobre, zinc y plomo suben en cotización internacional de metales",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-cobre-zinc-y-plomo-suben-cotizacion-internacional-metales-1105033.aspx",
-     "fecha": "2026-12-24T23:00:01.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "BCRP amplía límite de plazas a 1.065 pese a austeridad",
-   "nota": "El Banco Central de Reserva del Perú elevó a 1.065 el límite de plazas para 2027, a pesar de mantener medidas de austeridad. El dólar cerró la última jornada navideña en S/ 3,491 en una sesión de menor negociación.",
-   "tema": "Dólar y BCRP",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "BCRP eleva a 1.065 el límite de plazas para 2027 pese a mantener medidas de austeridad",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/24/bcrp-eleva-a-1065-el-limite-de-plazas-para-2027-pese-a-mantener-medidas-de-austeridad-308088",
-     "fecha": "2026-12-24T20:12:18.000Z"
-    },
-    {
-     "titulo": "Dólar cierra en S/ 3.491 en jornada de menor negociación por Navidad",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-dolar-cierra-s-3491-jornada-menor-negociacion-navidad-1105016.aspx",
-     "fecha": "2026-12-24T20:17:30.000Z"
-    },
-    {
-     "titulo": "El dólar cierra en S/3,49 en una jornada de menor negociación por Navidad",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/el-dolar-cierra-en-s349-en-una-jornada-de-menor-negociacion-por-navidad-l-ultimas-noticia/",
-     "fecha": "2026-12-24T19:57:21.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Simsa vende zinc a Korea Zinc tras reactivar mina",
-   "nota": "La minera Simsa aseguró la venta de zinc a la firma surcoreana Korea Zinc por un plazo de diez años, tras reactivar la mina San Vicente.",
-   "tema": "Minería y metales",
-   "empresas": [],
-   "fuentes": [
-    {
      "titulo": "Simsa asegura venta de zinc a Korea Zinc por diez años tras reactivar la mina San Vicente",
      "fuente": "Gestión",
      "url": "https://gestion.pe/economia/empresas/simsa-firma-contrato-por-diez-anos-con-korea-zinc-tras-reactivar-la-mina-san-vicente-noticia/",
@@ -176,8 +144,74 @@
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
+    "ok": false,
+    "motivo": "La nota añade información sobre la recuperación de oro y plata en octubre que proviene del titular 86, pero que no está relacionada directamente con el contrato de Simsa del titular 89, afectando la síntesis y cohesión basada estrictamente en los hechos de cada fuente."
+   }
+  },
+  {
+   "titulo": "Dólar cierra en S/ 3.491 en jornada de menor negociación por Navidad",
+   "tema": "Dólar y BCRP",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Dólar cierra en S/ 3.491 en jornada de menor negociación por Navidad",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-dolar-cierra-s-3491-jornada-menor-negociacion-navidad-1105016.aspx",
+     "fecha": "2026-12-24T20:17:30.000Z"
+    },
+    {
+     "titulo": "BCRP eleva a 1.065 el límite de plazas para 2027 pese a mantener medidas de austeridad",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/24/bcrp-eleva-a-1065-el-limite-de-plazas-para-2027-pese-a-mantener-medidas-de-austeridad-308088",
+     "fecha": "2026-12-24T20:12:18.000Z"
+    },
+    {
+     "titulo": "El dólar cierra en S/3,49 en una jornada de menor negociación por Navidad",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/el-dolar-cierra-en-s349-en-una-jornada-de-menor-negociacion-por-navidad-l-ultimas-noticia/",
+     "fecha": "2026-12-24T19:57:21.000Z"
+    },
+    {
+     "titulo": "Tipo de cambio hoy en Perú: ¿en cuánto cerró el dólar este jueves 24 de diciembre?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/mercados/tipo-de-cambio-dolar-hoy-en-peru-cuanto-esta-el-precio-del-dolar-este-jueves-24-de-diciembre-dolares-a-soles-compra-y-venta-bcrp-noticia/",
+     "fecha": "2026-12-24T18:49:12.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": false,
+    "motivo": "El punto (a) falla porque la nota añade información sobre el BCRP y la ampliación del límite de plazas a 1.065 para el año 2027 que proviene de una fuente confusa o irrelevante para el contexto del tipo de cambio navideño."
+   }
+  },
+  {
+   "titulo": "Petróleo, gas y derivados: hidrocarburos finalmente repuntarían en 2027, tras 2 años de caída",
+   "tema": "Energía",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Petróleo, gas y derivados: hidrocarburos finalmente repuntarían en 2027, tras 2 años de caída",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/produccion-de-hidrocarburos-bcrp-preve-repunte-para-el-2027-tras-caida-de-48-este-ano-noticia/",
+     "fecha": "2026-12-24T23:09:00.000Z"
+    },
+    {
+     "titulo": "MTPE buscará consensuar con sector privado acciones para reducir consumo de energía",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/management-empleo/el-nino-y-la-alta-demanda-electrica-mtpe-buscara-consensuar-con-el-cnt-acciones-para-reducir-consumo-de-energia-electrica-noticia/",
+     "fecha": "2026-12-24T23:45:00.000Z"
+    },
+    {
+     "titulo": "MTPE convocará a empresarios y sindicatos para acordar medidas de ahorro eléctrico ante el fenómeno El Niño",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/24/mtpe-convocara-a-empresarios-y-sindicatos-para-acordar-medidas-de-ahorro-electrico-ante-el-fenomeno-el-nino/",
+     "fecha": "2026-12-24T22:42:36.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": false,
+    "motivo": "El punto (a) falla porque la nota incluye información sobre el Ministerio de Trabajo y el fenómeno El Niño que mezcla dos noticias distintas sin relación directa en un solo bloque, aunque esté en los titulares, pero añade detalles de redacción no presentes en el titular 64."
    }
   }
  ]
