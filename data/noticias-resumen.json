@@ -1,8 +1,33 @@
 {
- "actualizado": "2026-12-25T18:45:29.465Z",
+ "actualizado": "2026-12-25T22:03:19.326Z",
  "modelo": "qwen/qwen4-35b-a3b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
+  {
+   "titulo": "Ejecutivo define acciones económicas ante el Fenómeno El Niño",
+   "nota": "El Gobierno aprobó un conjunto de medidas económicas extraordinarias orientadas a enfrentar los efectos del Fenómeno El Niño. Estas acciones tendrán vigencia hasta diciembre de 2027, buscando coordinar la respuesta del Estado frente a este fenómeno que ya impacta a diversas regiones del país.",
+   "tema": "Economía y fiscal",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Gobierno aprueba medidas económicas extraordinarias para enfrentar el Fenómeno El Niño hasta diciembre de 2027",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/gobierno-aprueba-medidas-economicas-extraordinarias-para-enfrentar-el-fenomeno-el-nino-hasta-diciembre-de-2027-l-ultimas-noticia/",
+     "fecha": "2026-12-25T17:05:42.000Z"
+    },
+    {
+     "titulo": "Aprueban medidas económicas extraordinarias para enfrentar El Niño hasta diciembre de 2027",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/peru/gobierno-aprueba-medidas-economicas-extraordinarias-para-enfrentar-el-nino-hasta-diciembre-de-2027-noticia/",
+     "fecha": "2026-12-25T14:38:58.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
   {
    "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
    "tema": "Energía",
@@ -40,57 +65,26 @@
      "fuente": "El Comercio Economía",
      "url": "https://elcomercio.pe/economia/pluz-energia-explica-cortes-de-luz-la-demanda-electrica-se-incremento-en-un-17-y-la-tendencia-es-que-siga-creciendo-que-acciones-toma-noticia/",
      "fecha": "2026-12-24T22:51:25.000Z"
-    },
-    {
-     "titulo": "Osinergmin intensifica fiscalización ante interrupciones del servicio eléctrico en Lima y Callao",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/osinergmin-intensifica-fiscalizacion-ante-interrupciones-del-servicio-electrico-en-lima-y-callao-l-ultimas-noticia/",
-     "fecha": "2026-12-24T21:51:18.000Z"
     }
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
     "ok": false,
-    "motivo": "El español no es completo, ya que la nota termina con una frase cortada a media ('ha intensificado la supervis')."
+    "motivo": "El español no es completo ya que la nota termina con una frase cortada a media ('avanzan las obras de')."
    }
   },
   {
-   "titulo": "Gobierno aprueba paquete de medidas económicas frente al Fenómeno El Niño",
-   "nota": "El Ejecutivo aprobó un conjunto de medidas económicas extraordinarias para enfrentar los efectos del Fenómeno El Niño, con horizonte hasta diciembre de 2027. El paquete busca coordinar la respuesta del Estado ante la emergencia.",
-   "tema": "Economía y fiscal",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Gobierno aprueba medidas económicas extraordinarias para enfrentar el Fenómeno El Niño hasta diciembre de 2027",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/gobierno-aprueba-medidas-economicas-extraordinarias-para-enfrentar-el-fenomeno-el-nino-hasta-diciembre-de-2027-l-ultimas-noticia/",
-     "fecha": "2026-12-25T17:05:42.000Z"
-    },
-    {
-     "titulo": "Aprueban medidas económicas extraordinarias para enfrentar El Niño hasta diciembre de 2027",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/peru/gobierno-aprueba-medidas-economicas-extraordinarias-para-enfrentar-el-nino-hasta-diciembre-de-2027-noticia/",
-     "fecha": "2026-12-25T14:38:58.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Fondo de Estabilización: Petroperú queda como única empresa tras salida de Valero de la comisión consultiva",
-   "tema": "Bolsa y empresas",
+   "titulo": "Petroperú busca reordenar deuda con vencimientos en 2028 y elevar producción de Talara hasta 85.000 barriles diarios",
+   "tema": "Energía",
    "empresas": [
     "PETROBC1"
    ],
    "fuentes": [
     {
-     "titulo": "Fondo de Estabilización: Petroperú queda como única empresa tras salida de Valero de la comisión consultiva",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/25/fondo-de-estabilizacion-petroperu-queda-como-unica-empresa-tras-salida-de-valero-de-la-comision-consultiva/",
-     "fecha": "2026-12-25T00:30:26.000Z"
+     "titulo": "Petroperú busca reordenar deuda con vencimientos en 2028 y elevar producción de Talara hasta 85.000 barriles diarios",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/25/petroperu-busca-reordenar-deuda-con-vencimientos-en-2028-y-elevar-produccion-de-talara-hasta-85000-barriles-diarios-hnews-1217750",
+     "fecha": "2026-12-25T20:03:45.000Z"
     },
     {
      "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
@@ -103,26 +97,25 @@
      "fuente": "El Comercio Economía",
      "url": "https://elcomercio.pe/economia/petroperu-tribunal-constitucional-declara-infundadas-demandas-que-planteaban-frenar-el-proceso-de-reorganizacion-de-la-estatal-ultimas-noticia/",
      "fecha": "2026-12-24T23:32:50.000Z"
-    },
-    {
-     "titulo": "Petro-Perú inicia etapa para lograr recuperación financiera mediante estrategia que genera valor compartido",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/petro-peru-inicia-etapa-para-lograr-recuperacion-financiera-mediante-estrategia-que-genera-valor-compartido-l-ultimas-noticia/",
-     "fecha": "2026-12-24T21:31:45.000Z"
     }
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
     "ok": false,
-    "motivo": "El texto de la nota termina de manera abrupta con una frase cortada a media."
+    "motivo": "(a) Fidelidad: la nota añade los hechos 'medidas de austeridad' y 'proceso de reorganización' con detalles que van más allá de los titulares 6, 74 y 76."
    }
   },
   {
-   "titulo": "Metales como cobre, zinc y plomo muestran mejoras en sus precios globales",
-   "nota": "El cobre, el zinc y el plomo experimentaron incrementos en sus valores dentro de las cotizaciones internacionales de metales. Estos movimientos se registraron en los mercados globales de commodities.",
+   "titulo": "Teck extendería etapa de construcción del proyecto Zafranal",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
+    {
+     "titulo": "Teck extendería etapa de construcción del proyecto Zafranal",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/teck-extenderia-etapa-de-construccion-del-proyecto-zafranal-l-ultimas-noticia/",
+     "fecha": "2026-12-25T18:43:22.000Z"
+    },
     {
      "titulo": "Cobre, zinc y plomo suben en cotización internacional de metales",
      "fuente": "Agencia Andina",
@@ -132,49 +125,25 @@
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
+    "ok": false,
+    "motivo": "La nota añade que el proyecto es 'uno de los proyectos mineros más relevantes del Perú', información que no está presente en los titulares de las fuentes."
    }
   },
   {
-   "titulo": "Dólar cierra en S/ 3.491 en jornada de menor negociación por Navidad",
+   "titulo": "Mercado financiero proyecta el comportamiento del dólar para 2027",
+   "nota": "El Banco Central de Reserva del Perú consultó a operadores del mercado financiero nacional sobre sus expectativas para el tipo de cambio durante el año 2027. Las proyecciones recogen las tendencias que los analistas financieros estiman para la moneda estadounidense en ese horizonte temporal.",
    "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Dólar cierra en S/ 3.491 en jornada de menor negociación por Navidad",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-dolar-cierra-s-3491-jornada-menor-negociacion-navidad-1105016.aspx",
-     "fecha": "2026-12-24T20:17:30.000Z"
-    },
-    {
-     "titulo": "El dólar cierra en S/3,49 en una jornada de menor negociación por Navidad",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/el-dolar-cierra-en-s349-en-una-jornada-de-menor-negociacion-por-navidad-l-ultimas-noticia/",
-     "fecha": "2026-12-24T19:57:21.000Z"
+     "titulo": "¿Qué espera el dólar en 2027? Esto proyecta el mercado peruano, consultado por el BCRP",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/25/que-espera-el-dolar-en-2027-esto-proyecta-el-mercado-peruano-consultado-por-el-bcrp/",
+     "fecha": "2026-12-25T19:22:06.000Z"
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": false,
-    "motivo": "El título menciona que el tipo de cambio termina el año, pero los titulares solo indican que la jornada fue por Navidad."
-   }
-  },
-  {
-   "titulo": "Hidrocarburos podrían repuntar en 2027 tras dos años de caída",
-   "nota": "Las proyecciones del sector hidrocarburos apuntan a una recuperación en 2027, luego de dos años consecutivos de declive en la actividad.",
-   "tema": "Energía",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Petróleo, gas y derivados: hidrocarburos finalmente repuntarían en 2027, tras 2 años de caída",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/produccion-de-hidrocarburos-bcrp-preve-repunte-para-el-2027-tras-caida-de-48-este-ano-noticia/",
-     "fecha": "2026-12-24T23:09:00.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
+    "modelo": "Gemini models/gemini-3-flash-preview",
     "ok": true,
     "motivo": ""
    }

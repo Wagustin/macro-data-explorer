@@ -1,31 +1,31 @@
 # Sombra de clasificación de noticias
 
-Generado 2026-12-25 18:43 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
+Generado 2026-12-25 22:02 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
 Acuerdo con producción, no precisión: producción no es la verdad. Para decidir, revisar a mano una muestra de los desacuerdos.
 
 ## Últimos 7 días
 
-Titulares comparados: 84. Corridas: 69 (preguntas 564, fallos 480). Latencia mediana 139.5 ms, p90 259 ms.
+Titulares comparados: 55. Corridas: 68 (preguntas 543, fallos 488). Latencia mediana 125 ms, p90 228 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 22/84 (26 %) | 15/54 (28 %) | 1 | 29 | 32 | 22 |
-| tema | 50/75 (67 %) | 47/69 (68 %) | 1 | 5 | 11 | 58 |
-| sentimiento | 46/75 (61 %) | 37/58 (64 %) | 0 | 17 | 12 | 46 |
-| relevante sí/no | 70/84 (83 %) | | | | | |
+| relevancia | 15/55 (27 %) | 10/38 (26 %) | 1 | 16 | 25 | 13 |
+| tema | 33/49 (67 %) | 31/46 (67 %) | 0 | 3 | 8 | 38 |
+| sentimiento | 32/49 (65 %) | 27/40 (68 %) | 0 | 9 | 8 | 32 |
+| relevante sí/no | 46/55 (84 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
-| ALTA | 2 | 6 | 19 | 3 |
-| MEDIA | 0 | 3 | 22 | 1 |
-| BAJA | 0 | 1 | 15 | 2 |
-| NINGUNA | 0 | 0 | 8 | 2 |
+| ALTA | 1 | 5 | 9 | 1 |
+| MEDIA | 0 | 2 | 16 | 1 |
+| BAJA | 0 | 1 | 11 | 2 |
+| NINGUNA | 0 | 0 | 5 | 1 |
 
 ## Desde el inicio
 
-Titulares comparados: 457. Corridas: 83 (preguntas 937, fallos 480). Latencia mediana 111 ms, p90 225 ms.
+Titulares comparados: 457. Corridas: 84 (preguntas 945, fallos 488). Latencia mediana 111 ms, p90 225 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|

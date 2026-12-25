@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-25T18:43:12.519Z",
+  "actualizado": "2026-12-25T22:01:32.099Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,22 +24,22 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 55
+      "items": 52
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 75
+      "items": 76
     },
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 6
+      "items": 7
     },
     "la_republica": {
       "nombre": "La República Economía",
       "ok": true,
-      "items": 8
+      "items": 9
     },
     "infobae": {
       "nombre": "Infobae Perú",
@@ -54,7 +54,7 @@
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 16
+      "items": 17
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -64,11 +64,110 @@
   },
   "noticias": [
     {
+      "id": "gestion-150c54b535",
+      "titulo": "Utilidades, licencias y feriados, los cambios laborales que podrían aprobarse el 2027",
+      "url": "https://gestion.pe/economia/management-empleo/utilidades-licencias-y-feriados-los-cambios-laborales-que-podrian-aprobarse-el-2027-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-25T21:38:00.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-b7ac8b2a5a",
+      "titulo": "Minem inicia masificación del gas natural en Ayacucho con proyecto que beneficiará inicialmente a más de 62 mil habitantes",
+      "url": "https://elcomercio.pe/economia/peru/minem-inicia-masificacion-del-gas-natural-en-ayacucho-con-proyecto-que-beneficiara-inicialmente-a-mas-de-62-mil-habitantes-l-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-25T21:33:56.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-2db3fbed31",
+      "titulo": "Menor producción de papa y agroexportaciones: los efectos que el fenómeno El Niño tendría en el campo peruano durante 2027",
+      "url": "https://www.infobae.com/peru/2026/12/25/menor-produccion-de-papa-y-agroexportaciones-los-efectos-que-el-fenomeno-el-nino-tendria-en-el-campo-peruano-durante-2027/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-25T21:32:44.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-558bfab6dd",
+      "titulo": "Vuelos cancelados y cortes de luz en Estados Unidos por una potente tormenta en Navidad",
+      "url": "https://rpp.pe/mundo/estados-unidos/vuelos-cancelados-y-cortes-de-luz-en-estados-unidos-por-una-potente-tormenta-en-navidad-noticia-1724394",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-25T20:55:22.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-39b2cc4721",
+      "titulo": "BCR pone en circulación moneda de S/1 alusiva a la Cultura de Lima de la serie “Cerámica Precolombina Peruana”",
+      "url": "https://elcomercio.pe/economia/peru/bcr-pone-en-circulacion-moneda-de-s1-alusiva-a-la-cultura-de-lima-de-la-serie-ceramica-precolombina-peruana-l-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-25T20:49:28.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-7c83395ebe",
+      "titulo": "Trabajadores de aplicativos: MTPE prepara proyecto de ley para regular sus condiciones laborales",
+      "url": "https://larepublica.pe/economia/2026/12/25/trabajadores-de-aplicativos-mtpe-prepara-proyecto-de-ley-para-regular-sus-condiciones-laborales-hnews-637400",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-25T20:09:05.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-1e4c4b56bc",
+      "titulo": "Petroperú busca reordenar deuda con vencimientos en 2028 y elevar producción de Talara hasta 85.000 barriles diarios",
+      "url": "https://larepublica.pe/economia/2026/12/25/petroperu-busca-reordenar-deuda-con-vencimientos-en-2028-y-elevar-produccion-de-talara-hasta-85000-barriles-diarios-hnews-1217750",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-25T20:03:45.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-303e747e14",
+      "titulo": "Las biotecnológicas se perfilan como una de las grandes apuestas de Wall Street en 2027",
+      "url": "https://www.bloomberglinea.com/mercados/las-biotecnologicas-se-perfilan-como-una-de-las-grandes-apuestas-de-wall-street-en-2027/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-25T20:00:01.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-cee901723e",
+      "titulo": "¿Qué hay en el carrito de compras de Perú? Visa revela las tendencias de gasto de la temporada de fiestas de 2026",
+      "url": "https://elcomercio.pe/economia/peru/que-hay-en-el-carrito-de-compras-de-peru-visa-revela-las-tendencias-de-gasto-de-la-temporada-de-fiestas-de-2026-l-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-25T19:51:26.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-b6637cdf57",
+      "titulo": "Atención productores agrarios: Seguro Agrícola Catastrófico cubre S/1,000 por hectárea",
+      "url": "https://andina.pe/agencia/noticia-atencion-productores-agrarios-seguro-agricola-catastrofico-cubre-s1000-hectarea-1066126.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-25T19:37:40.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "infobae-495325daf4",
+      "titulo": "¿Qué espera el dólar en 2027? Esto proyecta el mercado peruano, consultado por el BCRP",
+      "url": "https://www.infobae.com/peru/2026/12/25/que-espera-el-dolar-en-2027-esto-proyecta-el-mercado-peruano-consultado-por-el-bcrp/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-25T19:22:06.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "el_comercio-ae0dc4e4ae",
       "titulo": "Teck extendería etapa de construcción del proyecto Zafranal",
       "url": "https://elcomercio.pe/economia/peru/teck-extenderia-etapa-de-construccion-del-proyecto-zafranal-l-ultimas-noticia/",
       "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-25T18:41:23.000Z",
+      "fecha_iso": "2026-12-25T18:43:22.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
@@ -208,18 +307,18 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-fd62b371f3",
-      "titulo": "Aeropuerto de Chinchero: MTC lo adjudicaría solo, pero déficit presupuestal amenaza proyecto",
-      "url": "https://gestion.pe/economia/aeropuerto-de-chinchero-mtc-lo-adjudicaria-solo-pero-deficit-presupuestal-amenaza-proyecto-noticia/",
+      "id": "gestion-682b02cb63",
+      "titulo": "Pese a El Niño, 20 de 24 regiones crecerían en 2026, ¿“repetirían el plato” en 2027?",
+      "url": "https://gestion.pe/economia/pese-a-el-nino-20-de-24-regiones-del-peru-crecerian-en-2026-repetirian-el-plato-en-2027-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2026-12-25T15:46:00.000Z",
       "categoria": "Otros",
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-682b02cb63",
-      "titulo": "Pese a El Niño, 20 de 24 regiones crecerían en 2026, ¿“repetirían el plato” en 2027?",
-      "url": "https://gestion.pe/economia/pese-a-el-nino-20-de-24-regiones-del-peru-crecerian-en-2026-repetirian-el-plato-en-2027-noticia/",
+      "id": "gestion-fd62b371f3",
+      "titulo": "Aeropuerto de Chinchero: MTC lo adjudicaría solo, pero déficit presupuestal amenaza proyecto",
+      "url": "https://gestion.pe/economia/aeropuerto-de-chinchero-mtc-lo-adjudicaria-solo-pero-deficit-presupuestal-amenaza-proyecto-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2026-12-25T15:46:00.000Z",
       "categoria": "Otros",
@@ -295,15 +394,6 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-12-25T13:45:00.000Z",
       "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-150c54b535",
-      "titulo": "Utilidades, licencias y feriados, los cambios laborales que podrían aprobarse el 2027",
-      "url": "https://gestion.pe/economia/management-empleo/utilidades-licencias-y-feriados-los-cambios-laborales-que-podrian-aprobarse-el-2027-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-25T13:37:37.000Z",
-      "categoria": "Bolsa y empresas",
       "semaforo": "AMARILLO"
     },
     {
@@ -631,15 +721,6 @@
       "semaforo": "VERDE"
     },
     {
-      "id": "infobae-c88f74eddd",
-      "titulo": "Fondo de Estabilización: Petroperú queda como única empresa tras salida de Valero de la comisión consultiva",
-      "url": "https://www.infobae.com/peru/2026/12/25/fondo-de-estabilizacion-petroperu-queda-como-unica-empresa-tras-salida-de-valero-de-la-comision-consultiva/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-25T00:30:26.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "andina-2adfe88bf5",
       "titulo": "Minem articula acciones para implementar nueva Ley de Pequeña Minería y Minería Artesanal",
       "url": "https://andina.pe/agencia/noticia-minem-articula-acciones-para-implementar-nueva-ley-pequena-mineria-y-mineria-artesanal-1105032.aspx",
@@ -793,15 +874,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "infobae-9f3d9b5108",
-      "titulo": "MTPE convocará a empresarios y sindicatos para acordar medidas de ahorro eléctrico ante el fenómeno El Niño",
-      "url": "https://www.infobae.com/peru/2026/12/24/mtpe-convocara-a-empresarios-y-sindicatos-para-acordar-medidas-de-ahorro-electrico-ante-el-fenomeno-el-nino/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-24T22:42:36.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "el_comercio-efd40baeb3",
       "titulo": "Wall Street cierra en verde en jornada temprana marcada por la Nochebuena",
       "url": "https://elcomercio.pe/economia/mercados/wall-street-cierra-en-verde-en-jornada-temprana-marcada-por-la-nochebuena-l-mercados-l-wall-street-l-ultimas-noticia/",
@@ -916,69 +988,6 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-12-24T18:11:18.000Z",
       "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-888f01b343",
-      "titulo": "Rústica entra a mall de Cencosud en Chorrillos y alista salto a Ecuador y Chile",
-      "url": "https://gestion.pe/economia/empresas/rustica-invierte-mas-de-us-15-millones-en-cenco-lima-sur-y-avanza-su-salida-al-exterior-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-24T18:10:51.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "inei-958d846cc4",
-      "titulo": "INEI: Flujo migratorio total en el Perú se redujo en 0,8%",
-      "url": "https://www.gob.pe/institucion/inei/noticias/1492085-inei-flujo-migratorio-total-en-el-peru-se-redujo-en-0-8",
-      "fuente": "Instituto Nacional de Estadística e Informática",
-      "fecha_iso": "2026-12-24T18:05:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "el_comercio-ecc318106e",
-      "titulo": "Minem destaca el potencial gasfítero de Candamo para fortalecer la seguridad energética del país",
-      "url": "https://elcomercio.pe/economia/peru/minem-destaca-el-potencial-gasfitero-de-candamo-para-fortalecer-la-seguridad-energetica-del-pais-l-ultimas-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-24T17:55:13.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-bda9f6ad56",
-      "titulo": "Bolsa de Nueva York abre en verde contagiada con el repunte navideño",
-      "url": "https://elcomercio.pe/economia/bolsa-de-nueva-york-abre-en-verde-contagiada-con-el-repunte-navideno-l-mercados-l-wall-street-l-ultimas-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-24T17:10:13.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-98a4370f1a",
-      "titulo": "Agroindustrias AIB: cambio en su estructura accionaria en medio del impacto de El Niño",
-      "url": "https://gestion.pe/economia/empresas/agroindustrias-aib-escision-permitira-transferir-el-50-de-las-acciones-de-la-empresa-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-24T16:36:36.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-b30d2ec185",
-      "titulo": "Fenómeno El Niño: ministro de Trabajo no considera el teletrabajo como alternativa ante intenso calor",
-      "url": "https://elcomercio.pe/economia/peru/fenomeno-el-nino-ministro-de-trabajo-no-considera-el-teletrabajo-como-alternativa-ante-intenso-calor-l-ultimas-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-24T16:24:16.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-afb0769c39",
-      "titulo": "Bloomberg: El Niño encarece la papa y golpea la gastronomía peruana",
-      "url": "https://gestion.pe/economia/en-peru-el-nino-encarece-la-papa-y-golpea-la-gastronomia-local-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-24T15:52:45.000Z",
-      "categoria": "Otros",
       "semaforo": "AMARILLO"
     }
   ]
