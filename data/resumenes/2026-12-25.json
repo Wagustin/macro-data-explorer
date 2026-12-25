@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T16:35:42.449Z",
+ "actualizado": "2026-12-25T18:45:29.465Z",
  "modelo": "qwen/qwen4-35b-a3b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
@@ -40,17 +40,23 @@
      "fuente": "El Comercio Economía",
      "url": "https://elcomercio.pe/economia/pluz-energia-explica-cortes-de-luz-la-demanda-electrica-se-incremento-en-un-17-y-la-tendencia-es-que-siga-creciendo-que-acciones-toma-noticia/",
      "fecha": "2026-12-24T22:51:25.000Z"
+    },
+    {
+     "titulo": "Osinergmin intensifica fiscalización ante interrupciones del servicio eléctrico en Lima y Callao",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/osinergmin-intensifica-fiscalizacion-ante-interrupciones-del-servicio-electrico-en-lima-y-callao-l-ultimas-noticia/",
+     "fecha": "2026-12-24T21:51:18.000Z"
     }
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
     "ok": false,
-    "motivo": "El español es incorrecto y la frase queda cortada a media al final de la nota."
+    "motivo": "El español no es completo, ya que la nota termina con una frase cortada a media ('ha intensificado la supervis')."
    }
   },
   {
-   "titulo": "Gobierno aprueba paquete de medidas ante El Niño hasta 2027",
-   "nota": "El Gobierno aprobó un conjunto de medidas económicas extraordinarias orientadas a enfrentar los efectos del Fenómeno El Niño, con vigencia hasta diciembre de 2027. En paralelo, se proyecta que veinte de veinticuatro regiones peruanas mantendrían su crecimiento económico durante el año 2026 a pesar de las condiciones climáticas adversas.",
+   "titulo": "Gobierno aprueba paquete de medidas económicas frente al Fenómeno El Niño",
+   "nota": "El Ejecutivo aprobó un conjunto de medidas económicas extraordinarias para enfrentar los efectos del Fenómeno El Niño, con horizonte hasta diciembre de 2027. El paquete busca coordinar la respuesta del Estado ante la emergencia.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
@@ -58,25 +64,13 @@
      "titulo": "Gobierno aprueba medidas económicas extraordinarias para enfrentar el Fenómeno El Niño hasta diciembre de 2027",
      "fuente": "El Comercio Economía",
      "url": "https://elcomercio.pe/economia/peru/gobierno-aprueba-medidas-economicas-extraordinarias-para-enfrentar-el-fenomeno-el-nino-hasta-diciembre-de-2027-l-ultimas-noticia/",
-     "fecha": "2026-12-25T15:58:13.000Z"
-    },
-    {
-     "titulo": "Pese a El Niño, 20 de 24 regiones crecerían en 2026, ¿“repetirían el plato” en 2027?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/pese-a-el-nino-20-de-24-regiones-del-peru-crecerian-en-2026-repetirian-el-plato-en-2027-noticia/",
-     "fecha": "2026-12-25T15:46:00.000Z"
+     "fecha": "2026-12-25T17:05:42.000Z"
     },
     {
      "titulo": "Aprueban medidas económicas extraordinarias para enfrentar El Niño hasta diciembre de 2027",
      "fuente": "Gestión",
      "url": "https://gestion.pe/peru/gobierno-aprueba-medidas-economicas-extraordinarias-para-enfrentar-el-nino-hasta-diciembre-de-2027-noticia/",
      "fecha": "2026-12-25T14:38:58.000Z"
-    },
-    {
-     "titulo": "¿Bono FEN de S/200 se puede cobrar si tengo deudas en el banco? Las condiciones de pago",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/25/bono-fen-de-s200-se-puede-cobrar-si-tengo-deudas-en-el-banco-las-condiciones-de-pago/",
-     "fecha": "2026-12-25T14:12:09.000Z"
     }
    ],
    "revision": {
@@ -86,8 +80,7 @@
    }
   },
   {
-   "titulo": "Petroperú consolida su reorganización y fija austeridad",
-   "nota": "El Tribunal Constitucional declaró infundadas las demandas que buscaban frenar el proceso de reorganización de Petroperú, mientras la empresa inicia una etapa orientada a su recuperación financiera. En paralelo, la estatal ha establecido reglas de austeridad para 2027 y quedó como única empresa en la comisión consultiva del Fondo de Estabilización tras la salida de Valero.",
+   "titulo": "Fondo de Estabilización: Petroperú queda como única empresa tras salida de Valero de la comisión consultiva",
    "tema": "Bolsa y empresas",
    "empresas": [
     "PETROBC1"
@@ -120,32 +113,27 @@
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
+    "ok": false,
+    "motivo": "El texto de la nota termina de manera abrupta con una frase cortada a media."
    }
   },
   {
-   "titulo": "Producción minera peruana registró recuperación mensual de oro y plata en octubre",
+   "titulo": "Metales como cobre, zinc y plomo muestran mejoras en sus precios globales",
+   "nota": "El cobre, el zinc y el plomo experimentaron incrementos en sus valores dentro de las cotizaciones internacionales de metales. Estos movimientos se registraron en los mercados globales de commodities.",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Producción minera peruana registró recuperación mensual de oro y plata en octubre",
+     "titulo": "Cobre, zinc y plomo suben en cotización internacional de metales",
      "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-produccion-minera-peruana-registro-recuperacion-mensual-oro-y-plata-octubre-1104996.aspx",
-     "fecha": "2026-12-24T18:26:08.000Z"
-    },
-    {
-     "titulo": "Simsa asegura venta de zinc a Korea Zinc por diez años tras reactivar la mina San Vicente",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/empresas/simsa-firma-contrato-por-diez-anos-con-korea-zinc-tras-reactivar-la-mina-san-vicente-noticia/",
-     "fecha": "2026-12-24T18:11:18.000Z"
+     "url": "https://andina.pe/agencia/noticia-cobre-zinc-y-plomo-suben-cotizacion-internacional-metales-1105033.aspx",
+     "fecha": "2026-12-24T23:00:01.000Z"
     }
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": false,
-    "motivo": "La nota añade información sobre la recuperación de oro y plata en octubre que proviene del titular 86, pero que no está relacionada directamente con el contrato de Simsa del titular 89, afectando la síntesis y cohesión basada estrictamente en los hechos de cada fuente."
+    "ok": true,
+    "motivo": ""
    }
   },
   {
@@ -160,32 +148,21 @@
      "fecha": "2026-12-24T20:17:30.000Z"
     },
     {
-     "titulo": "BCRP eleva a 1.065 el límite de plazas para 2027 pese a mantener medidas de austeridad",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/24/bcrp-eleva-a-1065-el-limite-de-plazas-para-2027-pese-a-mantener-medidas-de-austeridad-308088",
-     "fecha": "2026-12-24T20:12:18.000Z"
-    },
-    {
      "titulo": "El dólar cierra en S/3,49 en una jornada de menor negociación por Navidad",
      "fuente": "El Comercio Economía",
      "url": "https://elcomercio.pe/economia/peru/el-dolar-cierra-en-s349-en-una-jornada-de-menor-negociacion-por-navidad-l-ultimas-noticia/",
      "fecha": "2026-12-24T19:57:21.000Z"
-    },
-    {
-     "titulo": "Tipo de cambio hoy en Perú: ¿en cuánto cerró el dólar este jueves 24 de diciembre?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/mercados/tipo-de-cambio-dolar-hoy-en-peru-cuanto-esta-el-precio-del-dolar-este-jueves-24-de-diciembre-dolares-a-soles-compra-y-venta-bcrp-noticia/",
-     "fecha": "2026-12-24T18:49:12.000Z"
     }
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
     "ok": false,
-    "motivo": "El punto (a) falla porque la nota añade información sobre el BCRP y la ampliación del límite de plazas a 1.065 para el año 2027 que proviene de una fuente confusa o irrelevante para el contexto del tipo de cambio navideño."
+    "motivo": "El título menciona que el tipo de cambio termina el año, pero los titulares solo indican que la jornada fue por Navidad."
    }
   },
   {
-   "titulo": "Petróleo, gas y derivados: hidrocarburos finalmente repuntarían en 2027, tras 2 años de caída",
+   "titulo": "Hidrocarburos podrían repuntar en 2027 tras dos años de caída",
+   "nota": "Las proyecciones del sector hidrocarburos apuntan a una recuperación en 2027, luego de dos años consecutivos de declive en la actividad.",
    "tema": "Energía",
    "empresas": [],
    "fuentes": [
@@ -194,24 +171,12 @@
      "fuente": "Gestión",
      "url": "https://gestion.pe/economia/produccion-de-hidrocarburos-bcrp-preve-repunte-para-el-2027-tras-caida-de-48-este-ano-noticia/",
      "fecha": "2026-12-24T23:09:00.000Z"
-    },
-    {
-     "titulo": "MTPE buscará consensuar con sector privado acciones para reducir consumo de energía",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/management-empleo/el-nino-y-la-alta-demanda-electrica-mtpe-buscara-consensuar-con-el-cnt-acciones-para-reducir-consumo-de-energia-electrica-noticia/",
-     "fecha": "2026-12-24T23:45:00.000Z"
-    },
-    {
-     "titulo": "MTPE convocará a empresarios y sindicatos para acordar medidas de ahorro eléctrico ante el fenómeno El Niño",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/24/mtpe-convocara-a-empresarios-y-sindicatos-para-acordar-medidas-de-ahorro-electrico-ante-el-fenomeno-el-nino/",
-     "fecha": "2026-12-24T22:42:36.000Z"
     }
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": false,
-    "motivo": "El punto (a) falla porque la nota incluye información sobre el Ministerio de Trabajo y el fenómeno El Niño que mezcla dos noticias distintas sin relación directa en un solo bloque, aunque esté en los titulares, pero añade detalles de redacción no presentes en el titular 64."
+    "ok": true,
+    "motivo": ""
    }
   }
  ],
