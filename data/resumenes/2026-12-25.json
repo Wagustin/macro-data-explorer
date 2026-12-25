@@ -1,16 +1,22 @@
 {
- "actualizado": "2026-12-25T10:30:29.904Z",
+ "actualizado": "2026-12-25T13:33:27.470Z",
  "modelo": "qwen/qwen4-35b-a3b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Demanda de electricidad se “dispara” en el norte peruano, ¿qué esperar ahora en el país?",
+   "titulo": "¿Por qué el sistema eléctrico en Perú entra en emergencia y cómo la distribución eléctrica se afecta por El Niño?",
    "tema": "Energía",
    "empresas": [
     "LUSURC1",
     "PLUZENC1"
    ],
    "fuentes": [
+    {
+     "titulo": "¿Por qué el sistema eléctrico en Perú entra en emergencia y cómo la distribución eléctrica se afecta por El Niño?",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/sistema-electrico-en-emergencia-como-ha-aumentado-la-demanda-de-la-energia-y-que-area-se-ha-visto-afectada-por-el-nino-noticia/",
+     "fecha": "2026-12-25T11:35:12.000Z"
+    },
     {
      "titulo": "Demanda de electricidad se “dispara” en el norte peruano, ¿qué esperar ahora en el país?",
      "fuente": "Gestión",
@@ -30,81 +36,44 @@
      "fecha": "2026-12-24T22:51:25.000Z"
     },
     {
-     "titulo": "¿Por qué el sistema eléctrico en Perú entra en emergencia y cómo la distribución eléctrica se afecta por El Niño?",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/sistema-electrico-en-emergencia-como-ha-aumentado-la-demanda-de-la-energia-y-que-area-se-ha-visto-afectada-por-el-nino-noticia/",
-     "fecha": "2026-12-24T22:50:48.000Z"
-    },
-    {
      "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
      "fuente": "La República Economía",
      "url": "https://larepublica.pe/economia/2026/12/24/sheput-advierte-que-sobrecarga-electrica-podria-provocar-apagones-de-hasta-10-dias-en-algunas-zonas-del-pais-hnews-2120952",
      "fecha": "2026-12-24T17:19:33.000Z"
     },
     {
-     "titulo": "Osinergmin intensifica fiscalización ante interrupciones del servicio eléctrico en Lima y Callao",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/osinergmin-intensifica-fiscalizacion-ante-interrupciones-del-servicio-electrico-en-lima-y-callao-l-ultimas-noticia/",
-     "fecha": "2026-12-24T21:51:18.000Z"
+     "titulo": "Ministro Sheput convocará al Consejo Nacional de Trabajo para evaluar ahorro de energía",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-ministro-sheput-convocara-al-consejo-nacional-trabajo-para-evaluar-ahorro-energia-1105035.aspx",
+     "fecha": "2026-12-25T01:00:00.000Z"
     },
     {
-     "titulo": "Minem afirma que suministro eléctrico está garantizado y descarta alza de tarifas",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-minem-afirma-suministro-electrico-esta-garantizado-y-descarta-alza-tarifas-1105004.aspx",
-     "fecha": "2026-12-24T19:15:55.000Z"
+     "titulo": "MTPE convocará a empresarios y sindicatos para acordar medidas de ahorro eléctrico ante el fenómeno El Niño",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/24/mtpe-convocara-a-empresarios-y-sindicatos-para-acordar-medidas-de-ahorro-electrico-ante-el-fenomeno-el-nino/",
+     "fecha": "2026-12-24T22:42:36.000Z"
+    },
+    {
+     "titulo": "MTPE convocará al Consejo Nacional de Trabajo para evaluar medidas en el sector privado ante intenso calor",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/mtpe-convocara-al-consejo-nacional-de-trabajo-para-evaluar-medidas-en-el-sector-privado-ante-intenso-calor-l-ultimas-noticia/",
+     "fecha": "2026-12-24T15:51:04.000Z"
     }
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
     "ok": false,
-    "motivo": "El español es incorrecto porque la nota está incompleta y corta a media frase al final."
+    "motivo": "El español no es correcto y completo, ya que la nota termina con una frase cortada a media ('El ministro de Trabajo, Pablo Sheput, advirtió')."
    }
   },
   {
-   "titulo": "BCRP mantiene austeridad y amplía número de plazas para 2027",
-   "nota": "El Banco Central de Reserva del Perú aprobó medidas de austeridad para el año 2027 y, al mismo tiempo, incrementó el tope de plazas a 1.065 para ese mismo periodo.",
-   "tema": "Dólar y BCRP",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "BCRP eleva a 1.065 el límite de plazas para 2027 pese a mantener medidas de austeridad",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/24/bcrp-eleva-a-1065-el-limite-de-plazas-para-2027-pese-a-mantener-medidas-de-austeridad-308088",
-     "fecha": "2026-12-24T20:12:18.000Z"
-    },
-    {
-     "titulo": "Banco Central de Reserva aprueba medidas de austeridad para el 2027",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-banco-central-reserva-aprueba-medidas-austeridad-para-2027-1104949.aspx",
-     "fecha": "2026-12-24T13:52:42.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Petroperú avanza en reorganización y estrategia de recuperación",
-   "nota": "El Tribunal Constitucional declaró infundadas las demandas que buscaban frenar el proceso de reorganización de Petroperú, allanando el camino para su plan de recuperación financiera. La estatal, que quedó como única empresa en la comisión consultiva del Fondo de Estabilización, fijó reglas de austeridad para 2027 y busca incorporar socios estratégicos.",
+   "titulo": "Petroperú consolida su reorganización y plan de austeridad",
+   "nota": "El Tribunal Constitucional declaró infundadas las demandas que buscaban frenar el proceso de reorganización de Petroperú, allanando el camino para la empresa. Paralelamente, la estatal inicia una etapa orientada a su recuperación financiera y fija reglas de austeridad para 2027, mientras en la comisión consultiva del Fondo de Estabilización queda como única empresa tras la salida de Valero.",
    "tema": "Bolsa y empresas",
    "empresas": [
     "PETROBC1"
    ],
    "fuentes": [
-    {
-     "titulo": "Fondo de Estabilización: Petroperú queda como única empresa tras salida de Valero de la comisión consultiva",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/25/fondo-de-estabilizacion-petroperu-queda-como-unica-empresa-tras-salida-de-valero-de-la-comision-consultiva/",
-     "fecha": "2026-12-25T00:30:26.000Z"
-    },
-    {
-     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
-     "fecha": "2026-12-24T23:55:00.000Z"
-    },
     {
      "titulo": "Petro-Perú: Tribunal Constitucional declara infundadas demandas que planteaban frenar el proceso de reorganización de la estatal",
      "fuente": "El Comercio Economía",
@@ -118,30 +87,30 @@
      "fecha": "2026-12-24T21:31:45.000Z"
     },
     {
-     "titulo": "Petroperú: ordenar sus finanzas es el punto de partida para incorporar socios estratégicos",
+     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
      "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/petroperu-ordenar-sus-finanzas-es-el-punto-de-partida-para-incorporar-socios-estrategicos-noticia/",
-     "fecha": "2026-12-24T13:18:47.000Z"
+     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
+     "fecha": "2026-12-24T23:55:00.000Z"
+    },
+    {
+     "titulo": "Fondo de Estabilización: Petroperú queda como única empresa tras salida de Valero de la comisión consultiva",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/25/fondo-de-estabilizacion-petroperu-queda-como-unica-empresa-tras-salida-de-valero-de-la-comision-consultiva/",
+     "fecha": "2026-12-25T00:30:26.000Z"
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
+    "modelo": "Gemini models/gemini-flash-lite-latest",
     "ok": true,
     "motivo": ""
    }
   },
   {
    "titulo": "Producción minera registra recuperación de oro y plata",
-   "nota": "La producción minera peruana registró una recuperación mensual de oro y plata en octubre, mientras los precios internacionales del cobre, zinc y plomo alzan sus cotizaciones. En paralelo, Simsa aseguró la venta de zinc a Korea Zinc por diez años tras reactivar la mina San Vicente, y Element 29 extendió los recursos de su proyecto Elida.",
+   "nota": "La producción minera peruana mostró una recuperación mensual de oro y plata en octubre. En los mercados internacionales, el cobre, el zinc y el plomo registraron alzas en sus cotizaciones.",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
-    {
-     "titulo": "Cobre, zinc y plomo suben en cotización internacional de metales",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-cobre-zinc-y-plomo-suben-cotizacion-internacional-metales-1105033.aspx",
-     "fecha": "2026-12-24T23:00:01.000Z"
-    },
     {
      "titulo": "Producción minera peruana registró recuperación mensual de oro y plata en octubre",
      "fuente": "Agencia Andina",
@@ -149,16 +118,10 @@
      "fecha": "2026-12-24T18:26:08.000Z"
     },
     {
-     "titulo": "Simsa asegura venta de zinc a Korea Zinc por diez años tras reactivar la mina San Vicente",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/empresas/simsa-firma-contrato-por-diez-anos-con-korea-zinc-tras-reactivar-la-mina-san-vicente-noticia/",
-     "fecha": "2026-12-24T18:11:18.000Z"
-    },
-    {
-     "titulo": "Element 29 extenderá recursos de proyecto Elida y traza plan para Flor de Cobre y Paka",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/empresas/element-29-traza-plan-para-proyectos-de-cobre-y-plata-en-peru-tendra-su-ano-mas-activo-en-2027-con-proyectos-en-ancash-y-arequipa-noticia/",
-     "fecha": "2026-12-24T14:51:58.000Z"
+     "titulo": "Cobre, zinc y plomo suben en cotización internacional de metales",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-cobre-zinc-y-plomo-suben-cotizacion-internacional-metales-1105033.aspx",
+     "fecha": "2026-12-24T23:00:01.000Z"
     }
    ],
    "revision": {
@@ -168,22 +131,47 @@
    }
   },
   {
-   "titulo": "Sector de hidrocarburos podría recuperarse en el año 2027",
-   "nota": "Las actividades de petróleo, gas y derivados experimentarían una mejora en el año 2027, luego de dos años en descenso. Por otra parte, el ministerio de Energía resaltó las posibilidades gasíferas de Candamo para reforzar la seguridad energética nacional.",
-   "tema": "Energía",
+   "titulo": "BCRP amplía límite de plazas a 1.065 pese a austeridad",
+   "nota": "El Banco Central de Reserva del Perú elevó a 1.065 el límite de plazas para 2027, a pesar de mantener medidas de austeridad. El dólar cerró la última jornada navideña en S/ 3,491 en una sesión de menor negociación.",
+   "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Petróleo, gas y derivados: hidrocarburos finalmente repuntarían en 2027, tras 2 años de caída",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/produccion-de-hidrocarburos-bcrp-preve-repunte-para-el-2027-tras-caida-de-48-este-ano-noticia/",
-     "fecha": "2026-12-24T23:09:00.000Z"
+     "titulo": "BCRP eleva a 1.065 el límite de plazas para 2027 pese a mantener medidas de austeridad",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/24/bcrp-eleva-a-1065-el-limite-de-plazas-para-2027-pese-a-mantener-medidas-de-austeridad-308088",
+     "fecha": "2026-12-24T20:12:18.000Z"
     },
     {
-     "titulo": "Minem destaca el potencial gasfítero de Candamo para fortalecer la seguridad energética del país",
+     "titulo": "Dólar cierra en S/ 3.491 en jornada de menor negociación por Navidad",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-dolar-cierra-s-3491-jornada-menor-negociacion-navidad-1105016.aspx",
+     "fecha": "2026-12-24T20:17:30.000Z"
+    },
+    {
+     "titulo": "El dólar cierra en S/3,49 en una jornada de menor negociación por Navidad",
      "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/minem-destaca-el-potencial-gasfitero-de-candamo-para-fortalecer-la-seguridad-energetica-del-pais-l-ultimas-noticia/",
-     "fecha": "2026-12-24T17:55:13.000Z"
+     "url": "https://elcomercio.pe/economia/peru/el-dolar-cierra-en-s349-en-una-jornada-de-menor-negociacion-por-navidad-l-ultimas-noticia/",
+     "fecha": "2026-12-24T19:57:21.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Simsa vende zinc a Korea Zinc tras reactivar mina",
+   "nota": "La minera Simsa aseguró la venta de zinc a la firma surcoreana Korea Zinc por un plazo de diez años, tras reactivar la mina San Vicente.",
+   "tema": "Minería y metales",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Simsa asegura venta de zinc a Korea Zinc por diez años tras reactivar la mina San Vicente",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/empresas/simsa-firma-contrato-por-diez-anos-con-korea-zinc-tras-reactivar-la-mina-san-vicente-noticia/",
+     "fecha": "2026-12-24T18:11:18.000Z"
     }
    ],
    "revision": {
