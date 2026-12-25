@@ -1,72 +1,8 @@
 {
- "actualizado": "2026-12-25T07:34:16.423Z",
+ "actualizado": "2026-12-25T10:30:29.904Z",
  "modelo": "qwen/qwen4-35b-a3b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
-  {
-   "titulo": "BCRP fija en 1.065 el tope de plazas para 2027",
-   "nota": "El Banco Central de Reserva del Perú aprobó medidas de austeridad para el año fiscal 2027. En el marco de dichas medidas, la entidad elevó el límite de plazas a 1.065.",
-   "tema": "Dólar y BCRP",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "BCRP eleva a 1.065 el límite de plazas para 2027 pese a mantener medidas de austeridad",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/24/bcrp-eleva-a-1065-el-limite-de-plazas-para-2027-pese-a-mantener-medidas-de-austeridad-308088",
-     "fecha": "2026-12-24T20:12:18.000Z"
-    },
-    {
-     "titulo": "Banco Central de Reserva aprueba medidas de austeridad para el 2027",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-banco-central-reserva-aprueba-medidas-austeridad-para-2027-1104949.aspx",
-     "fecha": "2026-12-24T13:52:42.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Petroperú avanza en reorganización y busca recuperación financiera",
-   "nota": "El Tribunal Constitucional rechazó las demandas que intentaban detener la reorganización de Petroperú. La empresa ha establecido reglas de austeridad con horizonte al 2027 y ha iniciado una estrategia orientada a ordenar sus finanzas como base para atraer socios estratégicos y generar valor compartido.",
-   "tema": "Bolsa y empresas",
-   "empresas": [
-    "PETROBC1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
-     "fecha": "2026-12-24T23:55:00.000Z"
-    },
-    {
-     "titulo": "Petro-Perú: Tribunal Constitucional declara infundadas demandas que planteaban frenar el proceso de reorganización de la estatal",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/petroperu-tribunal-constitucional-declara-infundadas-demandas-que-planteaban-frenar-el-proceso-de-reorganizacion-de-la-estatal-ultimas-noticia/",
-     "fecha": "2026-12-24T23:32:50.000Z"
-    },
-    {
-     "titulo": "Petro-Perú inicia etapa para lograr recuperación financiera mediante estrategia que genera valor compartido",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/petro-peru-inicia-etapa-para-lograr-recuperacion-financiera-mediante-estrategia-que-genera-valor-compartido-l-ultimas-noticia/",
-     "fecha": "2026-12-24T21:31:45.000Z"
-    },
-    {
-     "titulo": "Petroperú: ordenar sus finanzas es el punto de partida para incorporar socios estratégicos",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/petroperu-ordenar-sus-finanzas-es-el-punto-de-partida-para-incorporar-socios-estrategicos-noticia/",
-     "fecha": "2026-12-24T13:18:47.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
   {
    "titulo": "Demanda de electricidad se “dispara” en el norte peruano, ¿qué esperar ahora en el país?",
    "tema": "Energía",
@@ -104,25 +40,88 @@
      "fuente": "La República Economía",
      "url": "https://larepublica.pe/economia/2026/12/24/sheput-advierte-que-sobrecarga-electrica-podria-provocar-apagones-de-hasta-10-dias-en-algunas-zonas-del-pais-hnews-2120952",
      "fecha": "2026-12-24T17:19:33.000Z"
+    },
+    {
+     "titulo": "Osinergmin intensifica fiscalización ante interrupciones del servicio eléctrico en Lima y Callao",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/osinergmin-intensifica-fiscalizacion-ante-interrupciones-del-servicio-electrico-en-lima-y-callao-l-ultimas-noticia/",
+     "fecha": "2026-12-24T21:51:18.000Z"
+    },
+    {
+     "titulo": "Minem afirma que suministro eléctrico está garantizado y descarta alza de tarifas",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-minem-afirma-suministro-electrico-esta-garantizado-y-descarta-alza-tarifas-1105004.aspx",
+     "fecha": "2026-12-24T19:15:55.000Z"
     }
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
     "ok": false,
-    "motivo": "El español es incorrecto y la nota está incompleta, ya que termina cortada en la última palabra ('Shepu')."
+    "motivo": "El español es incorrecto porque la nota está incompleta y corta a media frase al final."
    }
   },
   {
-   "titulo": "Simsa garantiza suministro de zinc a Korea Zinc por una década",
-   "nota": "La compañía Simsa logró asegurar el suministro de zinc a la empresa surcoreana Korea Zinc durante un período de diez años. Este acuerdo se concretó luego de que la firma reactivara sus operaciones en la mina San Vicente.",
-   "tema": "Minería y metales",
+   "titulo": "BCRP mantiene austeridad y amplía número de plazas para 2027",
+   "nota": "El Banco Central de Reserva del Perú aprobó medidas de austeridad para el año 2027 y, al mismo tiempo, incrementó el tope de plazas a 1.065 para ese mismo periodo.",
+   "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Simsa asegura venta de zinc a Korea Zinc por diez años tras reactivar la mina San Vicente",
+     "titulo": "BCRP eleva a 1.065 el límite de plazas para 2027 pese a mantener medidas de austeridad",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/24/bcrp-eleva-a-1065-el-limite-de-plazas-para-2027-pese-a-mantener-medidas-de-austeridad-308088",
+     "fecha": "2026-12-24T20:12:18.000Z"
+    },
+    {
+     "titulo": "Banco Central de Reserva aprueba medidas de austeridad para el 2027",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-banco-central-reserva-aprueba-medidas-austeridad-para-2027-1104949.aspx",
+     "fecha": "2026-12-24T13:52:42.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Petroperú avanza en reorganización y estrategia de recuperación",
+   "nota": "El Tribunal Constitucional declaró infundadas las demandas que buscaban frenar el proceso de reorganización de Petroperú, allanando el camino para su plan de recuperación financiera. La estatal, que quedó como única empresa en la comisión consultiva del Fondo de Estabilización, fijó reglas de austeridad para 2027 y busca incorporar socios estratégicos.",
+   "tema": "Bolsa y empresas",
+   "empresas": [
+    "PETROBC1"
+   ],
+   "fuentes": [
+    {
+     "titulo": "Fondo de Estabilización: Petroperú queda como única empresa tras salida de Valero de la comisión consultiva",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/25/fondo-de-estabilizacion-petroperu-queda-como-unica-empresa-tras-salida-de-valero-de-la-comision-consultiva/",
+     "fecha": "2026-12-25T00:30:26.000Z"
+    },
+    {
+     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
      "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/empresas/simsa-firma-contrato-por-diez-anos-con-korea-zinc-tras-reactivar-la-mina-san-vicente-noticia/",
-     "fecha": "2026-12-24T18:11:18.000Z"
+     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
+     "fecha": "2026-12-24T23:55:00.000Z"
+    },
+    {
+     "titulo": "Petro-Perú: Tribunal Constitucional declara infundadas demandas que planteaban frenar el proceso de reorganización de la estatal",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/petroperu-tribunal-constitucional-declara-infundadas-demandas-que-planteaban-frenar-el-proceso-de-reorganizacion-de-la-estatal-ultimas-noticia/",
+     "fecha": "2026-12-24T23:32:50.000Z"
+    },
+    {
+     "titulo": "Petro-Perú inicia etapa para lograr recuperación financiera mediante estrategia que genera valor compartido",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/petro-peru-inicia-etapa-para-lograr-recuperacion-financiera-mediante-estrategia-que-genera-valor-compartido-l-ultimas-noticia/",
+     "fecha": "2026-12-24T21:31:45.000Z"
+    },
+    {
+     "titulo": "Petroperú: ordenar sus finanzas es el punto de partida para incorporar socios estratégicos",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/petroperu-ordenar-sus-finanzas-es-el-punto-de-partida-para-incorporar-socios-estrategicos-noticia/",
+     "fecha": "2026-12-24T13:18:47.000Z"
     }
    ],
    "revision": {
@@ -133,7 +132,7 @@
   },
   {
    "titulo": "Producción minera registra recuperación de oro y plata",
-   "nota": "La producción minera peruana registró una recuperación mensual de oro y plata en octubre, en un contexto donde el cobre, el zinc y el plomo también muestran alzas en las cotizaciones internacionales de metales.",
+   "nota": "La producción minera peruana registró una recuperación mensual de oro y plata en octubre, mientras los precios internacionales del cobre, zinc y plomo alzan sus cotizaciones. En paralelo, Simsa aseguró la venta de zinc a Korea Zinc por diez años tras reactivar la mina San Vicente, y Element 29 extendió los recursos de su proyecto Elida.",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
@@ -148,6 +147,18 @@
      "fuente": "Agencia Andina",
      "url": "https://andina.pe/agencia/noticia-produccion-minera-peruana-registro-recuperacion-mensual-oro-y-plata-octubre-1104996.aspx",
      "fecha": "2026-12-24T18:26:08.000Z"
+    },
+    {
+     "titulo": "Simsa asegura venta de zinc a Korea Zinc por diez años tras reactivar la mina San Vicente",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/empresas/simsa-firma-contrato-por-diez-anos-con-korea-zinc-tras-reactivar-la-mina-san-vicente-noticia/",
+     "fecha": "2026-12-24T18:11:18.000Z"
+    },
+    {
+     "titulo": "Element 29 extenderá recursos de proyecto Elida y traza plan para Flor de Cobre y Paka",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/empresas/element-29-traza-plan-para-proyectos-de-cobre-y-plata-en-peru-tendra-su-ano-mas-activo-en-2027-con-proyectos-en-ancash-y-arequipa-noticia/",
+     "fecha": "2026-12-24T14:51:58.000Z"
     }
    ],
    "revision": {
@@ -157,16 +168,22 @@
    }
   },
   {
-   "titulo": "Gobierno ahorraría 352 millones por vencimiento de contratos",
-   "nota": "El Gobierno nacional estimaría un ahorro de 352 millones de soles en 2026 gracias al vencimiento de contratos administrativos de servicio. La medida se enmarca en las políticas de optimización del gasto público.",
-   "tema": "Economía y fiscal",
+   "titulo": "Sector de hidrocarburos podría recuperarse en el año 2027",
+   "nota": "Las actividades de petróleo, gas y derivados experimentarían una mejora en el año 2027, luego de dos años en descenso. Por otra parte, el ministerio de Energía resaltó las posibilidades gasíferas de Candamo para reforzar la seguridad energética nacional.",
+   "tema": "Energía",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Gobierno nacional “ahorraría” S/ 352 millones en 2026 por vencimiento de contratos CAS",
+     "titulo": "Petróleo, gas y derivados: hidrocarburos finalmente repuntarían en 2027, tras 2 años de caída",
      "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/cas-gobierno-nacional-ahorraria-s-352-millones-en-2026-por-vencimiento-de-estos-contratos-noticia/",
-     "fecha": "2026-12-24T22:20:00.000Z"
+     "url": "https://gestion.pe/economia/produccion-de-hidrocarburos-bcrp-preve-repunte-para-el-2027-tras-caida-de-48-este-ano-noticia/",
+     "fecha": "2026-12-24T23:09:00.000Z"
+    },
+    {
+     "titulo": "Minem destaca el potencial gasfítero de Candamo para fortalecer la seguridad energética del país",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/minem-destaca-el-potencial-gasfitero-de-candamo-para-fortalecer-la-seguridad-energetica-del-pais-l-ultimas-noticia/",
+     "fecha": "2026-12-24T17:55:13.000Z"
     }
    ],
    "revision": {
