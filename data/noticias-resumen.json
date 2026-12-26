@@ -1,11 +1,11 @@
 {
- "actualizado": "2026-12-26T17:43:03.927Z",
- "modelo": "Gemini models/gemini-flash-lite-latest",
+ "actualizado": "2026-12-26T20:34:31.254Z",
+ "modelo": "Gemini models/gemini-2.5-flash",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Gobierno aprueba medidas extraordinarias contra el Fenómeno El Niño",
-   "nota": "El Ejecutivo implementó un paquete de medidas económicas y bonos para mitigar el impacto del Fenómeno El Niño hasta diciembre de 2027. El Ministerio de Economía y Finanzas lidera estas acciones para salvaguardar los servicios esenciales y la infraestructura afectada.",
+   "titulo": "Gobierno aprueba medidas económicas extraordinarias frente a El Niño",
+   "nota": "El Poder Ejecutivo ha dado luz verde a un paquete de medidas extraordinarias y bonos para mitigar el impacto del Fenómeno El Niño hasta diciembre de 2027. Paralelamente, el Ministerio de Economía destinó un crédito suplementario de noventa millones de soles para asegurar la continuidad de los servicios de salud.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
@@ -14,6 +14,18 @@
      "fuente": "Gestión",
      "url": "https://gestion.pe/economia/mef-contra-el-nino-las-cuatro-medidas-para-enfrentar-el-golpe-del-fenomeno-climatico-noticia/",
      "fecha": "2026-12-26T16:50:43.000Z"
+    },
+    {
+     "titulo": "MEF aprueba crédito suplementario de S/ 90 millones para garantizar servicios del Minsa",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/26/mef-aprueba-credito-suplementario-de-s-90-millones-para-garantizar-servicios-del-minsa/",
+     "fecha": "2026-12-26T02:16:36.000Z"
+    },
+    {
+     "titulo": "MEF aprueba crédito suplementario de S/ 90 millones para el Ministerio de Salud",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/mef-aprueba-credito-suplementario-de-s-90-millones-para-el-ministerio-de-salud-noticia/",
+     "fecha": "2026-12-25T22:32:00.000Z"
     },
     {
      "titulo": "Gobierno aprueba medidas económicas extraordinarias para enfrentar el Fenómeno El Niño hasta diciembre de 2027",
@@ -26,6 +38,12 @@
      "fuente": "Gestión",
      "url": "https://gestion.pe/peru/gobierno-aprueba-medidas-economicas-extraordinarias-para-enfrentar-el-nino-hasta-diciembre-de-2027-noticia/",
      "fecha": "2026-12-25T14:38:58.000Z"
+    },
+    {
+     "titulo": "MEF aprueba S/ 90 millones a favor del Minsa para garantizar continuidad de servicios",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-mef-aprueba-s-90-millones-a-favor-del-minsa-para-garantizar-continuidad-servicios-1105072.aspx",
+     "fecha": "2026-12-25T14:31:50.000Z"
     }
    ],
    "revision": {
@@ -35,8 +53,39 @@
    }
   },
   {
-   "titulo": "Petroperú reordena deuda y fija austeridad para el próximo año",
-   "nota": "La petrolera estatal estableció nuevas reglas de austeridad y busca reordenar sus vencimientos de deuda proyectados para el 2028. El objetivo principal es elevar la producción de la refinería de Talara hasta los 85.000 barriles diarios.",
+   "titulo": "Advierten sobrecarga eléctrica y riesgos en la producción energética",
+   "nota": "Especialistas alertan sobre el peligro de un desabastecimiento y sobrecarga eléctrica que podría desencadenar apagones prolongados en diversas regiones del país. Ante este escenario, el Gobierno y las autoridades del sector han comenzado a implementar acciones de contingencia para garantizar el suministro frente a las altas temperaturas.",
+   "tema": "Energía",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/24/sheput-advierte-que-sobrecarga-electrica-podria-provocar-apagones-de-hasta-10-dias-en-algunas-zonas-del-pais-hnews-2120952",
+     "fecha": "2026-12-26T18:30:18.000Z"
+    },
+    {
+     "titulo": "¿Está en riesgo la producción de energía eléctrica en el Perú? Esto advierten especialistas",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/peru/actualidad/esta-en-riesgo-la-produccion-de-energia-electrica-en-el-peru-esto-advierten-los-especialistas-noticia-1724456",
+     "fecha": "2026-12-26T17:12:29.000Z"
+    },
+    {
+     "titulo": "Gobierno impulsa medidas para garantizar servicio eléctrico ante mayores temperaturas",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-gobierno-impulsa-medidas-para-garantizar-servicio-electrico-ante-mayores-temperaturas-1105115.aspx",
+     "fecha": "2026-12-25T23:49:45.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": null,
+    "ok": null,
+    "motivo": "revisor no disponible"
+   }
+  },
+  {
+   "titulo": "Petroperú fija reglas de austeridad y busca reordenar su deuda",
+   "nota": "La petrolera estatal estableció estrictas normas de austeridad para el próximo año fiscal y negocia el reordenamiento de sus obligaciones financieras con vencimientos hacia 2028. El objetivo principal de estas medidas es elevar de manera sostenida la producción de la refinería de Talara.",
    "tema": "Energía",
    "empresas": [
     "PETROBC1"
@@ -62,53 +111,22 @@
    }
   },
   {
-   "titulo": "Teck considera extender la fase de construcción en Zafranal",
-   "nota": "La empresa minera evalúa ampliar el periodo de construcción de su importante proyecto cuprífero en el sur del país. Esta decisión impactará directamente en las proyecciones de inversión privada no minera para los próximos periodos.",
+   "titulo": "Teck evalúa extender la etapa constructiva del proyecto Zafranal",
+   "nota": "La empresa minera proyecta ampliar el cronograma de construcción de su importante yacimiento cuprífero en el sur del país. Esta decisión se enmarca dentro de los esfuerzos de formalización y desarrollo que impulsa el sector minero y metalúrgico peruano.",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
+    {
+     "titulo": "Comisión multisectorial de formalización minera coordina implementación de nueva Ley MAPE",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-comision-multisectorial-formalizacion-minera-coordina-implementacion-nueva-ley-mape-1105154.aspx",
+     "fecha": "2026-12-26T18:00:00.000Z"
+    },
     {
      "titulo": "Teck extendería etapa de construcción del proyecto Zafranal",
      "fuente": "El Comercio Economía",
      "url": "https://elcomercio.pe/economia/peru/teck-extenderia-etapa-de-construccion-del-proyecto-zafranal-l-ultimas-noticia/",
      "fecha": "2026-12-25T18:43:22.000Z"
-    },
-    {
-     "titulo": "Inversión privada en Perú: ¿llegó el turno de la parte no minera de “brillar”?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/inversion-privada-en-peru-llego-el-turno-de-la-parte-no-minera-de-brillar-en-el-2027-noticia/",
-     "fecha": "2026-12-25T12:43:00.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
-   }
-  },
-  {
-   "titulo": "Asignación presupuestal para garantizar servicios de salud pública",
-   "nota": "El Ministerio de Economía y Finanzas aprobó un crédito suplementario por noventa millones de soles destinados al Ministerio de Salud. Estos fondos buscan asegurar la continuidad y el funcionamiento óptimo de los servicios sanitarios a nivel nacional.",
-   "tema": "Economía y fiscal",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "MEF aprueba crédito suplementario de S/ 90 millones para garantizar servicios del Minsa",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/26/mef-aprueba-credito-suplementario-de-s-90-millones-para-garantizar-servicios-del-minsa/",
-     "fecha": "2026-12-26T02:16:36.000Z"
-    },
-    {
-     "titulo": "MEF aprueba crédito suplementario de S/ 90 millones para el Ministerio de Salud",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/mef-aprueba-credito-suplementario-de-s-90-millones-para-el-ministerio-de-salud-noticia/",
-     "fecha": "2026-12-25T22:32:00.000Z"
-    },
-    {
-     "titulo": "MEF aprueba S/ 90 millones a favor del Minsa para garantizar continuidad de servicios",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-mef-aprueba-s-90-millones-a-favor-del-minsa-para-garantizar-continuidad-servicios-1105072.aspx",
-     "fecha": "2026-12-25T14:31:50.000Z"
     }
    ],
    "revision": {
