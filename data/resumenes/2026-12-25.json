@@ -1,11 +1,11 @@
 {
- "actualizado": "2026-12-26T01:02:42.386Z",
+ "actualizado": "2026-12-26T01:12:08.538Z",
  "modelo": "qwen/qwen4-35b-a3b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
    "titulo": "Petroperú busca reordenar deuda y elevar producción",
-   "nota": "La estatal Petroperú planea reestructurar sus vencimientos de deuda previstos para 2028 y aumentar la producción en la refinería de Talara hasta 85.000 barriles diarios. El Tribunal Constitucional declaró infundadas las demandas que buscaban frenar el proceso de reorganización de la empresa. Además, la compañía fijará reglas de austeridad para 2027.",
+   "nota": "La estatal Petroperú planea reestructurar vencimientos de deuda previstos para 2028 y aumentar la producción en Talara hasta 85.000 barriles diarios. En paralelo, el Tribunal Constitucional declaró infundadas las demandas que buscaban frenar su proceso de reorganización, y la empresa fijará reglas de austeridad para 2027.",
    "tema": "Energía",
    "empresas": [
     "PETROBC1"
@@ -37,8 +37,38 @@
    }
   },
   {
+   "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
+   "tema": "Energía",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/24/sheput-advierte-que-sobrecarga-electrica-podria-provocar-apagones-de-hasta-10-dias-en-algunas-zonas-del-pais-hnews-2120952",
+     "fecha": "2026-12-25T16:18:27.000Z"
+    },
+    {
+     "titulo": "¿Por qué el sistema eléctrico en Perú entra en emergencia y cómo la distribución eléctrica se afecta por El Niño?",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/sistema-electrico-en-emergencia-como-ha-aumentado-la-demanda-de-la-energia-y-que-area-se-ha-visto-afectada-por-el-nino-noticia/",
+     "fecha": "2026-12-25T11:35:12.000Z"
+    },
+    {
+     "titulo": "Demanda de electricidad se “dispara” en el norte peruano, ¿qué esperar ahora en el país?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/demanda-de-electricidad-se-dispara-en-el-norte-mientras-esta-limitacion-afecta-el-sistema-en-peru-noticia/",
+     "fecha": "2026-12-24T23:18:00.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": false,
+    "motivo": "El texto añade el cargo de ministro a Sheput, información que no figura en los titulares de las fuentes."
+   }
+  },
+  {
    "titulo": "Gobierno aprueba medidas económicas extraordinarias por El Niño",
-   "nota": "El Ejecutivo aprobó un paquete de medidas económicas extraordinarias para enfrentar los efectos del Fenómeno El Niño, con vigencia hasta diciembre de 2027. La decisión busca coordinar la respuesta del Estado ante las emergencias que podría generar este fenómeno.",
+   "nota": "El Ejecutivo aprobó un paquete de medidas económicas extraordinarias para enfrentar los efectos del Fenómeno El Niño, con vigencia hasta diciembre de 2027. La decisión busca coordinar la respuesta del Estado ante esta emergencia climática.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
@@ -62,44 +92,8 @@
    }
   },
   {
-   "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
-   "tema": "Energía",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/24/sheput-advierte-que-sobrecarga-electrica-podria-provocar-apagones-de-hasta-10-dias-en-algunas-zonas-del-pais-hnews-2120952",
-     "fecha": "2026-12-25T16:18:27.000Z"
-    },
-    {
-     "titulo": "¿Por qué el sistema eléctrico en Perú entra en emergencia y cómo la distribución eléctrica se afecta por El Niño?",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/sistema-electrico-en-emergencia-como-ha-aumentado-la-demanda-de-la-energia-y-que-area-se-ha-visto-afectada-por-el-nino-noticia/",
-     "fecha": "2026-12-25T11:35:12.000Z"
-    },
-    {
-     "titulo": "Demanda de electricidad se “dispara” en el norte peruano, ¿qué esperar ahora en el país?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/demanda-de-electricidad-se-dispara-en-el-norte-mientras-esta-limitacion-afecta-el-sistema-en-peru-noticia/",
-     "fecha": "2026-12-24T23:18:00.000Z"
-    },
-    {
-     "titulo": "Gobierno impulsa medidas para garantizar servicio eléctrico ante mayores temperaturas",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-gobierno-impulsa-medidas-para-garantizar-servicio-electrico-ante-mayores-temperaturas-1105115.aspx",
-     "fecha": "2026-12-25T23:49:45.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": false,
-    "motivo": "El español no es completo ya que la frase final está cortada a media palabra ('eléctri')."
-   }
-  },
-  {
    "titulo": "Mercado proyecta comportamiento del dólar para 2027",
-   "nota": "El Banco Central de Reserva consultó al mercado financiero peruano sobre sus expectativas para el tipo de cambio en 2027, revelando las proyecciones de agentes económicos sobre la evolución de la divisa estadounidense.",
+   "nota": "El Banco Central de Reserva consultó al mercado financiero peruano sobre sus expectativas para el tipo de cambio durante 2027, obteniendo las proyecciones vigentes del sector.",
    "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
@@ -118,7 +112,7 @@
   },
   {
    "titulo": "Metales como cobre, zinc y plomo muestran alzas en mercados internacionales",
-   "nota": "El cobre, el zinc y el plomo registraron incrementos en sus precios de cotización a nivel internacional, según información de referencia en los mercados globales de metales.",
+   "nota": "El cobre, el zinc y el plomo registraron incrementos en sus precios de cotización a nivel internacional, según lo reportado por la agencia Andina.",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
@@ -136,16 +130,16 @@
    }
   },
   {
-   "titulo": "Inversión privada no minera gana protagonismo en Perú",
-   "nota": "Se plantea que la inversión privada en Perú podría recibir un nuevo impulso desde el sector no minero, buscando que esta parte de la economía también contribuya al crecimiento del país.",
-   "tema": "Bolsa y empresas",
+   "titulo": "Hidrocarburos peruanos mostrarían una recuperación en 2027",
+   "nota": "El sector de petróleo, gas y derivados de Perú atraviesa dos años consecutivos de descenso en su desempeño. Sin embargo, las proyecciones apuntan a que la actividad hidrocarburífera podría revertir su tendencia negativa y experimentar un repunte durante el año 2027.",
+   "tema": "Energía",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Inversión privada en Perú: ¿llegó el turno de la parte no minera de “brillar”?",
+     "titulo": "Petróleo, gas y derivados: hidrocarburos finalmente repuntarían en 2027, tras 2 años de caída",
      "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/inversion-privada-en-peru-llego-el-turno-de-la-parte-no-minera-de-brillar-en-el-2027-noticia/",
-     "fecha": "2026-12-25T12:43:00.000Z"
+     "url": "https://gestion.pe/economia/produccion-de-hidrocarburos-bcrp-preve-repunte-para-el-2027-tras-caida-de-48-este-ano-noticia/",
+     "fecha": "2026-12-24T23:09:00.000Z"
     }
    ],
    "revision": {
