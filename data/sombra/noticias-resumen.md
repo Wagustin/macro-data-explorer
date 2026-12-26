@@ -1,31 +1,31 @@
 # Sombra de clasificación de noticias
 
-Generado 2026-12-26 07:01 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
+Generado 2026-12-26 09:56 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
 Acuerdo con producción, no precisión: producción no es la verdad. Para decidir, revisar a mano una muestra de los desacuerdos.
 
 ## Últimos 7 días
 
-Titulares comparados: 23. Corridas: 69 (preguntas 543, fallos 520). Latencia mediana 182 ms, p90 259 ms.
+Titulares comparados: 21. Corridas: 69 (preguntas 549, fallos 528). Latencia mediana 182 ms, p90 259 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 9/23 (39 %) | 7/17 (41 %) | 0 | 6 | 8 | 9 |
-| tema | 12/21 (57 %) | 12/20 (60 %) | 0 | 1 | 4 | 16 |
-| sentimiento | 16/21 (76 %) | 14/17 (82 %) | 0 | 4 | 2 | 15 |
-| relevante sí/no | 19/23 (83 %) | | | | | |
+| relevancia | 8/21 (38 %) | 6/15 (40 %) | 0 | 6 | 8 | 7 |
+| tema | 11/19 (58 %) | 11/18 (61 %) | 0 | 1 | 3 | 15 |
+| sentimiento | 14/19 (74 %) | 12/15 (80 %) | 0 | 4 | 2 | 13 |
+| relevante sí/no | 17/21 (81 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
 | ALTA | 0 | 1 | 0 | 1 |
-| MEDIA | 0 | 2 | 8 | 0 |
-| BAJA | 0 | 1 | 7 | 1 |
+| MEDIA | 0 | 2 | 7 | 0 |
+| BAJA | 0 | 1 | 6 | 1 |
 | NINGUNA | 0 | 0 | 2 | 0 |
 
 ## Desde el inicio
 
-Titulares comparados: 457. Corridas: 88 (preguntas 977, fallos 520). Latencia mediana 111 ms, p90 225 ms.
+Titulares comparados: 457. Corridas: 89 (preguntas 985, fallos 528). Latencia mediana 111 ms, p90 225 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
@@ -64,4 +64,3 @@ Relevancia (filas: producción; columnas: sombra)
 | 2026-12-19 | Créditos: ¿las empresas afectadas por El Niño necesitarán de un nuevo ‘Reactiva’? | MEDIA / Economía y fiscal / NEUTRO | MEDIA / Bolsa y empresas / NEUTRO | 0.91 / 0.58 / 1.00 |
 | 2026-12-19 | Ladrillos Pirámide prepara planta ante El Niño y sienta bases para internacionalización | BAJA / Bolsa y empresas / POSITIVO | MEDIA / Bolsa y empresas / NEUTRO | 0.62 / 0.88 / 0.95 |
 | 2026-12-19 | Hogares peruanos moderan sus gastos con tarjeta, ¿qué compras se redujeron? | MEDIA / Economía y fiscal / NEGATIVO | BAJA / Economía y fiscal / NEUTRO | 0.99 / 1.00 / 0.99 |
-| 2026-12-19 | ¿El sueño americano terminó? No pasaba desde la Gran Depresión: más personas salen de EE.… | MEDIA / Mundo / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.98 / 0.90 / 0.99 |

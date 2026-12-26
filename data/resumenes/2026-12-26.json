@@ -1,11 +1,38 @@
 {
- "actualizado": "2026-12-26T07:02:49.056Z",
+ "actualizado": "2026-12-26T09:57:35.972Z",
  "modelo": "qwen/qwen4-35b-a3b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Gobierno aprueba medidas económicas extraordinarias contra El Niño",
-   "nota": "El Ejecutivo aprobó un paquete de medidas económicas extraordinarias para enfrentar los efectos del Fenómeno El Niño, con vigencia hasta diciembre de 2027. La decisión busca coordinar la respuesta del Estado ante las emergencias que este fenómeno podría generar en la economía.",
+   "titulo": "Petroperú busca reordenar deuda y elevar producción",
+   "nota": "La petrolera estatal planea reestructurar vencimientos de deuda previstos para 2028 y aumentar la producción en Talara hasta 85.000 barriles diarios. El Tribunal Constitucional declaró infundadas las demandas que buscaban frenar el proceso de reorganización de la empresa.",
+   "tema": "Energía",
+   "empresas": [
+    "PETROBC1"
+   ],
+   "fuentes": [
+    {
+     "titulo": "Petroperú busca reordenar deuda con vencimientos en 2028 y elevar producción de Talara hasta 85.000 barriles diarios",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/25/petroperu-busca-reordenar-deuda-con-vencimientos-en-2028-y-elevar-produccion-de-talara-hasta-85000-barriles-diarios-hnews-1217750",
+     "fecha": "2026-12-25T20:03:45.000Z"
+    },
+    {
+     "titulo": "Petro-Perú: Tribunal Constitucional declara infundadas demandas que planteaban frenar el proceso de reorganización de la estatal",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/petroperu-tribunal-constitucional-declara-infundadas-demandas-que-planteaban-frenar-el-proceso-de-reorganizacion-de-la-estatal-ultimas-noticia/",
+     "fecha": "2026-12-24T23:32:50.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Gobierno aprueba medidas económicas extraordinarias frente a El Niño",
+   "nota": "El Ejecutivo aprobó un paquete de medidas económicas extraordinarias para enfrentar los efectos del Fenómeno El Niño, con vigencia hasta diciembre de 2027.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
@@ -29,71 +56,8 @@
    }
   },
   {
-   "titulo": "Petroperú busca reordenar deuda con vencimientos en 2028 y elevar producción de Talara hasta 85.000 barriles diarios",
-   "tema": "Energía",
-   "empresas": [
-    "PETROBC1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "Petroperú busca reordenar deuda con vencimientos en 2028 y elevar producción de Talara hasta 85.000 barriles diarios",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/25/petroperu-busca-reordenar-deuda-con-vencimientos-en-2028-y-elevar-produccion-de-talara-hasta-85000-barriles-diarios-hnews-1217750",
-     "fecha": "2026-12-25T20:03:45.000Z"
-    },
-    {
-     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
-     "fecha": "2026-12-24T23:55:00.000Z"
-    },
-    {
-     "titulo": "Petro-Perú: Tribunal Constitucional declara infundadas demandas que planteaban frenar el proceso de reorganización de la estatal",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/petroperu-tribunal-constitucional-declara-infundadas-demandas-que-planteaban-frenar-el-proceso-de-reorganizacion-de-la-estatal-ultimas-noticia/",
-     "fecha": "2026-12-24T23:32:50.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": false,
-    "motivo": "El español no es completo, ya que la nota termina con una frase cortada a media ('durante')."
-   }
-  },
-  {
-   "titulo": "Sistema eléctrico peruano en alerta ante posible crisis de suministro",
-   "nota": "El sistema eléctrico del país atraviesa una situación de emergencia por la sobrecarga que genera la creciente demanda de electricidad, especialmente en la zona norte. Se ha advertido que esta presión podría derivar en cortes prolongados del servicio, de hasta diez días, en algunas regiones. El fenómeno del Niño también contribuye a afectar el funcionamiento de la red de distribución eléctrica.",
-   "tema": "Energía",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/24/sheput-advierte-que-sobrecarga-electrica-podria-provocar-apagones-de-hasta-10-dias-en-algunas-zonas-del-pais-hnews-2120952",
-     "fecha": "2026-12-25T16:18:27.000Z"
-    },
-    {
-     "titulo": "¿Por qué el sistema eléctrico en Perú entra en emergencia y cómo la distribución eléctrica se afecta por El Niño?",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/sistema-electrico-en-emergencia-como-ha-aumentado-la-demanda-de-la-energia-y-que-area-se-ha-visto-afectada-por-el-nino-noticia/",
-     "fecha": "2026-12-25T11:35:12.000Z"
-    },
-    {
-     "titulo": "Demanda de electricidad se “dispara” en el norte peruano, ¿qué esperar ahora en el país?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/demanda-de-electricidad-se-dispara-en-el-norte-mientras-esta-limitacion-afecta-el-sistema-en-peru-noticia/",
-     "fecha": "2026-12-24T23:18:00.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Mercado financiero proyecta comportamiento del dólar para 2027",
-   "nota": "El Banco Central de Reserva del Perú consultó a operadores del mercado financiero peruano sobre sus expectativas para el tipo de cambio durante 2027. Los resultados de esta encuesta ofrecen una referencia sobre cómo ven los agentes económicos la evolución de la moneda local.",
+   "titulo": "Expectativas del mercado peruano sobre el dólar en 2027",
+   "nota": "El mercado financiero peruano, consultado por el Banco Central de Reserva del Perú, presentó sus proyecciones sobre la evolución del tipo de cambio para el año 2027.",
    "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
@@ -111,8 +75,8 @@
    }
   },
   {
-   "titulo": "Metales como cobre, zinc y plomo muestran alzas en mercados globales",
-   "nota": "El cobre, el zinc y el plomo registraron incrementos en sus precios de referencia a nivel internacional. Estas variaciones se dieron a conocer en el ámbito de las cotizaciones globales de metales.",
+   "titulo": "Metales básicos como cobre, zinc y plomo muestran alzas en mercados globales",
+   "nota": "El cobre, el zinc y el plomo experimentaron un incremento en sus precios de cotización a nivel internacional, según lo reportado por la agencia Andina.",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
@@ -130,28 +94,37 @@
    }
   },
   {
-   "titulo": "MEF destina noventa millones de soles al sector Salud",
-   "nota": "El Ministerio de Economía y Finanzas aprobó un crédito suplementario de noventa millones de soles a favor del Ministerio de Salud. Este presupuesto adicional tiene como fin asegurar la prestación de los servicios que ofrece la cartera de Salud.",
-   "tema": "Economía y fiscal",
+   "titulo": "Petroperú fija reglas de austeridad para 2027",
+   "nota": "La estatal petrolera estableció un régimen de austeridad que regirá durante 2027, definiendo ajustes en sus operaciones.",
+   "tema": "Energía",
+   "empresas": [
+    "PETROBC1"
+   ],
+   "fuentes": [
+    {
+     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
+     "fecha": "2026-12-24T23:55:00.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": null,
+    "ok": null,
+    "motivo": "revisor no disponible"
+   }
+  },
+  {
+   "titulo": "Sheput alerta que sobrecarga eléctrica podría derivar en apagones prolongados",
+   "nota": "El titular de La República Economía informa que Sheput advirtió sobre la posibilidad de que la sobrecarga del sistema eléctrico genere interrupciones del suministro de hasta 10 días en ciertas zonas del país.",
+   "tema": "Energía",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "MEF aprueba crédito suplementario de S/ 90 millones para garantizar servicios del Minsa",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/26/mef-aprueba-credito-suplementario-de-s-90-millones-para-garantizar-servicios-del-minsa/",
-     "fecha": "2026-12-26T02:16:36.000Z"
-    },
-    {
-     "titulo": "MEF aprueba crédito suplementario de S/ 90 millones para el Ministerio de Salud",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/mef-aprueba-credito-suplementario-de-s-90-millones-para-el-ministerio-de-salud-noticia/",
-     "fecha": "2026-12-25T22:32:00.000Z"
-    },
-    {
-     "titulo": "MEF aprueba S/ 90 millones a favor del Minsa para garantizar continuidad de servicios",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-mef-aprueba-s-90-millones-a-favor-del-minsa-para-garantizar-continuidad-servicios-1105072.aspx",
-     "fecha": "2026-12-25T14:31:50.000Z"
+     "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/24/sheput-advierte-que-sobrecarga-electrica-podria-provocar-apagones-de-hasta-10-dias-en-algunas-zonas-del-pais-hnews-2120952",
+     "fecha": "2026-12-25T16:18:27.000Z"
     }
    ],
    "revision": {
