@@ -1,11 +1,44 @@
 {
- "actualizado": "2026-12-25T22:03:19.326Z",
+ "actualizado": "2026-12-26T01:02:42.386Z",
  "modelo": "qwen/qwen4-35b-a3b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Ejecutivo define acciones económicas ante el Fenómeno El Niño",
-   "nota": "El Gobierno aprobó un conjunto de medidas económicas extraordinarias orientadas a enfrentar los efectos del Fenómeno El Niño. Estas acciones tendrán vigencia hasta diciembre de 2027, buscando coordinar la respuesta del Estado frente a este fenómeno que ya impacta a diversas regiones del país.",
+   "titulo": "Petroperú busca reordenar deuda y elevar producción",
+   "nota": "La estatal Petroperú planea reestructurar sus vencimientos de deuda previstos para 2028 y aumentar la producción en la refinería de Talara hasta 85.000 barriles diarios. El Tribunal Constitucional declaró infundadas las demandas que buscaban frenar el proceso de reorganización de la empresa. Además, la compañía fijará reglas de austeridad para 2027.",
+   "tema": "Energía",
+   "empresas": [
+    "PETROBC1"
+   ],
+   "fuentes": [
+    {
+     "titulo": "Petroperú busca reordenar deuda con vencimientos en 2028 y elevar producción de Talara hasta 85.000 barriles diarios",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/25/petroperu-busca-reordenar-deuda-con-vencimientos-en-2028-y-elevar-produccion-de-talara-hasta-85000-barriles-diarios-hnews-1217750",
+     "fecha": "2026-12-25T20:03:45.000Z"
+    },
+    {
+     "titulo": "Petro-Perú: Tribunal Constitucional declara infundadas demandas que planteaban frenar el proceso de reorganización de la estatal",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/petroperu-tribunal-constitucional-declara-infundadas-demandas-que-planteaban-frenar-el-proceso-de-reorganizacion-de-la-estatal-ultimas-noticia/",
+     "fecha": "2026-12-24T23:32:50.000Z"
+    },
+    {
+     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
+     "fecha": "2026-12-24T23:55:00.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Gobierno aprueba medidas económicas extraordinarias por El Niño",
+   "nota": "El Ejecutivo aprobó un paquete de medidas económicas extraordinarias para enfrentar los efectos del Fenómeno El Niño, con vigencia hasta diciembre de 2027. La decisión busca coordinar la respuesta del Estado ante las emergencias que podría generar este fenómeno.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
@@ -31,10 +64,7 @@
   {
    "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
    "tema": "Energía",
-   "empresas": [
-    "LUSURC1",
-    "PLUZENC1"
-   ],
+   "empresas": [],
    "fuentes": [
     {
      "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
@@ -55,83 +85,21 @@
      "fecha": "2026-12-24T23:18:00.000Z"
     },
     {
-     "titulo": "Luz del Sur sobre emergencia eléctrica por El Niño: “Los cortes programados están en aumento por las obras de reforzamiento que estamos realizando”",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/dia-1/luz-del-sur-sobre-emergencia-electrica-por-el-nino-los-cortes-de-luz-estan-en-aumento-por-las-obras-de-reforzamiento-que-estamos-realizando-noticia/",
-     "fecha": "2026-12-24T22:51:51.000Z"
-    },
-    {
-     "titulo": "Pluz Energía ante emergencia eléctrica por El Niño: “El desafío no es solo el mayor uso de electricidad, sino que muchos equipos funcionen al mismo tiempo”",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/pluz-energia-explica-cortes-de-luz-la-demanda-electrica-se-incremento-en-un-17-y-la-tendencia-es-que-siga-creciendo-que-acciones-toma-noticia/",
-     "fecha": "2026-12-24T22:51:25.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": false,
-    "motivo": "El español no es completo ya que la nota termina con una frase cortada a media ('avanzan las obras de')."
-   }
-  },
-  {
-   "titulo": "Petroperú busca reordenar deuda con vencimientos en 2028 y elevar producción de Talara hasta 85.000 barriles diarios",
-   "tema": "Energía",
-   "empresas": [
-    "PETROBC1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "Petroperú busca reordenar deuda con vencimientos en 2028 y elevar producción de Talara hasta 85.000 barriles diarios",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/25/petroperu-busca-reordenar-deuda-con-vencimientos-en-2028-y-elevar-produccion-de-talara-hasta-85000-barriles-diarios-hnews-1217750",
-     "fecha": "2026-12-25T20:03:45.000Z"
-    },
-    {
-     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
-     "fecha": "2026-12-24T23:55:00.000Z"
-    },
-    {
-     "titulo": "Petro-Perú: Tribunal Constitucional declara infundadas demandas que planteaban frenar el proceso de reorganización de la estatal",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/petroperu-tribunal-constitucional-declara-infundadas-demandas-que-planteaban-frenar-el-proceso-de-reorganizacion-de-la-estatal-ultimas-noticia/",
-     "fecha": "2026-12-24T23:32:50.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": false,
-    "motivo": "(a) Fidelidad: la nota añade los hechos 'medidas de austeridad' y 'proceso de reorganización' con detalles que van más allá de los titulares 6, 74 y 76."
-   }
-  },
-  {
-   "titulo": "Teck extendería etapa de construcción del proyecto Zafranal",
-   "tema": "Minería y metales",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Teck extendería etapa de construcción del proyecto Zafranal",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/teck-extenderia-etapa-de-construccion-del-proyecto-zafranal-l-ultimas-noticia/",
-     "fecha": "2026-12-25T18:43:22.000Z"
-    },
-    {
-     "titulo": "Cobre, zinc y plomo suben en cotización internacional de metales",
+     "titulo": "Gobierno impulsa medidas para garantizar servicio eléctrico ante mayores temperaturas",
      "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-cobre-zinc-y-plomo-suben-cotizacion-internacional-metales-1105033.aspx",
-     "fecha": "2026-12-24T23:00:01.000Z"
+     "url": "https://andina.pe/agencia/noticia-gobierno-impulsa-medidas-para-garantizar-servicio-electrico-ante-mayores-temperaturas-1105115.aspx",
+     "fecha": "2026-12-25T23:49:45.000Z"
     }
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
     "ok": false,
-    "motivo": "La nota añade que el proyecto es 'uno de los proyectos mineros más relevantes del Perú', información que no está presente en los titulares de las fuentes."
+    "motivo": "El español no es completo ya que la frase final está cortada a media palabra ('eléctri')."
    }
   },
   {
-   "titulo": "Mercado financiero proyecta el comportamiento del dólar para 2027",
-   "nota": "El Banco Central de Reserva del Perú consultó a operadores del mercado financiero nacional sobre sus expectativas para el tipo de cambio durante el año 2027. Las proyecciones recogen las tendencias que los analistas financieros estiman para la moneda estadounidense en ese horizonte temporal.",
+   "titulo": "Mercado proyecta comportamiento del dólar para 2027",
+   "nota": "El Banco Central de Reserva consultó al mercado financiero peruano sobre sus expectativas para el tipo de cambio en 2027, revelando las proyecciones de agentes económicos sobre la evolución de la divisa estadounidense.",
    "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
@@ -143,7 +111,45 @@
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-3-flash-preview",
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Metales como cobre, zinc y plomo muestran alzas en mercados internacionales",
+   "nota": "El cobre, el zinc y el plomo registraron incrementos en sus precios de cotización a nivel internacional, según información de referencia en los mercados globales de metales.",
+   "tema": "Minería y metales",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Cobre, zinc y plomo suben en cotización internacional de metales",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-cobre-zinc-y-plomo-suben-cotizacion-internacional-metales-1105033.aspx",
+     "fecha": "2026-12-24T23:00:01.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Inversión privada no minera gana protagonismo en Perú",
+   "nota": "Se plantea que la inversión privada en Perú podría recibir un nuevo impulso desde el sector no minero, buscando que esta parte de la economía también contribuya al crecimiento del país.",
+   "tema": "Bolsa y empresas",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Inversión privada en Perú: ¿llegó el turno de la parte no minera de “brillar”?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/inversion-privada-en-peru-llego-el-turno-de-la-parte-no-minera-de-brillar-en-el-2027-noticia/",
+     "fecha": "2026-12-25T12:43:00.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
    }
