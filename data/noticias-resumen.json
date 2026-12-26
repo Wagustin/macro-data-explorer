@@ -1,11 +1,11 @@
 {
- "actualizado": "2026-12-26T13:04:38.276Z",
- "modelo": "Gemini models/gemini-3-flash-preview",
+ "actualizado": "2026-12-26T16:02:56.918Z",
+ "modelo": "qwen/qwen4-35b-a3b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Medidas económicas extraordinarias para enfrentar El Niño hasta el año 2027",
-   "nota": "El Gobierno aprobó disposiciones financieras especiales para mitigar los efectos del fenómeno climático en el territorio nacional. Estas medidas tendrán vigencia hasta finales del año dos mil veintisiete para garantizar la continuidad de servicios.",
+   "titulo": "Ejecutivo aprueba paquete de medidas económicas ante El Niño",
+   "nota": "El Gobierno aprobó un conjunto de medidas económicas extraordinarias orientadas a enfrentar los efectos del Fenómeno El Niño. Dichas disposiciones tendrán vigencia hasta diciembre de 2027.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
@@ -23,29 +23,16 @@
     }
    ],
    "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
    }
   },
   {
-   "titulo": "Emergencia en sistema eléctrico por altas temperaturas y Fenómeno El Niño",
-   "nota": "El sector energético entrará en estado de emergencia desde enero para asegurar el suministro ante la mayor demanda. Se advierte que la sobrecarga eléctrica podría ocasionar apagones de hasta diez días en algunas regiones afectadas.",
+   "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
    "tema": "Energía",
    "empresas": [],
    "fuentes": [
-    {
-     "titulo": "Emergencia eléctrica desde enero: ¿Por qué no habría alza en los recibos de luz desde el 1 de enero pese a la mayor demanda del sector energético?",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/26/emergencia-electrica-desde-enero-por-que-no-habria-alza-en-los-recibos-de-luz-desde-el-1-de-enero-pese-a-la-mayor-demanda-del-sector-energetico/",
-     "fecha": "2026-12-26T12:15:53.000Z"
-    },
-    {
-     "titulo": "Gobierno impulsa medidas para garantizar servicio eléctrico ante mayores temperaturas",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-gobierno-impulsa-medidas-para-garantizar-servicio-electrico-ante-mayores-temperaturas-1105115.aspx",
-     "fecha": "2026-12-25T23:49:45.000Z"
-    },
     {
      "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
      "fuente": "La República Economía",
@@ -57,17 +44,29 @@
      "fuente": "El Comercio Economía",
      "url": "https://elcomercio.pe/economia/sistema-electrico-en-emergencia-como-ha-aumentado-la-demanda-de-la-energia-y-que-area-se-ha-visto-afectada-por-el-nino-noticia/",
      "fecha": "2026-12-25T11:35:12.000Z"
+    },
+    {
+     "titulo": "Gobierno impulsa medidas para garantizar servicio eléctrico ante mayores temperaturas",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-gobierno-impulsa-medidas-para-garantizar-servicio-electrico-ante-mayores-temperaturas-1105115.aspx",
+     "fecha": "2026-12-25T23:49:45.000Z"
+    },
+    {
+     "titulo": "Emergencia eléctrica desde enero: ¿Por qué no habría alza en los recibos de luz desde el 1 de enero pese a la mayor demanda del sector energético?",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/26/emergencia-electrica-desde-enero-por-que-no-habria-alza-en-los-recibos-de-luz-desde-el-1-de-enero-pese-a-la-mayor-demanda-del-sector-energetico/",
+     "fecha": "2026-12-26T12:15:53.000Z"
     }
    ],
    "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": false,
+    "motivo": "El texto de la nota termina de manera incompleta con la frase 'Se descarta un incremento' cortada a media."
    }
   },
   {
-   "titulo": "Petroperú planea reordenar deuda y aumentar producción en refinería de Talara",
-   "nota": "La petrolera estatal busca gestionar sus vencimientos financieros programados para el año dos mil veintiocho. El plan operativo incluye elevar la capacidad de producción hasta los ochenta y cinco mil barriles diarios de crudo.",
+   "titulo": "Petroperú busca reordenar deuda y elevar producción en Talara",
+   "nota": "La empresa estatal Petroperú planea reordenar sus compromisos financieros con vencimientos previstos para 2028 y, en paralelo, busca incrementar la producción de la refinería de Talara hasta 85.000 barriles diarios.",
    "tema": "Energía",
    "empresas": [
     "PETROBC1"
@@ -81,14 +80,14 @@
     }
    ],
    "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
    }
   },
   {
-   "titulo": "Expectativas del mercado peruano sobre el precio del dólar para 2027",
-   "nota": "El Banco Central de Reserva recopiló las proyecciones de diversos analistas sobre el comportamiento futuro del tipo de cambio. El informe detalla lo que los agentes económicos esperan para la moneda extranjera en el mediano plazo.",
+   "titulo": "Mercado financiero peruano proyecta el dólar para el año 2027",
+   "nota": "El Banco Central de Reserva del Perú recabó las expectativas de agentes del mercado financiero peruano sobre el comportamiento del tipo de cambio para el año 2027. Las proyecciones obtenidas reflejan las estimaciones del sector sobre la evolución de la divisa estadounidense en dicho horizonte temporal.",
    "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
@@ -100,14 +99,14 @@
     }
    ],
    "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
    }
   },
   {
-   "titulo": "Teck ampliará fase de construcción del proyecto minero de cobre Zafranal",
-   "nota": "La empresa minera extenderá el periodo de ejecución de obras en este importante yacimiento ubicado en el sur del país. Esta decisión modifica el cronograma de inversiones privadas previsto para el sector extractivo nacional.",
+   "titulo": "Teck ampliaría la fase de edificación de Zafranal",
+   "nota": "La empresa Teck consideraría prolongar el periodo de edificación del proyecto Zafranal, según lo reportado por El Comercio.",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
@@ -119,28 +118,28 @@
     }
    ],
    "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
    }
   },
   {
-   "titulo": "Millicom adquiere Entel Perú como parte de su estrategia de expansión",
-   "nota": "La compañía de telecomunicaciones concretó la compra de la operadora tras la salida de inversionistas previos del mercado local. Esta adquisición busca fortalecer la competencia en el rubro de servicios de telefonía y redes de comunicación.",
+   "titulo": "Inversión privada no minera busca mayor protagonismo en Perú",
+   "nota": "Se analiza si la inversión privada en el Perú está lista para que la componente no minera impulse el crecimiento económico, más allá de la tradición minera del país.",
    "tema": "Bolsa y empresas",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Comprar cuando otros salen: la apuesta de Millicom tras adquirir Entel Perú",
+     "titulo": "Inversión privada en Perú: ¿llegó el turno de la parte no minera de “brillar”?",
      "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/empresas/lecciones-de-millicom-comprar-cuando-otros-salen-la-apuesta-tras-comprar-entel-noticia/",
-     "fecha": "2026-12-25T06:41:14.000Z"
+     "url": "https://gestion.pe/economia/inversion-privada-en-peru-llego-el-turno-de-la-parte-no-minera-de-brillar-en-el-2027-noticia/",
+     "fecha": "2026-12-25T12:43:00.000Z"
     }
    ],
    "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
    }
   }
  ]

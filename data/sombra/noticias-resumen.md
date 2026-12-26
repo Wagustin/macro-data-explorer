@@ -1,31 +1,31 @@
 # Sombra de clasificación de noticias
 
-Generado 2026-12-26 13:01 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
+Generado 2026-12-26 16:01 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
 Acuerdo con producción, no precisión: producción no es la verdad. Para decidir, revisar a mano una muestra de los desacuerdos.
 
 ## Últimos 7 días
 
-Titulares comparados: 13. Corridas: 68 (preguntas 549, fallos 536). Latencia mediana 129 ms, p90 228 ms.
+Titulares comparados: 0. Corridas: 68 (preguntas 544, fallos 544). Latencia mediana - ms, p90 - ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 4/13 (31 %) | 4/11 (36 %) | 0 | 2 | 5 | 6 |
-| tema | 4/11 (36 %) | 4/11 (36 %) | 0 | 0 | 2 | 9 |
-| sentimiento | 9/11 (82 %) | 7/8 (88 %) | 0 | 3 | 1 | 7 |
-| relevante sí/no | 9/13 (69 %) | | | | | |
+| relevancia | - | - | 0 | 0 | 0 | 0 |
+| tema | - | - | 0 | 0 | 0 | 0 |
+| sentimiento | - | - | 0 | 0 | 0 | 0 |
+| relevante sí/no | - | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
-| ALTA | 0 | 1 | 0 | 1 |
-| MEDIA | 0 | 0 | 4 | 0 |
-| BAJA | 0 | 0 | 4 | 1 |
-| NINGUNA | 0 | 0 | 2 | 0 |
+| ALTA | 0 | 0 | 0 | 0 |
+| MEDIA | 0 | 0 | 0 | 0 |
+| BAJA | 0 | 0 | 0 | 0 |
+| NINGUNA | 0 | 0 | 0 | 0 |
 
 ## Desde el inicio
 
-Titulares comparados: 457. Corridas: 90 (preguntas 993, fallos 536). Latencia mediana 111 ms, p90 225 ms.
+Titulares comparados: 457. Corridas: 91 (preguntas 1001, fallos 544). Latencia mediana 111 ms, p90 225 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
@@ -47,15 +47,3 @@ Relevancia (filas: producción; columnas: sombra)
 
 | Fecha | Titular | Producción (rel / tema / sent.) | Sombra (rel / tema / sent.) | Confianza |
 |---|---|---|---|---|
-| 2026-12-19 | Este es el precio de la gasolina en Lima hoy | BAJA / Economía y fiscal / NEUTRO | BAJA / Energía / NEUTRO | 0.99 / 0.96 / 1.00 |
-| 2026-12-19 | SBN recauda más de US$ 287 000 en subasta pública de cuatro terrenos estatales en Barranca | BAJA / Energía / NEUTRO | BAJA / Economía y fiscal / POSITIVO | 0.98 / 0.99 / 0.56 |
-| 2026-12-19 | Precio del GNV, GLP, diésel y gasolina en Perú para hoy, sábado 19 de diciembre de 2026 | MEDIA / Economía y fiscal / NEGATIVO | BAJA / Energía / NEUTRO | 0.97 / 0.97 / 1.00 |
-| 2026-12-19 | Rusia: mueren siete soldados rusos en un incendio en hospital militar | BAJA / Energía / NEUTRO | NINGUNA / Mundo / NEUTRO | 0.88 / 1.00 / 1.00 |
-| 2026-12-19 | Autorizan bono de S/500 para damnificados por el fenómeno El Niño: Se cobrará mensualment… | NINGUNA / - / - | BAJA / Economía y fiscal / NEUTRO | 0.80 / 1.00 / 0.87 |
-| 2026-12-19 | Aire acondicionado: demanda crece más de 900% por altas temperaturas | BAJA / Economía y fiscal / NEUTRO | BAJA / Energía / NEUTRO | 0.93 / 0.82 / 0.86 |
-| 2026-12-19 | Explosivo detona frente a una óptica en el Centro de Lima y afecta viviendas de un edific… | ALTA / Minería y metales / NEUTRO | NINGUNA / Mundo / NEUTRO | 0.99 / 1.00 / 0.59 |
-| 2026-12-19 | Cobre y oro: tras vaivenes en los precios, ¿qué se espera para el 2027? Esto dice el BCRP | MEDIA / Economía y fiscal / NEUTRO | BAJA / Minería y metales / NEUTRO | 0.82 / 1.00 / 1.00 |
-| 2026-12-19 | Perú cerraría el año con la mayor subida de precios desde el 2022 | NINGUNA / - / - | BAJA / Economía y fiscal / NEGATIVO | 0.83 / 1.00 / 0.78 |
-| 2026-12-19 | Produce destina S/ 7,8 millones para reforzar 24 infraestructuras pesqueras ante FEN | MEDIA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.97 / 0.99 / 0.72 |
-| 2026-12-19 | El Niño extraordinario le restaría 2.3 puntos al crecimiento del Perú en 2026 y 2027 | ALTA / Economía y fiscal / NEGATIVO | MEDIA / Economía y fiscal / NEGATIVO | 0.70 / 1.00 / 1.00 |
-| 2026-12-19 | China advierte sobre los riesgos de una carrera sin control por la inteligencia artificial | MEDIA / Mundo / NEUTRO | BAJA / Mundo / NEUTRO | 0.98 / 0.90 / 1.00 |
