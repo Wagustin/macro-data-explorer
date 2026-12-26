@@ -1,11 +1,35 @@
 {
- "actualizado": "2026-12-26T04:03:26.235Z",
+ "actualizado": "2026-12-26T07:02:49.056Z",
  "modelo": "qwen/qwen4-35b-a3b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Petroperú busca reordenar deuda y elevar producción",
-   "nota": "La petrolera estatal planea reestructurar vencimientos de deuda previstos para 2028 y aumentar la producción en Talara hasta 85.000 barriles diarios. El Tribunal Constitucional declaró infundadas las demandas que buscaban frenar el proceso de reorganización de la empresa.",
+   "titulo": "Gobierno aprueba medidas económicas extraordinarias contra El Niño",
+   "nota": "El Ejecutivo aprobó un paquete de medidas económicas extraordinarias para enfrentar los efectos del Fenómeno El Niño, con vigencia hasta diciembre de 2027. La decisión busca coordinar la respuesta del Estado ante las emergencias que este fenómeno podría generar en la economía.",
+   "tema": "Economía y fiscal",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Gobierno aprueba medidas económicas extraordinarias para enfrentar el Fenómeno El Niño hasta diciembre de 2027",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/gobierno-aprueba-medidas-economicas-extraordinarias-para-enfrentar-el-fenomeno-el-nino-hasta-diciembre-de-2027-l-ultimas-noticia/",
+     "fecha": "2026-12-25T17:05:42.000Z"
+    },
+    {
+     "titulo": "Aprueban medidas económicas extraordinarias para enfrentar El Niño hasta diciembre de 2027",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/peru/gobierno-aprueba-medidas-economicas-extraordinarias-para-enfrentar-el-nino-hasta-diciembre-de-2027-noticia/",
+     "fecha": "2026-12-25T14:38:58.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Petroperú busca reordenar deuda con vencimientos en 2028 y elevar producción de Talara hasta 85.000 barriles diarios",
    "tema": "Energía",
    "empresas": [
     "PETROBC1"
@@ -18,6 +42,12 @@
      "fecha": "2026-12-25T20:03:45.000Z"
     },
     {
+     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
+     "fecha": "2026-12-24T23:55:00.000Z"
+    },
+    {
      "titulo": "Petro-Perú: Tribunal Constitucional declara infundadas demandas que planteaban frenar el proceso de reorganización de la estatal",
      "fuente": "El Comercio Economía",
      "url": "https://elcomercio.pe/economia/petroperu-tribunal-constitucional-declara-infundadas-demandas-que-planteaban-frenar-el-proceso-de-reorganizacion-de-la-estatal-ultimas-noticia/",
@@ -26,17 +56,15 @@
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
+    "ok": false,
+    "motivo": "El español no es completo, ya que la nota termina con una frase cortada a media ('durante')."
    }
   },
   {
-   "titulo": "Sistema eléctrico en emergencia por El Niño",
-   "nota": "El ministro de Energía advirtió que la sobrecarga del sistema podría provocar apagones de hasta 10 días en algunas zonas del país. La distribuidora Luz del Sur confirmó que los cortes programados aumentan por las obras de reforzamiento, mientras la demanda de electricidad se dispara en el norte.",
+   "titulo": "Sistema eléctrico peruano en alerta ante posible crisis de suministro",
+   "nota": "El sistema eléctrico del país atraviesa una situación de emergencia por la sobrecarga que genera la creciente demanda de electricidad, especialmente en la zona norte. Se ha advertido que esta presión podría derivar en cortes prolongados del servicio, de hasta diez días, en algunas regiones. El fenómeno del Niño también contribuye a afectar el funcionamiento de la red de distribución eléctrica.",
    "tema": "Energía",
-   "empresas": [
-    "LUSURC1"
-   ],
+   "empresas": [],
    "fuentes": [
     {
      "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
@@ -55,38 +83,58 @@
      "fuente": "Gestión",
      "url": "https://gestion.pe/economia/demanda-de-electricidad-se-dispara-en-el-norte-mientras-esta-limitacion-afecta-el-sistema-en-peru-noticia/",
      "fecha": "2026-12-24T23:18:00.000Z"
-    },
-    {
-     "titulo": "Luz del Sur sobre emergencia eléctrica por El Niño: “Los cortes programados están en aumento por las obras de reforzamiento que estamos realizando”",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/dia-1/luz-del-sur-sobre-emergencia-electrica-por-el-nino-los-cortes-de-luz-estan-en-aumento-por-las-obras-de-reforzamiento-que-estamos-realizando-noticia/",
-     "fecha": "2026-12-24T22:51:51.000Z"
     }
    ],
    "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
    }
   },
   {
-   "titulo": "Gobierno aprueba medidas extraordinarias ante El Niño y crédito al Minsa",
-   "nota": "El Ejecutivo aprobó un conjunto de medidas económicas extraordinarias orientadas a enfrentar los efectos del Fenómeno El Niño, con vigencia hasta diciembre de 2027. Por otro lado, el Ministerio de Economía y Finanzas autorizó un crédito suplementario de 90 millones de soles a favor del Ministerio de Salud para asegurar la continuidad de sus servicios.",
-   "tema": "Economía y fiscal",
+   "titulo": "Mercado financiero proyecta comportamiento del dólar para 2027",
+   "nota": "El Banco Central de Reserva del Perú consultó a operadores del mercado financiero peruano sobre sus expectativas para el tipo de cambio durante 2027. Los resultados de esta encuesta ofrecen una referencia sobre cómo ven los agentes económicos la evolución de la moneda local.",
+   "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Gobierno aprueba medidas económicas extraordinarias para enfrentar el Fenómeno El Niño hasta diciembre de 2027",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/gobierno-aprueba-medidas-economicas-extraordinarias-para-enfrentar-el-fenomeno-el-nino-hasta-diciembre-de-2027-l-ultimas-noticia/",
-     "fecha": "2026-12-25T17:05:42.000Z"
-    },
+     "titulo": "¿Qué espera el dólar en 2027? Esto proyecta el mercado peruano, consultado por el BCRP",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/25/que-espera-el-dolar-en-2027-esto-proyecta-el-mercado-peruano-consultado-por-el-bcrp/",
+     "fecha": "2026-12-25T19:22:06.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Metales como cobre, zinc y plomo muestran alzas en mercados globales",
+   "nota": "El cobre, el zinc y el plomo registraron incrementos en sus precios de referencia a nivel internacional. Estas variaciones se dieron a conocer en el ámbito de las cotizaciones globales de metales.",
+   "tema": "Minería y metales",
+   "empresas": [],
+   "fuentes": [
     {
-     "titulo": "Aprueban medidas económicas extraordinarias para enfrentar El Niño hasta diciembre de 2027",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/peru/gobierno-aprueba-medidas-economicas-extraordinarias-para-enfrentar-el-nino-hasta-diciembre-de-2027-noticia/",
-     "fecha": "2026-12-25T14:38:58.000Z"
-    },
+     "titulo": "Cobre, zinc y plomo suben en cotización internacional de metales",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-cobre-zinc-y-plomo-suben-cotizacion-internacional-metales-1105033.aspx",
+     "fecha": "2026-12-24T23:00:01.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "MEF destina noventa millones de soles al sector Salud",
+   "nota": "El Ministerio de Economía y Finanzas aprobó un crédito suplementario de noventa millones de soles a favor del Ministerio de Salud. Este presupuesto adicional tiene como fin asegurar la prestación de los servicios que ofrece la cartera de Salud.",
+   "tema": "Economía y fiscal",
+   "empresas": [],
+   "fuentes": [
     {
      "titulo": "MEF aprueba crédito suplementario de S/ 90 millones para garantizar servicios del Minsa",
      "fuente": "Infobae Perú",
@@ -110,64 +158,6 @@
     "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
-   }
-  },
-  {
-   "titulo": "Mercado proyecta comportamiento del dólar para 2027",
-   "nota": "El Banco Central de Reserva consultó a operadores del mercado financiero peruano sobre sus expectativas para el tipo de cambio durante 2027, revelando las proyecciones del sector.",
-   "tema": "Dólar y BCRP",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "¿Qué espera el dólar en 2027? Esto proyecta el mercado peruano, consultado por el BCRP",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/25/que-espera-el-dolar-en-2027-esto-proyecta-el-mercado-peruano-consultado-por-el-bcrp/",
-     "fecha": "2026-12-25T19:22:06.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Metales como cobre, zinc y plomo muestran mejoras en cotización global",
-   "nota": "El cobre, el zinc y el plomo registraron un incremento en sus precios dentro del mercado internacional de metales. Esta variación se produjo en las últimas operaciones bursátiles del sector minero a nivel mundial.",
-   "tema": "Minería y metales",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Cobre, zinc y plomo suben en cotización internacional de metales",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-cobre-zinc-y-plomo-suben-cotizacion-internacional-metales-1105033.aspx",
-     "fecha": "2026-12-24T23:00:01.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
-   "tema": "Energía",
-   "empresas": [
-    "PETROBC1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
-     "fecha": "2026-12-24T23:55:00.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": false,
-    "motivo": "El titular menciona el año 2027, pero en la fuente original el año indicado es 2025, lo cual altera un dato clave."
    }
   }
  ]
