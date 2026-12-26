@@ -1,11 +1,11 @@
 {
- "actualizado": "2026-12-26T01:12:08.538Z",
+ "actualizado": "2026-12-26T04:03:26.235Z",
  "modelo": "qwen/qwen4-35b-a3b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
    "titulo": "Petroperú busca reordenar deuda y elevar producción",
-   "nota": "La estatal Petroperú planea reestructurar vencimientos de deuda previstos para 2028 y aumentar la producción en Talara hasta 85.000 barriles diarios. En paralelo, el Tribunal Constitucional declaró infundadas las demandas que buscaban frenar su proceso de reorganización, y la empresa fijará reglas de austeridad para 2027.",
+   "nota": "La petrolera estatal planea reestructurar vencimientos de deuda previstos para 2028 y aumentar la producción en Talara hasta 85.000 barriles diarios. El Tribunal Constitucional declaró infundadas las demandas que buscaban frenar el proceso de reorganización de la empresa.",
    "tema": "Energía",
    "empresas": [
     "PETROBC1"
@@ -22,12 +22,6 @@
      "fuente": "El Comercio Economía",
      "url": "https://elcomercio.pe/economia/petroperu-tribunal-constitucional-declara-infundadas-demandas-que-planteaban-frenar-el-proceso-de-reorganizacion-de-la-estatal-ultimas-noticia/",
      "fecha": "2026-12-24T23:32:50.000Z"
-    },
-    {
-     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
-     "fecha": "2026-12-24T23:55:00.000Z"
     }
    ],
    "revision": {
@@ -37,9 +31,12 @@
    }
   },
   {
-   "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
+   "titulo": "Sistema eléctrico en emergencia por El Niño",
+   "nota": "El ministro de Energía advirtió que la sobrecarga del sistema podría provocar apagones de hasta 10 días en algunas zonas del país. La distribuidora Luz del Sur confirmó que los cortes programados aumentan por las obras de reforzamiento, mientras la demanda de electricidad se dispara en el norte.",
    "tema": "Energía",
-   "empresas": [],
+   "empresas": [
+    "LUSURC1"
+   ],
    "fuentes": [
     {
      "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
@@ -58,17 +55,23 @@
      "fuente": "Gestión",
      "url": "https://gestion.pe/economia/demanda-de-electricidad-se-dispara-en-el-norte-mientras-esta-limitacion-afecta-el-sistema-en-peru-noticia/",
      "fecha": "2026-12-24T23:18:00.000Z"
+    },
+    {
+     "titulo": "Luz del Sur sobre emergencia eléctrica por El Niño: “Los cortes programados están en aumento por las obras de reforzamiento que estamos realizando”",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/dia-1/luz-del-sur-sobre-emergencia-electrica-por-el-nino-los-cortes-de-luz-estan-en-aumento-por-las-obras-de-reforzamiento-que-estamos-realizando-noticia/",
+     "fecha": "2026-12-24T22:51:51.000Z"
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": false,
-    "motivo": "El texto añade el cargo de ministro a Sheput, información que no figura en los titulares de las fuentes."
+    "modelo": null,
+    "ok": null,
+    "motivo": "revisor no disponible"
    }
   },
   {
-   "titulo": "Gobierno aprueba medidas económicas extraordinarias por El Niño",
-   "nota": "El Ejecutivo aprobó un paquete de medidas económicas extraordinarias para enfrentar los efectos del Fenómeno El Niño, con vigencia hasta diciembre de 2027. La decisión busca coordinar la respuesta del Estado ante esta emergencia climática.",
+   "titulo": "Gobierno aprueba medidas extraordinarias ante El Niño y crédito al Minsa",
+   "nota": "El Ejecutivo aprobó un conjunto de medidas económicas extraordinarias orientadas a enfrentar los efectos del Fenómeno El Niño, con vigencia hasta diciembre de 2027. Por otro lado, el Ministerio de Economía y Finanzas autorizó un crédito suplementario de 90 millones de soles a favor del Ministerio de Salud para asegurar la continuidad de sus servicios.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
@@ -83,6 +86,24 @@
      "fuente": "Gestión",
      "url": "https://gestion.pe/peru/gobierno-aprueba-medidas-economicas-extraordinarias-para-enfrentar-el-nino-hasta-diciembre-de-2027-noticia/",
      "fecha": "2026-12-25T14:38:58.000Z"
+    },
+    {
+     "titulo": "MEF aprueba crédito suplementario de S/ 90 millones para garantizar servicios del Minsa",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/26/mef-aprueba-credito-suplementario-de-s-90-millones-para-garantizar-servicios-del-minsa/",
+     "fecha": "2026-12-26T02:16:36.000Z"
+    },
+    {
+     "titulo": "MEF aprueba crédito suplementario de S/ 90 millones para el Ministerio de Salud",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/mef-aprueba-credito-suplementario-de-s-90-millones-para-el-ministerio-de-salud-noticia/",
+     "fecha": "2026-12-25T22:32:00.000Z"
+    },
+    {
+     "titulo": "MEF aprueba S/ 90 millones a favor del Minsa para garantizar continuidad de servicios",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-mef-aprueba-s-90-millones-a-favor-del-minsa-para-garantizar-continuidad-servicios-1105072.aspx",
+     "fecha": "2026-12-25T14:31:50.000Z"
     }
    ],
    "revision": {
@@ -93,7 +114,7 @@
   },
   {
    "titulo": "Mercado proyecta comportamiento del dólar para 2027",
-   "nota": "El Banco Central de Reserva consultó al mercado financiero peruano sobre sus expectativas para el tipo de cambio durante 2027, obteniendo las proyecciones vigentes del sector.",
+   "nota": "El Banco Central de Reserva consultó a operadores del mercado financiero peruano sobre sus expectativas para el tipo de cambio durante 2027, revelando las proyecciones del sector.",
    "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
@@ -111,8 +132,8 @@
    }
   },
   {
-   "titulo": "Metales como cobre, zinc y plomo muestran alzas en mercados internacionales",
-   "nota": "El cobre, el zinc y el plomo registraron incrementos en sus precios de cotización a nivel internacional, según lo reportado por la agencia Andina.",
+   "titulo": "Metales como cobre, zinc y plomo muestran mejoras en cotización global",
+   "nota": "El cobre, el zinc y el plomo registraron un incremento en sus precios dentro del mercado internacional de metales. Esta variación se produjo en las últimas operaciones bursátiles del sector minero a nivel mundial.",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
@@ -130,22 +151,23 @@
    }
   },
   {
-   "titulo": "Hidrocarburos peruanos mostrarían una recuperación en 2027",
-   "nota": "El sector de petróleo, gas y derivados de Perú atraviesa dos años consecutivos de descenso en su desempeño. Sin embargo, las proyecciones apuntan a que la actividad hidrocarburífera podría revertir su tendencia negativa y experimentar un repunte durante el año 2027.",
+   "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
    "tema": "Energía",
-   "empresas": [],
+   "empresas": [
+    "PETROBC1"
+   ],
    "fuentes": [
     {
-     "titulo": "Petróleo, gas y derivados: hidrocarburos finalmente repuntarían en 2027, tras 2 años de caída",
+     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
      "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/produccion-de-hidrocarburos-bcrp-preve-repunte-para-el-2027-tras-caida-de-48-este-ano-noticia/",
-     "fecha": "2026-12-24T23:09:00.000Z"
+     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
+     "fecha": "2026-12-24T23:55:00.000Z"
     }
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
+    "ok": false,
+    "motivo": "El titular menciona el año 2027, pero en la fuente original el año indicado es 2025, lo cual altera un dato clave."
    }
   }
  ],

@@ -1,31 +1,31 @@
 # Sombra de clasificación de noticias
 
-Generado 2026-12-26 01:10 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
+Generado 2026-12-26 04:01 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
 Acuerdo con producción, no precisión: producción no es la verdad. Para decidir, revisar a mano una muestra de los desacuerdos.
 
 ## Últimos 7 días
 
-Titulares comparados: 35. Corridas: 69 (preguntas 539, fallos 504). Latencia mediana 182 ms, p90 257 ms.
+Titulares comparados: 25. Corridas: 69 (preguntas 537, fallos 512). Latencia mediana 183 ms, p90 259 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 13/35 (37 %) | 9/26 (35 %) | 0 | 9 | 15 | 11 |
-| tema | 22/32 (69 %) | 20/29 (69 %) | 0 | 3 | 6 | 23 |
-| sentimiento | 22/32 (69 %) | 19/26 (73 %) | 0 | 6 | 3 | 23 |
-| relevante sí/no | 29/35 (83 %) | | | | | |
+| relevancia | 10/25 (40 %) | 8/19 (42 %) | 0 | 6 | 9 | 10 |
+| tema | 13/23 (57 %) | 13/22 (59 %) | 0 | 1 | 4 | 18 |
+| sentimiento | 18/23 (78 %) | 16/19 (84 %) | 0 | 4 | 2 | 17 |
+| relevante sí/no | 21/25 (84 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
-| ALTA | 0 | 2 | 2 | 1 |
-| MEDIA | 0 | 2 | 11 | 1 |
-| BAJA | 0 | 1 | 11 | 1 |
-| NINGUNA | 0 | 0 | 3 | 0 |
+| ALTA | 0 | 1 | 1 | 1 |
+| MEDIA | 0 | 2 | 8 | 0 |
+| BAJA | 0 | 1 | 8 | 1 |
+| NINGUNA | 0 | 0 | 2 | 0 |
 
 ## Desde el inicio
 
-Titulares comparados: 457. Corridas: 86 (preguntas 961, fallos 504). Latencia mediana 111 ms, p90 225 ms.
+Titulares comparados: 457. Corridas: 87 (preguntas 969, fallos 512). Latencia mediana 111 ms, p90 225 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
@@ -67,8 +67,3 @@ Relevancia (filas: producción; columnas: sombra)
 | 2026-12-19 | ¿El sueño americano terminó? No pasaba desde la Gran Depresión: más personas salen de EE.… | MEDIA / Mundo / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.98 / 0.90 / 0.99 |
 | 2026-12-19 | Precio del dólar hoy en Perú, sábado 19 de diciembre: revisa el tipo de cambio en bancos … | ALTA / Dólar y BCRP / NEUTRO | BAJA / Dólar y BCRP / NEUTRO | 0.89 / 0.99 / 1.00 |
 | 2026-12-19 | Minedu promete internet en colegios a nivel nacional en 2027, pero 6 mil instituciones aú… | BAJA / Economía y fiscal / NEUTRO | BAJA / Energía / NEUTRO | 0.99 / 0.95 / 1.00 |
-| 2026-12-19 | Navidad impulsaría las ventas de centros comerciales y superarían los S/ 8.000 millones | BAJA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / POSITIVO | 0.73 / 0.98 / 0.97 |
-| 2026-12-19 | Defensoría del Pueblo solicitó al TC intervenir como amicus curiae en demanda competencia… | MEDIA / Economía y fiscal / POSITIVO | NINGUNA / Economía y fiscal / NEUTRO | 0.84 / 0.61 / 1.00 |
-| 2026-12-19 | Ministro Shinno: “Ley MAPE establece reglas claras para la formalización minera” | NINGUNA / - / - | BAJA / Minería y metales / NEUTRO | 0.93 / 1.00 / 0.96 |
-| 2026-12-19 | El Niño: MEF autoriza transferencia de S/ 176 millones para créditos a mypes | MEDIA / Economía y fiscal / POSITIVO | BAJA / Economía y fiscal / NEUTRO | 0.77 / 1.00 / 0.81 |
-| 2026-12-19 | Minem: cuatro proyectos eléctricos fortalecerán suministro en La Libertad y Piura | MEDIA / Energía / POSITIVO | BAJA / Energía / POSITIVO | 0.97 / 1.00 / 0.58 |
