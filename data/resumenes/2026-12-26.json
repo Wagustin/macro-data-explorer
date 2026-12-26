@@ -1,14 +1,20 @@
 {
- "actualizado": "2026-12-26T16:02:56.918Z",
- "modelo": "qwen/qwen4-35b-a3b",
+ "actualizado": "2026-12-26T17:43:03.927Z",
+ "modelo": "Gemini models/gemini-flash-lite-latest",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Ejecutivo aprueba paquete de medidas económicas ante El Niño",
-   "nota": "El Gobierno aprobó un conjunto de medidas económicas extraordinarias orientadas a enfrentar los efectos del Fenómeno El Niño. Dichas disposiciones tendrán vigencia hasta diciembre de 2027.",
+   "titulo": "Gobierno aprueba medidas extraordinarias contra el Fenómeno El Niño",
+   "nota": "El Ejecutivo implementó un paquete de medidas económicas y bonos para mitigar el impacto del Fenómeno El Niño hasta diciembre de 2027. El Ministerio de Economía y Finanzas lidera estas acciones para salvaguardar los servicios esenciales y la infraestructura afectada.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
+    {
+     "titulo": "MEF vs. El Niño: estos son los cinco bonos y otras tres medidas para enfrentar el golpe",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/mef-contra-el-nino-las-cuatro-medidas-para-enfrentar-el-golpe-del-fenomeno-climatico-noticia/",
+     "fecha": "2026-12-26T16:50:43.000Z"
+    },
     {
      "titulo": "Gobierno aprueba medidas económicas extraordinarias para enfrentar el Fenómeno El Niño hasta diciembre de 2027",
      "fuente": "El Comercio Economía",
@@ -23,55 +29,25 @@
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
+    "modelo": null,
+    "ok": null,
+    "motivo": "revisor no disponible"
    }
   },
   {
-   "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
-   "tema": "Energía",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/24/sheput-advierte-que-sobrecarga-electrica-podria-provocar-apagones-de-hasta-10-dias-en-algunas-zonas-del-pais-hnews-2120952",
-     "fecha": "2026-12-25T16:18:27.000Z"
-    },
-    {
-     "titulo": "¿Por qué el sistema eléctrico en Perú entra en emergencia y cómo la distribución eléctrica se afecta por El Niño?",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/sistema-electrico-en-emergencia-como-ha-aumentado-la-demanda-de-la-energia-y-que-area-se-ha-visto-afectada-por-el-nino-noticia/",
-     "fecha": "2026-12-25T11:35:12.000Z"
-    },
-    {
-     "titulo": "Gobierno impulsa medidas para garantizar servicio eléctrico ante mayores temperaturas",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-gobierno-impulsa-medidas-para-garantizar-servicio-electrico-ante-mayores-temperaturas-1105115.aspx",
-     "fecha": "2026-12-25T23:49:45.000Z"
-    },
-    {
-     "titulo": "Emergencia eléctrica desde enero: ¿Por qué no habría alza en los recibos de luz desde el 1 de enero pese a la mayor demanda del sector energético?",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/26/emergencia-electrica-desde-enero-por-que-no-habria-alza-en-los-recibos-de-luz-desde-el-1-de-enero-pese-a-la-mayor-demanda-del-sector-energetico/",
-     "fecha": "2026-12-26T12:15:53.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": false,
-    "motivo": "El texto de la nota termina de manera incompleta con la frase 'Se descarta un incremento' cortada a media."
-   }
-  },
-  {
-   "titulo": "Petroperú busca reordenar deuda y elevar producción en Talara",
-   "nota": "La empresa estatal Petroperú planea reordenar sus compromisos financieros con vencimientos previstos para 2028 y, en paralelo, busca incrementar la producción de la refinería de Talara hasta 85.000 barriles diarios.",
+   "titulo": "Petroperú reordena deuda y fija austeridad para el próximo año",
+   "nota": "La petrolera estatal estableció nuevas reglas de austeridad y busca reordenar sus vencimientos de deuda proyectados para el 2028. El objetivo principal es elevar la producción de la refinería de Talara hasta los 85.000 barriles diarios.",
    "tema": "Energía",
    "empresas": [
     "PETROBC1"
    ],
    "fuentes": [
+    {
+     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
+     "fecha": "2026-12-26T16:53:33.000Z"
+    },
     {
      "titulo": "Petroperú busca reordenar deuda con vencimientos en 2028 y elevar producción de Talara hasta 85.000 barriles diarios",
      "fuente": "La República Economía",
@@ -80,33 +56,14 @@
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
+    "modelo": null,
+    "ok": null,
+    "motivo": "revisor no disponible"
    }
   },
   {
-   "titulo": "Mercado financiero peruano proyecta el dólar para el año 2027",
-   "nota": "El Banco Central de Reserva del Perú recabó las expectativas de agentes del mercado financiero peruano sobre el comportamiento del tipo de cambio para el año 2027. Las proyecciones obtenidas reflejan las estimaciones del sector sobre la evolución de la divisa estadounidense en dicho horizonte temporal.",
-   "tema": "Dólar y BCRP",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "¿Qué espera el dólar en 2027? Esto proyecta el mercado peruano, consultado por el BCRP",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/25/que-espera-el-dolar-en-2027-esto-proyecta-el-mercado-peruano-consultado-por-el-bcrp/",
-     "fecha": "2026-12-25T19:22:06.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Teck ampliaría la fase de edificación de Zafranal",
-   "nota": "La empresa Teck consideraría prolongar el periodo de edificación del proyecto Zafranal, según lo reportado por El Comercio.",
+   "titulo": "Teck considera extender la fase de construcción en Zafranal",
+   "nota": "La empresa minera evalúa ampliar el periodo de construcción de su importante proyecto cuprífero en el sur del país. Esta decisión impactará directamente en las proyecciones de inversión privada no minera para los próximos periodos.",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
@@ -115,20 +72,7 @@
      "fuente": "El Comercio Economía",
      "url": "https://elcomercio.pe/economia/peru/teck-extenderia-etapa-de-construccion-del-proyecto-zafranal-l-ultimas-noticia/",
      "fecha": "2026-12-25T18:43:22.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Inversión privada no minera busca mayor protagonismo en Perú",
-   "nota": "Se analiza si la inversión privada en el Perú está lista para que la componente no minera impulse el crecimiento económico, más allá de la tradición minera del país.",
-   "tema": "Bolsa y empresas",
-   "empresas": [],
-   "fuentes": [
+    },
     {
      "titulo": "Inversión privada en Perú: ¿llegó el turno de la parte no minera de “brillar”?",
      "fuente": "Gestión",
@@ -137,9 +81,40 @@
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
+    "modelo": null,
+    "ok": null,
+    "motivo": "revisor no disponible"
+   }
+  },
+  {
+   "titulo": "Asignación presupuestal para garantizar servicios de salud pública",
+   "nota": "El Ministerio de Economía y Finanzas aprobó un crédito suplementario por noventa millones de soles destinados al Ministerio de Salud. Estos fondos buscan asegurar la continuidad y el funcionamiento óptimo de los servicios sanitarios a nivel nacional.",
+   "tema": "Economía y fiscal",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "MEF aprueba crédito suplementario de S/ 90 millones para garantizar servicios del Minsa",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/26/mef-aprueba-credito-suplementario-de-s-90-millones-para-garantizar-servicios-del-minsa/",
+     "fecha": "2026-12-26T02:16:36.000Z"
+    },
+    {
+     "titulo": "MEF aprueba crédito suplementario de S/ 90 millones para el Ministerio de Salud",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/mef-aprueba-credito-suplementario-de-s-90-millones-para-el-ministerio-de-salud-noticia/",
+     "fecha": "2026-12-25T22:32:00.000Z"
+    },
+    {
+     "titulo": "MEF aprueba S/ 90 millones a favor del Minsa para garantizar continuidad de servicios",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-mef-aprueba-s-90-millones-a-favor-del-minsa-para-garantizar-continuidad-servicios-1105072.aspx",
+     "fecha": "2026-12-25T14:31:50.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": null,
+    "ok": null,
+    "motivo": "revisor no disponible"
    }
   }
  ],
