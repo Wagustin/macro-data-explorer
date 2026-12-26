@@ -1,38 +1,11 @@
 {
- "actualizado": "2026-12-26T09:57:35.972Z",
- "modelo": "qwen/qwen4-35b-a3b",
+ "actualizado": "2026-12-26T13:04:38.276Z",
+ "modelo": "Gemini models/gemini-3-flash-preview",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Petroperú busca reordenar deuda y elevar producción",
-   "nota": "La petrolera estatal planea reestructurar vencimientos de deuda previstos para 2028 y aumentar la producción en Talara hasta 85.000 barriles diarios. El Tribunal Constitucional declaró infundadas las demandas que buscaban frenar el proceso de reorganización de la empresa.",
-   "tema": "Energía",
-   "empresas": [
-    "PETROBC1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "Petroperú busca reordenar deuda con vencimientos en 2028 y elevar producción de Talara hasta 85.000 barriles diarios",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/25/petroperu-busca-reordenar-deuda-con-vencimientos-en-2028-y-elevar-produccion-de-talara-hasta-85000-barriles-diarios-hnews-1217750",
-     "fecha": "2026-12-25T20:03:45.000Z"
-    },
-    {
-     "titulo": "Petro-Perú: Tribunal Constitucional declara infundadas demandas que planteaban frenar el proceso de reorganización de la estatal",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/petroperu-tribunal-constitucional-declara-infundadas-demandas-que-planteaban-frenar-el-proceso-de-reorganizacion-de-la-estatal-ultimas-noticia/",
-     "fecha": "2026-12-24T23:32:50.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Gobierno aprueba medidas económicas extraordinarias frente a El Niño",
-   "nota": "El Ejecutivo aprobó un paquete de medidas económicas extraordinarias para enfrentar los efectos del Fenómeno El Niño, con vigencia hasta diciembre de 2027.",
+   "titulo": "Medidas económicas extraordinarias para enfrentar El Niño hasta el año 2027",
+   "nota": "El Gobierno aprobó disposiciones financieras especiales para mitigar los efectos del fenómeno climático en el territorio nacional. Estas medidas tendrán vigencia hasta finales del año dos mil veintisiete para garantizar la continuidad de servicios.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
@@ -50,14 +23,72 @@
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
+    "modelo": null,
+    "ok": null,
+    "motivo": "revisor no disponible"
    }
   },
   {
-   "titulo": "Expectativas del mercado peruano sobre el dólar en 2027",
-   "nota": "El mercado financiero peruano, consultado por el Banco Central de Reserva del Perú, presentó sus proyecciones sobre la evolución del tipo de cambio para el año 2027.",
+   "titulo": "Emergencia en sistema eléctrico por altas temperaturas y Fenómeno El Niño",
+   "nota": "El sector energético entrará en estado de emergencia desde enero para asegurar el suministro ante la mayor demanda. Se advierte que la sobrecarga eléctrica podría ocasionar apagones de hasta diez días en algunas regiones afectadas.",
+   "tema": "Energía",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Emergencia eléctrica desde enero: ¿Por qué no habría alza en los recibos de luz desde el 1 de enero pese a la mayor demanda del sector energético?",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/26/emergencia-electrica-desde-enero-por-que-no-habria-alza-en-los-recibos-de-luz-desde-el-1-de-enero-pese-a-la-mayor-demanda-del-sector-energetico/",
+     "fecha": "2026-12-26T12:15:53.000Z"
+    },
+    {
+     "titulo": "Gobierno impulsa medidas para garantizar servicio eléctrico ante mayores temperaturas",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-gobierno-impulsa-medidas-para-garantizar-servicio-electrico-ante-mayores-temperaturas-1105115.aspx",
+     "fecha": "2026-12-25T23:49:45.000Z"
+    },
+    {
+     "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/24/sheput-advierte-que-sobrecarga-electrica-podria-provocar-apagones-de-hasta-10-dias-en-algunas-zonas-del-pais-hnews-2120952",
+     "fecha": "2026-12-25T16:18:27.000Z"
+    },
+    {
+     "titulo": "¿Por qué el sistema eléctrico en Perú entra en emergencia y cómo la distribución eléctrica se afecta por El Niño?",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/sistema-electrico-en-emergencia-como-ha-aumentado-la-demanda-de-la-energia-y-que-area-se-ha-visto-afectada-por-el-nino-noticia/",
+     "fecha": "2026-12-25T11:35:12.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": null,
+    "ok": null,
+    "motivo": "revisor no disponible"
+   }
+  },
+  {
+   "titulo": "Petroperú planea reordenar deuda y aumentar producción en refinería de Talara",
+   "nota": "La petrolera estatal busca gestionar sus vencimientos financieros programados para el año dos mil veintiocho. El plan operativo incluye elevar la capacidad de producción hasta los ochenta y cinco mil barriles diarios de crudo.",
+   "tema": "Energía",
+   "empresas": [
+    "PETROBC1"
+   ],
+   "fuentes": [
+    {
+     "titulo": "Petroperú busca reordenar deuda con vencimientos en 2028 y elevar producción de Talara hasta 85.000 barriles diarios",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/25/petroperu-busca-reordenar-deuda-con-vencimientos-en-2028-y-elevar-produccion-de-talara-hasta-85000-barriles-diarios-hnews-1217750",
+     "fecha": "2026-12-25T20:03:45.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": null,
+    "ok": null,
+    "motivo": "revisor no disponible"
+   }
+  },
+  {
+   "titulo": "Expectativas del mercado peruano sobre el precio del dólar para 2027",
+   "nota": "El Banco Central de Reserva recopiló las proyecciones de diversos analistas sobre el comportamiento futuro del tipo de cambio. El informe detalla lo que los agentes económicos esperan para la moneda extranjera en el mediano plazo.",
    "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
@@ -69,43 +100,22 @@
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
+    "modelo": null,
+    "ok": null,
+    "motivo": "revisor no disponible"
    }
   },
   {
-   "titulo": "Metales básicos como cobre, zinc y plomo muestran alzas en mercados globales",
-   "nota": "El cobre, el zinc y el plomo experimentaron un incremento en sus precios de cotización a nivel internacional, según lo reportado por la agencia Andina.",
+   "titulo": "Teck ampliará fase de construcción del proyecto minero de cobre Zafranal",
+   "nota": "La empresa minera extenderá el periodo de ejecución de obras en este importante yacimiento ubicado en el sur del país. Esta decisión modifica el cronograma de inversiones privadas previsto para el sector extractivo nacional.",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Cobre, zinc y plomo suben en cotización internacional de metales",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-cobre-zinc-y-plomo-suben-cotizacion-internacional-metales-1105033.aspx",
-     "fecha": "2026-12-24T23:00:01.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Petroperú fija reglas de austeridad para 2027",
-   "nota": "La estatal petrolera estableció un régimen de austeridad que regirá durante 2027, definiendo ajustes en sus operaciones.",
-   "tema": "Energía",
-   "empresas": [
-    "PETROBC1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
-     "fecha": "2026-12-24T23:55:00.000Z"
+     "titulo": "Teck extendería etapa de construcción del proyecto Zafranal",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/teck-extenderia-etapa-de-construccion-del-proyecto-zafranal-l-ultimas-noticia/",
+     "fecha": "2026-12-25T18:43:22.000Z"
     }
    ],
    "revision": {
@@ -115,22 +125,22 @@
    }
   },
   {
-   "titulo": "Sheput alerta que sobrecarga eléctrica podría derivar en apagones prolongados",
-   "nota": "El titular de La República Economía informa que Sheput advirtió sobre la posibilidad de que la sobrecarga del sistema eléctrico genere interrupciones del suministro de hasta 10 días en ciertas zonas del país.",
-   "tema": "Energía",
+   "titulo": "Millicom adquiere Entel Perú como parte de su estrategia de expansión",
+   "nota": "La compañía de telecomunicaciones concretó la compra de la operadora tras la salida de inversionistas previos del mercado local. Esta adquisición busca fortalecer la competencia en el rubro de servicios de telefonía y redes de comunicación.",
+   "tema": "Bolsa y empresas",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/24/sheput-advierte-que-sobrecarga-electrica-podria-provocar-apagones-de-hasta-10-dias-en-algunas-zonas-del-pais-hnews-2120952",
-     "fecha": "2026-12-25T16:18:27.000Z"
+     "titulo": "Comprar cuando otros salen: la apuesta de Millicom tras adquirir Entel Perú",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/empresas/lecciones-de-millicom-comprar-cuando-otros-salen-la-apuesta-tras-comprar-entel-noticia/",
+     "fecha": "2026-12-25T06:41:14.000Z"
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
+    "modelo": null,
+    "ok": null,
+    "motivo": "revisor no disponible"
    }
   }
  ],

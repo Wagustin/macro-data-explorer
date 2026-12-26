@@ -1,31 +1,31 @@
 # Sombra de clasificación de noticias
 
-Generado 2026-12-26 09:56 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
+Generado 2026-12-26 13:01 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
 Acuerdo con producción, no precisión: producción no es la verdad. Para decidir, revisar a mano una muestra de los desacuerdos.
 
 ## Últimos 7 días
 
-Titulares comparados: 21. Corridas: 69 (preguntas 549, fallos 528). Latencia mediana 182 ms, p90 259 ms.
+Titulares comparados: 13. Corridas: 68 (preguntas 549, fallos 536). Latencia mediana 129 ms, p90 228 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 8/21 (38 %) | 6/15 (40 %) | 0 | 6 | 8 | 7 |
-| tema | 11/19 (58 %) | 11/18 (61 %) | 0 | 1 | 3 | 15 |
-| sentimiento | 14/19 (74 %) | 12/15 (80 %) | 0 | 4 | 2 | 13 |
-| relevante sí/no | 17/21 (81 %) | | | | | |
+| relevancia | 4/13 (31 %) | 4/11 (36 %) | 0 | 2 | 5 | 6 |
+| tema | 4/11 (36 %) | 4/11 (36 %) | 0 | 0 | 2 | 9 |
+| sentimiento | 9/11 (82 %) | 7/8 (88 %) | 0 | 3 | 1 | 7 |
+| relevante sí/no | 9/13 (69 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
 | ALTA | 0 | 1 | 0 | 1 |
-| MEDIA | 0 | 2 | 7 | 0 |
-| BAJA | 0 | 1 | 6 | 1 |
+| MEDIA | 0 | 0 | 4 | 0 |
+| BAJA | 0 | 0 | 4 | 1 |
 | NINGUNA | 0 | 0 | 2 | 0 |
 
 ## Desde el inicio
 
-Titulares comparados: 457. Corridas: 89 (preguntas 985, fallos 528). Latencia mediana 111 ms, p90 225 ms.
+Titulares comparados: 457. Corridas: 90 (preguntas 993, fallos 536). Latencia mediana 111 ms, p90 225 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
@@ -59,8 +59,3 @@ Relevancia (filas: producción; columnas: sombra)
 | 2026-12-19 | Produce destina S/ 7,8 millones para reforzar 24 infraestructuras pesqueras ante FEN | MEDIA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.97 / 0.99 / 0.72 |
 | 2026-12-19 | El Niño extraordinario le restaría 2.3 puntos al crecimiento del Perú en 2026 y 2027 | ALTA / Economía y fiscal / NEGATIVO | MEDIA / Economía y fiscal / NEGATIVO | 0.70 / 1.00 / 1.00 |
 | 2026-12-19 | China advierte sobre los riesgos de una carrera sin control por la inteligencia artificial | MEDIA / Mundo / NEUTRO | BAJA / Mundo / NEUTRO | 0.98 / 0.90 / 1.00 |
-| 2026-12-19 | Dejemos de alimentar al monstruo de la ocupación informal del territorio: la vivienda for… | MEDIA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / POSITIVO | 0.92 / 1.00 / 0.64 |
-| 2026-12-19 | Chancay y el desafío de industrializar las regiones | MEDIA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.68 / 1.00 / 0.98 |
-| 2026-12-19 | Créditos: ¿las empresas afectadas por El Niño necesitarán de un nuevo ‘Reactiva’? | MEDIA / Economía y fiscal / NEUTRO | MEDIA / Bolsa y empresas / NEUTRO | 0.91 / 0.58 / 1.00 |
-| 2026-12-19 | Ladrillos Pirámide prepara planta ante El Niño y sienta bases para internacionalización | BAJA / Bolsa y empresas / POSITIVO | MEDIA / Bolsa y empresas / NEUTRO | 0.62 / 0.88 / 0.95 |
-| 2026-12-19 | Hogares peruanos moderan sus gastos con tarjeta, ¿qué compras se redujeron? | MEDIA / Economía y fiscal / NEGATIVO | BAJA / Economía y fiscal / NEUTRO | 0.99 / 1.00 / 0.99 |
