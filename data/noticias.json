@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-26T21:48:23.319Z",
+  "actualizado": "2026-12-27T01:01:34.336Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,27 +24,27 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 57
+      "items": 48
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 43
+      "items": 32
     },
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 11
+      "items": 12
     },
     "la_republica": {
       "nombre": "La República Economía",
       "ok": true,
-      "items": 7
+      "items": 8
     },
     "infobae": {
       "nombre": "Infobae Perú",
       "ok": true,
-      "items": 27
+      "items": 22
     },
     "semana_economica": {
       "nombre": "Semana Económica",
@@ -64,11 +64,38 @@
   },
   "noticias": [
     {
+      "id": "infobae-933a754d7f",
+      "titulo": "Empleo en Lima a fines de 2026: qué sectores crecieron y cuánto ganaron los trabajadores",
+      "url": "https://www.infobae.com/peru/2026/12/27/empleo-en-lima-a-fines-de-2026-que-sectores-crecieron-y-cuanto-ganaron-los-trabajadores/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-27T00:44:56.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-941dbde7f5",
+      "titulo": "Fuerzas Armadas de Cuba responden a EE. UU.: \"Somos capaces de resistir y vencer una agresión\" militar",
+      "url": "https://rpp.pe/mundo/actualidad/fuerzas-armadas-de-cuba-responden-a-ee-uu-somos-capaces-de-resistir-y-vencer-una-agresion-militar-noticia-1724525",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-27T00:12:59.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-fee08c9455",
+      "titulo": "LINK del bono FEN de S/200: cómo saber si eres beneficiario del apoyo económico con tu DNI",
+      "url": "https://www.infobae.com/peru/2026/12/24/bono-fen-de-s200-link-ya-se-puede-consultar-con-dni-para-saber-si-cobraras/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-27T00:02:10.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "el_comercio-64ee4cae28",
       "titulo": "Mercado de vehículos livianos crecería más de 40% al cierre del año: ¿Qué marcas lideran y qué se espera para el 2027?",
       "url": "https://elcomercio.pe/economia/mercado-de-vehiculos-livianos-cerraria-el-ano-con-un-crecimiento-superior-al-40-que-se-espera-para-el-2027-noticia/",
       "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-26T21:22:18.000Z",
+      "fecha_iso": "2026-12-26T23:22:00.000Z",
       "categoria": "Bolsa y empresas",
       "semaforo": "AMARILLO"
     },
@@ -77,7 +104,52 @@
       "titulo": "Jorge Toyama, abogado laboralista, analiza las medidas de protección a trabajadores ante ola de calor por El Niño, ¿qué falta?",
       "url": "https://elcomercio.pe/economia/peru/jorge-toyama-abogado-laboralista-las-obligaciones-de-prevencion-y-proteccion-de-la-salud-son-las-mismas-para-grandes-y-pequenas-empresas-noticia/",
       "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-26T21:21:29.000Z",
+      "fecha_iso": "2026-12-26T23:21:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-93811f5d6f",
+      "titulo": "Emergencia en Tumbes: lluvias intensas inundan decenas de viviendas y ocasionan severos daños viales",
+      "url": "https://rpp.pe/peru/actualidad/emergencia-en-tumbes-lluvias-intensas-inundan-decenas-de-viviendas-y-ocasionan-severos-danos-viales-noticia-1724523",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-26T23:20:21.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-c7a92706fb",
+      "titulo": "Precio del cobre se enfrenta a un déficit de inversión minera de US$332.000 millones",
+      "url": "https://elcomercio.pe/economia/precio-del-cobre-se-enfrenta-a-un-deficit-de-inversion-minera-de-us332000-millones-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-26T23:18:58.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-fac4bf83a4",
+      "titulo": "Traslado de feriados al lunes afectará a un grupo de trabajadores, ¿a quiénes?",
+      "url": "https://gestion.pe/economia/management-empleo/traslado-de-feriados-al-lunes-afectara-a-un-grupo-de-trabajadores-a-quienes-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-26T22:54:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-070542e0fb",
+      "titulo": "Cusco: OEFA intensifica supervisión en botadero municipal tras deslizamiento de 16 000 metros cúbicos de residuos",
+      "url": "https://rpp.pe/peru/cusco/cusco-oefa-intensifica-supervision-en-botadero-municipal-tras-deslizamiento-de-16-000-metros-cubicos-de-residuos-noticia-1724515",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-26T22:38:55.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-9b143e794d",
+      "titulo": "El Niño altera la campaña agrícola: exportaciones de frutas y hortalizas crecen 11,2%, pero cae el volumen de algunos productos",
+      "url": "https://larepublica.pe/economia/2026/12/26/el-nino-altera-la-campana-agricola-exportaciones-de-frutas-y-hortalizas-crecen-112-pero-cae-el-volumen-de-algunos-productos-hnews-1226862",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-26T22:03:14.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
@@ -397,24 +469,6 @@
       "semaforo": "VERDE"
     },
     {
-      "id": "rpp-fdf4be4fa8",
-      "titulo": "Emergencia por lluvias: río Piura se desbordó e inundó calles y viviendas de Tambogrande [VIDEO]",
-      "url": "https://rpp.pe/peru/piura/rio-piura-se-desbordo-e-inundo-calles-y-viviendas-de-tambogrande-video-noticia-1724452",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-26T15:00:58.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-fac4bf83a4",
-      "titulo": "Traslado de feriados al lunes afectará a un grupo de trabajadores, ¿a quiénes?",
-      "url": "https://gestion.pe/economia/management-empleo/traslado-de-feriados-al-lunes-afectara-a-un-grupo-de-trabajadores-a-quienes-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-26T14:54:28.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "bloomberg_linea-26b5e5e459",
       "titulo": "Un ataque con misiles en Kiev deja 11 heridos tras el fin de la tregua navideña",
       "url": "https://www.bloomberglinea.com/mundo/un-ataque-con-misiles-en-kiev-deja-11-heridos-tras-el-fin-de-la-tregua-navidena/",
@@ -451,15 +505,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "infobae-fee08c9455",
-      "titulo": "Link del bono FEN de S/200: Consulta con tu DNI para saber si cobrarás el apoyo económico",
-      "url": "https://www.infobae.com/peru/2026/12/24/bono-fen-de-s200-link-ya-se-puede-consultar-con-dni-para-saber-si-cobraras/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-26T13:09:19.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "infobae-f0f04b416e",
       "titulo": "Cronograma de pagos del Banco de la Nación para enero 2027: Fechas del inicio del año de pensiones y sueldos",
       "url": "https://www.infobae.com/peru/2026/12/25/cronograma-de-pagos-de-enero-2027-del-banco-de-la-nacion-fechas-del-inicio-del-ano-para-pensiones-y-sueldos/",
@@ -484,15 +529,6 @@
       "fuente": "Infobae Perú",
       "fecha_iso": "2026-12-26T12:34:56.000Z",
       "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-0f074bf425",
-      "titulo": "Avistan frente a la costa de Cuba un buque de guerra de Estados Unidos [VÍDEO]",
-      "url": "https://rpp.pe/mundo/actualidad/avistan-frente-a-la-costa-de-cuba-un-buque-de-guerra-de-estados-unidos-video-noticia-1724435",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-26T12:30:43.000Z",
-      "categoria": "Mundo",
       "semaforo": "AMARILLO"
     },
     {
@@ -637,42 +673,6 @@
       "fuente": "Infobae Perú",
       "fecha_iso": "2026-12-26T02:43:00.000Z",
       "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-39d139418b",
-      "titulo": "MEF aprueba crédito suplementario de S/ 90 millones para garantizar servicios del Minsa",
-      "url": "https://www.infobae.com/peru/2026/12/26/mef-aprueba-credito-suplementario-de-s-90-millones-para-garantizar-servicios-del-minsa/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-26T02:16:36.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-ff699eccf2",
-      "titulo": "Lluvias intensas provocaron nuevos huaicos en Arequipa durante Navidad: viviendas y cultivos afectados y tramos de la Panamericana Sur bloqueados",
-      "url": "https://www.infobae.com/peru/2026/12/26/lluvias-intensas-provocaron-nuevos-huaicos-en-arequipa-durante-navidad-viviendas-y-cultivos-afectados-y-tramos-de-la-panamericana-sur-bloqueados/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-26T00:48:03.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-ab7e2e307f",
-      "titulo": "Bono FEN de S/ 500: ¿cuándo se pagarán los primeros S/ 300 y los segundos S/ 200?",
-      "url": "https://www.infobae.com/peru/2026/12/26/bono-fen-de-s-500-cuando-se-pagaran-los-primeros-s-300-y-los-segundos-s-200/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-26T00:33:56.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-8e1b890b59",
-      "titulo": "Precio del GNV, GLP, diésel y gasolina en Perú para hoy, viernes 25 de diciembre de 2026",
-      "url": "https://www.infobae.com/peru/2026/12/25/precio-del-gnv-glp-diesel-y-gasolina-en-peru-para-hoy-viernes-25-de-diciembre-de-2026/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-26T00:01:42.000Z",
-      "categoria": "Energía",
       "semaforo": "AMARILLO"
     },
     {
@@ -960,6 +960,24 @@
       "url": "https://gestion.pe/economia/empresas/honor-ya-tiene-23-tiendas-en-peru-y-va-por-mas-el-formato-que-alista-para-el-2027-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2026-12-25T12:00:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-4407736aad",
+      "titulo": "Santander: los autos que recupera por créditos impagos impulsan a NeoAuto, ¿qué viene?",
+      "url": "https://gestion.pe/economia/empresas/marcas-chinas-bajan-el-ticket-de-autos-usados-asi-crecio-casi-50-neoauto-de-santander-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-25T12:00:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-fe78b437dc",
+      "titulo": "Ola de calor: ¿cuánto más pagarás de luz este verano?",
+      "url": "https://elcomercio.pe/economia/la-cuenta-del-calor-calculadora-consumo-electrico-recibo-luz-verano-especdis-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-25T11:48:48.000Z",
       "categoria": "Otros",
       "semaforo": "AMARILLO"
     }
