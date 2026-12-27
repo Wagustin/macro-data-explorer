@@ -1,6 +1,6 @@
 # Sombra de clasificación de noticias
 
-Generado 2026-12-27 09:01 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
+Generado 2026-12-27 12:01 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
 Acuerdo con producción, no precisión: producción no es la verdad. Para decidir, revisar a mano una muestra de los desacuerdos.
 
 ## Últimos 7 días
@@ -25,7 +25,7 @@ Relevancia (filas: producción; columnas: sombra)
 
 ## Desde el inicio
 
-Titulares comparados: 457. Corridas: 98 (preguntas 1057, fallos 600). Latencia mediana 111 ms, p90 225 ms.
+Titulares comparados: 457. Corridas: 99 (preguntas 1065, fallos 608). Latencia mediana 111 ms, p90 225 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|

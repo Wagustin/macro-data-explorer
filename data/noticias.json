@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-27T09:01:44.583Z",
+  "actualizado": "2026-12-27T12:01:38.399Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -8,13 +8,13 @@
     },
     "mef": {
       "nombre": "Ministerio de Economía y Finanzas",
-      "ok": false,
-      "items": 0
+      "ok": true,
+      "items": 25
     },
     "inei": {
       "nombre": "Instituto Nacional de Estadística e Informática",
-      "ok": false,
-      "items": 0
+      "ok": true,
+      "items": 25
     },
     "bcrp": {
       "nombre": "Banco Central de Reserva del Perú",
@@ -24,12 +24,12 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 41
+      "items": 36
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 24
+      "items": 22
     },
     "rpp": {
       "nombre": "RPP Noticias",
@@ -44,7 +44,7 @@
     "infobae": {
       "nombre": "Infobae Perú",
       "ok": true,
-      "items": 18
+      "items": 16
     },
     "semana_economica": {
       "nombre": "Semana Económica",
@@ -63,6 +63,78 @@
     }
   },
   "noticias": [
+    {
+      "id": "andina-7a3b08a766",
+      "titulo": "ProInnóvate presenta oportunidades de financiamiento para impulsar innovación en turismo",
+      "url": "https://andina.pe/agencia/noticia-proinnovate-presenta-oportunidades-financiamiento-para-impulsar-innovacion-turismo-1105158.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-27T12:00:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "andina-d7b54e72d7",
+      "titulo": "Outlets ganan terreno y operadores evalúan nuevos proyectos en Perú",
+      "url": "https://andina.pe/agencia/noticia-outlets-ganan-terreno-y-operadores-evaluan-nuevos-proyectos-peru-1104177.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-27T12:00:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "el_comercio-97d6e75b81",
+      "titulo": "Lluvias y altas temperaturas por El Niño reducen la cosecha de arroz en la costa norte, ¿dónde se produce más y qué pasa con los precios?",
+      "url": "https://elcomercio.pe/economia/lluvias-y-altas-temperaturas-por-el-nino-reducen-la-cosecha-de-arroz-en-la-costa-norte-donde-se-produce-mas-y-que-pasa-con-los-precios-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-27T11:39:20.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-f1038c9fb1",
+      "titulo": "¿Qué le espera al Perú en ingresos tributarios en el 2027? Así influirá El niño y el precio de los metales",
+      "url": "https://elcomercio.pe/economia/recaudacion-tributaria-que-se-espera-para-el-2027-y-que-factores-se-deben-considerar-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-27T11:00:01.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-82cb34a655",
+      "titulo": "Coca- Cola Perú: “Lideramos en gaseosas. En el resto del portafolio tenemos un rol más de ‘challenger’”",
+      "url": "https://elcomercio.pe/economia/dia-1/coca-cola-peru-la-categoria-de-aguas-embotelladas-viene-creciendo-a-doble-digito-como-responde-la-empresa-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-27T11:00:01.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-d153ae9576",
+      "titulo": "Gobierno nacional “ahorraría” S/ 352 millones en 2026 por vencimiento de contratos CAS",
+      "url": "https://gestion.pe/economia/cas-gobierno-nacional-ahorraria-s-352-millones-en-2026-por-vencimiento-de-estos-contratos-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-27T10:49:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-a388b93832",
+      "titulo": "Precio del diésel de uso vehicular e industrial se redujo, ¿podrá mantener tendencia?",
+      "url": "https://gestion.pe/economia/precio-del-diesel-de-uso-vehicular-e-industrial-se-redujo-podra-mantener-tendencia-en-el-peru-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-27T10:45:00.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-e26c48b601",
+      "titulo": "Civa y sus planes de crecimiento para el 2027: ¿El Niño le hará cambiar de ruta?",
+      "url": "https://gestion.pe/economia/empresas/civa-empresa-de-transporte-y-sus-planes-de-crecimiento-para-el-2027-el-nino-le-hara-cambiar-de-ruta-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-27T10:40:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
     {
       "id": "la_republica-8205319700",
       "titulo": "Precio del dólar hoy en Perú, domingo 27 de diciembre: revisa el tipo de cambio en bancos y casas de cambio",
@@ -115,15 +187,6 @@
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-27T03:06:00.000Z",
       "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-82cb34a655",
-      "titulo": "Coca- Cola Perú: “Lideramos en gaseosas. En el resto del portafolio tenemos un rol más de ‘challenger’”",
-      "url": "https://elcomercio.pe/economia/dia-1/coca-cola-peru-la-categoria-de-aguas-embotelladas-viene-creciendo-a-doble-digito-como-responde-la-empresa-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-27T01:12:37.000Z",
-      "categoria": "Bolsa y empresas",
       "semaforo": "AMARILLO"
     },
     {
@@ -604,24 +667,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "infobae-a18afc1837",
-      "titulo": "Precio del GNV, GLP, diésel y gasolina en Perú para hoy, sábado 26 de diciembre de 2026",
-      "url": "https://www.infobae.com/peru/2026/12/26/precio-del-gnv-glp-diesel-y-gasolina-en-peru-para-hoy-sabado-26-de-diciembre-de-2026/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-26T12:14:43.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-3999f8db6e",
-      "titulo": "Lluvias torrenciales vuelven a inundar Piura: Zona del Chical se llenó de agua por quinta vez y viviendas se ven afectadas",
-      "url": "https://www.infobae.com/peru/2026/12/26/lluvias-torrenciales-vuelven-a-inundar-piura-zona-del-chical-se-lleno-de-agua-por-quinta-vez-y-viviendas-se-ven-afectadas/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-26T12:08:36.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "andina-0f39119865",
       "titulo": "Año Nuevo 2027: demanda de movilidad a playas del sur podría multiplicarse hasta por diez",
       "url": "https://andina.pe/agencia/noticia-ano-nuevo-2027-demanda-movilidad-a-playas-del-sur-podria-multiplicarse-hasta-diez-1105117.aspx",
@@ -847,15 +892,6 @@
       "semaforo": "VERDE"
     },
     {
-      "id": "gestion-d153ae9576",
-      "titulo": "Gobierno nacional “ahorraría” S/ 352 millones en 2026 por vencimiento de contratos CAS",
-      "url": "https://gestion.pe/economia/cas-gobierno-nacional-ahorraria-s-352-millones-en-2026-por-vencimiento-de-estos-contratos-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-25T16:56:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "andina-43dcbab8ec",
       "titulo": "Adex: reactivación de Chavimochic será clave para el dinamismo agroexportador peruano",
       "url": "https://andina.pe/agencia/noticia-adex-reactivacion-chavimochic-sera-clave-para-dinamismo-agroexportador-peruano-1105084.aspx",
@@ -865,18 +901,18 @@
       "semaforo": "VERDE"
     },
     {
-      "id": "gestion-fd62b371f3",
-      "titulo": "Aeropuerto de Chinchero: MTC lo adjudicaría solo, pero déficit presupuestal amenaza proyecto",
-      "url": "https://gestion.pe/economia/aeropuerto-de-chinchero-mtc-lo-adjudicaria-solo-pero-deficit-presupuestal-amenaza-proyecto-noticia/",
+      "id": "gestion-682b02cb63",
+      "titulo": "Pese a El Niño, 20 de 24 regiones crecerían en 2026, ¿“repetirían el plato” en 2027?",
+      "url": "https://gestion.pe/economia/pese-a-el-nino-20-de-24-regiones-del-peru-crecerian-en-2026-repetirian-el-plato-en-2027-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2026-12-25T15:46:00.000Z",
       "categoria": "Otros",
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-682b02cb63",
-      "titulo": "Pese a El Niño, 20 de 24 regiones crecerían en 2026, ¿“repetirían el plato” en 2027?",
-      "url": "https://gestion.pe/economia/pese-a-el-nino-20-de-24-regiones-del-peru-crecerian-en-2026-repetirian-el-plato-en-2027-noticia/",
+      "id": "gestion-fd62b371f3",
+      "titulo": "Aeropuerto de Chinchero: MTC lo adjudicaría solo, pero déficit presupuestal amenaza proyecto",
+      "url": "https://gestion.pe/economia/aeropuerto-de-chinchero-mtc-lo-adjudicaria-solo-pero-deficit-presupuestal-amenaza-proyecto-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2026-12-25T15:46:00.000Z",
       "categoria": "Otros",
@@ -908,15 +944,6 @@
       "fecha_iso": "2026-12-25T14:38:58.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-b17a97287d",
-      "titulo": "MEF aprueba S/ 90 millones a favor del Minsa para garantizar continuidad de servicios",
-      "url": "https://andina.pe/agencia/noticia-mef-aprueba-s-90-millones-a-favor-del-minsa-para-garantizar-continuidad-servicios-1105072.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-25T14:31:50.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
     },
     {
       "id": "gestion-b80976410e",
@@ -961,33 +988,6 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-12-25T12:43:00.000Z",
       "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-a79c0e5b18",
-      "titulo": "Honor abrirá cuatro tiendas en Perú en 2027: las ciudades en la mira y su Alpha Store",
-      "url": "https://gestion.pe/economia/empresas/honor-ya-tiene-23-tiendas-en-peru-y-va-por-mas-el-formato-que-alista-para-el-2027-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-25T12:00:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-4407736aad",
-      "titulo": "Santander: los autos que recupera por créditos impagos impulsan a NeoAuto, ¿qué viene?",
-      "url": "https://gestion.pe/economia/empresas/marcas-chinas-bajan-el-ticket-de-autos-usados-asi-crecio-casi-50-neoauto-de-santander-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-25T12:00:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-fe78b437dc",
-      "titulo": "Ola de calor: ¿cuánto más pagarás de luz este verano?",
-      "url": "https://elcomercio.pe/economia/la-cuenta-del-calor-calculadora-consumo-electrico-recibo-luz-verano-especdis-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-25T11:48:48.000Z",
-      "categoria": "Otros",
       "semaforo": "AMARILLO"
     }
   ]
