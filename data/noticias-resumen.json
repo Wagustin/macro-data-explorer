@@ -1,11 +1,10 @@
 {
- "actualizado": "2026-12-27T19:33:13.501Z",
+ "actualizado": "2026-12-27T19:46:44.489Z",
  "modelo": "qwen/qwen4-35b-a3b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Sistema eléctrico en emergencia por El Niño",
-   "nota": "La demanda de electricidad se ha disparado en el norte del país y el sistema eléctrico nacional se encuentra en emergencia, lo que eleva los riesgos para las empresas. El regulador advierte que la sobrecarga podría provocar apagones de hasta diez días en algunas zonas, mientras se plantea que empresas adelanten una hora la jornada laboral del sector privado. El uso excesivo de diésel para responder a los picos de demanda encarece la generación eléctrica.",
+   "titulo": "Demanda de electricidad se “dispara” en el norte peruano, ¿qué esperar ahora en el país?",
    "tema": "Energía",
    "empresas": [
     "PETROBC1"
@@ -36,34 +35,28 @@
      "fecha": "2026-12-27T13:18:08.000Z"
     },
     {
-     "titulo": "Emergencia eléctrica nacional: empresas plantean adelantar una hora la jornada en el sector privado, ¿desde cuándo?",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/27/emergencia-electrica-nacional-empresas-plantean-adelantar-una-hora-la-jornada-en-el-sector-privado-desde-cuando/",
-     "fecha": "2026-12-27T12:17:51.000Z"
-    },
-    {
-     "titulo": "Exviceministro Gamio advierte que uso excesivo de diésel encarece la electricidad y propone licitar sistemas de almacenamiento de energía",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/peru/actualidad/exviceministro-gamio-advierte-que-uso-excesivo-de-diesel-encarece-la-electricidad-y-propone-licitar-sistemas-de-almacenamiento-de-energia-noticia-1724014",
-     "fecha": "2026-12-26T20:00:05.000Z"
-    },
-    {
      "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
      "fuente": "La República Economía",
      "url": "https://larepublica.pe/economia/2026/12/24/sheput-advierte-que-sobrecarga-electrica-podria-provocar-apagones-de-hasta-10-dias-en-algunas-zonas-del-pais-hnews-2120952",
      "fecha": "2026-12-26T18:30:18.000Z"
+    },
+    {
+     "titulo": "Emergencia eléctrica nacional: empresas plantean adelantar una hora la jornada en el sector privado, ¿desde cuándo?",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/27/emergencia-electrica-nacional-empresas-plantean-adelantar-una-hora-la-jornada-en-el-sector-privado-desde-cuando/",
+     "fecha": "2026-12-27T12:17:51.000Z"
     }
    ],
    "revision": {
-    "modelo": null,
-    "ok": null,
-    "motivo": "revisor no disponible"
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": false,
+    "motivo": "La nota añade que el operador advierte sobre los apagones, cuando el titular 68 menciona que lo advierte Sheput."
    }
   },
   {
-   "titulo": "Petroperú enfrenta exigencias del TC y planea austeridad",
-   "nota": "El Tribunal Constitucional defendió el dictamen de reorganización de Petroperú, aunque impuso condiciones para otorgar futuros respaldos financieros a la empresa. Por otro lado, Petroperú estableció nuevas reglas de austeridad que regirán durante el año 2027.",
-   "tema": "Dólar y BCRP",
+   "titulo": "Petroperú ante el Tribunal Constitucional y plan de austeridad",
+   "nota": "El Tribunal Constitucional defendió el derecho de reorganización de Petroperú, pero impuso condiciones para futuros salvavidas a la empresa. En paralelo, Petroperú fijó reglas de austeridad para el 2027 que definirán qué áreas se ajustarán.",
+   "tema": "Economía y fiscal",
    "empresas": [
     "PETROBC1"
    ],
@@ -88,60 +81,8 @@
    }
   },
   {
-   "titulo": "Inversión privada crece a tasas de dos dígitos",
-   "nota": "El Banco de Crédito del Perú reportó que la inversión privada crece a tasas de dos dígitos y mantendría el dinamismo en los próximos años. En el frente minero, el empleo en minería acumula ocho meses de expansión tras crecer 7,3% en octubre.",
-   "tema": "Bolsa y empresas",
-   "empresas": [
-    "BAP"
-   ],
-   "fuentes": [
-    {
-     "titulo": "BCP: inversión privada crece a tasas de 2 dígitos y mantendría dinamismo en próximos años",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-bcp-inversion-privada-crece-a-tasas-2-digitos-y-mantendria-dinamismo-proximos-anos-1104564.aspx",
-     "fecha": "2026-12-27T15:58:30.000Z"
-    },
-    {
-     "titulo": "Perú: empleo en minería acumula ocho meses de expansión tras crecer 7.3% en octubre",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-peru-empleo-mineria-acumula-ocho-meses-expansion-tras-crecer-73-octubre-1105213.aspx",
-     "fecha": "2026-12-27T16:24:52.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Cobre ante déficit de inversión minera global",
-   "nota": "El precio del cobre se enfrenta a un déficit de inversión minera de 332.000 millones de dólares a nivel global. Se proyecta qué le espera al Perú en ingresos tributarios en 2027, considerando el impacto de El Niño y el precio de los metales.",
-   "tema": "Minería y metales",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Precio del cobre se enfrenta a un déficit de inversión minera de US$332.000 millones",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/precio-del-cobre-se-enfrenta-a-un-deficit-de-inversion-minera-de-us332000-millones-noticia/",
-     "fecha": "2026-12-26T23:18:58.000Z"
-    },
-    {
-     "titulo": "¿Qué le espera al Perú en ingresos tributarios en el 2027? Así influirá El niño y el precio de los metales",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/recaudacion-tributaria-que-se-espera-para-el-2027-y-que-factores-se-deben-considerar-noticia/",
-     "fecha": "2026-12-27T11:00:01.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "MEF prepara bonos y medidas frente a El Niño",
-   "nota": "El Ministerio de Economía y Finanzas presentó cinco bonos y otras tres medidas para enfrentar el impacto de El Niño, y no descartó ampliar el presupuesto si el fenómeno resulta mayor. La ejecución de presupuesto para obras de prevención frente a El Niño debe ir acompañada de una fiscalización activa, según señaló el exministro Luis Miguel Castilla.",
+   "titulo": "MEF prepara bonos y medidas frente al impacto de El Niño",
+   "nota": "El Ministerio de Economía no descarta ampliar el presupuesto si el Fenómeno El Niño genera un impacto mayor al previsto. La cartera ya presentó cinco bonos y otras tres medidas para enfrentar el golpe económico que dejaría el fenómeno.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
@@ -156,12 +97,51 @@
      "fuente": "Gestión",
      "url": "https://gestion.pe/economia/mef-contra-el-nino-las-cuatro-medidas-para-enfrentar-el-golpe-del-fenomeno-climatico-noticia/",
      "fecha": "2026-12-26T20:50:00.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Precio del cobre se enfrenta a un déficit de inversión minera de US$332.000 millones",
+   "tema": "Minería y metales",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Precio del cobre se enfrenta a un déficit de inversión minera de US$332.000 millones",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/precio-del-cobre-se-enfrenta-a-un-deficit-de-inversion-minera-de-us332000-millones-noticia/",
+     "fecha": "2026-12-26T23:18:58.000Z"
     },
     {
-     "titulo": "Luis Miguel Castilla dice que ejecución de presupuesto para obras frente a 'El Niño' debe estar acompañada de una fiscalización activa",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/peru/actualidad/luis-miguel-castilla-dice-que-ejecucion-de-presupuesto-para-obras-frente-a-el-nino-debe-estar-acompanada-de-una-fiscalizacion-activa-noticia-1724558",
-     "fecha": "2026-12-27T16:45:22.000Z"
+     "titulo": "Perú: empleo en minería acumula ocho meses de expansión tras crecer 7.3% en octubre",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-peru-empleo-mineria-acumula-ocho-meses-expansion-tras-crecer-73-octubre-1105213.aspx",
+     "fecha": "2026-12-27T16:24:52.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": false,
+    "motivo": "El titular dice que el precio del cobre se enfrenta a un déficit, pero la nota afirma incorrectamente que el déficit afecta el precio del cobre, añadiendo una relación causal no presente en la fuente."
+   }
+  },
+  {
+   "titulo": "Inversión privada crece a tasas de dos dígitos según BCP",
+   "nota": "El Banco de Crédito del Perú reportó que la inversión privada crece a tasas de dos dígitos y mantendría ese dinamismo en los próximos años, una señal relevante para la actividad económica del país.",
+   "tema": "Bolsa y empresas",
+   "empresas": [
+    "BAP"
+   ],
+   "fuentes": [
+    {
+     "titulo": "BCP: inversión privada crece a tasas de 2 dígitos y mantendría dinamismo en próximos años",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-bcp-inversion-privada-crece-a-tasas-2-digitos-y-mantendria-dinamismo-proximos-anos-1104564.aspx",
+     "fecha": "2026-12-27T15:58:30.000Z"
     }
    ],
    "revision": {
