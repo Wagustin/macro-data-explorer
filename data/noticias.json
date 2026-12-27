@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-27T19:45:36.827Z",
+  "actualizado": "2026-12-27T22:15:49.714Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,12 +24,12 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 38
+      "items": 37
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 24
+      "items": 26
     },
     "rpp": {
       "nombre": "RPP Noticias",
@@ -39,17 +39,17 @@
     "la_republica": {
       "nombre": "La República Economía",
       "ok": true,
-      "items": 8
+      "items": 7
     },
     "infobae": {
       "nombre": "Infobae Perú",
       "ok": true,
-      "items": 21
+      "items": 20
     },
     "semana_economica": {
       "nombre": "Semana Económica",
-      "ok": true,
-      "items": 15
+      "ok": false,
+      "items": 0
     },
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
@@ -63,6 +63,123 @@
     }
   },
   "noticias": [
+    {
+      "id": "gestion-68d0353297",
+      "titulo": "Petroperú: TC “defiende” DU de reorganización, pero pone condiciones para futuros “salvavidas”",
+      "url": "https://gestion.pe/economia/petroperu-tc-defiende-decreto-de-urgencia-que-reorganizo-a-petrolera-pero-pone-condiciones-para-futuros-salvavidas-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-27T21:54:00.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-a0617c8d27",
+      "titulo": "Cuba agradece el apoyo internacional ante una eventual agresión militar de EE. UU.: \"No tendría justificación ni legitimidad\"",
+      "url": "https://rpp.pe/mundo/actualidad/cuba-agradece-el-apoyo-internacional-ante-una-eventual-agresion-militar-de-ee-uu-no-tendria-justificacion-ni-legitimidad-noticia-1724591",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-27T21:48:50.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-2edcb24977",
+      "titulo": "Países del Caribe ofrecen mediar tensiones de EE.UU. contra Cuba para evitar intervención militar",
+      "url": "https://www.bloomberglinea.com/latinoamerica/paises-del-caribe-ofrecen-mediar-tensiones-de-eeuu-contra-cuba-para-evitar-intervencion-militar/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-27T21:24:30.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-603ab26013",
+      "titulo": "Exportación de bebidas alcohólicas superan los US$14 millones: vino peruano dispara sus ventas al exterior en 150%",
+      "url": "https://www.infobae.com/peru/2026/12/27/exportacion-de-bebidas-alcoholicas-superan-los-us14-millones-vino-peruano-dispara-sus-ventas-al-exterior-en-150/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-27T21:22:20.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-fac4bf83a4",
+      "titulo": "Traslado de feriados al lunes afectará a un grupo de trabajadores, ¿a quiénes?",
+      "url": "https://gestion.pe/economia/management-empleo/traslado-de-feriados-al-lunes-afectara-a-un-grupo-de-trabajadores-a-quienes-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-27T21:22:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-eed7c79d5c",
+      "titulo": "El Niño pone a prueba acceso a bebidas: bodegas esperan incluso más de una semana por pedidos",
+      "url": "https://gestion.pe/economia/el-nino-pone-a-prueba-acceso-a-bebidas-bodegas-esperan-incluso-mas-de-una-semana-por-pedidos-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-27T21:19:27.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-a52cae9c89",
+      "titulo": "Lima tiene más papa que en los últimos 10 años: ¿por qué los precios empiezan a subir?",
+      "url": "https://gestion.pe/economia/lima-tiene-mas-papa-que-en-los-ultimos-10-anos-por-que-los-precios-empiezan-a-subir-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-27T21:18:42.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-8a35019bcc",
+      "titulo": "Osiptel aplicará medidas extraordinarias en 279 distritos ante impacto de El Niño",
+      "url": "https://elcomercio.pe/economia/peru/osiptel-aplicara-medidas-extraordinarias-en-279-distritos-ante-impacto-de-el-nino-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-27T21:09:31.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-e927fd7abc",
+      "titulo": "Sistema eléctrico en emergencia: ¿qué efectos tendrá en los usuarios y empresas?",
+      "url": "https://gestion.pe/economia/sistema-electrico-es-declarado-en-emergencia-que-efectos-tendra-en-los-usuarios-y-empresas-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-27T20:42:00.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-66f960eeb9",
+      "titulo": "Gobierno otorgará subsidio de S/4 por galón a transportistas fluviales de cinco regiones",
+      "url": "https://larepublica.pe/economia/2026/12/27/gobierno-otorgara-subsidio-de-s4-por-galon-a-transportistas-fluviales-de-cinco-regioneshnews-2118204",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-27T20:36:07.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-4db035b3e8",
+      "titulo": "Aeropuerto Jorge Chávez subirá sus tarifas, ¿quiénes serán los afectados?",
+      "url": "https://elcomercio.pe/economia/peru/aeropuerto-jorge-chavez-subira-sus-tarifas-quienes-seran-los-afectados-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-27T20:30:48.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-cf26a39719",
+      "titulo": "Ejecutivo anuncia subsidio de S/4 por galón para transportistas fluviales de la selva",
+      "url": "https://elcomercio.pe/economia/gobierno-anuncia-subsidio-de-s4-por-galon-para-transportistas-fluviales-de-la-selva-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-27T20:10:26.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-cfcea50ac4",
+      "titulo": "El Niño: los alimentos que podrían encarecerse recién en 2027 y 2028",
+      "url": "https://gestion.pe/economia/el-nino-estos-son-los-alimentos-que-importa-el-peru-que-podrian-encarecerse-recien-en-2027-y-2028-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-27T19:57:23.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
     {
       "id": "gestion-a388b93832",
       "titulo": "Precio del diésel de uso vehicular e industrial se redujo, ¿podrá mantener tendencia?",
@@ -115,24 +232,6 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-12-27T19:06:57.000Z",
       "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-cfcea50ac4",
-      "titulo": "El Niño: los alimentos que podrían encarecerse recién en 2027 y 2028",
-      "url": "https://gestion.pe/economia/el-nino-estos-son-los-alimentos-que-importa-el-peru-que-podrian-encarecerse-recien-en-2027-y-2028-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-27T19:03:42.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-68d0353297",
-      "titulo": "Petroperú: TC “defiende” DU de reorganización, pero pone condiciones para futuros “salvavidas”",
-      "url": "https://gestion.pe/economia/petroperu-tc-defiende-decreto-de-urgencia-que-reorganizo-a-petrolera-pero-pone-condiciones-para-futuros-salvavidas-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-27T19:00:17.000Z",
-      "categoria": "Dólar y BCRP",
       "semaforo": "AMARILLO"
     },
     {
@@ -370,24 +469,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-e927fd7abc",
-      "titulo": "Sistema eléctrico en emergencia: ¿qué efectos tendrá en los usuarios y empresas?",
-      "url": "https://gestion.pe/economia/sistema-electrico-es-declarado-en-emergencia-que-efectos-tendra-en-los-usuarios-y-empresas-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-27T13:42:17.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-fac4bf83a4",
-      "titulo": "Traslado de feriados al lunes afectará a un grupo de trabajadores, ¿a quiénes?",
-      "url": "https://gestion.pe/economia/management-empleo/traslado-de-feriados-al-lunes-afectara-a-un-grupo-de-trabajadores-a-quienes-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-27T13:22:33.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "infobae-7dbe058869",
       "titulo": "Por qué Perú recurrirá al diésel para responder a los picos de demanda eléctrica provocados por el fenómeno El Niño",
       "url": "https://www.infobae.com/peru/2026/12/27/por-que-peru-recurrira-al-diesel-para-responder-a-los-picos-de-demanda-electrica-provocados-por-el-fenomeno-el-nino/",
@@ -523,24 +604,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "infobae-933a754d7f",
-      "titulo": "Empleo en Lima a fines de 2026: qué sectores crecieron y cuánto ganaron los trabajadores",
-      "url": "https://www.infobae.com/peru/2026/12/27/empleo-en-lima-a-fines-de-2026-que-sectores-crecieron-y-cuanto-ganaron-los-trabajadores/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-27T00:44:56.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-fee08c9455",
-      "titulo": "LINK del bono FEN de S/200: cómo saber si eres beneficiario del apoyo económico con tu DNI",
-      "url": "https://www.infobae.com/peru/2026/12/24/bono-fen-de-s200-link-ya-se-puede-consultar-con-dni-para-saber-si-cobraras/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-27T00:02:10.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "el_comercio-64ee4cae28",
       "titulo": "Mercado de vehículos livianos crecería más de 40% al cierre del año: ¿Qué marcas lideran y qué se espera para el 2027?",
       "url": "https://elcomercio.pe/economia/mercado-de-vehiculos-livianos-cerraria-el-ano-con-un-crecimiento-superior-al-40-que-se-espera-para-el-2027-noticia/",
@@ -622,15 +685,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-a52cae9c89",
-      "titulo": "Lima tiene más papa que en los últimos 10 años: ¿por qué los precios empiezan a subir?",
-      "url": "https://gestion.pe/economia/lima-tiene-mas-papa-que-en-los-ultimos-10-anos-por-que-los-precios-empiezan-a-subir-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-26T19:58:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-fcdb272cb9",
       "titulo": "Chavimochic alista adjudicación total en 2027: da paso clave con presa y esto es lo que viene",
       "url": "https://gestion.pe/economia/chavimochic-da-paso-con-presa-palo-redondo-mientras-se-alista-para-adjudicacion-total-en-el-2027-lo-que-viene-en-peru-segun-el-midagri-noticia/",
@@ -665,15 +719,6 @@
       "fecha_iso": "2026-12-26T19:00:00.000Z",
       "categoria": "Otros",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "gestion-eed7c79d5c",
-      "titulo": "El Niño pone a prueba acceso a bebidas: bodegas esperan incluso más de una semana por pedidos",
-      "url": "https://gestion.pe/economia/el-nino-pone-a-prueba-acceso-a-bebidas-bodegas-esperan-incluso-mas-de-una-semana-por-pedidos-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-26T18:54:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
     },
     {
       "id": "la_republica-6e65928651",
@@ -847,15 +892,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "andina-0f39119865",
-      "titulo": "Año Nuevo 2027: demanda de movilidad a playas del sur podría multiplicarse hasta por diez",
-      "url": "https://andina.pe/agencia/noticia-ano-nuevo-2027-demanda-movilidad-a-playas-del-sur-podria-multiplicarse-hasta-diez-1105117.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-26T12:03:46.000Z",
-      "categoria": "Otros",
-      "semaforo": "VERDE"
-    },
-    {
       "id": "el_comercio-24fea26882",
       "titulo": "La inclusión social: el desafío que el Gobierno no puede esquivar",
       "url": "https://elcomercio.pe/economia/opinion/la-inclusion-social-el-desafio-que-el-gobierno-no-puede-esquivar-por-paola-bustamante-opinion-hagase-instituto-noticia/",
@@ -928,47 +964,11 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-150c54b535",
-      "titulo": "Utilidades, licencias y feriados, los cambios laborales que podrían aprobarse el 2027",
-      "url": "https://gestion.pe/economia/management-empleo/utilidades-licencias-y-feriados-los-cambios-laborales-que-podrian-aprobarse-el-2027-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-25T21:38:00.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "el_comercio-b7ac8b2a5a",
       "titulo": "Minem inicia masificación del gas natural en Ayacucho con proyecto que beneficiará inicialmente a más de 62 mil habitantes",
       "url": "https://elcomercio.pe/economia/peru/minem-inicia-masificacion-del-gas-natural-en-ayacucho-con-proyecto-que-beneficiara-inicialmente-a-mas-de-62-mil-habitantes-l-ultimas-noticia/",
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-25T21:33:56.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-39b2cc4721",
-      "titulo": "BCR pone en circulación moneda de S/1 alusiva a la Cultura de Lima de la serie “Cerámica Precolombina Peruana”",
-      "url": "https://elcomercio.pe/economia/peru/bcr-pone-en-circulacion-moneda-de-s1-alusiva-a-la-cultura-de-lima-de-la-serie-ceramica-precolombina-peruana-l-ultimas-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-25T20:49:28.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "la_republica-7c83395ebe",
-      "titulo": "Trabajadores de aplicativos: MTPE prepara proyecto de ley para regular sus condiciones laborales",
-      "url": "https://larepublica.pe/economia/2026/12/25/trabajadores-de-aplicativos-mtpe-prepara-proyecto-de-ley-para-regular-sus-condiciones-laborales-hnews-637400",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-12-25T20:09:05.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "la_republica-1e4c4b56bc",
-      "titulo": "Petroperú busca reordenar deuda con vencimientos en 2028 y elevar producción de Talara hasta 85.000 barriles diarios",
-      "url": "https://larepublica.pe/economia/2026/12/25/petroperu-busca-reordenar-deuda-con-vencimientos-en-2028-y-elevar-produccion-de-talara-hasta-85000-barriles-diarios-hnews-1217750",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-12-25T20:03:45.000Z",
       "categoria": "Energía",
       "semaforo": "AMARILLO"
     }

@@ -1,15 +1,48 @@
 {
- "actualizado": "2026-12-27T19:46:44.489Z",
+ "actualizado": "2026-12-27T22:16:16.653Z",
  "modelo": "qwen/qwen4-35b-a3b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Demanda de electricidad se “dispara” en el norte peruano, ¿qué esperar ahora en el país?",
+   "titulo": "Petroperú: TC “defiende” DU de reorganización, pero pone condiciones para futuros “salvavidas”",
+   "tema": "Bolsa y empresas",
+   "empresas": [
+    "PETROBC1"
+   ],
+   "fuentes": [
+    {
+     "titulo": "Petroperú: TC “defiende” DU de reorganización, pero pone condiciones para futuros “salvavidas”",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/petroperu-tc-defiende-decreto-de-urgencia-que-reorganizo-a-petrolera-pero-pone-condiciones-para-futuros-salvavidas-noticia/",
+     "fecha": "2026-12-27T21:54:00.000Z"
+    },
+    {
+     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
+     "fecha": "2026-12-26T20:53:00.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": false,
+    "motivo": "El texto confunde al Tribunal Constitucional (TC) con un inexistente Tribunal de Reorganización y añade detalles sobre salvavidas financieros que no figuran textualmente en los titulares proporcionados."
+   }
+  },
+  {
+   "titulo": "Emergencia eléctrica nacional por El Niño presiona a empresas",
+   "nota": "El sistema eléctrico enfrenta una emergencia por el aumento de la demanda, especialmente en el norte del país. Sheput advirtió que la sobrecarga podría provocar apagones de hasta 10 días en algunas zonas. Empresas del sector privado plantean adelantar una hora la jornada laboral para responder a los picos de demanda.",
    "tema": "Energía",
    "empresas": [
     "PETROBC1"
    ],
    "fuentes": [
+    {
+     "titulo": "Sistema eléctrico en emergencia: ¿qué efectos tendrá en los usuarios y empresas?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/sistema-electrico-es-declarado-en-emergencia-que-efectos-tendra-en-los-usuarios-y-empresas-noticia/",
+     "fecha": "2026-12-27T20:42:00.000Z"
+    },
     {
      "titulo": "Demanda de electricidad se “dispara” en el norte peruano, ¿qué esperar ahora en el país?",
      "fuente": "Gestión",
@@ -23,55 +56,22 @@
      "fecha": "2026-12-27T18:38:55.000Z"
     },
     {
-     "titulo": "Sistema eléctrico en emergencia: ¿qué efectos tendrá en los usuarios y empresas?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/sistema-electrico-es-declarado-en-emergencia-que-efectos-tendra-en-los-usuarios-y-empresas-noticia/",
-     "fecha": "2026-12-27T13:42:17.000Z"
-    },
-    {
      "titulo": "Por qué Perú recurrirá al diésel para responder a los picos de demanda eléctrica provocados por el fenómeno El Niño",
      "fuente": "Infobae Perú",
      "url": "https://www.infobae.com/peru/2026/12/27/por-que-peru-recurrira-al-diesel-para-responder-a-los-picos-de-demanda-electrica-provocados-por-el-fenomeno-el-nino/",
      "fecha": "2026-12-27T13:18:08.000Z"
     },
     {
-     "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/24/sheput-advierte-que-sobrecarga-electrica-podria-provocar-apagones-de-hasta-10-dias-en-algunas-zonas-del-pais-hnews-2120952",
-     "fecha": "2026-12-26T18:30:18.000Z"
-    },
-    {
      "titulo": "Emergencia eléctrica nacional: empresas plantean adelantar una hora la jornada en el sector privado, ¿desde cuándo?",
      "fuente": "Infobae Perú",
      "url": "https://www.infobae.com/peru/2026/12/27/emergencia-electrica-nacional-empresas-plantean-adelantar-una-hora-la-jornada-en-el-sector-privado-desde-cuando/",
      "fecha": "2026-12-27T12:17:51.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": false,
-    "motivo": "La nota añade que el operador advierte sobre los apagones, cuando el titular 68 menciona que lo advierte Sheput."
-   }
-  },
-  {
-   "titulo": "Petroperú ante el Tribunal Constitucional y plan de austeridad",
-   "nota": "El Tribunal Constitucional defendió el derecho de reorganización de Petroperú, pero impuso condiciones para futuros salvavidas a la empresa. En paralelo, Petroperú fijó reglas de austeridad para el 2027 que definirán qué áreas se ajustarán.",
-   "tema": "Economía y fiscal",
-   "empresas": [
-    "PETROBC1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "Petroperú: TC “defiende” DU de reorganización, pero pone condiciones para futuros “salvavidas”",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/petroperu-tc-defiende-decreto-de-urgencia-que-reorganizo-a-petrolera-pero-pone-condiciones-para-futuros-salvavidas-noticia/",
-     "fecha": "2026-12-27T19:00:17.000Z"
     },
     {
-     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
-     "fecha": "2026-12-26T20:53:00.000Z"
+     "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/24/sheput-advierte-que-sobrecarga-electrica-podria-provocar-apagones-de-hasta-10-dias-en-algunas-zonas-del-pais-hnews-2120952",
+     "fecha": "2026-12-26T18:30:18.000Z"
     }
    ],
    "revision": {
@@ -81,8 +81,8 @@
    }
   },
   {
-   "titulo": "MEF prepara bonos y medidas frente al impacto de El Niño",
-   "nota": "El Ministerio de Economía no descarta ampliar el presupuesto si el Fenómeno El Niño genera un impacto mayor al previsto. La cartera ya presentó cinco bonos y otras tres medidas para enfrentar el golpe económico que dejaría el fenómeno.",
+   "titulo": "MEF prepara bonos y medidas presupuestales frente a El Niño",
+   "nota": "El Ministerio de Economía y Finanzas no descarta ampliar el presupuesto si el fenómeno El Niño tiene un mayor impacto sobre la economía. Se han anunciado cinco bonos y otras tres medidas para enfrentar el golpe, incluyendo un subsidio de cuatro soles por galón para transportistas fluviales de cinco regiones de la selva.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
@@ -97,6 +97,18 @@
      "fuente": "Gestión",
      "url": "https://gestion.pe/economia/mef-contra-el-nino-las-cuatro-medidas-para-enfrentar-el-golpe-del-fenomeno-climatico-noticia/",
      "fecha": "2026-12-26T20:50:00.000Z"
+    },
+    {
+     "titulo": "Gobierno otorgará subsidio de S/4 por galón a transportistas fluviales de cinco regiones",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/27/gobierno-otorgara-subsidio-de-s4-por-galon-a-transportistas-fluviales-de-cinco-regioneshnews-2118204",
+     "fecha": "2026-12-27T20:36:07.000Z"
+    },
+    {
+     "titulo": "Ejecutivo anuncia subsidio de S/4 por galón para transportistas fluviales de la selva",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/gobierno-anuncia-subsidio-de-s4-por-galon-para-transportistas-fluviales-de-la-selva-ultimas-noticia/",
+     "fecha": "2026-12-27T20:10:26.000Z"
     }
    ],
    "revision": {
@@ -115,23 +127,17 @@
      "fuente": "El Comercio Economía",
      "url": "https://elcomercio.pe/economia/precio-del-cobre-se-enfrenta-a-un-deficit-de-inversion-minera-de-us332000-millones-noticia/",
      "fecha": "2026-12-26T23:18:58.000Z"
-    },
-    {
-     "titulo": "Perú: empleo en minería acumula ocho meses de expansión tras crecer 7.3% en octubre",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-peru-empleo-mineria-acumula-ocho-meses-expansion-tras-crecer-73-octubre-1105213.aspx",
-     "fecha": "2026-12-27T16:24:52.000Z"
     }
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
     "ok": false,
-    "motivo": "El titular dice que el precio del cobre se enfrenta a un déficit, pero la nota afirma incorrectamente que el déficit afecta el precio del cobre, añadiendo una relación causal no presente en la fuente."
+    "motivo": "El texto contiene una palabra en otro idioma (缺口)."
    }
   },
   {
-   "titulo": "Inversión privada crece a tasas de dos dígitos según BCP",
-   "nota": "El Banco de Crédito del Perú reportó que la inversión privada crece a tasas de dos dígitos y mantendría ese dinamismo en los próximos años, una señal relevante para la actividad económica del país.",
+   "titulo": "Inversión privada crece a dos dígitos según BCP",
+   "nota": "El Banco de Crédito del Perú señala que la inversión privada crece a tasas de dos dígitos y mantendría su dinamismo en los próximos años, lo que constituye una señal positiva para la actividad económica del país.",
    "tema": "Bolsa y empresas",
    "empresas": [
     "BAP"
@@ -142,6 +148,25 @@
      "fuente": "Agencia Andina",
      "url": "https://andina.pe/agencia/noticia-bcp-inversion-privada-crece-a-tasas-2-digitos-y-mantendria-dinamismo-proximos-anos-1104564.aspx",
      "fecha": "2026-12-27T15:58:30.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Mineras pagarán por uso de agua en zonas con escasez",
+   "nota": "A partir de 2027, las empresas mineras deberán pagar hasta 0,3966 soles por metro cúbico de agua en zonas del país que enfrenten escasez de este recurso.",
+   "tema": "Minería y metales",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Mineras pagarán hasta S/0,3966 por metro cúbico de agua en zonas con escasez desde 2027",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/27/mineras-pagaran-hasta-s03966-por-metro-cubico-de-agua-en-zonas-con-escasez-desde-2027/",
+     "fecha": "2026-12-27T17:08:29.000Z"
     }
    ],
    "revision": {
