@@ -1,11 +1,13 @@
 // Shared LLM call for the daily jobs. Writer chain: NVIDIA NIM models in NIM_MODELOS order (Qwen4 35B A3B
 // first, since the 16-Dec-2026 eval: 35/48 guards at ~2.5 s median vs 30/48 and timeouts for Nemotron Ultra),
-// then Google Gemini (2.5/2.0 flash first) as the last resort. Returns parsed JSON or null.
+// then Nemotron Super and Lightning, then Google Gemini (2.5/2.0 flash first) as the last resort. Returns parsed JSON or null.
+// Probe of 27-Dec-2026: Ultra answered 404; MiniMax, Bolt, GLM, Kimi and Step timed out; Super and
+// Lightning approved an invented fact when reviewing, so they write but never review.
 // REVISORES is the second-opinion list used by modelosRevisor() / revisarNIM(). askNIM() is the single-model
 // NIM call (no fallback) for callers that must pin one model.
 // Env: NVIDIA_API_KEY, GEMINI_API_KEY (either is enough), NIM_REVIEW_MODEL (optional reviewer, tried first).
-export const NIM_MODELOS = ["qwen/qwen4-35b-a3b", "nvidia/nemotron-3-ultra-550b-a55b", "minimaxai/minimax-m3.1-flash"];
-export const REVISORES = ["nvidia/nemotron-3-ultra-550b-a55b", "minimaxai/minimax-m3.1-flash", "qwen/qwen4-35b-a3b"];
+export const NIM_MODELOS = ["qwen/qwen4-35b-a3b", "nvidia/nemotron-3.5-super-vl-120b-a12b", "nvidia/nemotron-3.5-lightning-30b-a3b"];
+export const REVISORES = ["qwen/qwen4-35b-a3b"];
 const GEMINI_FIRST = ["models/gemini-2.5-flash", "models/gemini-2.5-flash-lite", "models/gemini-2.0-flash", "models/gemini-2.0-flash-lite"];
 
 function parseJson(text) {
@@ -75,8 +77,8 @@ export function modelosRevisor({ excluir } = {}) {
 
 // Second-opinion review. Returns { modelo, ok, motivo } from the first reviewer that answers with a boolean
 // `ok`, or null when none answered. NIM reviewers first; with `gemini: true` Gemini is the last resort, never
-// when Gemini wrote the text (excluir starts with "Gemini"). Since 16-Dec-2026 only Nemotron Ultra ever
-// answered as reviewer (MiniMax: timeouts and 429 in every run), so when Ultra writes no NIM reviewer is left.
+// when Gemini wrote the text (excluir starts with "Gemini"). Qwen is the only NIM reviewer, so when it writes
+// Gemini reviews.
 export async function revisarNIM(prompt, { excluir, timeoutMs = 30000, maxTokens = 1000, gemini = false } = {}) {
   const leer = (res) => (typeof res?.out?.ok === "boolean" ? { modelo: res.model, ok: res.out.ok, motivo: String(res.out.motivo || "") } : null);
   if (process.env.NVIDIA_API_KEY) {

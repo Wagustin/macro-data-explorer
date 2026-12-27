@@ -18,9 +18,8 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..
 // Qwen4 primero (eval 16-dic con el banco del dólar: 35/48 guardas, mediana 2,5 s; Nemotron Ultra 30/48 con timeouts).
 const MODELO_POR_DEFECTO = "qwen/qwen4-35b-a3b";
 const MODELOS_FALLBACK = [
-  "nvidia/nemotron-3-ultra-550b-a55b",
   "nvidia/nemotron-3.5-super-vl-120b-a12b",
-  "minimaxai/minimax-m3.1-flash"
+  "nvidia/nemotron-3.5-lightning-30b-a3b"
 ];
 const URL_CHAT = "https://integrate.api.nvidia.com/v1/chat/completions";
 const URL_MODELOS = "https://integrate.api.nvidia.com/v1/models";

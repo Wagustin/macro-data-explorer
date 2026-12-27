@@ -5,7 +5,7 @@
 El **reparador** es un workflow de GitHub Actions (`.github/workflows/reparar.yml`) que el vigía lanza cuando detecta un fallo de **código** (no pasajero) en CI u otros workflows. Su función es:
 
 1. Recoger el contexto del fallo (logs, archivos relevantes)
-2. Pedir a un modelo de NVIDIA NIM (Qwen4; respaldos Nemotron y MiniMax) un parche **mínimo**
+2. Pedir a un modelo de NVIDIA NIM (Qwen4; respaldos Nemotron Super y Lightning) un parche **mínimo**
 3. Validar el diff contra barreras duras
 4. Si pasa todo: aplicar, testear, commitear y abrir un **PR**. El reparador **no fusiona ni relanza nada**: el PR espera a la revisión de una persona
 5. Si no pasa: salir limpio con resumen «sin reparación: <motivo>»
@@ -45,9 +45,8 @@ Antes de actuar, cuenta las reparaciones de las últimas 24 h: commits de `main`
 
 ### Modelo y fallbacks
 - Modelo principal: `qwen/qwen4-35b-a3b` (variable `REPARADOR_MODELO`). Evaluación del 16-dic-2026 con el banco del dólar: Qwen4 35/48 guardas y mediana 2,5 s; Nemotron Ultra 30/48 con timeouts.
-- Fallback 1: `nvidia/nemotron-3-ultra-550b-a55b`
-- Fallback 2: `nvidia/nemotron-3.5-super-vl-120b-a12b`
-- Fallback 3: `minimaxai/minimax-m3.1-flash`
+- Fallback 1: `nvidia/nemotron-3.5-super-vl-120b-a12b`
+- Fallback 2: `nvidia/nemotron-3.5-lightning-30b-a3b`
 - Verifica IDs existentes con `GET /v1/models` antes de usar
 - Temperature 0.1, max_tokens 4000, `chat_template_kwargs: { enable_thinking: false }` para Nemotron y Qwen; timeout de 180 s por llamada.
 

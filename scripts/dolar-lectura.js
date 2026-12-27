@@ -842,7 +842,7 @@ Rechaza (ok=false) si: (a) añade hechos, cifras, fechas, causas o nombres que n
 Devuelve SOLO este JSON: {"ok": true|false, "motivo": "si ok es false, una frase; si no, cadena vacía"}`;
 }
 
-export const MODELO_EXPLICACION = process.env.DOLAR_EXPLICACION_MODELO || "nvidia/nemotron-3-ultra-550b-a55b";
+export const MODELO_EXPLICACION = process.env.DOLAR_EXPLICACION_MODELO || "qwen/qwen4-35b-a3b";
 
 // Devuelve la explicación del modelo ya guardada y revisada, o null (el llamador usa la determinista).
 export async function explicacionModelo(hechos, opciones = {}) {

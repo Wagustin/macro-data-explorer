@@ -7,7 +7,7 @@ import { NIM_MODELOS, REVISORES } from "./llm.js";
 const CATALOGO = "https://integrate.api.nvidia.com/v1/models";
 // Modelo por defecto de la lectura del dólar (MODELO_EXPLICACION en dolar-lectura.js). Va copiado
 // aquí porque importar dolar-lectura.js arrastra otros módulos del boletín.
-const MODELO_EXPLICACION_DOLAR = "nvidia/nemotron-3-ultra-550b-a55b";
+const MODELO_EXPLICACION_DOLAR = "qwen/qwen4-35b-a3b";
 
 // Modelos de `usados` que no aparecen en el catálogo (sin repetir).
 export function modelosFaltantes(catalogIds, usados) {

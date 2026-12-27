@@ -100,20 +100,16 @@ test("revisarNIM: si el primer revisor da 404 responde el siguiente; sin el excl
     return new Response(JSON.stringify({ choices: [{ message: { content: '{"ok":true,"motivo":""}' } }] }), { status: 200 });
   };
   try {
+    process.env.NIM_REVIEW_MODEL = "nvidia/nemotron-3-ultra-550b-a55b";
     const res = await conClaves(() => revisarNIM("prompt"));
-    assert.deepEqual(res, { modelo: "minimaxai/minimax-m3.1-flash", ok: true, motivo: "" });
-    assert.deepEqual(cuerpos.map((c) => c.model), ["nvidia/nemotron-3-ultra-550b-a55b", "minimaxai/minimax-m3.1-flash"]);
-
-    cuerpos.length = 0;
-    const solo = await conClaves(() => revisarNIM("prompt", { excluir: "nvidia/nemotron-3-ultra-550b-a55b" }));
-    assert.equal(solo.modelo, "minimaxai/minimax-m3.1-flash");
-
-    // Sin minimax, el 404 de nemotron deja a qwen como revisor: su cuerpo no lleva thinking
-    cuerpos.length = 0;
-    const conQwen = await conClaves(() => revisarNIM("prompt", { excluir: "minimaxai/minimax-m3.1-flash" }));
-    assert.equal(conQwen.modelo, "qwen/qwen4-35b-a3b");
+    assert.deepEqual(res, { modelo: "qwen/qwen4-35b-a3b", ok: true, motivo: "" });
     assert.deepEqual(cuerpos.map((c) => c.model), ["nvidia/nemotron-3-ultra-550b-a55b", "qwen/qwen4-35b-a3b"]);
     assert.equal("thinking" in cuerpos[1], false);
+
+    // Si redactó Qwen no queda otro revisor de NIM
+    cuerpos.length = 0;
+    assert.equal(await conClaves(() => revisarNIM("prompt", { excluir: "qwen/qwen4-35b-a3b" })), null);
+    assert.deepEqual(cuerpos.map((c) => c.model), ["nvidia/nemotron-3-ultra-550b-a55b"]);
   } finally {
     globalThis.fetch = original;
     if (previo === undefined) delete process.env.NIM_REVIEW_MODEL; else process.env.NIM_REVIEW_MODEL = previo;
@@ -142,7 +138,7 @@ const timeout = () => { const e = new Error("The operation was aborted due to ti
 test("revisarNIM: un modelo que agota el tiempo o da 429 no se vuelve a llamar en el mismo proceso", async () => {
   const original = globalThis.fetch;
   const previo = process.env.NIM_REVIEW_MODEL;
-  delete process.env.NIM_REVIEW_MODEL;
+  process.env.NIM_REVIEW_MODEL = "minimaxai/minimax-m3.1-flash";
   olvidarModelosSinRespuesta();
   const llamadas = [];
   globalThis.fetch = async (url, opts) => {
@@ -153,8 +149,8 @@ test("revisarNIM: un modelo que agota el tiempo o da 429 no se vuelve a llamar e
     return chatOk({ ok: true, motivo: "" });
   };
   try {
-    // Como el 22-dic: redactó Ultra, revisan MiniMax y Qwen. Seis historias.
-    for (let i = 0; i < 6; i++) assert.equal(await conClaves(() => revisarNIM("p", { excluir: "nvidia/nemotron-3-ultra-550b-a55b" })), null);
+    // Dos revisores que no responden, seis historias
+    for (let i = 0; i < 6; i++) assert.equal(await conClaves(() => revisarNIM("p")), null);
     assert.deepEqual(llamadas, ["minimaxai/minimax-m3.1-flash", "qwen/qwen4-35b-a3b"]);
     assert.deepEqual(modelosSinRespuesta().sort(), ["minimaxai/minimax-m3.1-flash", "qwen/qwen4-35b-a3b"]);
     // Un HTTP 400 o un JSON roto no apagan el modelo: puede ser cosa de esa petición
@@ -180,9 +176,9 @@ test("askJSON: el redactor que agotó el tiempo se salta en la siguiente llamada
     return chatOk({ ok: true });
   };
   try {
-    assert.equal((await conClaves(() => askJSON("a"))).model, "nvidia/nemotron-3-ultra-550b-a55b");
-    assert.equal((await conClaves(() => askJSON("b"))).model, "nvidia/nemotron-3-ultra-550b-a55b");
-    assert.deepEqual(llamadas, ["qwen/qwen4-35b-a3b", "nvidia/nemotron-3-ultra-550b-a55b", "nvidia/nemotron-3-ultra-550b-a55b"]);
+    assert.equal((await conClaves(() => askJSON("a"))).model, "nvidia/nemotron-3.5-super-vl-120b-a12b");
+    assert.equal((await conClaves(() => askJSON("b"))).model, "nvidia/nemotron-3.5-super-vl-120b-a12b");
+    assert.deepEqual(llamadas, ["qwen/qwen4-35b-a3b", "nvidia/nemotron-3.5-super-vl-120b-a12b", "nvidia/nemotron-3.5-super-vl-120b-a12b"]);
   } finally {
     globalThis.fetch = original;
     olvidarModelosSinRespuesta();
