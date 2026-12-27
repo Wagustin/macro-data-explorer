@@ -1,11 +1,56 @@
 {
- "actualizado": "2026-12-27T12:02:43.306Z",
+ "actualizado": "2026-12-27T13:16:34.517Z",
  "modelo": "qwen/qwen4-35b-a3b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Cobre y tributación del Perú bajo la lupa hacia 2027",
-   "nota": "El precio del cobre atraviesa un escenario marcado por la falta de inversión minera, que suma 332.000 millones de dólares. Por otra parte, los ingresos tributarios del Perú rumbo a 2027 estarán condicionados por el fenómeno de El Niño y por el comportamiento de los precios de los metales.",
+   "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
+   "tema": "Energía",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/24/sheput-advierte-que-sobrecarga-electrica-podria-provocar-apagones-de-hasta-10-dias-en-algunas-zonas-del-pais-hnews-2120952",
+     "fecha": "2026-12-26T18:30:18.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": false,
+    "motivo": "La nota añade el cargo de congresista que no figura en el titular de la fuente"
+   }
+  },
+  {
+   "titulo": "Perú recurrirá al diésel para cubrir picos de demanda",
+   "nota": "Ante los incrementos de consumo eléctrico asociados a El Niño, el país tendría que depender del diésel para responder a los picos de demanda. Expertos advierten que el uso excesivo de este combustible encarece la generación eléctrica y proponen licitar sistemas de almacenamiento de energía.",
+   "tema": "Energía",
+   "empresas": [
+    "PETROBC1"
+   ],
+   "fuentes": [
+    {
+     "titulo": "Por qué Perú recurrirá al diésel para responder a los picos de demanda eléctrica provocados por el fenómeno El Niño",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/27/por-que-peru-recurrira-al-diesel-para-responder-a-los-picos-de-demanda-electrica-provocados-por-el-fenomeno-el-nino/",
+     "fecha": "2026-12-27T13:08:52.000Z"
+    },
+    {
+     "titulo": "Exviceministro Gamio advierte que uso excesivo de diésel encarece la electricidad y propone licitar sistemas de almacenamiento de energía",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/peru/actualidad/exviceministro-gamio-advierte-que-uso-excesivo-de-diesel-encarece-la-electricidad-y-propone-licitar-sistemas-de-almacenamiento-de-energia-noticia-1724014",
+     "fecha": "2026-12-26T20:00:05.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": null,
+    "ok": null,
+    "motivo": "revisor no disponible"
+   }
+  },
+  {
+   "titulo": "Cobre ante un déficit de inversión minera de 332.000 millones",
+   "nota": "El precio del cobre se enfrenta a un déficit de inversión en minería que asciende a 332.000 millones de dólares, lo que podría tensionar la oferta del metal en el mediano plazo.",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
@@ -14,12 +59,6 @@
      "fuente": "El Comercio Economía",
      "url": "https://elcomercio.pe/economia/precio-del-cobre-se-enfrenta-a-un-deficit-de-inversion-minera-de-us332000-millones-noticia/",
      "fecha": "2026-12-26T23:18:58.000Z"
-    },
-    {
-     "titulo": "¿Qué le espera al Perú en ingresos tributarios en el 2027? Así influirá El niño y el precio de los metales",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/recaudacion-tributaria-que-se-espera-para-el-2027-y-que-factores-se-deben-considerar-noticia/",
-     "fecha": "2026-12-27T11:00:01.000Z"
     }
    ],
    "revision": {
@@ -29,51 +68,16 @@
    }
   },
   {
-   "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
-   "tema": "Energía",
-   "empresas": [
-    "LUSURC1",
-    "PLUZENC1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "Sheput advierte que sobrecarga eléctrica podría provocar apagones de hasta 10 días en algunas zonas del país",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/24/sheput-advierte-que-sobrecarga-electrica-podria-provocar-apagones-de-hasta-10-dias-en-algunas-zonas-del-pais-hnews-2120952",
-     "fecha": "2026-12-26T18:30:18.000Z"
-    },
-    {
-     "titulo": "Luz del Sur sobre emergencia eléctrica por El Niño: “Los cortes programados están en aumento por las obras de reforzamiento que estamos realizando”",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/dia-1/luz-del-sur-sobre-emergencia-electrica-por-el-nino-los-cortes-de-luz-estan-en-aumento-por-las-obras-de-reforzamiento-que-estamos-realizando-noticia/",
-     "fecha": "2026-12-27T04:18:00.000Z"
-    },
-    {
-     "titulo": "Pluz Energía sobre emergencia eléctrica por El Niño: “Donde antes había casas, hoy en una cuadra hay 5 edificios de 20 pisos con cientos de departamentos”",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/pluz-energia-explica-cortes-de-luz-la-demanda-electrica-se-incremento-en-un-17-y-la-tendencia-es-que-siga-creciendo-que-acciones-toma-noticia/",
-     "fecha": "2026-12-27T03:18:00.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": false,
-    "motivo": "El español es incompleto porque la nota termina cortada a media frase con la letra 'e'."
-   }
-  },
-  {
-   "titulo": "Petroperú aplicará austeridad en 2027 y Gobierno ahorraría en 2026",
-   "nota": "La empresa estatal Petroperú definió nuevas reglas de austeridad que se pondrán en práctica durante el año 2027, las cuales contemplan ajustes en distintas áreas de su operación. Por otro lado, el Gobierno nacional proyecta un ahorro de 352 millones de soles en 2026 como resultado del vencimiento de contratos bajo el régimen laboral CAS.",
+   "titulo": "MEF anuncia bonos y medidas ante el golpe de El Niño",
+   "nota": "El Ministerio de Economía y Finanzas presentó cinco bonos junto con otras tres medidas destinadas a hacer frente al impacto que generaría el Fenómeno El Niño en el país.",
    "tema": "Economía y fiscal",
-   "empresas": [
-    "PETROBC1"
-   ],
+   "empresas": [],
    "fuentes": [
     {
-     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
+     "titulo": "MEF vs. El Niño: estos son los cinco bonos y otras tres medidas para enfrentar el golpe",
      "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
-     "fecha": "2026-12-26T20:53:00.000Z"
+     "url": "https://gestion.pe/economia/mef-contra-el-nino-las-cuatro-medidas-para-enfrentar-el-golpe-del-fenomeno-climatico-noticia/",
+     "fecha": "2026-12-26T20:50:00.000Z"
     },
     {
      "titulo": "Gobierno nacional “ahorraría” S/ 352 millones en 2026 por vencimiento de contratos CAS",
@@ -89,22 +93,18 @@
    }
   },
   {
-   "titulo": "Minem no tiene listo reglamento de la Ley MAPE ante cierre del Reinfo",
-   "nota": "A cinco días del cierre definitivo del Reinfo, el Ministerio de Energía y Minas todavía no ha concluido la elaboración del reglamento de la Ley MAPE. Por su parte, una comisión multisectorial de formalización minera ya trabaja en coordinar la puesta en marcha de esta nueva normativa.",
-   "tema": "Minería y metales",
-   "empresas": [],
+   "titulo": "Petroperú fija reglas de austeridad para el 2027",
+   "nota": "La empresa estatal Petroperú estableció nuevas reglas de austeridad que regirán su operación durante el 2027, en un contexto de ajustes que atraviesa el sector energético peruano.",
+   "tema": "Economía y fiscal",
+   "empresas": [
+    "PETROBC1"
+   ],
    "fuentes": [
     {
-     "titulo": "Ley MAPE: Minem aún prepara reglamento a cinco días del cierre definitivo del Reinfo",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/26/ley-mape-minem-aun-prepara-reglamento-a-cinco-dias-del-cierre-definitivo-del-reinfo-hnews-1475552",
-     "fecha": "2026-12-26T20:46:31.000Z"
-    },
-    {
-     "titulo": "Comisión multisectorial de formalización minera coordina implementación de nueva Ley MAPE",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-comision-multisectorial-formalizacion-minera-coordina-implementacion-nueva-ley-mape-1105154.aspx",
-     "fecha": "2026-12-26T18:00:00.000Z"
+     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
+     "fecha": "2026-12-26T20:53:00.000Z"
     }
    ],
    "revision": {
@@ -114,22 +114,23 @@
    }
   },
   {
-   "titulo": "Compra de Wow por Claro evalúa Indecopi",
-   "nota": "La adquisición de la marca Wow por parte de Claro podría tardar hasta 2027, según lo que determine Indecopi. El organismo regulador aún evalúa la operación y faltan decisiones clave para concretar la transacción en el mercado de telecomunicaciones.",
+   "titulo": "Chancay, a “full operación” en cinco años: la apuesta de Antares Logistics rumbo al 2027",
    "tema": "Bolsa y empresas",
-   "empresas": [],
+   "empresas": [
+    "IPCHAC1"
+   ],
    "fuentes": [
     {
-     "titulo": "Compra de Wow por Claro podría tardar hasta 2027: ¿qué evalúa Indecopi y qué falta decidir?",
+     "titulo": "Chancay, a “full operación” en cinco años: la apuesta de Antares Logistics rumbo al 2027",
      "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/empresas/indecopi-evalua-compra-de-wow-por-claro-riesgos-para-la-competencia-y-que-puede-pasar-noticia/",
-     "fecha": "2026-12-26T17:31:16.000Z"
+     "url": "https://gestion.pe/economia/empresas/antares-logistics-del-grupo-transmeridian-va-por-s-87-millones-que-negocios-prepara-noticia/",
+     "fecha": "2026-12-26T04:34:00.000Z"
     }
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
+    "ok": false,
+    "motivo": "La nota añade información no presente en el titular original, como 'consolidándose como una apuesta estratégica para el comercio exterior del Perú'."
    }
   }
  ],
