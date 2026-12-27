@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-27T13:14:28.481Z",
+ "actualizado": "2026-12-27T16:31:58.610Z",
  "modelo": "qwen/qwen4-35b-a3b",
  "items": {
   "gestion-d153ae9576": {
@@ -21,12 +21,6 @@
    "empresas": []
   },
   "el_comercio-c59b25e0ca": {
-   "relevancia": "BAJA",
-   "tema": "Dólar y BCRP",
-   "sentimiento": "NEUTRO",
-   "empresas": []
-  },
-  "la_republica-a4b00be51f": {
    "relevancia": "BAJA",
    "tema": "Dólar y BCRP",
    "sentimiento": "NEUTRO",
@@ -62,42 +56,6 @@
    "relevancia": "ALTA",
    "tema": "Economía y fiscal",
    "sentimiento": "POSITIVO",
-   "empresas": []
-  },
-  "gestion-fd62b371f3": {
-   "relevancia": "MEDIA",
-   "tema": "Economía y fiscal",
-   "sentimiento": "NEGATIVO",
-   "empresas": []
-  },
-  "gestion-682b02cb63": {
-   "relevancia": "ALTA",
-   "tema": "Economía y fiscal",
-   "sentimiento": "POSITIVO",
-   "empresas": []
-  },
-  "andina-27319cddd1": {
-   "relevancia": "MEDIA",
-   "tema": "Economía y fiscal",
-   "sentimiento": "POSITIVO",
-   "empresas": []
-  },
-  "andina-c603166f71": {
-   "relevancia": "BAJA",
-   "tema": "Economía y fiscal",
-   "sentimiento": "NEUTRO",
-   "empresas": []
-  },
-  "gestion-2abe98a5ce": {
-   "relevancia": "ALTA",
-   "tema": "Economía y fiscal",
-   "sentimiento": "POSITIVO",
-   "empresas": []
-  },
-  "gestion-b80976410e": {
-   "relevancia": "BAJA",
-   "tema": "Economía y fiscal",
-   "sentimiento": "NEUTRO",
    "empresas": []
   },
   "el_comercio-ae0dc4e4ae": {
@@ -278,24 +236,6 @@
    "sentimiento": "NEGATIVO",
    "empresas": []
   },
-  "infobae-b9584c5567": {
-   "relevancia": "BAJA",
-   "tema": "Energía",
-   "sentimiento": "NEGATIVO",
-   "empresas": []
-  },
-  "infobae-213f6d212b": {
-   "relevancia": "BAJA",
-   "tema": "Economía y fiscal",
-   "sentimiento": "NEUTRO",
-   "empresas": []
-  },
-  "infobae-c06e94157c": {
-   "relevancia": "BAJA",
-   "tema": "Economía y fiscal",
-   "sentimiento": "NEUTRO",
-   "empresas": []
-  },
   "andina-a33737ddc6": {
    "relevancia": "BAJA",
    "tema": "Economía y fiscal",
@@ -317,12 +257,6 @@
   "bloomberg_linea-ade3d03781": {
    "relevancia": "BAJA",
    "tema": "Mundo",
-   "sentimiento": "NEUTRO",
-   "empresas": []
-  },
-  "infobae-4663b6d3ff": {
-   "relevancia": "BAJA",
-   "tema": "Economía y fiscal",
    "sentimiento": "NEUTRO",
    "empresas": []
   },
@@ -374,12 +308,6 @@
    "relevancia": "BAJA",
    "tema": "Economía y fiscal",
    "sentimiento": "NEUTRO",
-   "empresas": []
-  },
-  "rpp-0526d8b666": {
-   "relevancia": "BAJA",
-   "tema": "Energía",
-   "sentimiento": "NEGATIVO",
    "empresas": []
   },
   "andina-5e2f93f6d3": {
@@ -435,12 +363,6 @@
   "andina-12f8e3f69c": {
    "relevancia": "BAJA",
    "tema": "Bolsa y empresas",
-   "sentimiento": "NEUTRO",
-   "empresas": []
-  },
-  "rpp-a2801ba978": {
-   "relevancia": "NINGUNA",
-   "tema": "Mundo",
    "sentimiento": "NEUTRO",
    "empresas": []
   },
@@ -624,6 +546,102 @@
    "relevancia": "NINGUNA",
    "tema": "Mundo",
    "sentimiento": "NEUTRO",
+   "empresas": []
+  },
+  "andina-f9aa34d94d": {
+   "relevancia": "MEDIA",
+   "tema": "Minería y metales",
+   "sentimiento": "POSITIVO",
+   "empresas": []
+  },
+  "infobae-f0f614de0c": {
+   "relevancia": "BAJA",
+   "tema": "Energía",
+   "sentimiento": "NEUTRO",
+   "empresas": []
+  },
+  "infobae-93eebfae23": {
+   "relevancia": "MEDIA",
+   "tema": "Economía y fiscal",
+   "sentimiento": "NEGATIVO",
+   "empresas": [
+    "SEDAPBC1"
+   ]
+  },
+  "infobae-c31b1f8c1c": {
+   "relevancia": "BAJA",
+   "tema": "Economía y fiscal",
+   "sentimiento": "NEUTRO",
+   "empresas": []
+  },
+  "infobae-fff8ee0137": {
+   "relevancia": "MEDIA",
+   "tema": "Minería y metales",
+   "sentimiento": "POSITIVO",
+   "empresas": [
+    "SHPC1"
+   ]
+  },
+  "andina-4c50869b72": {
+   "relevancia": "ALTA",
+   "tema": "Economía y fiscal",
+   "sentimiento": "POSITIVO",
+   "empresas": [
+    "BAP"
+   ]
+  },
+  "gestion-399b8feecd": {
+   "relevancia": "MEDIA",
+   "tema": "Energía",
+   "sentimiento": "NEUTRO",
+   "empresas": []
+  },
+  "gestion-b98fc2a005": {
+   "relevancia": "BAJA",
+   "tema": "Economía y fiscal",
+   "sentimiento": "NEGATIVO",
+   "empresas": []
+  },
+  "gestion-02d0221ea7": {
+   "relevancia": "MEDIA",
+   "tema": "Economía y fiscal",
+   "sentimiento": "NEGATIVO",
+   "empresas": []
+  },
+  "infobae-5ed7edfc49": {
+   "relevancia": "BAJA",
+   "tema": "Economía y fiscal",
+   "sentimiento": "NEGATIVO",
+   "empresas": []
+  },
+  "gestion-e927fd7abc": {
+   "relevancia": "ALTA",
+   "tema": "Energía",
+   "sentimiento": "NEGATIVO",
+   "empresas": []
+  },
+  "infobae-c70c8f8fb7": {
+   "relevancia": "BAJA",
+   "tema": "Energía",
+   "sentimiento": "NEUTRO",
+   "empresas": []
+  },
+  "bloomberg_linea-836165e78c": {
+   "relevancia": "BAJA",
+   "tema": "Mundo",
+   "sentimiento": "NEUTRO",
+   "empresas": []
+  },
+  "bloomberg_linea-c4279477ff": {
+   "relevancia": "BAJA",
+   "tema": "Mundo",
+   "sentimiento": "NEUTRO",
+   "empresas": []
+  },
+  "bloomberg_linea-52f851ac47": {
+   "relevancia": "ALTA",
+   "tema": "Mundo",
+   "sentimiento": "POSITIVO",
    "empresas": []
   }
  },
@@ -1608,6 +1626,8 @@
   "rpp-c3245913e2",
   "rpp-431aab579c",
   "el_comercio-9d537f6e48",
-  "inei-958d846cc4"
+  "inei-958d846cc4",
+  "gestion-7421539485",
+  "infobae-c9738844f3"
  ]
 }
