@@ -45,6 +45,20 @@ async function get(path, opts) {
   }
 }
 
+// GitHub's raw host sometimes answers 503 for a few seconds (three false alarms, 25 to 27-Dec-2026):
+// a network error, 429 or 5xx is retried twice before the check sees it.
+export async function leerCrudo(url, { fetchImpl = fetch, espera = 10000, intentos = 3 } = {}) {
+  for (let i = 1; ; i++) {
+    try {
+      const r = await fetchImpl(url, { signal: AbortSignal.timeout(15000) });
+      if (i >= intentos || (r.status !== 429 && r.status < 500)) return r;
+    } catch (e) {
+      if (i >= intentos) throw e;
+    }
+    await new Promise((resolve) => setTimeout(resolve, espera));
+  }
+}
+
 const checks = [
   ["Portada", async () => {
     const r = await get("/");
@@ -82,7 +96,7 @@ const checks = [
   }],
   ["Motor: calidad del último cálculo", async () => {
     const repo = process.env.GITHUB_REPOSITORY || "Wagustin/macro-data-explorer";
-    const r = await fetch(`https://raw.githubusercontent.com/${repo}/main/data/engine-report.json?t=${Date.now()}`, { signal: AbortSignal.timeout(15000) });
+    const r = await leerCrudo(`https://raw.githubusercontent.com/${repo}/main/data/engine-report.json?t=${Date.now()}`);
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const d = await r.json();
     const updated = d.actualizado || d.run_at;
@@ -113,7 +127,7 @@ const checks = [
     return `${n.count} noticias, hace ${n.ageHours} h`;
   }],
   ["Hechos de importancia (SMV)", async () => {
-    const r = await fetch(`https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY || "Wagustin/macro-data-explorer"}/main/data/smv-hechos.json`, { signal: AbortSignal.timeout(15000) });
+    const r = await leerCrudo(`https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY || "Wagustin/macro-data-explorer"}/main/data/smv-hechos.json`);
     const d = await r.json();
     const age = (Date.now() - Date.parse(d.actualizado)) / 36e5;
     if (!(age <= 30)) throw new Error(`última lectura hace ${Math.round(age)} h (${d.actualizado})`);
@@ -122,7 +136,7 @@ const checks = [
   ["Accionistas (SMV)", () => checkAccionistasSmv()],
   ["Datos oficiales (EIA, Banco Mundial, SUNAT)", async () => {
     const repo = process.env.GITHUB_REPOSITORY || "Wagustin/macro-data-explorer";
-    const r = await fetch(`https://raw.githubusercontent.com/${repo}/main/data/official/sunat-fx.json`, { signal: AbortSignal.timeout(15000) });
+    const r = await leerCrudo(`https://raw.githubusercontent.com/${repo}/main/data/official/sunat-fx.json`);
     const d = await r.json();
     const age = (Date.now() - Date.parse(d.actualizado)) / 864e5;
     if (!(age <= 4)) throw new Error(`última descarga hace ${Math.round(age)} días (${d.actualizado})`);
@@ -130,7 +144,7 @@ const checks = [
   }],
   ["Resumen de noticias (IA)", async () => {
     const repo = process.env.GITHUB_REPOSITORY || "Wagustin/macro-data-explorer";
-    const r = await fetch(`https://raw.githubusercontent.com/${repo}/main/data/noticias-resumen.json`, { signal: AbortSignal.timeout(15000) });
+    const r = await leerCrudo(`https://raw.githubusercontent.com/${repo}/main/data/noticias-resumen.json`);
     const d = await r.json();
     const age = (Date.now() - Date.parse(d.actualizado)) / 36e5;
     if (!(age <= 12)) throw new Error(`último resumen hace ${Math.round(age)} h`);
@@ -142,7 +156,8 @@ const checks = [
     const minutes = lima.getUTCHours() * 60 + lima.getUTCMinutes();
     if (!diaDeEnvio || minutes < 7 * 60 + 30) return "no toca revisar todavía";
     const repo = process.env.GITHUB_REPOSITORY || "Wagustin/macro-data-explorer";
-    const r = await fetch(`https://raw.githubusercontent.com/${repo}/main/data/boletin-last.json?t=${Date.now()}`, { signal: AbortSignal.timeout(15000) });
+    const r = await leerCrudo(`https://raw.githubusercontent.com/${repo}/main/data/boletin-last.json?t=${Date.now()}`);
+    if (!r.ok && r.status !== 404) throw new Error(`no se pudo leer el registro de envío (HTTP ${r.status})`);
     const d = r.ok ? await r.json() : {};
     const today = lima.toISOString().slice(0, 10);
     if (d.date !== today) throw new Error(`no se ha enviado hoy (último envío: ${d.date || "nunca"})`);
@@ -175,8 +190,9 @@ export async function checkAccionistasSmv({
   sourceUrl = URL_SMV,
   fetchImpl = fetch,
   now = Date.now(),
+  espera,
 } = {}) {
-  const r = await fetchImpl(`https://raw.githubusercontent.com/${repo}/main/data/smv-accionistas.json?t=${now}`, { signal: AbortSignal.timeout(15000) });
+  const r = await leerCrudo(`https://raw.githubusercontent.com/${repo}/main/data/smv-accionistas.json?t=${now}`, { fetchImpl, espera });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const d = await r.json();
   const age = (now - Date.parse(d?.actualizado)) / 864e5;

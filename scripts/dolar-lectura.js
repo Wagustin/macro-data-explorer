@@ -635,9 +635,9 @@ Devuelve SOLO este JSON:
 {"ok": true|false, "motivo": "si ok es false, una frase con lo que falla; si es true, cadena vacía"}`;
 }
 
-// ---------- 4. Revisor: segundo modelo NIM (lista compartida en llm.js) ----------
-function revisorNIM(nombreHor, texto, hechosIds, hechos) {
-  return revisarNIM(promptRevision(nombreHor, texto, hechosIds, hechos));
+// ---------- 4. Revisor: un modelo distinto del redactor (lista de llm.js; Gemini de respaldo) ----------
+function revisorNIM(nombreHor, texto, hechosIds, hechos, modeloRedactor) {
+  return revisarNIM(promptRevision(nombreHor, texto, hechosIds, hechos), { excluir: modeloRedactor, gemini: true });
 }
 
 // ---------- 5. Versión determinista ----------
@@ -987,7 +987,7 @@ export async function lecturaDolar(datos, opciones = {}) {
         }
         const { mal, ...candLimpio } = cand;
         const ids = [...candLimpio.al_alza, ...candLimpio.a_la_baja, ...(candLimpio.contexto || [])].flatMap((p) => p.hechos);
-        const rev = await revisar(nombreHor, textoDe(candLimpio), ids, hechos);
+        const rev = await revisar(nombreHor, textoDe(candLimpio), ids, hechos, res.model);
         if (!rev) {
           // revisor caído: solo pasa lo que cumple forma y cifras (ya comprobado)
           salida = candLimpio;
