@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-27T01:01:34.336Z",
+  "actualizado": "2026-12-27T04:01:34.989Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -24,12 +24,12 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 48
+      "items": 42
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 32
+      "items": 23
     },
     "rpp": {
       "nombre": "RPP Noticias",
@@ -44,7 +44,7 @@
     "infobae": {
       "nombre": "Infobae Perú",
       "ok": true,
-      "items": 22
+      "items": 19
     },
     "semana_economica": {
       "nombre": "Semana Económica",
@@ -63,6 +63,42 @@
     }
   },
   "noticias": [
+    {
+      "id": "el_comercio-7264d58a98",
+      "titulo": "Pluz Energía sobre emergencia eléctrica por El Niño: “Donde antes había casas, hoy en una cuadra hay 5 edificios de 20 pisos con cientos de departamentos”",
+      "url": "https://elcomercio.pe/economia/pluz-energia-explica-cortes-de-luz-la-demanda-electrica-se-incremento-en-un-17-y-la-tendencia-es-que-siga-creciendo-que-acciones-toma-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-27T03:18:00.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-2fa2051b8e",
+      "titulo": "Jorge Toyama, abogado laboralista, analiza las medidas de protección a trabajadores ante ola de calor por El Niño, ¿qué falta?",
+      "url": "https://elcomercio.pe/economia/peru/jorge-toyama-abogado-laboralista-las-obligaciones-de-prevencion-y-proteccion-de-la-salud-son-las-mismas-para-grandes-y-pequenas-empresas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-27T03:06:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-666ed2084d",
+      "titulo": "Luz del Sur sobre emergencia eléctrica por El Niño: “Los cortes programados están en aumento por las obras de reforzamiento que estamos realizando”",
+      "url": "https://elcomercio.pe/economia/dia-1/luz-del-sur-sobre-emergencia-electrica-por-el-nino-los-cortes-de-luz-estan-en-aumento-por-las-obras-de-reforzamiento-que-estamos-realizando-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-27T01:18:48.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-82cb34a655",
+      "titulo": "Coca- Cola Perú: “Lideramos en gaseosas. En el resto del portafolio tenemos un rol más de ‘challenger’”",
+      "url": "https://elcomercio.pe/economia/dia-1/coca-cola-peru-la-categoria-de-aguas-embotelladas-viene-creciendo-a-doble-digito-como-responde-la-empresa-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-27T01:12:37.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
     {
       "id": "infobae-933a754d7f",
       "titulo": "Empleo en Lima a fines de 2026: qué sectores crecieron y cuánto ganaron los trabajadores",
@@ -97,15 +133,6 @@
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-26T23:22:00.000Z",
       "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-2fa2051b8e",
-      "titulo": "Jorge Toyama, abogado laboralista, analiza las medidas de protección a trabajadores ante ola de calor por El Niño, ¿qué falta?",
-      "url": "https://elcomercio.pe/economia/peru/jorge-toyama-abogado-laboralista-las-obligaciones-de-prevencion-y-proteccion-de-la-salud-son-las-mismas-para-grandes-y-pequenas-empresas-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-26T23:21:00.000Z",
-      "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
     {
@@ -658,24 +685,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "infobae-be0406e237",
-      "titulo": "¿Qué son los GLP-1 y los SGLT2? Los fármacos que la ADA prioriza contra la diabetes y que ayudan a perder peso",
-      "url": "https://www.infobae.com/peru/2026/12/26/que-son-los-glp-1-y-los-sglt2-los-farmacos-que-la-ada-prioriza-contra-la-diabetes-y-que-ayudan-a-perder-peso/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-26T02:53:07.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-89d3aec6e4",
-      "titulo": "Mar peruano registra calor extremo frente al Callao: Marina de Guerra alerta anomalías de hasta 10 °C",
-      "url": "https://www.infobae.com/peru/2026/12/26/mar-peruano-registra-calor-extremo-frente-al-callao-marina-de-guerra-alerta-anomalias-de-hasta-10-c/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-26T02:43:00.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "andina-03d23de947",
       "titulo": "Gobierno impulsa medidas para garantizar servicio eléctrico ante mayores temperaturas",
       "url": "https://andina.pe/agencia/noticia-gobierno-impulsa-medidas-para-garantizar-servicio-electrico-ante-mayores-temperaturas-1105115.aspx",
@@ -856,18 +865,18 @@
       "semaforo": "VERDE"
     },
     {
-      "id": "gestion-682b02cb63",
-      "titulo": "Pese a El Niño, 20 de 24 regiones crecerían en 2026, ¿“repetirían el plato” en 2027?",
-      "url": "https://gestion.pe/economia/pese-a-el-nino-20-de-24-regiones-del-peru-crecerian-en-2026-repetirian-el-plato-en-2027-noticia/",
+      "id": "gestion-fd62b371f3",
+      "titulo": "Aeropuerto de Chinchero: MTC lo adjudicaría solo, pero déficit presupuestal amenaza proyecto",
+      "url": "https://gestion.pe/economia/aeropuerto-de-chinchero-mtc-lo-adjudicaria-solo-pero-deficit-presupuestal-amenaza-proyecto-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2026-12-25T15:46:00.000Z",
       "categoria": "Otros",
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-fd62b371f3",
-      "titulo": "Aeropuerto de Chinchero: MTC lo adjudicaría solo, pero déficit presupuestal amenaza proyecto",
-      "url": "https://gestion.pe/economia/aeropuerto-de-chinchero-mtc-lo-adjudicaria-solo-pero-deficit-presupuestal-amenaza-proyecto-noticia/",
+      "id": "gestion-682b02cb63",
+      "titulo": "Pese a El Niño, 20 de 24 regiones crecerían en 2026, ¿“repetirían el plato” en 2027?",
+      "url": "https://gestion.pe/economia/pese-a-el-nino-20-de-24-regiones-del-peru-crecerian-en-2026-repetirian-el-plato-en-2027-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2026-12-25T15:46:00.000Z",
       "categoria": "Otros",
