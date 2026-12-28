@@ -1,10 +1,54 @@
 {
- "actualizado": "2026-12-28T10:02:48.258Z",
- "modelo": "qwen/qwen4-35b-a3b",
+ "actualizado": "2026-12-28T11:29:39.688Z",
+ "modelo": "nvidia/nemotron-3.5-super-vl-120b-a12b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Sistema eléctrico en emergencia: se oficializa anuncio y estas son las medidas frente a El Niño",
+   "titulo": "Estados Unidos confirma ataque de precisión contra Cuba",
+   "nota": "El gobierno de Estados Unidos anunció un ataque de precisión contra instalaciones militares en La Habana. Washington indicó que se destruyó armamento ofensivo en la isla. El régimen cubano denunció la acción y la calificó de atentado inaceptable.",
+   "tema": "Mundo",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Trump confirma ataque a Cuba contra instalaciones militares de la isla, mientras que el régimen denuncia \"atentado inaceptable\"",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/mundo/estados-unidos/trump-confirma-ataque-a-cuba-y-dice-que-fue-una-decision-facil-que-no-implico-despliegue-de-tropas-terrestres-live-3778",
+     "fecha": "2026-12-28T09:41:23.000Z"
+    },
+    {
+     "titulo": "Donald Trump anuncia \"ataque de precisión\" contra Cuba y advierte de golpes \"más severos\"",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/mundo/estados-unidos/trump-anuncia-ataque-de-precision-contra-cuba-y-advierte-de-golpes-mas-severos-noticia-1724640",
+     "fecha": "2026-12-28T09:33:15.000Z"
+    },
+    {
+     "titulo": "Hegseth asegura que el ataque contra La Habana destruyó \"armamento ofensivo\"",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/mundo/actualidad/hegseth-asegura-que-el-ataque-contra-la-habana-destruyo-armamento-ofensivo-noticia-1724639",
+     "fecha": "2026-12-28T08:59:39.000Z"
+    },
+    {
+     "titulo": "Estados Unidos lanza un \"ataque de precisión\" contra Cuba, anunció Trump",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/mundo/actualidad/estados-unidos-lanza-un-ataque-de-precision-contra-cuba-anuncio-trump-noticia-1724637",
+     "fecha": "2026-12-28T08:37:30.000Z"
+    },
+    {
+     "titulo": "Trump afirma que EE.UU. lanzó un ataque contra Cuba y destruyó instalaciones en La Habana",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mundo/estados-unidos/trump-afirma-que-eeuu-lanzo-un-ataque-contra-cuba-y-destruyo-instalaciones-en-la-habana/",
+     "fecha": "2026-12-28T07:38:24.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Gobierno declara emergencia en el sistema eléctrico nacional",
+   "nota": "El gobierno oficializó la declaratoria de emergencia del Sistema Eléctrico Nacional. La disposición regirá desde enero hasta mayo de 2027 y establece medidas excepcionales ante El Niño.",
    "tema": "Energía",
    "empresas": [],
    "fuentes": [
@@ -43,103 +87,6 @@
      "fuente": "Agencia Andina",
      "url": "https://andina.pe/agencia/noticia-gobierno-declara-emergencia-sistema-electrico-nacional-y-dispone-medidas-excepcionales-1105243.aspx",
      "fecha": "2026-12-27T22:51:40.000Z"
-    },
-    {
-     "titulo": "Sistema eléctrico en emergencia: ¿qué efectos tendrá en los usuarios y empresas?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/sistema-electrico-es-declarado-en-emergencia-que-efectos-tendra-en-los-usuarios-y-empresas-noticia/",
-     "fecha": "2026-12-27T20:42:00.000Z"
-    },
-    {
-     "titulo": "Emergencia eléctrica en Perú: La demanda crece en Perú y eleva los riesgos para las empresas",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/24/emergencia-electrica-en-peru-la-demanda-crece-en-peru-y-eleva-los-riesgos-para-las-empresas/",
-     "fecha": "2026-12-27T18:38:55.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": false,
-    "motivo": "El texto de la nota está incompleto y termina cortado abruptamente en la última palabra ('pa')."
-   }
-  },
-  {
-   "titulo": "EE.UU. lanza ataque de precisión contra Cuba",
-   "nota": "Trump confirmó que Estados Unidos ejecutó un ataque contra instalaciones en La Habana, que según el secretario de Defensa destruyó armamento ofensivo. El mandatario advirtió de golpes más severos y generó reacciones internacionales, con México pidiendo que no se ordene una invasión y países del Caribe ofreciéndose como mediadores.",
-   "tema": "Mundo",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Trump confirma ataque a Cuba y dice que fue una “decisión fácil” que no implicó despliegue de tropas terrestres",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/mundo/estados-unidos/trump-confirma-ataque-a-cuba-y-dice-que-fue-una-decision-facil-que-no-implico-despliegue-de-tropas-terrestres-live-3778",
-     "fecha": "2026-12-28T09:41:23.000Z"
-    },
-    {
-     "titulo": "Donald Trump anuncia \"ataque de precisión\" contra Cuba y advierte de golpes \"más severos\"",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/mundo/estados-unidos/trump-anuncia-ataque-de-precision-contra-cuba-y-advierte-de-golpes-mas-severos-noticia-1724640",
-     "fecha": "2026-12-28T09:33:15.000Z"
-    },
-    {
-     "titulo": "Hegseth asegura que el ataque contra La Habana destruyó \"armamento ofensivo\"",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/mundo/actualidad/hegseth-asegura-que-el-ataque-contra-la-habana-destruyo-armamento-ofensivo-noticia-1724639",
-     "fecha": "2026-12-28T08:59:39.000Z"
-    },
-    {
-     "titulo": "Estados Unidos lanza un \"ataque de precisión\" contra Cuba, anunció Trump",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/mundo/actualidad/estados-unidos-lanza-un-ataque-de-precision-contra-cuba-anuncio-trump-noticia-1724637",
-     "fecha": "2026-12-28T08:37:30.000Z"
-    },
-    {
-     "titulo": "Países del Caribe ofrecen mediar tensiones de EE.UU. contra Cuba para evitar intervención militar",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/latinoamerica/paises-del-caribe-ofrecen-mediar-tensiones-de-eeuu-contra-cuba-para-evitar-intervencion-militar/",
-     "fecha": "2026-12-28T08:12:36.000Z"
-    },
-    {
-     "titulo": "Trump afirma que EE.UU. lanzó un ataque contra Cuba y destruyó instalaciones en La Habana",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mundo/estados-unidos/trump-afirma-que-eeuu-lanzo-un-ataque-contra-cuba-y-destruyo-instalaciones-en-la-habana/",
-     "fecha": "2026-12-28T07:38:24.000Z"
-    },
-    {
-     "titulo": "Sheinbaum y AMLO se arriesgan a entrar en conflicto con Trump al mostrar su apoyo a Cuba",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/latinoamerica/mexico/sheinbaum-y-amlo-se-arriesgan-a-entrar-en-conflicto-con-trump-al-mostrar-su-apoyo-a-cuba/",
-     "fecha": "2026-12-28T04:32:50.000Z"
-    },
-    {
-     "titulo": "López Obrador envía un mensaje a Trump: \"No cometa el error de ordenar la invasión a Cuba\"",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/mundo/actualidad/lopez-obrador-envia-un-mensaje-a-trump-no-cometa-el-error-de-ordenar-la-invasion-a-cuba-noticia-1724629",
-     "fecha": "2026-12-28T03:30:25.000Z"
-    },
-    {
-     "titulo": "Trump menciona drones y misiles cubanos como una amenaza en declaraciones a Fox",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mundo/estados-unidos/trump-menciona-drones-y-misiles-cubanos-como-una-amenaza-en-declaraciones-a-fox/",
-     "fecha": "2026-12-27T23:07:36.000Z"
-    },
-    {
-     "titulo": "Cuba agradece el apoyo internacional ante una eventual agresión militar de EE. UU.: \"No tendría justificación ni legitimidad\"",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/mundo/actualidad/cuba-agradece-el-apoyo-internacional-ante-una-eventual-agresion-militar-de-ee-uu-no-tendria-justificacion-ni-legitimidad-noticia-1724591",
-     "fecha": "2026-12-27T21:48:50.000Z"
-    },
-    {
-     "titulo": "México se opone a una eventual intervención militar de EE. UU. en Cuba y pide paz en América Latina y el Caribe",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/mundo/actualidad/mexico-se-opone-a-una-eventual-intervencion-militar-de-ee-uu-en-cuba-y-pide-paz-en-america-latina-y-el-caribe-noticia-1724581",
-     "fecha": "2026-12-27T19:31:26.000Z"
-    },
-    {
-     "titulo": "¿Puede Donald Trump ordenar un ataque a Cuba sin autorización del Congreso?",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/mundo/actualidad/puede-donald-trump-ordenar-un-ataque-a-cuba-sin-autorizacion-del-congreso-noticia-1724580",
-     "fecha": "2026-12-27T18:55:45.000Z"
     }
    ],
    "revision": {
@@ -149,8 +96,44 @@
    }
   },
   {
-   "titulo": "Mineras pagarán por uso de agua en zonas con escasez",
-   "nota": "Desde 2027 las empresas mineras deberán cancelar hasta S/0,3966 por metro cúbico de agua en zonas afectadas por escasez. En paralelo, el empleo minero acumula ocho meses consecutivos de expansión tras crecer 7,3 por ciento en octubre.",
+   "titulo": "Singapur presenta cargos contra Megaspeed por presunto contrabando de chips de Nvidia hacia China",
+   "tema": "Mundo",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Singapur presenta cargos contra Megaspeed por presunto contrabando de chips de Nvidia hacia China",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/negocios/singapur-presenta-cargos-contra-megaspeed-por-presunto-contrabando-de-chips-de-nvidia-hacia-china/",
+     "fecha": "2026-12-28T08:36:22.000Z"
+    },
+    {
+     "titulo": "Trump permitirá que ley que restringe acceso de China a chips de IA entre en vigor y pone en riesgo tregua comercial",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mundo/estados-unidos/trump-insinua-que-permitira-ley-que-restringe-chips-a-china/",
+     "fecha": "2026-12-28T08:28:12.000Z"
+    },
+    {
+     "titulo": "Donald Trump anunció que no firmará ley de control de chips avanzados que rechaza China",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/mundo/actualidad/donald-trump-anuncio-que-no-firmara-ley-de-control-de-chips-avanzados-que-rechaza-china-noticia-1724634",
+     "fecha": "2026-12-28T04:45:07.000Z"
+    },
+    {
+     "titulo": "China concluye investigaciones sobre las barreras comerciales impuestas por EE. UU.",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mundo/china-concluye-investigaciones-sobre-las-barreras-comerciales-impuestas-por-ee-uu/",
+     "fecha": "2026-12-27T17:27:41.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": false,
+    "motivo": "Hay contradicción entre los titulares 25 y 30 sobre la decisión de Trump respecto a la ley de chips."
+   }
+  },
+  {
+   "titulo": "Sector minero registra crecimiento en el empleo",
+   "nota": "El empleo en la minería acumuló ocho meses de expansión tras crecer siete punto tres por ciento en octubre. Las mineras pagarán hasta cero punto tres noventa seis seis por metro cúbico de agua en zonas con escasez desde dos mil veintisiete.",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
@@ -174,28 +157,18 @@
    }
   },
   {
-   "titulo": "Tensiones comerciales entre EE.UU. y China por chips",
-   "nota": "Singapur presentó cargos contra Megaspeed por presunto contrabando de chips de Nvidia hacia China, mientras Trump permitió que una ley que restringe el acceso chino a semiconductores de inteligencia artificial entre en vigor, poniendo en riesgo la tregua comercial bilateral. China, por su parte, concluyó investigaciones sobre las barreras comerciales impuestas por Washington.",
-   "tema": "Mundo",
-   "empresas": [],
+   "titulo": "El Tribunal Constitucional respalda la reorganización de Petroperú",
+   "nota": "El Tribunal Constitucional defiende la unidad de reorganización de Petroperú. Asimismo, establece condiciones para futuros salvavidas. La medida busca regular el apoyo financiero a la empresa.",
+   "tema": "Bolsa y empresas",
+   "empresas": [
+    "PETROBC1"
+   ],
    "fuentes": [
     {
-     "titulo": "Singapur presenta cargos contra Megaspeed por presunto contrabando de chips de Nvidia hacia China",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/negocios/singapur-presenta-cargos-contra-megaspeed-por-presunto-contrabando-de-chips-de-nvidia-hacia-china/",
-     "fecha": "2026-12-28T08:36:22.000Z"
-    },
-    {
-     "titulo": "Trump permitirá que ley que restringe acceso de China a chips de IA entre en vigor y pone en riesgo tregua comercial",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mundo/estados-unidos/trump-insinua-que-permitira-ley-que-restringe-chips-a-china/",
-     "fecha": "2026-12-28T08:28:12.000Z"
-    },
-    {
-     "titulo": "China concluye investigaciones sobre las barreras comerciales impuestas por EE. UU.",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mundo/china-concluye-investigaciones-sobre-las-barreras-comerciales-impuestas-por-ee-uu/",
-     "fecha": "2026-12-27T17:27:41.000Z"
+     "titulo": "Petroperú: TC “defiende” DU de reorganización, pero pone condiciones para futuros “salvavidas”",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/petroperu-tc-defiende-decreto-de-urgencia-que-reorganizo-a-petrolera-pero-pone-condiciones-para-futuros-salvavidas-noticia/",
+     "fecha": "2026-12-27T21:54:00.000Z"
     }
    ],
    "revision": {
@@ -205,24 +178,22 @@
    }
   },
   {
-   "titulo": "BCP ve inversión privada creciendo a tasas de dos dígitos",
-   "nota": "El BCP estima que la inversión privada crecerá a tasas de dos dígitos y mantendría su dinamismo en los próximos años. Por otra parte, el MEF no descarta ampliar el presupuesto ante un mayor impacto del fenómeno El Niño.",
+   "titulo": "Johnny Rockets cierra operaciones en Perú",
+   "nota": "La cadena de hamburguesas Johnny Rockets se despide del Perú tras una década de operaciones. La empresa dejará el país el treinta y uno de diciembre.",
    "tema": "Bolsa y empresas",
-   "empresas": [
-    "BAP"
-   ],
+   "empresas": [],
    "fuentes": [
     {
-     "titulo": "BCP: inversión privada crece a tasas de 2 dígitos y mantendría dinamismo en próximos años",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-bcp-inversion-privada-crece-a-tasas-2-digitos-y-mantendria-dinamismo-proximos-anos-1104564.aspx",
-     "fecha": "2026-12-27T15:58:30.000Z"
+     "titulo": "La cadena de hamburguesas Johnny Rockets se despide del Perú",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/la-cadena-de-hamburguesas-johnny-rockets-se-despide-de-peru-noticia/",
+     "fecha": "2026-12-27T17:22:12.000Z"
     },
     {
-     "titulo": "Bonos ante El Niño: MEF no descarta ampliar el presupuesto si hay un mayor impacto",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/bonos-ante-el-nino-mef-no-descarta-ampliar-el-presupuesto-si-hay-un-mayor-impacto-noticia/",
-     "fecha": "2026-12-27T19:06:57.000Z"
+     "titulo": "Johnny Rockets dejará Perú este 31 de diciembre tras una década de operaciones: ¿qué dijo la empresa?",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/27/johnny-rockets-dejara-peru-este-31-de-diciembre-tras-una-decada-de-operaciones-que-dijo-la-empresa/",
+     "fecha": "2026-12-27T17:17:08.000Z"
     }
    ],
    "revision": {
