@@ -1,11 +1,10 @@
 {
- "actualizado": "2026-12-28T07:04:34.117Z",
+ "actualizado": "2026-12-28T10:02:48.258Z",
  "modelo": "qwen/qwen4-35b-a3b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Gobierno declara emergencia del Sistema Eléctrico Nacional",
-   "nota": "El Ejecutivo oficializó la declaratoria de emergencia delSEN, vigente de enero a mayo de 2027, ante el riesgo que representa El Niño para el suministro energético. La medida incluye recomendaciones de ahorro entre las 11:00 y las 17:00 horas y medidas excepcionales para usuarios y empresas, mientras la demanda eléctrica crece en el norte del país.",
+   "titulo": "Sistema eléctrico en emergencia: se oficializa anuncio y estas son las medidas frente a El Niño",
    "tema": "Energía",
    "empresas": [],
    "fuentes": [
@@ -13,19 +12,7 @@
      "titulo": "Sistema eléctrico en emergencia: se oficializa anuncio y estas son las medidas frente a El Niño",
      "fuente": "Gestión",
      "url": "https://gestion.pe/economia/sistema-electrico-de-peru-en-emergencia-se-oficializa-anuncio-y-estas-son-las-medidas-noticia/",
-     "fecha": "2026-12-28T03:03:51.000Z"
-    },
-    {
-     "titulo": "Keiko Fujimori pide ahorrar electricidad y anuncia flexibilización de normas ante riesgo en el suministro energético",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/28/keiko-fujimori-pide-ahorrar-electricidad-y-anuncia-flexibilizacion-de-normas-ante-riesgo-en-el-suministro-energetico/",
-     "fecha": "2026-12-28T02:50:15.000Z"
-    },
-    {
-     "titulo": "Gobierno pide ahorrar energía entre las 11:00 y las 17:00 horas: ¿qué recomendaciones por artefacto eléctrico brindó?",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/gobierno-pide-ahorrar-energia-entre-las-1100-de-la-manana-y-las-500-de-la-tarde-que-recomendaciones-por-artefacto-electrico-brindo-fenomeno-el-nino-ultimas-noticia/",
-     "fecha": "2026-12-28T02:02:49.000Z"
+     "fecha": "2026-12-28T09:04:00.000Z"
     },
     {
      "titulo": "Gobierno declaró en emergencia el sistema eléctrico nacional: estas son las medidas que regirán de enero a mayo de 2027",
@@ -64,12 +51,6 @@
      "fecha": "2026-12-27T20:42:00.000Z"
     },
     {
-     "titulo": "Demanda de electricidad se “dispara” en el norte peruano, ¿qué esperar ahora en el país?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/demanda-de-electricidad-se-dispara-en-el-norte-mientras-esta-limitacion-afecta-el-sistema-en-peru-noticia/",
-     "fecha": "2026-12-27T19:16:00.000Z"
-    },
-    {
      "titulo": "Emergencia eléctrica en Perú: La demanda crece en Perú y eleva los riesgos para las empresas",
      "fuente": "Infobae Perú",
      "url": "https://www.infobae.com/peru/2026/12/24/emergencia-electrica-en-peru-la-demanda-crece-en-peru-y-eleva-los-riesgos-para-las-empresas/",
@@ -78,91 +59,137 @@
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Petroperú: TC “defiende” DU de reorganización, pero pone condiciones para futuros “salvavidas”",
-   "tema": "Bolsa y empresas",
-   "empresas": [
-    "PETROBC1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "Petroperú: TC “defiende” DU de reorganización, pero pone condiciones para futuros “salvavidas”",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/petroperu-tc-defiende-decreto-de-urgencia-que-reorganizo-a-petrolera-pero-pone-condiciones-para-futuros-salvavidas-noticia/",
-     "fecha": "2026-12-27T21:54:00.000Z"
-    },
-    {
-     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
-     "fecha": "2026-12-26T20:53:00.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
     "ok": false,
-    "motivo": "El titular y la nota mencionan reglas de austeridad para el 2027, pero en los titulares fuente solo se indica el año 2027 sin especificar que dichas reglas regirán durante todo ese año de esa forma exacta, constituyendo una extrapolación no presente en los textos base."
+    "motivo": "El texto de la nota está incompleto y termina cortado abruptamente en la última palabra ('pa')."
    }
   },
   {
-   "titulo": "Precio del cobre se enfrenta a un déficit de inversión minera de US$332.000 millones",
-   "tema": "Minería y metales",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Precio del cobre se enfrenta a un déficit de inversión minera de US$332.000 millones",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/precio-del-cobre-se-enfrenta-a-un-deficit-de-inversion-minera-de-us332000-millones-noticia/",
-     "fecha": "2026-12-26T23:18:58.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": false,
-    "motivo": "La nota añade información sobre Perú como uno de los principales productores mundiales que no está presente en el titular de la fuente."
-   }
-  },
-  {
-   "titulo": "Inversión privada en Perú crecería a dos dígitos",
-   "nota": "Según un análisis del BCP, la inversión privada en Perú mantiene tasas de crecimiento de dos dígitos y podría sostener su dinamismo en los próximos años, un dato relevante para las perspectivas macroeconómicas del país.",
-   "tema": "Economía y fiscal",
-   "empresas": [
-    "BAP"
-   ],
-   "fuentes": [
-    {
-     "titulo": "BCP: inversión privada crece a tasas de 2 dígitos y mantendría dinamismo en próximos años",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-bcp-inversion-privada-crece-a-tasas-2-digitos-y-mantendria-dinamismo-proximos-anos-1104564.aspx",
-     "fecha": "2026-12-27T15:58:30.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Donald Trump anunció que no firmará ley de control de chips avanzados que rechaza China",
+   "titulo": "EE.UU. lanza ataque de precisión contra Cuba",
+   "nota": "Trump confirmó que Estados Unidos ejecutó un ataque contra instalaciones en La Habana, que según el secretario de Defensa destruyó armamento ofensivo. El mandatario advirtió de golpes más severos y generó reacciones internacionales, con México pidiendo que no se ordene una invasión y países del Caribe ofreciéndose como mediadores.",
    "tema": "Mundo",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Donald Trump anunció que no firmará ley de control de chips avanzados que rechaza China",
+     "titulo": "Trump confirma ataque a Cuba y dice que fue una “decisión fácil” que no implicó despliegue de tropas terrestres",
      "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/mundo/actualidad/donald-trump-anuncio-que-no-firmara-ley-de-control-de-chips-avanzados-que-rechaza-china-noticia-1724634",
-     "fecha": "2026-12-28T04:45:07.000Z"
+     "url": "https://rpp.pe/mundo/estados-unidos/trump-confirma-ataque-a-cuba-y-dice-que-fue-una-decision-facil-que-no-implico-despliegue-de-tropas-terrestres-live-3778",
+     "fecha": "2026-12-28T09:41:23.000Z"
     },
     {
-     "titulo": "Trump insinúa que permitirá Ley que restringe chips a China",
+     "titulo": "Donald Trump anuncia \"ataque de precisión\" contra Cuba y advierte de golpes \"más severos\"",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/mundo/estados-unidos/trump-anuncia-ataque-de-precision-contra-cuba-y-advierte-de-golpes-mas-severos-noticia-1724640",
+     "fecha": "2026-12-28T09:33:15.000Z"
+    },
+    {
+     "titulo": "Hegseth asegura que el ataque contra La Habana destruyó \"armamento ofensivo\"",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/mundo/actualidad/hegseth-asegura-que-el-ataque-contra-la-habana-destruyo-armamento-ofensivo-noticia-1724639",
+     "fecha": "2026-12-28T08:59:39.000Z"
+    },
+    {
+     "titulo": "Estados Unidos lanza un \"ataque de precisión\" contra Cuba, anunció Trump",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/mundo/actualidad/estados-unidos-lanza-un-ataque-de-precision-contra-cuba-anuncio-trump-noticia-1724637",
+     "fecha": "2026-12-28T08:37:30.000Z"
+    },
+    {
+     "titulo": "Países del Caribe ofrecen mediar tensiones de EE.UU. contra Cuba para evitar intervención militar",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/latinoamerica/paises-del-caribe-ofrecen-mediar-tensiones-de-eeuu-contra-cuba-para-evitar-intervencion-militar/",
+     "fecha": "2026-12-28T08:12:36.000Z"
+    },
+    {
+     "titulo": "Trump afirma que EE.UU. lanzó un ataque contra Cuba y destruyó instalaciones en La Habana",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mundo/estados-unidos/trump-afirma-que-eeuu-lanzo-un-ataque-contra-cuba-y-destruyo-instalaciones-en-la-habana/",
+     "fecha": "2026-12-28T07:38:24.000Z"
+    },
+    {
+     "titulo": "Sheinbaum y AMLO se arriesgan a entrar en conflicto con Trump al mostrar su apoyo a Cuba",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/latinoamerica/mexico/sheinbaum-y-amlo-se-arriesgan-a-entrar-en-conflicto-con-trump-al-mostrar-su-apoyo-a-cuba/",
+     "fecha": "2026-12-28T04:32:50.000Z"
+    },
+    {
+     "titulo": "López Obrador envía un mensaje a Trump: \"No cometa el error de ordenar la invasión a Cuba\"",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/mundo/actualidad/lopez-obrador-envia-un-mensaje-a-trump-no-cometa-el-error-de-ordenar-la-invasion-a-cuba-noticia-1724629",
+     "fecha": "2026-12-28T03:30:25.000Z"
+    },
+    {
+     "titulo": "Trump menciona drones y misiles cubanos como una amenaza en declaraciones a Fox",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mundo/estados-unidos/trump-menciona-drones-y-misiles-cubanos-como-una-amenaza-en-declaraciones-a-fox/",
+     "fecha": "2026-12-27T23:07:36.000Z"
+    },
+    {
+     "titulo": "Cuba agradece el apoyo internacional ante una eventual agresión militar de EE. UU.: \"No tendría justificación ni legitimidad\"",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/mundo/actualidad/cuba-agradece-el-apoyo-internacional-ante-una-eventual-agresion-militar-de-ee-uu-no-tendria-justificacion-ni-legitimidad-noticia-1724591",
+     "fecha": "2026-12-27T21:48:50.000Z"
+    },
+    {
+     "titulo": "México se opone a una eventual intervención militar de EE. UU. en Cuba y pide paz en América Latina y el Caribe",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/mundo/actualidad/mexico-se-opone-a-una-eventual-intervencion-militar-de-ee-uu-en-cuba-y-pide-paz-en-america-latina-y-el-caribe-noticia-1724581",
+     "fecha": "2026-12-27T19:31:26.000Z"
+    },
+    {
+     "titulo": "¿Puede Donald Trump ordenar un ataque a Cuba sin autorización del Congreso?",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/mundo/actualidad/puede-donald-trump-ordenar-un-ataque-a-cuba-sin-autorizacion-del-congreso-noticia-1724580",
+     "fecha": "2026-12-27T18:55:45.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Mineras pagarán por uso de agua en zonas con escasez",
+   "nota": "Desde 2027 las empresas mineras deberán cancelar hasta S/0,3966 por metro cúbico de agua en zonas afectadas por escasez. En paralelo, el empleo minero acumula ocho meses consecutivos de expansión tras crecer 7,3 por ciento en octubre.",
+   "tema": "Minería y metales",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Mineras pagarán hasta S/0,3966 por metro cúbico de agua en zonas con escasez desde 2027",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/27/mineras-pagaran-hasta-s03966-por-metro-cubico-de-agua-en-zonas-con-escasez-desde-2027/",
+     "fecha": "2026-12-27T17:08:29.000Z"
+    },
+    {
+     "titulo": "Perú: empleo en minería acumula ocho meses de expansión tras crecer 7.3% en octubre",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-peru-empleo-mineria-acumula-ocho-meses-expansion-tras-crecer-73-octubre-1105213.aspx",
+     "fecha": "2026-12-27T16:24:52.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Tensiones comerciales entre EE.UU. y China por chips",
+   "nota": "Singapur presentó cargos contra Megaspeed por presunto contrabando de chips de Nvidia hacia China, mientras Trump permitió que una ley que restringe el acceso chino a semiconductores de inteligencia artificial entre en vigor, poniendo en riesgo la tregua comercial bilateral. China, por su parte, concluyó investigaciones sobre las barreras comerciales impuestas por Washington.",
+   "tema": "Mundo",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Singapur presenta cargos contra Megaspeed por presunto contrabando de chips de Nvidia hacia China",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/negocios/singapur-presenta-cargos-contra-megaspeed-por-presunto-contrabando-de-chips-de-nvidia-hacia-china/",
+     "fecha": "2026-12-28T08:36:22.000Z"
+    },
+    {
+     "titulo": "Trump permitirá que ley que restringe acceso de China a chips de IA entre en vigor y pone en riesgo tregua comercial",
      "fuente": "Bloomberg Línea",
      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/trump-insinua-que-permitira-ley-que-restringe-chips-a-china/",
-     "fecha": "2026-12-28T00:29:40.000Z"
+     "fecha": "2026-12-28T08:28:12.000Z"
     },
     {
      "titulo": "China concluye investigaciones sobre las barreras comerciales impuestas por EE. UU.",
@@ -172,28 +199,30 @@
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-flash-lite-latest",
-    "ok": false,
-    "motivo": "El título dice que Trump rechaza la ley, pero los titulares indican que no es seguro o que insinúa que la permitirá/no la firmará generando contradicción con las fuentes."
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
    }
   },
   {
-   "titulo": "MEF prepara bonos y medidas frente a El Niño",
-   "nota": "El Ministerio de Economía y Finanzas anunció cinco bonos y otras tres medidas para enfrentar el impacto de El Niño, y no descartó ampliar el presupuesto si el fenómeno resulta más severo de lo previsto.",
-   "tema": "Economía y fiscal",
-   "empresas": [],
+   "titulo": "BCP ve inversión privada creciendo a tasas de dos dígitos",
+   "nota": "El BCP estima que la inversión privada crecerá a tasas de dos dígitos y mantendría su dinamismo en los próximos años. Por otra parte, el MEF no descarta ampliar el presupuesto ante un mayor impacto del fenómeno El Niño.",
+   "tema": "Bolsa y empresas",
+   "empresas": [
+    "BAP"
+   ],
    "fuentes": [
+    {
+     "titulo": "BCP: inversión privada crece a tasas de 2 dígitos y mantendría dinamismo en próximos años",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-bcp-inversion-privada-crece-a-tasas-2-digitos-y-mantendria-dinamismo-proximos-anos-1104564.aspx",
+     "fecha": "2026-12-27T15:58:30.000Z"
+    },
     {
      "titulo": "Bonos ante El Niño: MEF no descarta ampliar el presupuesto si hay un mayor impacto",
      "fuente": "Gestión",
      "url": "https://gestion.pe/economia/bonos-ante-el-nino-mef-no-descarta-ampliar-el-presupuesto-si-hay-un-mayor-impacto-noticia/",
      "fecha": "2026-12-27T19:06:57.000Z"
-    },
-    {
-     "titulo": "MEF vs. El Niño: estos son los cinco bonos y otras tres medidas para enfrentar el golpe",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/mef-contra-el-nino-las-cuatro-medidas-para-enfrentar-el-golpe-del-fenomeno-climatico-noticia/",
-     "fecha": "2026-12-26T20:50:00.000Z"
     }
    ],
    "revision": {
