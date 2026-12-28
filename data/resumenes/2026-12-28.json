@@ -1,20 +1,87 @@
 {
- "actualizado": "2026-12-28T17:35:38.647Z",
- "modelo": "qwen/qwen4-35b-a3b",
+ "actualizado": "2026-12-28T20:34:36.698Z",
+ "modelo": "nvidia/nemotron-3.5-super-vl-120b-a12b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Cuba rompe relaciones con EE.UU. tras ataque militar",
-   "nota": "Estados Unidos lanzó bombardeos contra La Habana y Cuba respondió rompiendo relaciones diplomáticas. La comunidad internacional reaccionó con divisiones: China y varios países de la región rechazaron la ofensiva, mientras Trump descartó nuevos ataques pero advirtió sobre represalias. Wall Street abrió en terreno negativo ante las tensiones geopolíticas.",
-   "tema": "Mundo",
+   "titulo": "El Gobierno declara emergencia en el Sistema Eléctrico Nacional",
+   "nota": "El Gobierno oficializó la declaratoria de emergencia del Sistema Eléctrico Nacional. Las empresas eléctricas podrán trasladar a los usuarios los costos extraordinarios ante el Fenómeno El Niño. Se pide ahorrar energía entre las 11:00 y las 17:00 horas.",
+   "tema": "Energía",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "EN VIVO: ¿Qué está pasando en Cuba hoy, 28 de diciembre tras bombardeo de EE.UU.?",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/actualidad/en-vivo-que-esta-pasando-en-cuba-hoy-28-de-diciembre-tras-bombardeo-de-eeuu/",
-     "fecha": "2026-12-28T16:56:35.000Z"
+     "titulo": "Gobierno oficializa declaratoria de emergencia del Sistema Eléctrico Nacional",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/gobierno-oficializa-declaratoria-de-emergencia-al-sistema-electrico-nacional-noticia/",
+     "fecha": "2026-12-28T20:08:41.000Z"
     },
+    {
+     "titulo": "Sobrecostos para atender la emergencia eléctrica en Lima podrán ser cargados en los recibos de luz",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/28/sobrecostos-para-atender-la-emergencia-electrica-podran-ser-cargados-en-los-recibos-de-luz/",
+     "fecha": "2026-12-28T19:28:04.000Z"
+    },
+    {
+     "titulo": "Recibos de luz: Gobierno habilita que empresas eléctricas trasladen a los usuarios los costos extraordinarios ante El Niño",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/economia/economia/recibos-de-luz-gobierno-habilita-que-empresas-electricas-trasladen-a-los-usuarios-los-costos-extraordinarios-ante-el-nino-noticia-1724671",
+     "fecha": "2026-12-28T18:00:57.000Z"
+    },
+    {
+     "titulo": "Gobierno pide ahorrar energía entre las 11:00 y las 17:00 horas: ¿qué recomendaciones por artefacto eléctrico brindó?",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/gobierno-pide-ahorrar-energia-entre-las-1100-de-la-manana-y-las-500-de-la-tarde-que-recomendaciones-por-artefacto-electrico-brindo-fenomeno-el-nino-ultimas-noticia/",
+     "fecha": "2026-12-28T17:56:00.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "El dólar alcanza los S/3,50 por tensiones geopolíticas",
+   "nota": "El precio del dólar volvió a alcanzar los S/3,50 después de casi ocho meses. El aumento de las tensiones geopolíticas y la caída del cobre influyeron en este movimiento del tipo de cambio.",
+   "tema": "Dólar y BCRP",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "El dólar alcanza los S/3,50 ante el aumento de las tensiones geopolíticas y la caída del cobre",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/el-dolar-alcanza-los-s350-ante-el-aumento-de-las-tensiones-geopoliticas-y-la-caida-del-cobre-l-precio-del-dolar-l-ultimas-noticia/",
+     "fecha": "2026-12-28T20:05:22.000Z"
+    },
+    {
+     "titulo": "Precio del dólar vuelve a alcanzar los S/3,50 después de casi ocho meses ante ataque de Estados Unidos a Cuba: ¿Qué otros factores?",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/economia/economia/precio-del-dolar-vuelve-a-alcanzar-los-s-350-despues-de-casi-ocho-meses-ante-ataque-de-estados-unidos-a-cuba-que-otros-factores-noticia-1724713",
+     "fecha": "2026-12-28T19:45:53.000Z"
+    },
+    {
+     "titulo": "Precio del dólar en Perú hoy, lunes 28 de diciembre: cuál es el tipo de cambio del día",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-hoy-lunes-28-de-diciembre-tipo-de-cambio-compra-y-venta-segun-bcrp-sbs-cotizacion-lbposting-noticia/",
+     "fecha": "2026-12-28T19:01:45.000Z"
+    },
+    {
+     "titulo": "Precio del dólar alcanza los S/3,50 hoy en Perú: Así cerró el tipo de cambio del 28 de diciembre",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/28/precio-del-dolar-hoy-en-peru-cotizacion-de-apertura-del-28-de-diciembre/",
+     "fecha": "2026-12-28T18:51:55.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "EE.UU. lanzó bombas \"de pequeño diámetro\" contra \"instalación de armamento\" en Cuba",
+   "tema": "Mundo",
+   "empresas": [],
+   "fuentes": [
     {
      "titulo": "EE.UU. lanzó bombas \"de pequeño diámetro\" contra \"instalación de armamento\" en Cuba",
      "fuente": "RPP Noticias",
@@ -32,116 +99,25 @@
      "fuente": "RPP Noticias",
      "url": "https://rpp.pe/mundo/actualidad/cuba-rompe-relaciones-diplomaticas-con-eeuu-tras-el-ataque-militar-en-la-habana-noticia-1724666",
      "fecha": "2026-12-28T14:19:07.000Z"
-    },
-    {
-     "titulo": "Trump justifica bombardeos en La Habana al decir que Cuba ha creado una \"amenaza mortal\" que EE. UU. no podía tolerar",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/mundo/actualidad/donald-trump-dice-que-cuba-ha-creado-una-amenaza-mortal-que-estados-unidos-no-podia-tolerar-noticia-1724680",
-     "fecha": "2026-12-28T15:42:58.000Z"
-    },
-    {
-     "titulo": "Trump descarta nuevos ataques contra Cuba, pero advierte que responderá a represalias",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mundo/estados-unidos/trump-descarta-nuevos-ataques-contra-cuba-pero-advierte-que-respondera-a-represalias/",
-     "fecha": "2026-12-28T15:30:59.000Z"
-    },
-    {
-     "titulo": "China critica duramente a Estados Unidos por \"violar la soberanía de Cuba\" con ataques aéreos",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mundo/china-critica-duramente-a-estados-unidos-por-violar-la-soberania-de-cuba-con-ataques-aereos/",
-     "fecha": "2026-12-28T13:05:10.000Z"
-    },
-    {
-     "titulo": "Líderes mundiales rechazan bombardeo de Estados Unidos contra Cuba y llaman a detener escalada ofensiva",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/mundo/actualidad/lideres-mundiales-rechazan-ataque-de-estados-unidos-a-cuba-y-exigen-detener-escalada-ofensiva-noticia-1724654",
-     "fecha": "2026-12-28T12:47:55.000Z"
-    },
-    {
-     "titulo": "Francia, Alemania e Italia reaccionan a la ofensiva de Estados Unidos contra Cuba",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/actualidad/francia-alemania-e-italia-reaccionan-a-la-ofensiva-de-estados-unidos-contra-cuba/",
-     "fecha": "2026-12-28T12:38:35.000Z"
-    },
-    {
-     "titulo": "Wall Street abre en rojo y el Dow Jones cae 0,35% tras de EE.UU. a Cuba",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/wall-street-abre-en-rojo-y-el-dow-jones-cae-035-tras-de-eeuu-a-cuba-l-mercados-l-wall-street-l-ultimas-noticia/",
-     "fecha": "2026-12-28T17:20:28.000Z"
-    },
-    {
-     "titulo": "Ataque de EE.UU. a Cuba divide a América Latina: estos países respaldan a Trump y estos lo rechazan",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/latinoamerica/ataque-de-eeuu-a-cuba-divide-a-america-latina-estos-paises-respaldan-a-trump-y-estos-lo-rechazan/",
-     "fecha": "2026-12-28T17:08:32.000Z"
     }
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
+    "ok": false,
+    "motivo": "El título afirma que Estados Unidos rompió relaciones, cuando las fuentes indican que fue Cuba quien las rompió."
    }
   },
   {
-   "titulo": "Sistema eléctrico en emergencia: apagones no se compensarán desde 2027",
-   "nota": "El Gobierno declaró emergencia en el sistema eléctrico y anunció que los cortes por el calor no serán compensados a partir de enero de 2027. Se estableció un decreto laboral por emergencia eléctrica que regirá hasta el 31 de marzo y se publicaron pautas para el uso eficiente de electrodomésticos, pidiendo ahorrar energía entre las 11 y las 17 horas.",
-   "tema": "Energía",
+   "titulo": "Exportaciones de frutas y hortalizas crecen 11,2 por ciento",
+   "nota": "La exportación de frutas y hortalizas creció 11,2 por ciento y sumó US$ 6,579 millones a octubre de 2026. Este dato refleja el desempeño del sector agroexportador del país.",
+   "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Sistema eléctrico en el Perú en emergencia: apagones por calor no se compensarán desde enero del 2027",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/sistema-electrico-en-el-peru-en-emergencia-apagones-por-calor-no-se-compensaran-desde-enero-del-2027-l-ultimas-noticia/",
-     "fecha": "2026-12-28T15:54:40.000Z"
-    },
-    {
-     "titulo": "Sheput anuncia que decreto laboral por emergencia eléctrica regirá hasta el 31 de marzo y Lima estaría incluida",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/sheput-anuncia-que-decreto-laboral-por-emergencia-electrica-regira-hasta-el-31-de-marzo-y-lima-estaria-incluida-fen-fenomeno-de-el-nino-noticia/",
-     "fecha": "2026-12-28T17:06:15.000Z"
-    },
-    {
-     "titulo": "Gobierno publica pautas sobre el uso de electrodomésticos para ahorrar energía durante la emergencia eléctrica por El Niño",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/politica/gobierno/gobierno-publica-pautas-para-el-uso-de-electrodomesticos-durante-la-emergencia-electrica-por-el-fenomeno-el-nino-noticia-1724677",
-     "fecha": "2026-12-28T15:44:26.000Z"
-    },
-    {
-     "titulo": "Gobierno pide ahorrar energía entre las 11:00 y las 17:00 horas: ¿qué recomendaciones por artefacto eléctrico brindó?",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/gobierno-pide-ahorrar-energia-entre-las-1100-de-la-manana-y-las-500-de-la-tarde-que-recomendaciones-por-artefacto-electrico-brindo-fenomeno-el-nino-ultimas-noticia/",
-     "fecha": "2026-12-28T11:37:30.000Z"
-    },
-    {
-     "titulo": "Pedro Gamio, exviceministro de Energía: “Crisis del FEN revela fuerte déficit de inversiones en distribución, transmisión y generación en el sistema eléctrico”",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/pedro-gamio-exviceministro-de-energia-crisis-del-fen-revela-fuerte-deficit-de-inversiones-en-distribucion-transmision-y-generacion-en-el-sistema-electrico-noticia/",
-     "fecha": "2026-12-28T15:55:12.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "BCR mantiene referencia en 4,5 por ciento y advierte posibles alzas",
-   "nota": "El Banco Central de Reserva decidió mantener sin cambios su tasa de interés de referencia en 4,5 por ciento, aunque advirtió que podrían registrarse aumentos en el año 2027. Por su parte, el tipo de cambio arrancó la última semana del año en torno a los 3,49 soles, en un contexto de crecientes tensiones geopolíticas a nivel internacional.",
-   "tema": "Dólar y BCRP",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "BCR deja la tasa de interés en 4,5% pero podría haber subidas en el 2027, ¿por qué y cómo impactará en nuestros créditos?",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/bcr-deja-la-tasa-de-interes-en-45-pero-podria-haber-subidas-en-el-2027-por-que-y-como-impactara-en-nuestros-creditos-noticia/",
-     "fecha": "2026-12-28T13:42:00.000Z"
-    },
-    {
-     "titulo": "El dólar inicia la última semana del año en S/3,49 ante mayores tensiones geopolíticas",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/el-dolar-inicia-la-ultima-semana-del-ano-en-s349-ante-mayores-tensiones-geopoliticas-l-precio-del-dolar-l-ultimas-noticia/",
-     "fecha": "2026-12-28T16:45:41.000Z"
+     "titulo": "Exportación de frutas y hortalizas crece 11.2% y suma US$ 6,579 millones a octubre de 2026",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-exportacion-frutas-y-hortalizas-crece-112-y-suma-6579-millones-a-octubre-2026-1105280.aspx",
+     "fecha": "2026-12-28T13:28:22.000Z"
     }
    ],
    "revision": {
@@ -162,43 +138,25 @@
      "fuente": "Agencia Andina",
      "url": "https://andina.pe/agencia/noticia-bolsa-valores-lima-presenta-indices-mixtos-mientras-wall-street-tiene-perdidas-1105290.aspx",
      "fecha": "2026-12-28T15:02:53.000Z"
-    },
-    {
-     "titulo": "Los hitos de negocio del 2026: compra de Entel, inversiones en cartera y decisiones que marcaron la agenda económica",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/dia-1/los-hitos-de-negocio-del-2026-compras-inversiones-y-decisiones-que-marcaron-la-agenda-economica-hitos-empresariales-noticia/",
-     "fecha": "2026-12-28T15:03:02.000Z"
     }
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
     "ok": false,
-    "motivo": "El punto (a) falla porque la nota añade los años “2026” en el contexto empresarial que no corresponden al titular 36, ya que en este el “2026” solo califica a los hitos de negocio y no a la compra de Entel o inversiones en cartera como hechos ya ocurridos."
+    "motivo": "La nota añade el hecho no mencionado en la fuente de que los mercados internacionales registran caídas"
    }
   },
   {
-   "titulo": "Gobierno actúa en cuatro frentes contra El Niño",
-   "nota": "El Gobierno anunció medidas económicas en cuatro frentes para enfrentar el fenómeno El Niño, que incluye créditos, combustible y un nuevo bono para agricultores. Paralelamente, el pago del bono FEN de S/200 ya se encuentra en marcha para los beneficiarios registrados.",
+   "titulo": "Starlink obtiene contrato de S/752 millones en Perú",
+   "nota": "Starlink obtuvo un contrato de S/752 millones en Perú adjudicado por la PCM sin competencia. Diversos sectores cuestionan los requisitos técnicos de este proceso.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Medidas económicas: Gobierno actúa en cuatro frentes contra el fenómeno El Niño",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-medidas-economicas-gobierno-actua-cuatro-frentes-contra-fenomeno-nino-1105252.aspx",
-     "fecha": "2026-12-28T17:00:00.000Z"
-    },
-    {
-     "titulo": "Gobierno anuncia créditos, combustible y nuevo bono para agricultores ante el Fenómeno El Niño",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/gobierno-anuncia-creditos-combustible-y-nuevo-bono-para-agricultores-ante-el-fenomeno-el-nino-l-ultimas-noticia/",
-     "fecha": "2026-12-28T15:55:42.000Z"
-    },
-    {
-     "titulo": "Inició el pago del Bono FEN de S/200: ¿a quiénes les toca cobrar y cuál es el link de consulta de beneficiarios?",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/economia/economia/inicio-el-pago-del-bono-fen-de-s-200-quienes-pueden-cobrarlo-y-como-saber-si-soy-beneficiario-noticia-1724665",
-     "fecha": "2026-12-28T13:56:28.000Z"
+     "titulo": "Starlink obtiene contrato de S/752 millones en Perú: PCM lo adjudicó sin competencia y cuestionan requisitos técnicos",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/28/starlink-obtiene-contrato-de-s752-millones-en-peru-pcm-lo-adjudico-sin-competencia-y-cuestionan-requisitos-tecnicos-608272",
+     "fecha": "2026-12-28T17:54:39.000Z"
     }
    ],
    "revision": {
