@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-28T14:31:36.429Z",
+  "actualizado": "2026-12-28T17:31:32.897Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -29,17 +29,17 @@
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 33
+      "items": 41
     },
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 22
+      "items": 24
     },
     "la_republica": {
       "nombre": "La República Economía",
       "ok": true,
-      "items": 9
+      "items": 10
     },
     "infobae": {
       "nombre": "Infobae Perú",
@@ -54,7 +54,7 @@
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 26
+      "items": 34
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -64,12 +64,318 @@
   },
   "noticias": [
     {
+      "id": "el_comercio-a9ef235c34",
+      "titulo": "Suspensión perfecta, tolerancia en horario de ingreso y las otras medidas laborales del Gobierno ante el FEN: ¿Qué opinan los expertos?",
+      "url": "https://elcomercio.pe/economia/peru/suspension-perfecta-de-labores-ante-el-fen-que-establece-el-nuevo-decreto-del-gobierno-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-28T17:20:53.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-4ebc78efa1",
+      "titulo": "Wall Street abre en rojo y el Dow Jones cae 0,35% tras de EE.UU. a Cuba",
+      "url": "https://elcomercio.pe/economia/wall-street-abre-en-rojo-y-el-dow-jones-cae-035-tras-de-eeuu-a-cuba-l-mercados-l-wall-street-l-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-28T17:20:28.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-07caa4df0f",
+      "titulo": "¿Tienes CTS acumulada? El 31 de diciembre vence plazo para retirar el 100% de tus fondos",
+      "url": "https://andina.pe/agencia/noticia-tienes-cts-acumulada-31-diciembre-vence-plazo-para-retirar-100-tus-fondos-1103294.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-28T17:14:12.000Z",
+      "categoria": "Otros",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "el_comercio-2fa2051b8e",
+      "titulo": "Jorge Toyama, abogado laboralista, analiza las medidas de protección a trabajadores ante ola de calor por El Niño, ¿qué falta?",
+      "url": "https://elcomercio.pe/economia/peru/jorge-toyama-abogado-laboralista-las-obligaciones-de-prevencion-y-proteccion-de-la-salud-son-las-mismas-para-grandes-y-pequenas-empresas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-28T17:11:27.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-766015a98f",
+      "titulo": "Hezbolá confirma muerte del jefe de Estado Mayor, Bilal Abu Isa, en operativo de Israel",
+      "url": "https://rpp.pe/mundo/actualidad/hezbola-confirma-muerte-del-jefe-de-estado-mayor-bilal-abu-isa-en-operativo-de-israel-noticia-1724701",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-28T17:10:31.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-28866be214",
+      "titulo": "Ataque de EE.UU. a Cuba divide a América Latina: estos países respaldan a Trump y estos lo rechazan",
+      "url": "https://www.bloomberglinea.com/latinoamerica/ataque-de-eeuu-a-cuba-divide-a-america-latina-estos-paises-respaldan-a-trump-y-estos-lo-rechazan/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-28T17:08:32.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-a8e91c0895",
+      "titulo": "Sheput anuncia que decreto laboral por emergencia eléctrica regirá hasta el 31 de marzo y Lima estaría incluida",
+      "url": "https://elcomercio.pe/economia/sheput-anuncia-que-decreto-laboral-por-emergencia-electrica-regira-hasta-el-31-de-marzo-y-lima-estaria-incluida-fen-fenomeno-de-el-nino-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-28T17:06:15.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-fa43703ac5",
+      "titulo": "Medidas económicas: Gobierno actúa en cuatro frentes contra el fenómeno El Niño",
+      "url": "https://andina.pe/agencia/noticia-medidas-economicas-gobierno-actua-cuatro-frentes-contra-fenomeno-nino-1105252.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-28T17:00:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "bloomberg_linea-90c6e91140",
+      "titulo": "EN VIVO: ¿Qué está pasando en Cuba hoy, 28 de diciembre tras bombardeo de EE.UU.?",
+      "url": "https://www.bloomberglinea.com/actualidad/en-vivo-que-esta-pasando-en-cuba-hoy-28-de-diciembre-tras-bombardeo-de-eeuu/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-28T16:56:35.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "el_comercio-a78b40053b",
       "titulo": "Precio del dólar en Perú hoy, lunes 28 de diciembre: cuál es el tipo de cambio del día",
       "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-hoy-lunes-28-de-diciembre-tipo-de-cambio-compra-y-venta-segun-bcrp-sbs-cotizacion-lbposting-noticia/",
       "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-28T14:26:03.000Z",
+      "fecha_iso": "2026-12-28T16:55:33.000Z",
       "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-2276630c95",
+      "titulo": "Puerto de Chancay a dos años: importaciones avanzan y exportaciones peruanas buscan dar el salto industrial",
+      "url": "https://larepublica.pe/economia/2026/12/28/puerto-de-chancay-a-dos-anos-importaciones-avanzan-y-exportaciones-peruanas-buscan-dar-el-salto-industrial-hnews-2135952",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-28T16:52:38.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-c687eaed4d",
+      "titulo": "María Corina Machado respalda el ataque de EE.UU. contra Cuba y pide el fin del régimen",
+      "url": "https://www.bloomberglinea.com/latinoamerica/venezuela/maria-corina-machado-respalda-el-ataque-de-eeuu-contra-cuba-y-pide-el-fin-del-regimen/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-28T16:45:49.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-80bbeda658",
+      "titulo": "El dólar inicia la última semana del año en S/3,49 ante mayores tensiones geopolíticas",
+      "url": "https://elcomercio.pe/economia/peru/el-dolar-inicia-la-ultima-semana-del-ano-en-s349-ante-mayores-tensiones-geopoliticas-l-precio-del-dolar-l-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-28T16:45:41.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-048cd48ea4",
+      "titulo": "¿Qué esperar de China y Rusia tras el bombardeo de EE.UU. a Cuba?",
+      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/que-esperar-de-china-y-rusia-tras-el-bombardeo-de-eeuu-a-cuba/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-28T16:40:53.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-1cc07d9376",
+      "titulo": "Cancillería monitorea situación de peruanos en Cuba tras ataque estadounidense en La Habana",
+      "url": "https://rpp.pe/politica/gobierno/cancilleria-monitorea-situacion-de-peruanos-en-cuba-tras-ataque-estadounidense-en-la-habana-noticia-1724686",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-28T16:38:42.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-bb634aa435",
+      "titulo": "EE.UU. lanzó bombas \"de pequeño diámetro\" contra \"instalación de armamento\" en Cuba",
+      "url": "https://rpp.pe/mundo/actualidad/eeuu-lanzo-bombas-de-pequeno-diametro-contra-instalacion-de-armamento-en-cuba-noticia-1724687",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-28T16:38:24.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-64ee4cae28",
+      "titulo": "Mercado de vehículos livianos crecería más de 40% al cierre del año: ¿Qué marcas lideran y qué se espera para el 2027?",
+      "url": "https://elcomercio.pe/economia/mercado-de-vehiculos-livianos-cerraria-el-ano-con-un-crecimiento-superior-al-40-que-se-espera-para-el-2027-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-28T16:34:17.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-05a0511d1a",
+      "titulo": "Ministro Sheput descarta imponer cambios de horarios laborales al sector privado por emergencia eléctrica",
+      "url": "https://elcomercio.pe/economia/ministro-sheput-descarta-imponer-cambios-de-horarios-laborales-al-sector-privado-por-emergencia-electrica-fen-fenomeno-de-el-nino-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-28T16:32:48.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-16a86ecac3",
+      "titulo": "La disidente Rosa María Payá dice que Cuba está a las puertas del cambio tras el ataque de EE.UU.",
+      "url": "https://www.bloomberglinea.com/actualidad/rosa-maria-paya-dice-que-cuba-esta-a-las-puertas-del-cambio-tras-el-ataque-de-eeuu/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-28T16:32:40.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-ed5ecdb7ae",
+      "titulo": "Colombianos en Cuba tras el ataque de EE. UU.: qué pueden hacer ahora que no hay relaciones diplomáticas",
+      "url": "https://www.bloomberglinea.com/latinoamerica/colombia/como-estan-las-relaciones-entre-colombia-y-cuba-esto-pueden-hacer-los-colombianos-tras-ataque-de-eeuu/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-28T16:31:30.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-3fc32bdf8f",
+      "titulo": "SBS refuerza prevención de lavado de activos en transporte de valores, factoring y leasing",
+      "url": "https://andina.pe/agencia/noticia-sbs-refuerza-prevencion-lavado-activos-transporte-valores-factoring-y-leasing-1105303.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-28T16:30:01.000Z",
+      "categoria": "Otros",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "infobae-ea8c3252e7",
+      "titulo": "No comiences el 2027 con el pie izquierdo: 7 decisiones clave para ‘blindar’ una mype ante El Niño",
+      "url": "https://www.infobae.com/peru/2026/12/28/no-comiences-el-2027-con-el-pie-izquierdo-7-decisiones-clave-para-blindar-una-mype-ante-el-nino/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-28T16:28:33.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-ca4246becd",
+      "titulo": "Cancillería informa que monitorea la situación de los peruanos en Cuba tras la operación de EE.UU. contra objetivos militares en La Habana",
+      "url": "https://www.infobae.com/peru/2026/12/28/cancilleria-informa-que-monitorea-la-situacion-de-los-peruanos-en-cuba-tras-la-operacion-de-eeuu-contra-objetivos-militares-en-la-habana/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-28T16:26:32.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-260c6262e2",
+      "titulo": "Perú entrará en una etapa de ahorro energético desde el 1 de enero: estas son las medidas prioritarias por aparato eléctrico",
+      "url": "https://www.infobae.com/peru/2026/12/28/peru-entrara-en-una-etapa-de-ahorro-energetico-desde-el-1-de-enero-estas-son-las-medidas-sugeridas-por-aparato-electrico/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-28T16:02:31.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-cb920730ed",
+      "titulo": "Observatorio Turístico Nacional: Perú tiene 96,336 artesanos y organizaciones artesanales",
+      "url": "https://andina.pe/agencia/noticia-observatorio-turistico-nacional-peru-tiene-96336-artesanos-y-organizaciones-artesanales-1105298.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-28T16:00:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "el_comercio-0448303836",
+      "titulo": "Gobierno anuncia créditos, combustible y nuevo bono para agricultores ante el Fenómeno El Niño",
+      "url": "https://elcomercio.pe/economia/peru/gobierno-anuncia-creditos-combustible-y-nuevo-bono-para-agricultores-ante-el-fenomeno-el-nino-l-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-28T15:55:42.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-f9f0cc97c4",
+      "titulo": "Pedro Gamio, exviceministro de Energía: “Crisis del FEN revela fuerte déficit de inversiones en distribución, transmisión y generación en el sistema eléctrico”",
+      "url": "https://elcomercio.pe/economia/peru/pedro-gamio-exviceministro-de-energia-crisis-del-fen-revela-fuerte-deficit-de-inversiones-en-distribucion-transmision-y-generacion-en-el-sistema-electrico-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-28T15:55:12.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-669bc4bb62",
+      "titulo": "Sistema eléctrico en el Perú en emergencia: apagones por calor no se compensarán desde enero del 2027",
+      "url": "https://elcomercio.pe/economia/peru/sistema-electrico-en-el-peru-en-emergencia-apagones-por-calor-no-se-compensaran-desde-enero-del-2027-l-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-28T15:54:40.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-ada711ee04",
+      "titulo": "Ataque de Estados Unidos a Cuba: Sheinbaum confirma que México seguirá enviando ayuda humanitaria a la isla",
+      "url": "https://www.bloomberglinea.com/latinoamerica/mexico/ataque-de-estados-unidos-a-cuba-sheinbaum-confirma-que-mexico-seguira-enviando-ayuda-humanitaria-a-la-isla/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-28T15:46:26.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-18b8c5ec4b",
+      "titulo": "Gobierno publica pautas sobre el uso de electrodomésticos para ahorrar energía durante la emergencia eléctrica por El Niño",
+      "url": "https://rpp.pe/politica/gobierno/gobierno-publica-pautas-para-el-uso-de-electrodomesticos-durante-la-emergencia-electrica-por-el-fenomeno-el-nino-noticia-1724677",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-28T15:44:26.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-fc898c0194",
+      "titulo": "Trump justifica bombardeos en La Habana al decir que Cuba ha creado una \"amenaza mortal\" que EE. UU. no podía tolerar",
+      "url": "https://rpp.pe/mundo/actualidad/donald-trump-dice-que-cuba-ha-creado-una-amenaza-mortal-que-estados-unidos-no-podia-tolerar-noticia-1724680",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-28T15:42:58.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-66f3aec55c",
+      "titulo": "Trump descarta nuevos ataques contra Cuba, pero advierte que responderá a represalias",
+      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/trump-descarta-nuevos-ataques-contra-cuba-pero-advierte-que-respondera-a-represalias/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-28T15:30:59.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-a5493c2211",
+      "titulo": "Conoce las medidas prioritarias de ahorro y eficiencia energética ante altas temperaturas",
+      "url": "https://andina.pe/agencia/noticia-conoce-las-medidas-prioritarias-ahorro-y-eficiencia-energetica-ante-altas-temperaturas-1105253.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-28T15:23:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "infobae-8445ea6792",
+      "titulo": "Perú advierte a sus ciudadanos en Cuba que eviten viajes no esenciales tras la operación militar de Estados Unidos",
+      "url": "https://www.infobae.com/peru/2026/12/28/peru-advierte-a-sus-ciudadanos-en-cuba-que-eviten-viajes-no-esenciales-tras-la-operacion-militar-de-estados-unidos/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-28T15:15:42.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-c4ef406300",
+      "titulo": "Andrés Gómez de la Torre dice que ataque de EE. UU. a Cuba no supone un cambio de gobierno en la isla ni un paso a la transición",
+      "url": "https://rpp.pe/mundo/actualidad/andres-gomez-de-la-torre-dice-que-ataque-de-ee-uu-a-cuba-no-supone-un-cambio-de-gobierno-en-la-isla-ni-un-paso-a-la-transicion-noticia-1724667",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-28T15:15:21.000Z",
+      "categoria": "Mundo",
       "semaforo": "AMARILLO"
     },
     {
@@ -77,7 +383,52 @@
       "titulo": "Cuba rompe las relaciones diplomáticas con EE.UU. tras ataque militar en La Habana",
       "url": "https://www.bloomberglinea.com/mundo/estados-unidos/cuba-rompe-las-relaciones-diplomaticas-con-eeuu-tras-ataque-militar-en-la-habana/",
       "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-28T14:24:56.000Z",
+      "fecha_iso": "2026-12-28T15:15:19.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-54c9e3b341",
+      "titulo": "Los hitos de negocio del 2026: compra de Entel, inversiones en cartera y decisiones que marcaron la agenda económica",
+      "url": "https://elcomercio.pe/economia/dia-1/los-hitos-de-negocio-del-2026-compras-inversiones-y-decisiones-que-marcaron-la-agenda-economica-hitos-empresariales-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-28T15:03:02.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-20cd1a068e",
+      "titulo": "Bolsa de Valores de Lima presenta índices mixtos mientras Wall Street tiene pérdidas",
+      "url": "https://andina.pe/agencia/noticia-bolsa-valores-lima-presenta-indices-mixtos-mientras-wall-street-tiene-perdidas-1105290.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-28T15:02:53.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "bloomberg_linea-3b3ba8fd0f",
+      "titulo": "Ataque de Estados Unidos a Cuba: qué dijo De la Espriella y cómo reaccionó la oposición en Colombia",
+      "url": "https://www.bloomberglinea.com/latinoamerica/colombia/ataque-de-estados-unidos-a-cuba-que-dijo-de-la-espriella-y-como-reacciono-la-oposicion-en-colombia/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-28T15:01:51.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-2824ac2947",
+      "titulo": "El año de la crisis energética: el ducto y la guerra que golpearon el bolsillo de los peruanos en 2026 [INFORME]",
+      "url": "https://rpp.pe/economia/economia/el-ano-de-la-crisis-energetica-el-ducto-y-la-guerra-que-golpearon-el-bolsillo-de-los-peruanos-informe-noticia-1724688",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-28T14:50:35.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-5a2f4b41c8",
+      "titulo": "Ataque militar a Cuba pone a Venezuela frente a un nuevo escenario de presión regional",
+      "url": "https://www.bloomberglinea.com/latinoamerica/venezuela/ataque-militar-a-cuba-pone-a-venezuela-frente-a-un-nuevo-escenario-de-presion-regional/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-28T14:48:40.000Z",
       "categoria": "Mundo",
       "semaforo": "AMARILLO"
     },
@@ -92,28 +443,10 @@
     },
     {
       "id": "rpp-280b3c7562",
-      "titulo": "Cuba rompe relaciones diplomáticas con EE.UU. tras el bombardeo en La Habana",
+      "titulo": "Cuba rompe relaciones diplomáticas con EE.UU. tras el ataque militar en La Habana",
       "url": "https://rpp.pe/mundo/actualidad/cuba-rompe-relaciones-diplomaticas-con-eeuu-tras-el-ataque-militar-en-la-habana-noticia-1724666",
       "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-28T14:19:43.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-669bc4bb62",
-      "titulo": "Sistema eléctrico en el Perú en emergencia: apagones por calor no se compensarán desde enero del 2027",
-      "url": "https://elcomercio.pe/economia/peru/sistema-electrico-en-el-peru-en-emergencia-apagones-por-calor-no-se-compensaran-desde-enero-del-2027-l-ultimas-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-28T14:11:05.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-90c6e91140",
-      "titulo": "EN VIVO: ¿Qué está pasando en Cuba hoy, 28 de diciembre tras bombardeo de EE.UU.?",
-      "url": "https://www.bloomberglinea.com/actualidad/en-vivo-que-esta-pasando-en-cuba-hoy-28-de-diciembre-tras-bombardeo-de-eeuu/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-28T14:09:14.000Z",
+      "fecha_iso": "2026-12-28T14:19:07.000Z",
       "categoria": "Mundo",
       "semaforo": "AMARILLO"
     },
@@ -136,6 +469,15 @@
       "semaforo": "AMARILLO"
     },
     {
+      "id": "rpp-04f0d30cb4",
+      "titulo": "Inició el pago del Bono FEN de S/200: ¿a quiénes les toca cobrar y cuál es el link de consulta de beneficiarios?",
+      "url": "https://rpp.pe/economia/economia/inicio-el-pago-del-bono-fen-de-s-200-quienes-pueden-cobrarlo-y-como-saber-si-soy-beneficiario-noticia-1724665",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-28T13:56:28.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "andina-4169f81dc8",
       "titulo": "MTPE fortalece concertación laboral y alcanza acuerdos en beneficio de 68,995 trabajadores",
       "url": "https://andina.pe/agencia/noticia-mtpe-fortalece-concertacion-laboral-y-alcanza-acuerdos-beneficio-68995-trabajadores-1105284.aspx",
@@ -143,15 +485,6 @@
       "fecha_iso": "2026-12-28T13:51:40.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "el_comercio-0448303836",
-      "titulo": "Gobierno anuncia créditos, combustible y nuevo bono para agricultores ante el Fenómeno El Niño",
-      "url": "https://elcomercio.pe/economia/peru/gobierno-anuncia-creditos-combustible-y-nuevo-bono-para-agricultores-ante-el-fenomeno-el-nino-l-ultimas-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-28T13:51:29.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
     },
     {
       "id": "el_comercio-a737f38d08",
@@ -204,15 +537,6 @@
       "url": "https://elcomercio.pe/economia/dia-1/alacena-apuesta-por-la-innovacion-para-sostener-su-crecimiento-a-doble-digito-noticia/",
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-28T13:30:52.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-a9ef235c34",
-      "titulo": "Suspensión perfecta, tolerancia en horario de ingreso y las otras medidas laborales del Gobierno ante el FEN: ¿Qué opinan los expertos?",
-      "url": "https://elcomercio.pe/economia/peru/suspension-perfecta-de-labores-ante-el-fen-que-establece-el-nuevo-decreto-del-gobierno-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-28T13:30:24.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
@@ -469,15 +793,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "el_comercio-54c9e3b341",
-      "titulo": "Los hitos de negocio del 2026: compra de Entel, inversiones en cartera y decisiones que marcaron la agenda económica",
-      "url": "https://elcomercio.pe/economia/dia-1/los-hitos-de-negocio-del-2026-compras-inversiones-y-decisiones-que-marcaron-la-agenda-economica-hitos-empresariales-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-28T11:00:01.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "rpp-a88060b81a",
       "titulo": "Argentina: dólar blue hoy a cuánto cotiza este lunes 28 de diciembre",
       "url": "https://rpp.pe/mundo/argentina/argentina-dolar-blue-hoy-a-cuanto-cotiza-este-lunes-28-de-diciembre-noticia-1724645",
@@ -604,15 +919,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "rpp-f52ea5009e",
-      "titulo": "Donald Trump anuncia \"ataque de precisión\" contra Cuba y advierte de golpes \"más severos\"",
-      "url": "https://rpp.pe/mundo/estados-unidos/trump-anuncia-ataque-de-precision-contra-cuba-y-advierte-de-golpes-mas-severos-noticia-1724640",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-28T09:33:15.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-46dee22d24",
       "titulo": "TUUA subirá desde enero de 2027: estos serán los nuevos montos en el Jorge Chávez",
       "url": "https://gestion.pe/economia/tuua-nacional-e-internacional-subira-desde-enero-de-2027-estos-seran-los-nuevos-montos-en-el-aeropuerto-jorge-chavez-noticia/",
@@ -637,24 +943,6 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-12-28T09:00:00.000Z",
       "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-ce88c25f44",
-      "titulo": "Hegseth asegura que el ataque contra La Habana destruyó \"armamento ofensivo\"",
-      "url": "https://rpp.pe/mundo/actualidad/hegseth-asegura-que-el-ataque-contra-la-habana-destruyo-armamento-ofensivo-noticia-1724639",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-28T08:59:39.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-aa87b63160",
-      "titulo": "Estados Unidos lanza un \"ataque de precisión\" contra Cuba, anunció Trump",
-      "url": "https://rpp.pe/mundo/actualidad/estados-unidos-lanza-un-ataque-de-precision-contra-cuba-anuncio-trump-noticia-1724637",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-28T08:37:30.000Z",
-      "categoria": "Mundo",
       "semaforo": "AMARILLO"
     },
     {
@@ -694,21 +982,21 @@
       "semaforo": "AMARILLO"
     },
     {
+      "id": "andina-6514ec5849",
+      "titulo": "¿Cuál es la cotización del dólar hoy lunes 28 de diciembre del 2026?",
+      "url": "https://andina.pe/agencia/noticia-cual-es-cotizacion-del-dolar-hoy-lunes-28-diciembre-del-2026-1105289.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-28T05:00:00.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "VERDE"
+    },
+    {
       "id": "bloomberg_linea-5f48acddae",
       "titulo": "El oro cae ante la escalada del conflicto en Medio Oriente y la fortaleza del dólar",
       "url": "https://www.bloomberglinea.com/mercados/el-oro-cae-ante-la-escalada-del-conflicto-en-medio-oriente-y-la-fortaleza-del-dolar/",
       "fuente": "Bloomberg Línea",
       "fecha_iso": "2026-12-28T04:57:27.000Z",
       "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-9197864801",
-      "titulo": "Donald Trump anunció que no firmará ley de control de chips avanzados que rechaza China",
-      "url": "https://rpp.pe/mundo/actualidad/donald-trump-anuncio-que-no-firmara-ley-de-control-de-chips-avanzados-que-rechaza-china-noticia-1724634",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-28T04:45:07.000Z",
-      "categoria": "Mundo",
       "semaforo": "AMARILLO"
     },
     {
@@ -730,15 +1018,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "rpp-d91b7ae10e",
-      "titulo": "López Obrador envía un mensaje a Trump: \"No cometa el error de ordenar la invasión a Cuba\"",
-      "url": "https://rpp.pe/mundo/actualidad/lopez-obrador-envia-un-mensaje-a-trump-no-cometa-el-error-de-ordenar-la-invasion-a-cuba-noticia-1724629",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-28T03:30:25.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-a388b93832",
       "titulo": "Precio del diésel de uso vehicular e industrial se redujo, ¿podrá mantener tendencia?",
       "url": "https://gestion.pe/economia/precio-del-diesel-de-uso-vehicular-e-industrial-se-redujo-podra-mantener-tendencia-en-el-peru-noticia/",
@@ -753,15 +1032,6 @@
       "url": "https://www.infobae.com/peru/2026/12/28/keiko-fujimori-pide-ahorrar-electricidad-y-anuncia-flexibilizacion-de-normas-ante-riesgo-en-el-suministro-energetico/",
       "fuente": "Infobae Perú",
       "fecha_iso": "2026-12-28T02:50:15.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-7838d04a22",
-      "titulo": "Gobierno declaró en emergencia el sistema eléctrico nacional: estas son las medidas que regirán de enero a mayo de 2027",
-      "url": "https://rpp.pe/politica/gobierno/emergencia-del-sistema-electrico-en-peru-2027-medidas-y-restricciones-por-el-nino-noticia-1724621",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-28T01:55:45.000Z",
       "categoria": "Energía",
       "semaforo": "AMARILLO"
     },
@@ -781,267 +1051,6 @@
       "fuente": "La República Economía",
       "fecha_iso": "2026-12-28T01:13:44.000Z",
       "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-5250da6588",
-      "titulo": "Gobierno emite decreto de emergencia eléctrica ante el alza de temperaturas por El Niño y establece medidas para ahorrar energía en Perú",
-      "url": "https://www.infobae.com/peru/2026/12/28/gobierno-emite-decreto-de-emergencia-electrica-ante-el-alza-de-temperaturas-por-el-nino-y-establece-medidas-para-ahorrar-energia-en-peru/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-28T01:13:38.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "la_republica-cf3740130b",
-      "titulo": "Exministro Herrera Descalzi: falta de inversión en redes pone en riesgo el suministro eléctrico",
-      "url": "https://larepublica.pe/economia/2026/12/23/gobierno-declarara-emergencia-electrica-por-que-las-redes-no-dan-abasto-ante-el-aumento-de-la-demanda-hnews-822204",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-12-28T01:00:19.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-28f9df2bf4",
-      "titulo": "ONP: últimos cinco años de aportes son claves para calcular futura pensión",
-      "url": "https://andina.pe/agencia/noticia-onp-ultimos-cinco-anos-aportes-son-claves-para-calcular-futura-pension-1104579.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-28T00:49:28.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "rpp-809828bc9d",
-      "titulo": "Ucrania ataca por primera vez una fábrica en Rusia usando solo misiles nacionales",
-      "url": "https://rpp.pe/mundo/actualidad/ucrania-ataca-fabrica-rusa-solo-con-misiles-propios-fp-7-y-mas-noticia-1724617",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-28T00:44:55.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-eed7c79d5c",
-      "titulo": "El Niño pone a prueba acceso a bebidas: bodegas esperan incluso más de una semana por pedidos",
-      "url": "https://gestion.pe/economia/el-nino-pone-a-prueba-acceso-a-bebidas-bodegas-esperan-incluso-mas-de-una-semana-por-pedidos-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-28T00:19:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-9482730ce4",
-      "titulo": "Precio del dólar en Perú: cuál fue el tipo de cambio del domingo 27 de diciembre",
-      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-tipo-de-cambio-hoy-domingo-27-de-diciembre-de-2026-segun-el-bcrp-sunat-comprar-y-venta-sbs-cotizacion-lbposting-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-28T00:00:00.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-a5493c2211",
-      "titulo": "Conoce las medidas prioritarias de ahorro y eficiencia energética ante altas temperaturas",
-      "url": "https://andina.pe/agencia/noticia-conoce-las-medidas-prioritarias-ahorro-y-eficiencia-energetica-ante-altas-temperaturas-1105253.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-27T23:41:25.000Z",
-      "categoria": "Otros",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "gestion-a52cae9c89",
-      "titulo": "Lima tiene más papa que en los últimos 10 años: ¿por qué los precios empiezan a subir?",
-      "url": "https://gestion.pe/economia/lima-tiene-mas-papa-que-en-los-ultimos-10-anos-por-que-los-precios-empiezan-a-subir-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-27T23:18:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-31fca4ef9d",
-      "titulo": "Trump menciona drones y misiles cubanos como una amenaza en declaraciones a Fox",
-      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/trump-menciona-drones-y-misiles-cubanos-como-una-amenaza-en-declaraciones-a-fox/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-27T23:07:36.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-f3b77767f8",
-      "titulo": "Gobierno anuncia nuevo bono, créditos y combustible ante el fenómeno El Niño: estos serían los beneficiados",
-      "url": "https://www.infobae.com/peru/2026/12/27/gobierno-anuncia-nuevo-bono-creditos-y-combustible-para-proteger-ante-el-fenomeno-el-nino-estos-serian-los-beneficiados/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-27T22:58:39.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-8d1c080624",
-      "titulo": "Gobierno declara en emergencia sistema eléctrico nacional y dispone medidas excepcionales",
-      "url": "https://andina.pe/agencia/noticia-gobierno-declara-emergencia-sistema-electrico-nacional-y-dispone-medidas-excepcionales-1105243.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-27T22:51:40.000Z",
-      "categoria": "Energía",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "andina-07caa4df0f",
-      "titulo": "¿Tienes CTS acumulada? El 31 de diciembre vence plazo para retirar el 100% de tus fondos",
-      "url": "https://andina.pe/agencia/noticia-tienes-cts-acumulada-31-diciembre-vence-plazo-para-retirar-100-tus-fondos-1103294.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-27T22:24:17.000Z",
-      "categoria": "Otros",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "infobae-a60919809d",
-      "titulo": "Pronabec y MTPE ofrecen más de 1.100 vacantes de empleo para egresados de Beca 18 y otros programas",
-      "url": "https://www.infobae.com/peru/2026/12/27/pronabec-y-mtpe-ofrecen-mas-de-1100-vacantes-de-empleo-para-egresados-de-beca-18-y-otros-programas/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-27T22:17:08.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-68d0353297",
-      "titulo": "Petroperú: TC “defiende” DU de reorganización, pero pone condiciones para futuros “salvavidas”",
-      "url": "https://gestion.pe/economia/petroperu-tc-defiende-decreto-de-urgencia-que-reorganizo-a-petrolera-pero-pone-condiciones-para-futuros-salvavidas-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-27T21:54:00.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-603ab26013",
-      "titulo": "Exportación de bebidas alcohólicas superan los US$14 millones: vino peruano dispara sus ventas al exterior en 150%",
-      "url": "https://www.infobae.com/peru/2026/12/27/exportacion-de-bebidas-alcoholicas-superan-los-us14-millones-vino-peruano-dispara-sus-ventas-al-exterior-en-150/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-27T21:22:20.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-8a35019bcc",
-      "titulo": "Osiptel aplicará medidas extraordinarias en 279 distritos ante impacto de El Niño",
-      "url": "https://elcomercio.pe/economia/peru/osiptel-aplicara-medidas-extraordinarias-en-279-distritos-ante-impacto-de-el-nino-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-27T21:09:31.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-e927fd7abc",
-      "titulo": "Sistema eléctrico en emergencia: ¿qué efectos tendrá en los usuarios y empresas?",
-      "url": "https://gestion.pe/economia/sistema-electrico-es-declarado-en-emergencia-que-efectos-tendra-en-los-usuarios-y-empresas-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-27T20:42:00.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "la_republica-66f960eeb9",
-      "titulo": "Gobierno otorgará subsidio de S/4 por galón a transportistas fluviales de cinco regiones",
-      "url": "https://larepublica.pe/economia/2026/12/27/gobierno-otorgara-subsidio-de-s4-por-galon-a-transportistas-fluviales-de-cinco-regioneshnews-2118204",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-12-27T20:36:07.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-4db035b3e8",
-      "titulo": "Aeropuerto Jorge Chávez subirá sus tarifas, ¿quiénes serán los afectados?",
-      "url": "https://elcomercio.pe/economia/peru/aeropuerto-jorge-chavez-subira-sus-tarifas-quienes-seran-los-afectados-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-27T20:30:48.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-cf26a39719",
-      "titulo": "Ejecutivo anuncia subsidio de S/4 por galón para transportistas fluviales de la selva",
-      "url": "https://elcomercio.pe/economia/gobierno-anuncia-subsidio-de-s4-por-galon-para-transportistas-fluviales-de-la-selva-ultimas-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-27T20:10:26.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-cfcea50ac4",
-      "titulo": "El Niño: los alimentos que podrían encarecerse recién en 2027 y 2028",
-      "url": "https://gestion.pe/economia/el-nino-estos-son-los-alimentos-que-importa-el-peru-que-podrian-encarecerse-recien-en-2027-y-2028-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-27T19:57:23.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-072f21414d",
-      "titulo": "Mincetur reactiva Comisión Multisectorial Permanente del Pentur para potenciar el turismo",
-      "url": "https://andina.pe/agencia/noticia-mincetur-reactiva-comision-multisectorial-permanente-del-pentur-para-potenciar-turismo-1105227.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-27T19:30:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "infobae-305f9f6c54",
-      "titulo": "TC mantiene reconocimiento de los cirujanos dentistas como profesión médica, recalca el CCDP y anuncia acciones supranacionales",
-      "url": "https://www.infobae.com/peru/2026/12/27/tc-mantiene-reconocimiento-de-los-cirujanos-dentistas-como-profesion-medica-recalca-el-ccdp-y-anuncia-acciones-supranacionales/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-27T19:23:27.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-399b8feecd",
-      "titulo": "Demanda de electricidad se “dispara” en el norte peruano, ¿qué esperar ahora en el país?",
-      "url": "https://gestion.pe/economia/demanda-de-electricidad-se-dispara-en-el-norte-mientras-esta-limitacion-afecta-el-sistema-en-peru-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-27T19:16:00.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-fbec3051a2",
-      "titulo": "Bonos ante El Niño: MEF no descarta ampliar el presupuesto si hay un mayor impacto",
-      "url": "https://gestion.pe/economia/bonos-ante-el-nino-mef-no-descarta-ampliar-el-presupuesto-si-hay-un-mayor-impacto-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-27T19:06:57.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-b1e40cf11f",
-      "titulo": "Cortes de luz en Lima: Luz del Sur recomendienda esto para evitar sobrecargas por el uso de equipos eléctricos",
-      "url": "https://www.infobae.com/peru/2026/12/27/cortes-de-luz-en-lima-luz-del-sur-recomendienda-esto-para-evitar-sobrecargas-por-el-uso-de-equipos-electricos/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-27T18:58:10.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-0fcfecea52",
-      "titulo": "Vino peruano lidera crecimiento de exportaciones de bebidas para celebraciones",
-      "url": "https://andina.pe/agencia/noticia-vino-peruano-lidera-crecimiento-exportaciones-bebidas-para-celebraciones-1105224.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-27T18:30:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "andina-b6637cdf57",
-      "titulo": "Atención productores agrarios: Seguro Agrícola Catastrófico cubre S/1,000 por hectárea",
-      "url": "https://andina.pe/agencia/noticia-atencion-productores-agrarios-seguro-agricola-catastrofico-cubre-s1000-hectarea-1066126.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-27T17:52:40.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "bloomberg_linea-361c28530e",
-      "titulo": "Israel mata a un comandante de Hezbollah mientras se recrudecen las tensiones en Oriente Medio",
-      "url": "https://www.bloomberglinea.com/mundo/israel-mata-a-un-comandante-de-hezbollah-mientras-se-recrudecen-las-tensiones-en-oriente-medio/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-27T17:40:42.000Z",
-      "categoria": "Mundo",
       "semaforo": "AMARILLO"
     }
   ]
