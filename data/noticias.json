@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-28T01:04:45.773Z",
+  "actualizado": "2026-12-28T04:01:34.998Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -29,17 +29,17 @@
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 19
+      "items": 21
     },
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 10
+      "items": 13
     },
     "la_republica": {
       "nombre": "La República Economía",
       "ok": true,
-      "items": 8
+      "items": 9
     },
     "infobae": {
       "nombre": "Infobae Perú",
@@ -48,8 +48,8 @@
     },
     "semana_economica": {
       "nombre": "Semana Económica",
-      "ok": true,
-      "items": 15
+      "ok": false,
+      "items": 0
     },
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
@@ -64,11 +64,92 @@
   },
   "noticias": [
     {
-      "id": "la_republica-cf3740130b",
-      "titulo": "Exministro Herrera Descalzi: falta de inversión en redes pone en riesgo el suministro eléctrico",
-      "url": "https://larepublica.pe/economia/2026/12/23/gobierno-declarara-emergencia-electrica-por-que-las-redes-no-dan-abasto-ante-el-aumento-de-la-demanda-hnews-822204",
+      "id": "rpp-d91b7ae10e",
+      "titulo": "López Obrador envía un mensaje a Trump: \"No cometa el error de ordenar la invasión a Cuba\"",
+      "url": "https://rpp.pe/mundo/actualidad/lopez-obrador-envia-un-mensaje-a-trump-no-cometa-el-error-de-ordenar-la-invasion-a-cuba-noticia-1724629",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-28T03:30:25.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-a388b93832",
+      "titulo": "Precio del diésel de uso vehicular e industrial se redujo, ¿podrá mantener tendencia?",
+      "url": "https://gestion.pe/economia/precio-del-diesel-de-uso-vehicular-e-industrial-se-redujo-podra-mantener-tendencia-en-el-peru-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-28T03:12:03.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-fac4bf83a4",
+      "titulo": "Traslado de feriados al lunes afectará a un grupo de trabajadores, ¿a quiénes?",
+      "url": "https://gestion.pe/economia/management-empleo/traslado-de-feriados-al-lunes-afectara-a-un-grupo-de-trabajadores-a-quienes-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-28T03:11:11.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-f9b5888f3b",
+      "titulo": "Sistema eléctrico en emergencia: se oficializa anuncio y estas son las medidas frente a El Niño",
+      "url": "https://gestion.pe/economia/sistema-electrico-de-peru-en-emergencia-se-oficializa-anuncio-y-estas-son-las-medidas-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-28T03:03:51.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-59c76aa5b4",
+      "titulo": "Bono FEN de S/200: consulta si estás en la lista de beneficiarios y cuándo podrás cobrar el subsidio",
+      "url": "https://www.infobae.com/peru/2026/12/28/bono-fen-de-s200-consulta-si-estas-en-la-lista-de-beneficiarios-y-cuando-podras-cobrar-el-subsidio/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-28T03:02:02.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-17a514a01c",
+      "titulo": "Keiko Fujimori pide ahorrar electricidad y anuncia flexibilización de normas ante riesgo en el suministro energético",
+      "url": "https://www.infobae.com/peru/2026/12/28/keiko-fujimori-pide-ahorrar-electricidad-y-anuncia-flexibilizacion-de-normas-ante-riesgo-en-el-suministro-energetico/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-28T02:50:15.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-d15e9ffd4c",
+      "titulo": "Gobierno pide ahorrar energía entre las 11:00 y las 17:00 horas: ¿qué recomendaciones por artefacto eléctrico brindó?",
+      "url": "https://elcomercio.pe/economia/peru/gobierno-pide-ahorrar-energia-entre-las-1100-de-la-manana-y-las-500-de-la-tarde-que-recomendaciones-por-artefacto-electrico-brindo-fenomeno-el-nino-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-28T02:02:49.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-7838d04a22",
+      "titulo": "Gobierno declaró en emergencia el sistema eléctrico nacional: estas son las medidas que regirán de enero a mayo de 2027",
+      "url": "https://rpp.pe/politica/gobierno/emergencia-del-sistema-electrico-en-peru-2027-medidas-y-restricciones-por-el-nino-noticia-1724621",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-28T01:55:45.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-a9ce314225",
+      "titulo": "Gobierno oficializa declaratoria de emergencia del Sistema Eléctrico Nacional",
+      "url": "https://elcomercio.pe/economia/peru/gobierno-oficializa-declaratoria-de-emergencia-al-sistema-electrico-nacional-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-28T01:15:33.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-fb92e9733c",
+      "titulo": "Gobierno declara en emergencia el sistema eléctrico hasta mayo de 2027: ¿qué medidas deberán aplicar los usuarios?",
+      "url": "https://larepublica.pe/economia/2026/12/27/gobierno-declara-en-emergencia-el-sistema-electrico-hasta-mayo-de-2027-que-medidas-deberan-aplicar-los-usuarios-731970",
       "fuente": "La República Economía",
-      "fecha_iso": "2026-12-28T01:00:19.000Z",
+      "fecha_iso": "2026-12-28T01:13:44.000Z",
       "categoria": "Energía",
       "semaforo": "AMARILLO"
     },
@@ -77,7 +158,16 @@
       "titulo": "Gobierno emite decreto de emergencia eléctrica ante el alza de temperaturas por El Niño y establece medidas para ahorrar energía en Perú",
       "url": "https://www.infobae.com/peru/2026/12/28/gobierno-emite-decreto-de-emergencia-electrica-ante-el-alza-de-temperaturas-por-el-nino-y-establece-medidas-para-ahorrar-energia-en-peru/",
       "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-28T00:51:45.000Z",
+      "fecha_iso": "2026-12-28T01:13:38.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-cf3740130b",
+      "titulo": "Exministro Herrera Descalzi: falta de inversión en redes pone en riesgo el suministro eléctrico",
+      "url": "https://larepublica.pe/economia/2026/12/23/gobierno-declarara-emergencia-electrica-por-que-las-redes-no-dan-abasto-ante-el-aumento-de-la-demanda-hnews-822204",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-28T01:00:19.000Z",
       "categoria": "Energía",
       "semaforo": "AMARILLO"
     },
@@ -97,24 +187,6 @@
       "fuente": "RPP Noticias",
       "fecha_iso": "2026-12-28T00:44:55.000Z",
       "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "semana_economica-184b3e6e3e",
-      "titulo": "Emergencia del sistema eléctrico será hasta fines de mayo y se suspenderá compensaciones por cortes asociados a El Niño",
-      "url": "https://www.semanaeconomica.com/sectores-empresas/energia/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-28T00:44:20.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-f9b5888f3b",
-      "titulo": "Sistema eléctrico de Perú en emergencia: se oficializa anuncio y estas son las medidas",
-      "url": "https://gestion.pe/economia/sistema-electrico-de-peru-en-emergencia-se-oficializa-anuncio-y-estas-son-las-medidas-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-28T00:41:23.000Z",
-      "categoria": "Energía",
       "semaforo": "AMARILLO"
     },
     {
@@ -217,15 +289,6 @@
       "semaforo": "VERDE"
     },
     {
-      "id": "gestion-a388b93832",
-      "titulo": "Precio del diésel de uso vehicular e industrial se redujo, ¿podrá mantener tendencia?",
-      "url": "https://gestion.pe/economia/precio-del-diesel-de-uso-vehicular-e-industrial-se-redujo-podra-mantener-tendencia-en-el-peru-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-27T22:43:00.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "el_comercio-18d1cdf54e",
       "titulo": "Ministro del Trabajo aclara que horario de 7 a.m. a 3 p.m. del sector público no será en todo el país sino que será focalizado, ¿qué significa?",
       "url": "https://elcomercio.pe/economia/peru/ministro-del-trabajo-aclara-que-horario-de-7-am-a-3-pm-del-sector-publico-no-regira-en-todo-el-pais-medida-sera-focalizada-y-temporal-l-ultimas-noticia/",
@@ -294,15 +357,6 @@
       "url": "https://www.infobae.com/peru/2026/12/27/exportacion-de-bebidas-alcoholicas-superan-los-us14-millones-vino-peruano-dispara-sus-ventas-al-exterior-en-150/",
       "fuente": "Infobae Perú",
       "fecha_iso": "2026-12-27T21:22:20.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-fac4bf83a4",
-      "titulo": "Traslado de feriados al lunes afectará a un grupo de trabajadores, ¿a quiénes?",
-      "url": "https://gestion.pe/economia/management-empleo/traslado-de-feriados-al-lunes-afectara-a-un-grupo-de-trabajadores-a-quienes-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-27T21:22:00.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
@@ -640,33 +694,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "infobae-c70c8f8fb7",
-      "titulo": "Precio del GNV, GLP, diésel y gasolina en Perú para hoy, domingo 27 de diciembre de 2026",
-      "url": "https://www.infobae.com/peru/2026/12/27/precio-del-gnv-glp-diesel-y-gasolina-en-peru-para-hoy-domingo-27-de-diciembre-de-2026/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-27T13:14:05.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-c4dd396b8a",
-      "titulo": "FIBRA: los pequeños inversores inmobiliarios en bolsa podrían pasar de tributar 5% a 29,5% en 2027",
-      "url": "https://www.infobae.com/peru/2026/12/27/fibra-los-pequenos-inversores-inmobiliarios-en-bolsa-podrian-pasar-de-tributar-5-a-295-en-2027/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-27T12:19:11.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "infobae-9be0e823eb",
-      "titulo": "Emergencia eléctrica nacional: empresas plantean adelantar una hora la jornada en el sector privado, ¿desde cuándo?",
-      "url": "https://www.infobae.com/peru/2026/12/27/emergencia-electrica-nacional-empresas-plantean-adelantar-una-hora-la-jornada-en-el-sector-privado-desde-cuando/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-27T12:17:51.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "el_comercio-2fa2051b8e",
       "titulo": "Jorge Toyama, abogado laboralista, analiza las medidas de protección a trabajadores ante ola de calor por El Niño, ¿qué falta?",
       "url": "https://elcomercio.pe/economia/peru/jorge-toyama-abogado-laboralista-las-obligaciones-de-prevencion-y-proteccion-de-la-salud-son-las-mismas-para-grandes-y-pequenas-empresas-noticia/",
@@ -703,21 +730,21 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "el_comercio-f1038c9fb1",
-      "titulo": "¿Qué le espera al Perú en ingresos tributarios en el 2027? Así influirá El niño y el precio de los metales",
-      "url": "https://elcomercio.pe/economia/recaudacion-tributaria-que-se-espera-para-el-2027-y-que-factores-se-deben-considerar-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-27T11:00:01.000Z",
-      "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "el_comercio-82cb34a655",
       "titulo": "Coca- Cola Perú: “Lideramos en gaseosas. En el resto del portafolio tenemos un rol más de ‘challenger’”",
       "url": "https://elcomercio.pe/economia/dia-1/coca-cola-peru-la-categoria-de-aguas-embotelladas-viene-creciendo-a-doble-digito-como-responde-la-empresa-noticia/",
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-27T11:00:01.000Z",
       "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-f1038c9fb1",
+      "titulo": "¿Qué le espera al Perú en ingresos tributarios en el 2027? Así influirá El niño y el precio de los metales",
+      "url": "https://elcomercio.pe/economia/recaudacion-tributaria-que-se-espera-para-el-2027-y-que-factores-se-deben-considerar-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-27T11:00:01.000Z",
+      "categoria": "Minería y metales",
       "semaforo": "AMARILLO"
     },
     {
@@ -961,51 +988,6 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-12-26T16:10:25.000Z",
       "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-26b5e5e459",
-      "titulo": "Un ataque con misiles en Kiev deja 11 heridos tras el fin de la tregua navideña",
-      "url": "https://www.bloomberglinea.com/mundo/un-ataque-con-misiles-en-kiev-deja-11-heridos-tras-el-fin-de-la-tregua-navidena/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-26T14:16:48.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-ade3d03781",
-      "titulo": "Trinidad y Tobago rebaja el nivel de sus relaciones con Cuba mientras Trump aumenta la presión",
-      "url": "https://www.bloomberglinea.com/actualidad/trinidad-y-tobago-rebaja-el-nivel-de-sus-relaciones-con-cuba-mientras-trump-aumenta-la-presion/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-26T13:28:32.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-606cb1a1e1",
-      "titulo": "PedidosYa crece con negocio de dark stores: ve potencial para duplicar red de locales",
-      "url": "https://gestion.pe/economia/empresas/pedidosya-ve-potencial-para-duplicar-negocio-de-supermercados-e-impulsa-crecimiento-en-periferias-de-lima-y-provincias-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-26T12:28:00.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "la_republica-032ddf0db1",
-      "titulo": "Precio del dólar hoy en Perú, sábado 26 de diciembre: revisa el tipo de cambio en bancos y casas de cambio",
-      "url": "https://larepublica.pe/economia/precio-del-dolar/2026/12/26/precio-del-dolar-hoy-en-peru-sabado-26-de-diciembre-revisa-el-tipo-de-cambio-en-bancos-y-casas-de-cambio-1831925",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-12-26T12:23:09.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-24fea26882",
-      "titulo": "La inclusión social: el desafío que el Gobierno no puede esquivar",
-      "url": "https://elcomercio.pe/economia/opinion/la-inclusion-social-el-desafio-que-el-gobierno-no-puede-esquivar-por-paola-bustamante-opinion-hagase-instituto-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-26T12:00:00.000Z",
-      "categoria": "Otros",
       "semaforo": "AMARILLO"
     }
   ]
