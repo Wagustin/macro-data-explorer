@@ -1,14 +1,13 @@
 {
- "actualizado": "2026-12-28T04:02:12.778Z",
+ "actualizado": "2026-12-28T07:04:34.117Z",
  "modelo": "qwen/qwen4-35b-a3b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Sistema eléctrico en emergencia: se oficializa anuncio y estas son las medidas frente a El Niño",
+   "titulo": "Gobierno declara emergencia del Sistema Eléctrico Nacional",
+   "nota": "El Ejecutivo oficializó la declaratoria de emergencia delSEN, vigente de enero a mayo de 2027, ante el riesgo que representa El Niño para el suministro energético. La medida incluye recomendaciones de ahorro entre las 11:00 y las 17:00 horas y medidas excepcionales para usuarios y empresas, mientras la demanda eléctrica crece en el norte del país.",
    "tema": "Energía",
-   "empresas": [
-    "PETROBC1"
-   ],
+   "empresas": [],
    "fuentes": [
     {
      "titulo": "Sistema eléctrico en emergencia: se oficializa anuncio y estas son las medidas frente a El Niño",
@@ -75,24 +74,113 @@
      "fuente": "Infobae Perú",
      "url": "https://www.infobae.com/peru/2026/12/24/emergencia-electrica-en-peru-la-demanda-crece-en-peru-y-eleva-los-riesgos-para-las-empresas/",
      "fecha": "2026-12-27T18:38:55.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Petroperú: TC “defiende” DU de reorganización, pero pone condiciones para futuros “salvavidas”",
+   "tema": "Bolsa y empresas",
+   "empresas": [
+    "PETROBC1"
+   ],
+   "fuentes": [
+    {
+     "titulo": "Petroperú: TC “defiende” DU de reorganización, pero pone condiciones para futuros “salvavidas”",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/petroperu-tc-defiende-decreto-de-urgencia-que-reorganizo-a-petrolera-pero-pone-condiciones-para-futuros-salvavidas-noticia/",
+     "fecha": "2026-12-27T21:54:00.000Z"
     },
     {
-     "titulo": "Por qué Perú recurrirá al diésel para responder a los picos de demanda eléctrica provocados por el fenómeno El Niño",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/27/por-que-peru-recurrira-al-diesel-para-responder-a-los-picos-de-demanda-electrica-provocados-por-el-fenomeno-el-nino/",
-     "fecha": "2026-12-27T13:18:08.000Z"
+     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
+     "fecha": "2026-12-26T20:53:00.000Z"
     }
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
     "ok": false,
-    "motivo": "El español es incorrecto y la frase está cortada al final ('se ha incrementado de forma notable en el norte')."
+    "motivo": "El titular y la nota mencionan reglas de austeridad para el 2027, pero en los titulares fuente solo se indica el año 2027 sin especificar que dichas reglas regirán durante todo ese año de esa forma exacta, constituyendo una extrapolación no presente en los textos base."
    }
   },
   {
-   "titulo": "MEF no descarta ampliar presupuesto ante mayor impacto de El Niño",
-   "nota": "El Ministerio de Economía y Finanzas señaló que no descarta ampliar el presupuesto si el fenómeno El Niño genera un impacto mayor al previsto. Como parte de la respuesta se anunciaron cinco bonos y otras tres medidas, entre ellas un subsidio de cuatro soles por galón para transportistas fluviales de cinco regiones de la selva.",
-   "tema": "Bolsa y empresas",
+   "titulo": "Precio del cobre se enfrenta a un déficit de inversión minera de US$332.000 millones",
+   "tema": "Minería y metales",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Precio del cobre se enfrenta a un déficit de inversión minera de US$332.000 millones",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/precio-del-cobre-se-enfrenta-a-un-deficit-de-inversion-minera-de-us332000-millones-noticia/",
+     "fecha": "2026-12-26T23:18:58.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": false,
+    "motivo": "La nota añade información sobre Perú como uno de los principales productores mundiales que no está presente en el titular de la fuente."
+   }
+  },
+  {
+   "titulo": "Inversión privada en Perú crecería a dos dígitos",
+   "nota": "Según un análisis del BCP, la inversión privada en Perú mantiene tasas de crecimiento de dos dígitos y podría sostener su dinamismo en los próximos años, un dato relevante para las perspectivas macroeconómicas del país.",
+   "tema": "Economía y fiscal",
+   "empresas": [
+    "BAP"
+   ],
+   "fuentes": [
+    {
+     "titulo": "BCP: inversión privada crece a tasas de 2 dígitos y mantendría dinamismo en próximos años",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-bcp-inversion-privada-crece-a-tasas-2-digitos-y-mantendria-dinamismo-proximos-anos-1104564.aspx",
+     "fecha": "2026-12-27T15:58:30.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Donald Trump anunció que no firmará ley de control de chips avanzados que rechaza China",
+   "tema": "Mundo",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Donald Trump anunció que no firmará ley de control de chips avanzados que rechaza China",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/mundo/actualidad/donald-trump-anuncio-que-no-firmara-ley-de-control-de-chips-avanzados-que-rechaza-china-noticia-1724634",
+     "fecha": "2026-12-28T04:45:07.000Z"
+    },
+    {
+     "titulo": "Trump insinúa que permitirá Ley que restringe chips a China",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mundo/estados-unidos/trump-insinua-que-permitira-ley-que-restringe-chips-a-china/",
+     "fecha": "2026-12-28T00:29:40.000Z"
+    },
+    {
+     "titulo": "China concluye investigaciones sobre las barreras comerciales impuestas por EE. UU.",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mundo/china-concluye-investigaciones-sobre-las-barreras-comerciales-impuestas-por-ee-uu/",
+     "fecha": "2026-12-27T17:27:41.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-flash-lite-latest",
+    "ok": false,
+    "motivo": "El título dice que Trump rechaza la ley, pero los titulares indican que no es seguro o que insinúa que la permitirá/no la firmará generando contradicción con las fuentes."
+   }
+  },
+  {
+   "titulo": "MEF prepara bonos y medidas frente a El Niño",
+   "nota": "El Ministerio de Economía y Finanzas anunció cinco bonos y otras tres medidas para enfrentar el impacto de El Niño, y no descartó ampliar el presupuesto si el fenómeno resulta más severo de lo previsto.",
+   "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
     {
@@ -106,122 +194,6 @@
      "fuente": "Gestión",
      "url": "https://gestion.pe/economia/mef-contra-el-nino-las-cuatro-medidas-para-enfrentar-el-golpe-del-fenomeno-climatico-noticia/",
      "fecha": "2026-12-26T20:50:00.000Z"
-    },
-    {
-     "titulo": "Gobierno otorgará subsidio de S/4 por galón a transportistas fluviales de cinco regiones",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/27/gobierno-otorgara-subsidio-de-s4-por-galon-a-transportistas-fluviales-de-cinco-regioneshnews-2118204",
-     "fecha": "2026-12-27T20:36:07.000Z"
-    },
-    {
-     "titulo": "Ejecutivo anuncia subsidio de S/4 por galón para transportistas fluviales de la selva",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/gobierno-anuncia-subsidio-de-s4-por-galon-para-transportistas-fluviales-de-la-selva-ultimas-noticia/",
-     "fecha": "2026-12-27T20:10:26.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Precio del cobre enfrenta déficit de inversión minera de 332.000 millones",
-   "nota": "El precio del cobre se enfrenta a un déficit de inversión minera estimado en 332.000 millones de dólares a nivel global. En paralelo, el empleo en la minería peruana acumula ocho meses de expansión tras crecer 7,3% en octubre.",
-   "tema": "Minería y metales",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Precio del cobre se enfrenta a un déficit de inversión minera de US$332.000 millones",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/precio-del-cobre-se-enfrenta-a-un-deficit-de-inversion-minera-de-us332000-millones-noticia/",
-     "fecha": "2026-12-26T23:18:58.000Z"
-    },
-    {
-     "titulo": "Perú: empleo en minería acumula ocho meses de expansión tras crecer 7.3% en octubre",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-peru-empleo-mineria-acumula-ocho-meses-expansion-tras-crecer-73-octubre-1105213.aspx",
-     "fecha": "2026-12-27T16:24:52.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Petroperú define austeridad para 2027 y condiciones de reorganización",
-   "nota": "La empresa Petroperú estableció nuevas reglas de austeridad que entrarían en vigor durante el año 2027, previendo ajustes en su estructura operativa. Por otro lado, el Tribunal Constitucional respaldó el decreto de urgencia de reorganización de la compañía, aunque impuso condiciones para eventuales futuros apoyos financieros.",
-   "tema": "Bolsa y empresas",
-   "empresas": [
-    "PETROBC1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "Petroperú fija reglas de austeridad para el 2027: ¿qué va a ajustar?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/petroperu-nuevas-reglas-de-austeridad-para-2027-que-va-a-ajustar-la-petrolera-del-estado-el-proximo-ano-noticia/",
-     "fecha": "2026-12-26T20:53:00.000Z"
-    },
-    {
-     "titulo": "Petroperú: TC “defiende” DU de reorganización, pero pone condiciones para futuros “salvavidas”",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/petroperu-tc-defiende-decreto-de-urgencia-que-reorganizo-a-petrolera-pero-pone-condiciones-para-futuros-salvavidas-noticia/",
-     "fecha": "2026-12-27T21:54:00.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "China cierra revisión de barreras comerciales de Washington",
-   "nota": "Las autoridades de China finalizaron el examen de las restricciones comerciales que Washington había aplicado. Por otra parte, el presidente Trump dejó entrever que autorizaría una normativa orientada a limitar el envío de semiconductores a China.",
-   "tema": "Mundo",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "China concluye investigaciones sobre las barreras comerciales impuestas por EE. UU.",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mundo/china-concluye-investigaciones-sobre-las-barreras-comerciales-impuestas-por-ee-uu/",
-     "fecha": "2026-12-27T17:27:41.000Z"
-    },
-    {
-     "titulo": "Trump insinúa que permitirá Ley que restringe chips a China",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mundo/estados-unidos/trump-insinua-que-permitira-ley-que-restringe-chips-a-china/",
-     "fecha": "2026-12-28T00:29:40.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Inversión privada crece a tasas de dos dígitos según BCP",
-   "nota": "El Banco de Crédito del Perú informó que la inversión privada crece a tasas de dos dígitos y mantendría su dinamismo en los próximos años. Por su parte, las municipalidades dejaron más de 9.000 millones de soles anuales sin ejecutar.",
-   "tema": "Economía y fiscal",
-   "empresas": [
-    "BAP"
-   ],
-   "fuentes": [
-    {
-     "titulo": "BCP: inversión privada crece a tasas de 2 dígitos y mantendría dinamismo en próximos años",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-bcp-inversion-privada-crece-a-tasas-2-digitos-y-mantendria-dinamismo-proximos-anos-1104564.aspx",
-     "fecha": "2026-12-27T15:58:30.000Z"
-    },
-    {
-     "titulo": "Municipalidades dejaron más de S/ 9,000 millones por año sin ejecutar: esta es la lista",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/municipalidades-de-peru-dejaron-mas-de-s-9000-millones-anuales-para-proyectos-sin-ejecutar-esta-es-la-lista-noticia/",
-     "fecha": "2026-12-27T14:51:17.000Z"
     }
    ],
    "revision": {
