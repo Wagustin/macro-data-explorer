@@ -223,3 +223,25 @@ test("modelosFaltantes: devuelve los usados que no están en el catálogo, sin r
   assert.deepEqual(modelosFaltantes(["a"], ["x", "x", "a"]), ["x"]);
   assert.deepEqual(modelosFaltantes(["a"], ["a"]), []);
 });
+
+test("la lista de Gemini omite los modelos que no contestan aunque la API los siga listando", async () => {
+  const llm = await import("../scripts/llm.js?gemini-fuera");
+  const listados = ["models/gemini-2.5-flash-lite", "models/gemini-omni-1.1-flash", "models/gemini-2.5-flash", "models/gemini-3.7-flash"];
+  const pedidos = [];
+  const antes = { fetch: globalThis.fetch, nvidia: process.env.NVIDIA_API_KEY, gemini: process.env.GEMINI_API_KEY };
+  delete process.env.NVIDIA_API_KEY;
+  process.env.GEMINI_API_KEY = "g";
+  globalThis.fetch = async (url) => {
+    if (String(url).endsWith("/models?key=g")) return new Response(JSON.stringify({ models: listados.map((name) => ({ name, supportedGenerationMethods: ["generateContent"] })) }), { status: 200 });
+    pedidos.push(String(url).match(/(models\/[^:]+):/)[1]);
+    return new Response("", { status: 503 });
+  };
+  try {
+    assert.equal(await llm.askJSON("p"), null);
+  } finally {
+    globalThis.fetch = antes.fetch;
+    if (antes.nvidia !== undefined) process.env.NVIDIA_API_KEY = antes.nvidia;
+    if (antes.gemini === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = antes.gemini;
+  }
+  assert.deepEqual(pedidos, ["models/gemini-2.5-flash", "models/gemini-3.7-flash"]);
+});

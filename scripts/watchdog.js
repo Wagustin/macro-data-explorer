@@ -263,6 +263,11 @@ export async function checkCotizacionesSmv({
       info: `fuente externa sin datos nuevos: la SMV no publica cierres posteriores al ${desde} (último guardado ${desde}); el job diario sigue intentando solo y actualizará en cuanto la SMV publique. No hace falta que hagas nada.`,
     };
   }
+  // The SMV publishes in the Lima evening and our job runs after 01:00 UTC (later when GitHub delays it):
+  // until 10:00 UTC of the day after that close, not having it yet is not a failure.
+  if (now < Date.parse(`${sonda.fecha}T10:00:00Z`) + 864e5) {
+    return { aviso: true, info: `último guardado ${fecha}; la SMV acaba de publicar ${sonda.fecha} y el job de la noche aún tiene margen. No hace falta que hagas nada.` };
+  }
   // La fuente SÍ tiene datos más nuevos: es fallo de nuestro job.
   throw new Error(`último cierre guardado: ${fecha}; la SMV ya publica hasta ${sonda.fecha} para ${nemo}`);
 }

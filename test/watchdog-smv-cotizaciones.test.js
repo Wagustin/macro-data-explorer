@@ -324,3 +324,16 @@ test("vigía: evaluarStatus marca el bloque smv vencido como externo (DATO_VIEJO
   assert.equal(smv.externa, true);
   assert.equal(smv.workflow, "smv-precios.yml");
 });
+
+test("checkCotizacionesSmv: cierre recién publicado y el job aún con margen -> AVISO; pasadas las 10:00 UTC -> FALLA", async () => {
+  // Navidad: último guardado 24-dic; la SMV publica el 28 antes de que corra el job de las 01:00 UTC.
+  const status = { smv: { fecha: "2026-12-24", ageDays: 5 } };
+  const sondaImpl = async () => ({ ok: true, fecha: "2026-12-28" });
+  const res = await checkCotizacionesSmv({ status, sondaImpl, now: Date.parse("2026-12-29T00:17:00Z") });
+  assert.equal(res.aviso, true);
+  assert.match(res.info, /2026-12-28/);
+  await assert.rejects(
+    () => checkCotizacionesSmv({ status, sondaImpl, now: Date.parse("2026-12-29T10:17:00Z") }),
+    /la SMV ya publica hasta 2026-12-28/,
+  );
+});

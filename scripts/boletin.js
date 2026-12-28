@@ -646,9 +646,9 @@ async function lecturaDolarSegura(f, clasif, newsById, deadline) {
     if (left <= 5000) return { dolar: await lecturaDolar(datos, { sinModelo: true }), determinista: true, fuente: "determinista", hechos };
     let out = null;
     try {
-      // The reading gets at most 60 of the 90 s (the company readings need the rest) and stops
+      // The reading gets at most 150 of the 240 s (the company readings need the rest) and stops
       // calling models 5 s before its own limit.
-      const propio = Math.min(left, 60 * 1000);
+      const propio = Math.min(left, 150 * 1000);
       out = await Promise.race([
         lecturaDolar(datos, { deadline: Date.now() + propio - 5000 }),
         new Promise((_, rej) => { const t = setTimeout(() => rej(new Error("tiempo agotado")), Math.max(5000, propio)); t.unref?.(); }),
@@ -1146,13 +1146,13 @@ if (!Object.keys(clasif).length || !Object.keys(newsById).length) {
   if (!Object.keys(newsById).length) newsById = Object.fromEntries(newsLocal.map((n) => [n.id, n]));
 }
 
-// Both readings share one 90 s budget (brief): lecturaDolar first, then
+// Both readings share one 4 min budget (the job starts at 05:50 Lima and waits until 06:00): lecturaDolar first, then
 // lecturasEmpresas over the preview/paid companies. The deterministic
 // versions are instant, so without an LLM key this is negligible.
 // The free email never contains company readings: its preview is built from
 // the dollar/historias/presiona pieces only, and the paid preview only adds
 // «Tus empresas».
-const lecturaDeadline = Date.now() + 90 * 1000;
+const lecturaDeadline = Date.now() + 240 * 1000;
 // Lecturas de empresa con el tiempo que quede; si no alcanza o el modelo tarda, la versión
 // determinista: el correo pagado nunca pierde la sección por un modelo lento (pasó el 7 y el
 // 8 de diciembre de 2026: «Lecturas de empresa omitidas»).

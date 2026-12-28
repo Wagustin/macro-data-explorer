@@ -8,7 +8,10 @@
 // Env: NVIDIA_API_KEY, GEMINI_API_KEY (either is enough), NIM_REVIEW_MODEL (optional reviewer, tried first).
 export const NIM_MODELOS = ["qwen/qwen4-35b-a3b", "nvidia/nemotron-3.5-super-vl-120b-a12b", "nvidia/nemotron-3.5-lightning-30b-a3b"];
 export const REVISORES = ["qwen/qwen4-35b-a3b"];
-const GEMINI_FIRST = ["models/gemini-2.5-flash", "models/gemini-2.5-flash-lite", "models/gemini-2.0-flash", "models/gemini-2.0-flash-lite"];
+// Probe of 28-Dec-2026: these answered in under 2 s. 2.5-flash-lite is still listed by the API but answers 404,
+// and the omni models answered 429.
+const GEMINI_FIRST = ["models/gemini-2.5-flash", "models/gemini-3.5-flash-lite", "models/gemini-3.1-flash-lite", "models/gemini-3-flash-preview"];
+const GEMINI_FUERA = /omni|^models\/gemini-2\.5-flash-lite$/;
 
 function parseJson(text) {
   const t = String(text || "").replace(/<think>[\s\S]*?<\/think>/g, "");
@@ -99,7 +102,7 @@ async function modelosGemini(gKey) {
       try {
         const list = await (await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${gKey}`, { signal: AbortSignal.timeout(15000) })).json();
         const ok = new Set((list.models || []).filter((m) => (m.supportedGenerationMethods || []).includes("generateContent")).map((m) => m.name));
-        return GEMINI_FIRST.filter((n) => ok.has(n)).concat([...ok].filter((n) => /flash/.test(n) && !GEMINI_FIRST.includes(n) && !/image|tts|audio|live|embedding/i.test(n)));
+        return GEMINI_FIRST.filter((n) => ok.has(n)).concat([...ok].filter((n) => /flash/.test(n) && !GEMINI_FIRST.includes(n) && !/image|tts|audio|live|embedding/i.test(n) && !GEMINI_FUERA.test(n)));
       } catch (e) {
         return GEMINI_FIRST;
       }
