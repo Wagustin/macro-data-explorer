@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-29T04:31:34.649Z",
+  "actualizado": "2026-12-29T07:04:05.871Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -39,22 +39,22 @@
     "la_republica": {
       "nombre": "La República Economía",
       "ok": true,
-      "items": 10
+      "items": 11
     },
     "infobae": {
       "nombre": "Infobae Perú",
       "ok": true,
-      "items": 18
+      "items": 17
     },
     "semana_economica": {
       "nombre": "Semana Económica",
-      "ok": false,
-      "items": 0
+      "ok": true,
+      "items": 15
     },
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 36
+      "items": 37
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -63,6 +63,42 @@
     }
   },
   "noticias": [
+    {
+      "id": "rpp-db2bc87aef",
+      "titulo": "Cuatro cazas, bombas pequeñas y mal tiempo: así fue el \"meticuloso\" ataque de EEUU a Cuba",
+      "url": "https://rpp.pe/mundo/actualidad/cuatro-cazas-bombas-pequenas-y-mal-tiempo-asi-fue-el-meticuloso-ataque-de-eeuu-a-cuba-noticia-1724769",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-29T05:31:42.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-4dd2002d3e",
+      "titulo": "Canadá, Brasil y México ponen a prueba su alianza regional tras el ataque de EE.UU. a Cuba",
+      "url": "https://www.bloomberglinea.com/mundo/canada-brasil-y-mexico-ponen-a-prueba-su-alianza-regional-tras-el-ataque-de-eeuu-a-cuba/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-29T05:21:01.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "la_republica-cb8b49d269",
+      "titulo": "Precio del dólar hoy en Perú, martes 29 de diciembre: revisa el tipo de cambio en bancos y casas de cambio",
+      "url": "https://larepublica.pe/economia/precio-del-dolar/2026/12/29/precio-del-dolar-hoy-en-peru-martes-29-de-diciembre-revisa-el-tipo-de-cambio-en-bancos-y-casas-de-cambio-479276",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-29T05:00:00.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-b27a75b65f",
+      "titulo": "El oro rebota por encima de US$3.600 mientras el dólar retrocede tras los ataques de EE.UU. a Cuba",
+      "url": "https://www.bloomberglinea.com/mercados/el-oro-rebota-por-encima-de-us3600-mientras-el-dolar-retrocede-tras-los-ataques-de-eeuu-a-cuba/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-29T04:31:17.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
     {
       "id": "andina-471f81c82c",
       "titulo": "Minem coordina con plantas de beneficio implementación de nueva Ley MAPE",
@@ -322,6 +358,15 @@
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-29T00:19:09.000Z",
       "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "semana_economica-1d8323c5a0",
+      "titulo": "Musa y Don Rolo pasan a manos de Laive tras la compra del 100% de T&amp;C Representaciones",
+      "url": "https://www.semanaeconomica.com/sectores-empresas/consumo-masivo/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-12-29T00:18:22.000Z",
+      "categoria": "Otros",
       "semaforo": "AMARILLO"
     },
     {
@@ -766,15 +811,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "rpp-e73b537c4a",
-      "titulo": "Produce estima que próxima temporada de pesca de anchoveta comenzaría en mayo de 2027, aunque dependerá de El Niño",
-      "url": "https://rpp.pe/economia/economia/produce-estima-que-proxima-temporada-de-pesca-de-anchoveta-comenzaria-en-mayo-de-2027-noticia-1724711",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-28T18:39:15.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "andina-ae8b942fdf",
       "titulo": "Indecopi alerta por venta de medicamentos para adelgazar sin receta en redes sociales",
       "url": "https://andina.pe/agencia/noticia-indecopi-alerta-venta-medicamentos-para-adelgazar-sin-receta-redes-sociales-1105304.aspx",
@@ -1032,51 +1068,6 @@
       "url": "https://www.bloomberglinea.com/latinoamerica/venezuela/ataque-militar-a-cuba-pone-a-venezuela-frente-a-un-nuevo-escenario-de-presion-regional/",
       "fuente": "Bloomberg Línea",
       "fecha_iso": "2026-12-28T14:48:40.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-1bd07bb4ad",
-      "titulo": "Déficit comercial de bienes de EE.UU. crece 8,7% y alcanza récord en noviembre",
-      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/deficit-comercial-de-bienes-de-eeuu-crece-87-y-alcanza-record-en-noviembre/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-28T14:20:51.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-67f9df762b",
-      "titulo": "Una tormenta azota el noreste de EE.UU. y provoca la cancelación de cientos de vuelos",
-      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/una-tormenta-azota-el-noreste-de-eeuu-y-provoca-la-cancelacion-de-cientos-de-vuelos/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-28T14:04:21.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-a737f38d08",
-      "titulo": "Heineken denunció a Backus ante Indecopi: ¿Se destapa una disputa entre cerveceras? Claves para entender el tema y lo que se viene",
-      "url": "https://elcomercio.pe/economia/heineken-denuncio-a-backus-ante-indecopi-se-destapa-una-disputa-entre-cerveceras-claves-para-entender-el-tema-y-lo-que-se-viene-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-28T13:50:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-31effb963f",
-      "titulo": "BCR deja la tasa de interés en 4,5% pero podría haber subidas en el 2027, ¿por qué y cómo impactará en nuestros créditos?",
-      "url": "https://elcomercio.pe/economia/bcr-deja-la-tasa-de-interes-en-45-pero-podria-haber-subidas-en-el-2027-por-que-y-como-impactara-en-nuestros-creditos-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-28T13:42:00.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-345008bddb",
-      "titulo": "De la guerra de 1898 al ataque de Trump: más de un siglo de tensiones entre EE.UU. y Cuba",
-      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/de-la-guerra-de-1898-al-ataque-de-trump-mas-de-un-siglo-de-tensiones-entre-eeuu-y-cuba/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-28T13:39:55.000Z",
       "categoria": "Mundo",
       "semaforo": "AMARILLO"
     }
