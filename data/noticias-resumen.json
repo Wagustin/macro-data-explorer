@@ -1,11 +1,61 @@
 {
- "actualizado": "2026-12-29T16:04:13.355Z",
+ "actualizado": "2026-12-29T17:16:56.132Z",
  "modelo": "nvidia/nemotron-3.5-super-vl-120b-a12b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "El dólar supera los S/3,50 por bonos de EE. UU. y tensiones",
-   "nota": "El precio del dólar superó los S/3,50 en Perú. Esto ocurre ante mayores rendimientos de los bonos estadounidenses y tensiones geopolíticas. El tipo de cambio abrió así el 29 de diciembre.",
+   "titulo": "Emergencia eléctrica genera debate sobre posibles cambios en el recibo de luz",
+   "nota": "El sistema eléctrico nacional se encuentra en estado de emergencia. Las distribuidoras enfrentan sobrecostos que podrían afectar a los usuarios finales. El Ministerio de Energía y Minas indicó que no hay motivo para que la tarifa del usuario regulado suba.",
+   "tema": "Energía",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Emergencia en el sistema eléctrico: Sobrecostos de distribuidoras se trasladarán a los usuarios finales, ¿subirá el recibo de luz?",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/emergencia-en-el-sistema-electrico-sobrecostos-de-distribuidoras-se-trasladaran-a-los-usuarios-finales-impactara-en-el-recibo-de-luz-noticia/",
+     "fecha": "2026-12-29T16:49:13.000Z"
+    },
+    {
+     "titulo": "Minem señala que no existe motivo para que la tarifa del usuario regulado suba por el decreto de emergencia eléctrica",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/minem-senala-que-no-existe-motivo-para-que-la-tarifa-del-usuario-regulado-suba-por-el-decreto-de-emergencia-electrica-l-fenomeno-el-nino-l-ultimas-noticia/",
+     "fecha": "2026-12-29T14:02:18.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Starlink obtiene contrato de setecientos cincuenta y dos millones de soles",
+   "nota": "Perú eligió a la empresa de Elon Musk para llevar internet a colegios y centros de salud por un monto de setecientos cincuenta y dos millones trescientos mil soles. La PCM adjudicó el contrato sin competencia y se cuestionan los requisitos técnicos.",
+   "tema": "Bolsa y empresas",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Perú elige a empresa de Elon Musk para llevar internet a colegios y centros de salud por un monto de S/752.3 millones",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/peru-elige-a-empresa-de-elon-musk-para-llevar-internet-a-colegios-y-centros-de-salud-por-un-monto-de-s7523-millones-l-ultimas-noticia/",
+     "fecha": "2026-12-29T16:47:20.000Z"
+    },
+    {
+     "titulo": "Starlink obtiene contrato de S/752 millones en Perú: PCM lo adjudicó sin competencia y cuestionan requisitos técnicos",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/28/starlink-obtiene-contrato-de-s752-millones-en-peru-pcm-lo-adjudico-sin-competencia-y-cuestionan-requisitos-tecnicos-608272",
+     "fecha": "2026-12-29T16:17:01.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "El dólar supera los tres con cincuenta soles",
+   "nota": "El precio del dólar superó los tres con cincuenta soles ante mayores rendimientos de los bonos estadounidenses y tensiones geopolíticas. Diversos medios reportaron la apertura del tipo de cambio en esta fecha.",
    "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
@@ -29,28 +79,22 @@
    }
   },
   {
-   "titulo": "Emergencia eléctrica traslada sobrecostos a usuarios finales",
-   "nota": "El Gobierno permite que las empresas eléctricas cobren gastos adicionales por el Fenómeno El Niño en los recibos de luz. Las distribuidoras podrán trasladar los sobrecostos de la emergencia eléctrica a los usuarios finales.",
-   "tema": "Energía",
+   "titulo": "Tensiones entre Estados Unidos y Cuba impactan los mercados",
+   "nota": "El rally de Santa Claus en Wall Street enfrenta desafíos tras el ataque de Estados Unidos a Cuba. El oro rebotó por encima de tres mil seiscientos dólares mientras el dólar retrocedió.",
+   "tema": "Mundo",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Emergencia en el sistema eléctrico: Sobrecostos de distribuidoras se trasladarán a los usuarios finales, ¿subirá el recibo de luz?",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/emergencia-en-el-sistema-electrico-sobrecostos-de-distribuidoras-se-trasladaran-a-los-usuarios-finales-impactara-en-el-recibo-de-luz-noticia/",
-     "fecha": "2026-12-29T15:16:13.000Z"
+     "titulo": "Ataque de EE.UU. a Cuba desafía el regreso del rally de Santa Claus a Wall Street",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mercados/ataque-de-eeuu-a-cuba-desafia-el-regreso-del-rally-de-santa-claus-a-wall-street/",
+     "fecha": "2026-12-29T12:34:33.000Z"
     },
     {
-     "titulo": "Gobierno permite que empresas eléctricas cobren a usuarios gastos adicionales por el FEN en sus recibos de luz",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/28/recibos-de-luz-podrian-subir-por-el-nino-gobierno-autoriza-cobro-de-gastos-extraordinarios-y-suspende-compensaciones-por-cortes-hnews-2003484",
-     "fecha": "2026-12-29T03:56:09.000Z"
-    },
-    {
-     "titulo": "Sobrecostos para atender la emergencia eléctrica podrán ser cargados en los recibos de luz",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/28/sobrecostos-para-atender-la-emergencia-electrica-podran-ser-cargados-en-los-recibos-de-luz/",
-     "fecha": "2026-12-29T01:51:46.000Z"
+     "titulo": "El oro rebota por encima de US$3.600 mientras el dólar retrocede tras los ataques de EE.UU. a Cuba",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mercados/el-oro-rebota-por-encima-de-us3600-mientras-el-dolar-retrocede-tras-los-ataques-de-eeuu-a-cuba/",
+     "fecha": "2026-12-29T04:31:17.000Z"
     }
    ],
    "revision": {
@@ -61,7 +105,7 @@
   },
   {
    "titulo": "Bolsa de Valores de Lima presenta ganancias",
-   "nota": "La Bolsa de Valores de Lima presenta ganancias mientras Wall Street inicia con índices mixtos. Este movimiento ocurre en el contexto de los mercados bursátiles.",
+   "nota": "La Bolsa de Valores de Lima presentó ganancias mientras Wall Street inició con índices mixtos. Este movimiento refleja el comportamiento de los mercados bursátiles en la región.",
    "tema": "Bolsa y empresas",
    "empresas": [
     "BVLC1"
@@ -81,58 +125,28 @@
    }
   },
   {
-   "titulo": "Perú autoriza préstamo del Banco Mundial para corredor turístico",
-   "nota": "Perú autorizó un préstamo de 77,2 millones de dólares con el Banco Mundial. El financiamiento es para el corredor turístico Arequipa-Colca. El MEF aprobó la operación de endeudamiento con el BIRF.",
+   "titulo": "MEF aprueba operación de endeudamiento con el Banco Mundial",
+   "nota": "El Ministerio de Economía y Finanzas aprobó una operación de endeudamiento por setenta y siete millones de dólares con el Banco Internacional de Reconstrucción y Fomento. El crédito financiará el corredor turístico Arequipa-Colca.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
+    {
+     "titulo": "MEF aprobó operación de endeudamiento por US$77 millones con el Banco Internacional de Reconstrucción y Fomento",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/mef-aprobo-operacion-de-endeudamiento-por-us77-millones-con-el-banco-internacional-de-reconstruccion-y-fomento-l-ultimas-noticia/",
+     "fecha": "2026-12-29T17:10:27.000Z"
+    },
     {
      "titulo": "Perú autoriza préstamo de USD 77,2 millones con el Banco Mundial para financiar el corredor turístico Arequipa-Colca",
      "fuente": "Infobae Perú",
      "url": "https://www.infobae.com/peru/2026/12/29/peru-aprueba-prestamo-de-usd-772-millones-con-el-banco-mundial-para-financiar-el-corredor-turistico-arequipa-colca/",
      "fecha": "2026-12-29T15:41:12.000Z"
-    },
-    {
-     "titulo": "MEF aprobó operación de endeudamiento por US$ 77 millones con el BIRF",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-mef-aprobo-operacion-endeudamiento-77-millones-con-birf-1105410.aspx",
-     "fecha": "2026-12-29T13:29:23.000Z"
     }
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
-   }
-  },
-  {
-   "titulo": "Wall Street opera con pocos cambios tras ataque a Cuba y tensiones comerciales con China",
-   "tema": "Mundo",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Wall Street opera con pocos cambios tras ataque a Cuba y tensiones comerciales con China",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mercados/wall-street-opera-con-pocos-cambios-tras-ataque-a-cuba-y-tensiones-comerciales-con-china/",
-     "fecha": "2026-12-29T14:44:21.000Z"
-    },
-    {
-     "titulo": "Ataque de EE.UU. a Cuba desafía el regreso del rally de Santa Claus a Wall Street",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mercados/ataque-de-eeuu-a-cuba-desafia-el-regreso-del-rally-de-santa-claus-a-wall-street/",
-     "fecha": "2026-12-29T12:34:33.000Z"
-    },
-    {
-     "titulo": "El oro rebota por encima de US$3.600 mientras el dólar retrocede tras los ataques de EE.UU. a Cuba",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mercados/el-oro-rebota-por-encima-de-us3600-mientras-el-dolar-retrocede-tras-los-ataques-de-eeuu-a-cuba/",
-     "fecha": "2026-12-29T04:31:17.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-3.5-flash-lite",
-    "ok": false,
-    "motivo": "El oro rebota por encima de US$3.600 introduce la cifra 3.600 que no está explícitamente en los titulares, aunque la nota la escriba en letras."
    }
   }
  ]
