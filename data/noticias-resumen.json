@@ -1,73 +1,30 @@
 {
- "actualizado": "2026-12-29T10:04:47.055Z",
+ "actualizado": "2026-12-29T13:04:57.776Z",
  "modelo": "nvidia/nemotron-3.5-super-vl-120b-a12b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "El dólar alcanza los tres con cincuenta soles",
-   "nota": "El tipo de cambio llegó a los tres con cincuenta soles tras el aumento de las tensiones geopolíticas. Este movimiento ocurrió después de casi ocho meses y coincidió con la caída del cobre. Diversos medios reportaron este nivel en fechas recientes de diciembre.",
-   "tema": "Dólar y BCRP",
+   "titulo": "El Gobierno autoriza transferir más de mil ciento cincuenta y cuatro millones de soles para emergencias",
+   "nota": "El Ministerio de Economía y Finanzas autorizó créditos suplementarios y transferencias por más de mil ciento cincuenta y cuatro millones de soles para atender emergencias por el fenómeno El Niño y la seguridad ciudadana.",
+   "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Dólar alcanza los S/ 3.50 ante tensión entre EE.UU. y Cuba: perspectivas de fin de año",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-dolar-alcanza-los-s-350-ante-tension-entre-eeuu-y-cuba-perspectivas-fin-ano-1105348.aspx",
-     "fecha": "2026-12-28T21:00:00.000Z"
-    },
-    {
-     "titulo": "El dólar alcanza los S/3,50 ante el aumento de las tensiones geopolíticas y la caída del cobre",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/el-dolar-alcanza-los-s350-ante-el-aumento-de-las-tensiones-geopoliticas-y-la-caida-del-cobre-l-precio-del-dolar-l-ultimas-noticia/",
-     "fecha": "2026-12-28T20:05:22.000Z"
-    },
-    {
-     "titulo": "Precio del dólar trepa a los S/3,50 después de casi ocho meses ante ataque de Estados Unidos a Cuba: ¿Qué otros factores?",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/economia/economia/precio-del-dolar-vuelve-a-alcanzar-los-s-350-despues-de-casi-ocho-meses-ante-ataque-de-estados-unidos-a-cuba-que-otros-factores-noticia-1724713",
-     "fecha": "2026-12-28T19:45:53.000Z"
-    },
-    {
-     "titulo": "Precio del dólar alcanza los S/3,50 hoy en Perú: Así cerró el tipo de cambio del 28 de diciembre",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/28/precio-del-dolar-hoy-en-peru-cotizacion-de-apertura-del-28-de-diciembre/",
-     "fecha": "2026-12-28T18:51:55.000Z"
+     "titulo": "MEF: Autorizan créditos suplementarios y transferencias por más de S/1 154 millones para emergencias FEN y atender la seguridad ciudadana",
+     "fuente": "Ministerio de Economía y Finanzas",
+     "url": "https://www.gob.pe/institucion/mef/noticias/1482274-mef-autorizan-creditos-suplementarios-y-transferencias-por-mas-de-s-1-154-millones-para-emergencias-fen-y-atender-la-seguridad-ciudadana",
+     "fecha": "2026-12-29T13:01:10.572Z"
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
+    "modelo": "qwen/qwen4-35b-a3b",
     "ok": true,
     "motivo": ""
    }
   },
   {
-   "titulo": "El oro fluctúa por tensiones entre Estados Unidos y Cuba",
-   "nota": "El oro rebotó mientras el dólar retrocedió. Posteriormente, el metal precioso cayó ante el fortalecimiento del dólar y la escalada de tensiones. Ambos movimientos están ligados al conflicto entre Estados Unidos y Cuba.",
-   "tema": "Minería y metales",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "El oro rebota por encima de US$3.600 mientras el dólar retrocede tras los ataques de EE.UU. a Cuba",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mercados/el-oro-rebota-por-encima-de-us3600-mientras-el-dolar-retrocede-tras-los-ataques-de-eeuu-a-cuba/",
-     "fecha": "2026-12-29T04:31:17.000Z"
-    },
-    {
-     "titulo": "El oro cae ante el fortalecimiento del dólar y la escalada de tensiones entre EE.UU. y Cuba",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mercados/el-oro-cae-ante-la-escalada-del-conflicto-en-medio-oriente-y-la-fortaleza-del-dolar/",
-     "fecha": "2026-12-28T20:31:37.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-3.5-flash-lite",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Usuarios de luz pagarán sobrecostos por emergencia eléctrica",
-   "nota": "El gobierno permite que las empresas eléctricas cobren gastos adicionales por el Fenómeno El Niño en los recibos. La medida se oficializó con la declaratoria de emergencia del Sistema Eléctrico Nacional. Las distribuidoras trasladarán los sobrecostos a los usuarios finales.",
+   "titulo": "Gobierno permite cobros adicionales en recibos de luz",
+   "nota": "Las empresas eléctricas podrán cobrar gastos adicionales a los usuarios en sus recibos de luz. Estos sobrecostos servirán para atender la emergencia eléctrica.",
    "tema": "Energía",
    "empresas": [],
    "fuentes": [
@@ -78,84 +35,121 @@
      "fecha": "2026-12-29T03:56:09.000Z"
     },
     {
-     "titulo": "Emergencia en el sistema eléctrico: Sobrecostos de distribuidoras se trasladarán a los usuarios finales, ¿subirá el recibo de luz?",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/emergencia-en-el-sistema-electrico-sobrecostos-de-distribuidoras-se-trasladaran-a-los-usuarios-finales-impactara-en-el-recibo-de-luz-noticia/",
-     "fecha": "2026-12-29T03:15:00.000Z"
-    },
-    {
      "titulo": "Sobrecostos para atender la emergencia eléctrica podrán ser cargados en los recibos de luz",
      "fuente": "Infobae Perú",
      "url": "https://www.infobae.com/peru/2026/12/28/sobrecostos-para-atender-la-emergencia-electrica-podran-ser-cargados-en-los-recibos-de-luz/",
      "fecha": "2026-12-29T01:51:46.000Z"
-    },
-    {
-     "titulo": "Gobierno oficializa declaratoria de emergencia del Sistema Eléctrico Nacional",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/gobierno-oficializa-declaratoria-de-emergencia-al-sistema-electrico-nacional-noticia/",
-     "fecha": "2026-12-28T20:08:41.000Z"
-    },
-    {
-     "titulo": "Recibos de luz: Gobierno habilita que empresas eléctricas trasladen a los usuarios los costos extraordinarios ante El Niño",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/economia/economia/recibos-de-luz-gobierno-habilita-que-empresas-electricas-trasladen-a-los-usuarios-los-costos-extraordinarios-ante-el-nino-noticia-1724671",
-     "fecha": "2026-12-28T18:00:57.000Z"
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
+    "modelo": "qwen/qwen4-35b-a3b",
     "ok": true,
     "motivo": ""
    }
   },
   {
-   "titulo": "Wall Street cierra en rojo con tecnológicas a la baja",
-   "nota": "La bolsa de Estados Unidos terminó con pérdidas. El sector tecnológico registró una caída. No hubo afectación directa por el ataque a Cuba.",
-   "tema": "Mundo",
+   "titulo": "El oro rebota por encima de tres mil seiscientos dólares mientras el dólar retrocede",
+   "nota": "El precio del oro superó los tres mil seiscientos dólares mientras el dólar retrocedió tras los ataques de Estados Unidos a Cuba, según reportes de mercados internacionales.",
+   "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Wall Street cierra en rojo con tecnológicas a la baja y sin afectación por ataque a Cuba",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/mercados/wall-street-cierra-en-rojo-con-tecnologicas-a-la-baja-y-sin-afectacion-por-ataque-de-estados-unidos-a-cuba-nasdaq-dow-jones-ultimas-noticia/",
-     "fecha": "2026-12-28T22:33:24.000Z"
+     "titulo": "El oro rebota por encima de US$3.600 mientras el dólar retrocede tras los ataques de EE.UU. a Cuba",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mercados/el-oro-rebota-por-encima-de-us3600-mientras-el-dolar-retrocede-tras-los-ataques-de-eeuu-a-cuba/",
+     "fecha": "2026-12-29T04:31:17.000Z"
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
+    "modelo": "qwen/qwen4-35b-a3b",
     "ok": true,
     "motivo": ""
    }
   },
   {
-   "titulo": "Starlink obtiene contrato de S/752 millones en Perú: PCM lo adjudicó sin competencia y cuestionan requisitos técnicos",
+   "titulo": "Fondo CRECER adjudica S/520,7 millones en garantías para las MYPE en sus primeras subastas",
+   "tema": "Bolsa y empresas",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Fondo CRECER adjudica S/520,7 millones en garantías para las MYPE en sus primeras subastas",
+     "fuente": "Ministerio de Economía y Finanzas",
+     "url": "https://www.gob.pe/institucion/mef/noticias/1485135-fondo-crecer-adjudica-s-520-7-millones-en-garantias-para-las-mype-en-sus-primeras-subastas",
+     "fecha": "2026-12-29T13:01:10.572Z"
+    }
+   ],
+   "revision": {
+    "modelo": "qwen/qwen4-35b-a3b",
+    "ok": false,
+    "motivo": "La nota añade el hecho de que el monto 'busca impulsar el acceso al financiamiento para las MYPE', lo cual no aparece en el titular de la fuente."
+   }
+  },
+  {
+   "titulo": "El MEF impulsa una reforma para acelerar trámites de inversión privada",
+   "nota": "El Ministerio de Economía y Finanzas impulsará una reforma para acelerar los trámites y fomentar el crecimiento de la inversión privada en el país.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Starlink obtiene contrato de S/752 millones en Perú: PCM lo adjudicó sin competencia y cuestionan requisitos técnicos",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/28/starlink-obtiene-contrato-de-s752-millones-en-peru-pcm-lo-adjudico-sin-competencia-y-cuestionan-requisitos-tecnicos-608272",
-     "fecha": "2026-12-28T22:15:58.000Z"
+     "titulo": "MEF impulsará una reforma para acelerar los trámites e impulsar el crecimiento de la inversión privada",
+     "fuente": "Ministerio de Economía y Finanzas",
+     "url": "https://www.gob.pe/institucion/mef/noticias/1483444-mef-impulsara-una-reforma-para-acelerar-los-tramites-e-impulsar-el-crecimiento-de-la-inversion-privada",
+     "fecha": "2026-12-29T13:01:10.572Z"
     }
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": false,
-    "motivo": "El título contiene un error numérico al cambiar la cifra exacta de la fuente (S/752 millones) por texto escrito de manera diferente y omite la mención a la PCM, además de que en la nota se escribe el número completo en letras de forma innecesaria y poco periodística."
+    "ok": true,
+    "motivo": ""
    }
   },
   {
-   "titulo": "SIMSA acuerda pagar deuda de ciento cinco millones de dólares",
-   "nota": "La empresa SIMSA acordó pagar ciento cinco millones de dólares de deuda hasta el año dos mil treinta y cinco. El pago se reactivó tras la puesta en marcha de su mina en Junín. El acuerdo involucra al sector minero y las finanzas de la compañía.",
-   "tema": "Minería y metales",
+   "titulo": "EE.UU. ataca a Cuba y divide a América Latina",
+   "nota": "Estados Unidos realizó un bombardeo contra Cuba. La respuesta de Cuba fue la ruptura de relaciones diplomáticas. Este hecho pone a prueba el dominio de EE.UU. en la región.",
+   "tema": "Mundo",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "SIMSA acuerda pagar US$105 millones de deuda hasta 2035 tras reactivar su mina en Junín",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/01/simsa-acuerda-pagar-us105-millones-de-deuda-hasta-2035-tras-reactivar-su-mina-en-junin-hnews-41601",
-     "fecha": "2026-12-28T22:22:01.000Z"
+     "titulo": "Ataque de EE.UU. a Cuba desafía el regreso del rally de Santa Claus a Wall Street",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mercados/ataque-de-eeuu-a-cuba-desafia-el-regreso-del-rally-de-santa-claus-a-wall-street/",
+     "fecha": "2026-12-29T12:34:33.000Z"
+    },
+    {
+     "titulo": "Donald Trump no informó a Vladímir Putin sobre planes de EE. UU. de atacar Cuba, aseguró el Kremlin",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/mundo/actualidad/donald-trump-no-informo-a-vladimir-putin-sobre-planes-de-ee-uu-de-atacar-cuba-aseguro-el-kremlin-noticia-1724781",
+     "fecha": "2026-12-29T10:15:02.000Z"
+    },
+    {
+     "titulo": "Ataque de Trump a Cuba abre un nuevo frente en su estrategia para América Latina",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mundo/estados-unidos/ataque-de-trump-a-cuba-abre-un-nuevo-frente-en-su-estrategia-para-america-latina/",
+     "fecha": "2026-12-29T10:10:16.000Z"
+    },
+    {
+     "titulo": "Cuatro cazas, bombas pequeñas y mal tiempo: así fue el \"meticuloso\" ataque de EEUU a Cuba",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/mundo/actualidad/cuatro-cazas-bombas-pequenas-y-mal-tiempo-asi-fue-el-meticuloso-ataque-de-eeuu-a-cuba-noticia-1724769",
+     "fecha": "2026-12-29T05:31:42.000Z"
+    },
+    {
+     "titulo": "Bombardeo de Trump a Cuba pone a prueba el dominio de EE.UU. y divide a América Latina",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mundo/estados-unidos/bombardeo-de-trump-a-cuba-pone-a-prueba-el-dominio-de-eeuu-y-divide-a-america-latina/",
+     "fecha": "2026-12-29T03:55:57.000Z"
+    },
+    {
+     "titulo": "¿Qué pasó en Cuba hoy, 28 de diciembre tras bombardeo de EE.UU.?",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/actualidad/en-vivo-que-esta-pasando-en-cuba-hoy-28-de-diciembre-tras-bombardeo-de-eeuu/",
+     "fecha": "2026-12-29T01:11:59.000Z"
+    },
+    {
+     "titulo": "Respuesta de Cuba al bombardeo de EE.UU. en La Habana, ruptura de lazos y balance de Trump",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mundo/respuesta-de-cuba-al-bombardeo-de-eeuu-en-la-habana-ruptura-de-lazos-y-balance-de-trump/",
+     "fecha": "2026-12-29T00:19:48.000Z"
     }
    ],
    "revision": {
