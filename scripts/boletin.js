@@ -1277,12 +1277,8 @@ async function publicarGraficos(fecha, listaCards) {
   return publicarImagenes({ archivos, fecha, cmd: process.env.BOLETIN_IMG_CMD, dir: process.env.BOLETIN_IMG_DIR });
 }
 
-// Corrida de prueba (--dry-run sin vista previa): publica los PNG del dólar
-// para comprobar el alojamiento, sin enviar nada.
-if (DRY && !PREVIEW && process.env.BOLETIN_IMG_CMD) {
-  const imgPrueba = await publicarGraficos(today, []);
-  console.log(imgPrueba ? `Imágenes del correo: ${imgPrueba.archivos.size} en ${imgPrueba.base}` : "Imágenes del correo: ninguna");
-}
+// A dry run never publishes: its PNGs would overwrite those of the day's email, already in inboxes
+// (it removed the company charts of the 28 and 29-Dec-2026 emails).
 
 async function seguimientoDe(email) {
   const base = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");

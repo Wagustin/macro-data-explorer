@@ -57,9 +57,8 @@ else
   git -C "$WORK" rm -rfq --ignore-unmatch . >&2 || true
 fi
 
-# Los PNG del día (reemplazando los que hubiera) y la poda de los días viejos.
+# Los PNG del día (nunca se borran los ya publicados: hay correos enviados que los enlazan) y la poda de los días viejos.
 mkdir -p "$WORK/$FECHA"
-for viejo in "$WORK/$FECHA"/*.png; do rm -f "$viejo"; done
 cp "${PNGS[@]}" "$WORK/$FECHA/"
 
 CUTOFF=$(date -u -d "$FECHA -30 days" +%F)
