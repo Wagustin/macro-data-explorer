@@ -1,10 +1,11 @@
 {
- "actualizado": "2026-12-28T22:29:38.399Z",
+ "actualizado": "2026-12-29T01:32:31.787Z",
  "modelo": "qwen/qwen4-35b-a3b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Dólar alcanza los S/ 3.50 ante tensión entre EE.UU. y Cuba: perspectivas de fin de año",
+   "titulo": "Dólar trepa a S/3,50 por tensión geopolítica y cobre",
+   "nota": "El tipo de cambio alcanzó los S/3,50, máximo de casi ocho meses, impulsado por la escalada entre Estados Unidos y Cuba y la caída del precio del cobre. El oro también retrocedió ante el fortalecimiento del dólar global.",
    "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
@@ -27,10 +28,10 @@
      "fecha": "2026-12-28T19:45:53.000Z"
     },
     {
-     "titulo": "Precio del dólar alcanza los S/3,50 hoy en Perú: Así cerró el tipo de cambio del 28 de diciembre",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/28/precio-del-dolar-hoy-en-peru-cotizacion-de-apertura-del-28-de-diciembre/",
-     "fecha": "2026-12-28T18:51:55.000Z"
+     "titulo": "El oro cae ante el fortalecimiento del dólar y la escalada de tensiones entre EE.UU. y Cuba",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mercados/el-oro-cae-ante-la-escalada-del-conflicto-en-medio-oriente-y-la-fortaleza-del-dolar/",
+     "fecha": "2026-12-28T20:31:37.000Z"
     },
     {
      "titulo": "El dólar inicia la última semana del año en S/3,49 ante mayores tensiones geopolíticas",
@@ -40,23 +41,20 @@
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": false,
-    "motivo": "Los titulares mencionan específicamente el conflicto entre EE.UU. y Cuba, y la caída del cobre, mientras que la nota omitió el contexto de Cuba y generalizó las tensiones."
+    "modelo": "Gemini models/gemini-3.5-flash-lite",
+    "ok": true,
+    "motivo": ""
    }
   },
   {
-   "titulo": "Gobierno declara emergencia del Sistema Eléctrico Nacional",
-   "nota": "El Gobierno oficializó la declaratoria de emergencia del Sistema Eléctrico Nacional ante el calor extremo asociado al Fenómeno El Niño. Se autorizó a las empresas eléctricas a trasladar a los usuarios los costos extraordinarios por sobrecostos en los recibos de luz, y se suspendió la compensación por cortes desde enero de 2027. El Minem llamó a ahorrar energía entre las 11:00 y las 17:00 horas.",
+   "titulo": "Gobierno oficializa emergencia del Sistema Eléctrico Nacional",
+   "nota": "El Gobierno declaró la emergencia del Sistema Eléctrico Nacional ante el fenómeno El Niño y autorizó a las empresas eléctricas a trasladar a los usuarios los sobrecostos por gastos extraordinarios. Además, pidió reducir el consumo entre las 11:00 y las 17:00 horas e implementará medidas prioritarias de ahorro energético desde el 1 de enero.",
    "tema": "Energía",
-   "empresas": [],
+   "empresas": [
+    "LUSURC1",
+    "PLUZENC1"
+   ],
    "fuentes": [
-    {
-     "titulo": "Recibos de luz podrían subir por El Niño: Gobierno autoriza cobro de gastos extraordinarios y suspende compensaciones por cortes",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/28/recibos-de-luz-podrian-subir-por-el-nino-gobierno-autoriza-cobro-de-gastos-extraordinarios-y-suspende-compensaciones-por-cortes-hnews-2003484",
-     "fecha": "2026-12-28T22:24:35.000Z"
-    },
     {
      "titulo": "Gobierno oficializa declaratoria de emergencia del Sistema Eléctrico Nacional",
      "fuente": "El Comercio Economía",
@@ -64,16 +62,22 @@
      "fecha": "2026-12-28T20:08:41.000Z"
     },
     {
-     "titulo": "Sobrecostos para atender la emergencia eléctrica en Lima podrán ser cargados en los recibos de luz",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/28/sobrecostos-para-atender-la-emergencia-electrica-podran-ser-cargados-en-los-recibos-de-luz/",
-     "fecha": "2026-12-28T19:28:04.000Z"
+     "titulo": "Gobierno autoriza a empresas eléctricas trasladar a los recibos de luz gastos extraordinarios por el FEN",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/28/recibos-de-luz-podrian-subir-por-el-nino-gobierno-autoriza-cobro-de-gastos-extraordinarios-y-suspende-compensaciones-por-cortes-hnews-2003484",
+     "fecha": "2026-12-28T23:09:09.000Z"
     },
     {
      "titulo": "Recibos de luz: Gobierno habilita que empresas eléctricas trasladen a los usuarios los costos extraordinarios ante El Niño",
      "fuente": "RPP Noticias",
      "url": "https://rpp.pe/economia/economia/recibos-de-luz-gobierno-habilita-que-empresas-electricas-trasladen-a-los-usuarios-los-costos-extraordinarios-ante-el-nino-noticia-1724671",
      "fecha": "2026-12-28T18:00:57.000Z"
+    },
+    {
+     "titulo": "Sobrecostos para atender la emergencia eléctrica podrán ser cargados en los recibos de luz",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/28/sobrecostos-para-atender-la-emergencia-electrica-podran-ser-cargados-en-los-recibos-de-luz/",
+     "fecha": "2026-12-29T00:01:39.000Z"
     },
     {
      "titulo": "Gobierno pide ahorrar energía entre las 11:00 y las 17:00 horas: ¿qué recomendaciones por artefacto eléctrico brindó?",
@@ -88,10 +92,16 @@
      "fecha": "2026-12-28T16:02:31.000Z"
     },
     {
-     "titulo": "Sistema eléctrico en el Perú en emergencia: apagones por calor no se compensarán desde enero del 2027",
+     "titulo": "Luz del Sur sobre emergencia eléctrica por El Niño: “Los cortes programados están en aumento por las obras de reforzamiento que estamos realizando”",
      "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/sistema-electrico-en-el-peru-en-emergencia-apagones-por-calor-no-se-compensaran-desde-enero-del-2027-l-ultimas-noticia/",
-     "fecha": "2026-12-28T15:54:40.000Z"
+     "url": "https://elcomercio.pe/economia/dia-1/luz-del-sur-sobre-emergencia-electrica-por-el-nino-los-cortes-de-luz-estan-en-aumento-por-las-obras-de-reforzamiento-que-estamos-realizando-noticia/",
+     "fecha": "2026-12-28T23:01:31.000Z"
+    },
+    {
+     "titulo": "Pluz Energía sobre emergencia eléctrica por El Niño: “Donde antes había casas, hoy en una cuadra hay 5 edificios de 20 pisos con cientos de departamentos”",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/pluz-energia-explica-cortes-de-luz-la-demanda-electrica-se-incremento-en-un-17-y-la-tendencia-es-que-siga-creciendo-que-acciones-toma-noticia/",
+     "fecha": "2026-12-28T23:01:04.000Z"
     }
    ],
    "revision": {
@@ -101,11 +111,22 @@
    }
   },
   {
-   "titulo": "Cuba rompe relaciones diplomáticas con Estados Unidos tras ataque",
-   "nota": "Estados Unidos lanzó bombas contra una instalación de armamento en La Habana. Cuba rompió las relaciones diplomáticas con Washington tras el ataque militar. El presidente Díaz-Canel negó que existieran conversaciones previas entre ambos países.",
+   "titulo": "¿Qué pasó en Cuba hoy, 28 de diciembre tras bombardeo de EE.UU.?",
    "tema": "Mundo",
    "empresas": [],
    "fuentes": [
+    {
+     "titulo": "¿Qué pasó en Cuba hoy, 28 de diciembre tras bombardeo de EE.UU.?",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/actualidad/en-vivo-que-esta-pasando-en-cuba-hoy-28-de-diciembre-tras-bombardeo-de-eeuu/",
+     "fecha": "2026-12-29T01:11:59.000Z"
+    },
+    {
+     "titulo": "Respuesta de Cuba al bombardeo de EE.UU. en La Habana, ruptura de lazos y balance de Trump",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mundo/respuesta-de-cuba-al-bombardeo-de-eeuu-en-la-habana-ruptura-de-lazos-y-balance-de-trump/",
+     "fecha": "2026-12-29T00:19:48.000Z"
+    },
     {
      "titulo": "Díaz-Canel niega conversaciones con EE.UU. y advierte que Washington busca arrastrar a Cuba a una guerra",
      "fuente": "Bloomberg Línea",
@@ -117,12 +138,6 @@
      "fuente": "Bloomberg Línea",
      "url": "https://www.bloomberglinea.com/2026/12/28/embajador-de-cuba-ante-la-onu-niega-conversaciones-con-eeuu-antes-de-los-ataques-de-trump/",
      "fecha": "2026-12-28T21:52:07.000Z"
-    },
-    {
-     "titulo": "En video: el momento exacto del bombardeo de EE.UU. a Cuba en La Habana",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mundo/en-video-el-momento-exacto-del-bombardeo-de-eeuu-a-cuba-en-la-habana/",
-     "fecha": "2026-12-28T21:39:46.000Z"
     },
     {
      "titulo": "Díaz-Canel aseguró que es \"totalmente falso\" que Cuba haya \"recurrido a un diálogo\" con EE. UU. tras bombardeos en La Habana",
@@ -137,110 +152,77 @@
      "fecha": "2026-12-28T17:08:32.000Z"
     },
     {
-     "titulo": "EE.UU. lanzó bombas \"de pequeño diámetro\" contra \"instalación de armamento\" en Cuba",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/mundo/actualidad/eeuu-lanzo-bombas-de-pequeno-diametro-contra-instalacion-de-armamento-en-cuba-noticia-1724687",
-     "fecha": "2026-12-28T16:38:24.000Z"
-    },
-    {
-     "titulo": "Trump descarta nuevos ataques contra Cuba, pero advierte que responderá a represalias",
+     "titulo": "¿Qué esperar de China y Rusia tras el bombardeo de EE.UU. a Cuba?",
      "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mundo/estados-unidos/trump-descarta-nuevos-ataques-contra-cuba-pero-advierte-que-respondera-a-represalias/",
-     "fecha": "2026-12-28T15:30:59.000Z"
-    },
-    {
-     "titulo": "Cuba rompe las relaciones diplomáticas con EE.UU. tras ataque militar en La Habana",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mundo/estados-unidos/cuba-rompe-las-relaciones-diplomaticas-con-eeuu-tras-ataque-militar-en-la-habana/",
-     "fecha": "2026-12-28T15:15:19.000Z"
+     "url": "https://www.bloomberglinea.com/mundo/estados-unidos/que-esperar-de-china-y-rusia-tras-el-bombardeo-de-eeuu-a-cuba/",
+     "fecha": "2026-12-28T16:40:53.000Z"
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-3.5-flash-lite",
+    "modelo": "Gemini models/gemini-3.1-flash-lite",
+    "ok": false,
+    "motivo": "La nota está incompleta al terminar abruptamente con la frase 'En el pla' y el título es una generalización que no refleja la especificidad de los titulares proporcionados."
+   }
+  },
+  {
+   "titulo": "SIMSA acuerda pagar US$105 millones de deuda tras reactivar mina",
+   "nota": "La minera SIMSA llegó a un acuerdo para pagar US$105 millones de deuda hasta 2035, tras reactivar su operación en Junín. El acuerdo marca un paso importante en la reactivación de la actividad minera en la región.",
+   "tema": "Minería y metales",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "SIMSA acuerda pagar US$105 millones de deuda hasta 2035 tras reactivar su mina en Junín",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/01/simsa-acuerda-pagar-us105-millones-de-deuda-hasta-2035-tras-reactivar-su-mina-en-junin-hnews-41601",
+     "fecha": "2026-12-28T22:22:01.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
    }
   },
   {
-   "titulo": "BCR deja la tasa de interés en 4,5% pero podría haber subidas en el 2027, ¿por qué y cómo impactará en nuestros créditos?",
-   "tema": "Dólar y BCRP",
+   "titulo": "Starlink obtiene contrato de S/752 millones en Perú: PCM lo adjudicó sin competencia y cuestionan requisitos técnicos",
+   "tema": "Bolsa y empresas",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "BCR deja la tasa de interés en 4,5% pero podría haber subidas en el 2027, ¿por qué y cómo impactará en nuestros créditos?",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/bcr-deja-la-tasa-de-interes-en-45-pero-podria-haber-subidas-en-el-2027-por-que-y-como-impactara-en-nuestros-creditos-noticia/",
-     "fecha": "2026-12-28T13:42:00.000Z"
+     "titulo": "Starlink obtiene contrato de S/752 millones en Perú: PCM lo adjudicó sin competencia y cuestionan requisitos técnicos",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/28/starlink-obtiene-contrato-de-s752-millones-en-peru-pcm-lo-adjudico-sin-competencia-y-cuestionan-requisitos-tecnicos-608272",
+     "fecha": "2026-12-28T22:15:58.000Z"
     }
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
     "ok": false,
-    "motivo": "El titular y la nota mencionan el año 2027, un dato futuro específico que no está presente en el titular original de la fuente proporcionada."
+    "motivo": "La nota añade información no presente en el titular al descifrar PCM como 'Programa de Primera Instancia del Consejo de Ministros', lo cual no figura en la fuente."
    }
   },
   {
-   "titulo": "Bolsa de Lima cierra con índices mixtos",
-   "nota": "La Bolsa de Valores de Lima presentó índices mixtos mientras Wall Street operó con pérdidas. El Dow Jones cayó 0,35% en la apertura de la jornada.",
-   "tema": "Bolsa y empresas",
-   "empresas": [
-    "BVLC1"
-   ],
+   "titulo": "Wall Street cierra en rojo con tecnológicas a la baja y sin afectación por ataque a Cuba",
+   "tema": "Mundo",
+   "empresas": [],
    "fuentes": [
+    {
+     "titulo": "Wall Street cierra en rojo con tecnológicas a la baja y sin afectación por ataque a Cuba",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/mercados/wall-street-cierra-en-rojo-con-tecnologicas-a-la-baja-y-sin-afectacion-por-ataque-de-estados-unidos-a-cuba-nasdaq-dow-jones-ultimas-noticia/",
+     "fecha": "2026-12-28T22:33:24.000Z"
+    },
     {
      "titulo": "Wall Street abre en rojo y el Dow Jones cae 0,35% tras de EE.UU. a Cuba",
      "fuente": "El Comercio Economía",
      "url": "https://elcomercio.pe/economia/wall-street-abre-en-rojo-y-el-dow-jones-cae-035-tras-de-eeuu-a-cuba-l-mercados-l-wall-street-l-ultimas-noticia/",
      "fecha": "2026-12-28T17:20:28.000Z"
-    },
-    {
-     "titulo": "Bolsa de Valores de Lima presenta índices mixtos mientras Wall Street tiene pérdidas",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-bolsa-valores-lima-presenta-indices-mixtos-mientras-wall-street-tiene-perdidas-1105290.aspx",
-     "fecha": "2026-12-28T15:02:53.000Z"
     }
    ],
    "revision": {
     "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "El Niño golpea cosecha de arroz en costa norte",
-   "nota": "Las lluvias y las altas temperaturas asociadas al Fenómeno El Niño están reduciendo la cosecha de arroz en la costa norte del país. El Gobierno activó medidas económicas en cuatro frentes para atender los efectos del fenómeno, incluyendo créditos y un bono de S/200 para agricultores.",
-   "tema": "Economía y fiscal",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Lluvias y altas temperaturas por El Niño reducen la cosecha de arroz en la costa norte, ¿dónde se produce más y qué pasa con los precios?",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/lluvias-y-altas-temperaturas-por-el-nino-reducen-la-cosecha-de-arroz-en-la-costa-norte-donde-se-produce-mas-y-que-pasa-con-los-precios-noticia/",
-     "fecha": "2026-12-28T21:02:52.000Z"
-    },
-    {
-     "titulo": "Medidas económicas: Gobierno actúa en cuatro frentes contra el fenómeno El Niño",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-medidas-economicas-gobierno-actua-cuatro-frentes-contra-fenomeno-nino-1105252.aspx",
-     "fecha": "2026-12-28T17:00:00.000Z"
-    },
-    {
-     "titulo": "Gobierno anuncia créditos, combustible y nuevo bono para agricultores ante el Fenómeno El Niño",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/gobierno-anuncia-creditos-combustible-y-nuevo-bono-para-agricultores-ante-el-fenomeno-el-nino-l-ultimas-noticia/",
-     "fecha": "2026-12-28T15:55:42.000Z"
-    },
-    {
-     "titulo": "Inició el pago del Bono FEN de S/200: ¿a quiénes les toca cobrar y cuál es el link de consulta de beneficiarios?",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/economia/economia/inicio-el-pago-del-bono-fen-de-s-200-quienes-pueden-cobrarlo-y-como-saber-si-soy-beneficiario-noticia-1724665",
-     "fecha": "2026-12-28T13:56:28.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
+    "ok": false,
+    "motivo": "El titular 76 menciona que hubo una acción 'de EE.UU. a Cuba', pero la nota añade el hecho específico de que se trató de un 'ataque', lo cual va más allá de los términos de las fuentes."
    }
   }
  ]
