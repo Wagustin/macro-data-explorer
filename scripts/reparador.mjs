@@ -317,8 +317,13 @@ function workflowPermitido(ruta, raiz) {
   return !PATRON_SECRETOS.test(fs.readFileSync(completa, "utf-8"));
 }
 
+// The newsletter reading writers and their guards. A secret-bearing job imports them, but the bot only opens
+// a PR (a person merges it) and its tests run without keys. The send code (boletin.js, lib/, llm.js) stays out.
+const LECTURAS_BOLETIN = ["scripts/dolar-lectura.js", "scripts/empresa-lectura.js"];
+
 export function rutaPermitida(ruta, raiz = REPO_ROOT) {
   if (!rutaRelativaSegura(ruta)) return false;
+  if (LECTURAS_BOLETIN.includes(ruta)) return true;
   if (ARCHIVOS_PERMITIDOS.includes(ruta)) return !modulosProtegidos(raiz).has(ruta);
   if (coincideGlob(ruta, ".github/workflows/*.yml")) return workflowPermitido(ruta, raiz);
   // Tests nuevos: validarDiff impide modificar o borrar los existentes.
@@ -607,7 +612,9 @@ function resumenCorto(motivo) {
 
 async function npmTest() {
   try {
-    await ejecutar("npm", ["test"], { timeoutMs: TIMEOUT_TESTS_MS });
+    // The patched code is not reviewed yet: it must not see any key while its tests run.
+    const env = { NVIDIA_API_KEY: "", GH_TOKEN: "", GITHUB_TOKEN: "" };
+    await ejecutar("npm", ["test"], { env, timeoutMs: TIMEOUT_TESTS_MS });
   } catch (e) {
     throw new ErrorTests(e.message);
   }

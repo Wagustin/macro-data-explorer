@@ -26,6 +26,8 @@ Todo lo que no esté en esta lista queda fuera. Es una lista explícita, no una 
 - Workflows `.github/workflows/<nombre>.yml` que existan, **no** usen secretos y no sean `deploy`, `rollback`, `reparar`, `ci`, `boletin`, `alertas`, `backup` o `d1-backfill`.
 - Archivos **nuevos** en `test/` (`.js` o `.mjs`). Los tests existentes no se modifican ni se borran.
 
+- Lecturas del boletín: `scripts/dolar-lectura.js` y `scripts/empresa-lectura.js`, aunque las importe un job con secretos (solo PR, lo fusiona una persona; las pruebas corren sin claves). El envío (`boletin.js`, `scripts/lib/**`) y `llm.js` siguen fuera.
+
 Un script de la lista queda **bloqueado en tiempo de ejecución** si lo ejecuta un workflow con secretos o lo importa, directa o transitivamente, un script que sí lo ejecuta (`modulosProtegidos`). Por eso `fetch-smv-open.js` no se puede tocar mientras `watchdog.js` (con secretos) lo importe.
 
 Fuera de la lista, sin excepción: `api/**`, `worker.js`, `server.js`, `*.html`, `*.css`, `data/**`, `docs/**`, `wrangler.jsonc`, `package.json`, `package-lock.json`, `scripts/lib/**` y cualquier otro script.

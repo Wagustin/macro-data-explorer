@@ -89,3 +89,8 @@ test("no crea workflows nuevos", async () => {
   // La lista cerrada rechaza primero (el archivo no existe); el mensaje exacto depende de la barrera que salte antes.
   assert.match(await validarDiff(diff, { comprobarAplica: aplicaOk }), /crear workflows|Ruta no permitida/);
 });
+
+test("permite las lecturas del boletín, no el envío ni la cadena de modelos", () => {
+  for (const r of ["scripts/dolar-lectura.js", "scripts/empresa-lectura.js"]) assert.equal(rutaPermitida(r), true, r);
+  for (const r of ["scripts/boletin.js", "scripts/llm.js", "scripts/lib/boletin-envio.js"]) assert.equal(rutaPermitida(r), false, r);
+});
