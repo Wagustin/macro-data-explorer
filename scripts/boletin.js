@@ -1433,10 +1433,15 @@ if (!DRY && !PREVIEW) {
   // lectura_dolar y lecturas_empresas: qué llevó el correo («llm», «determinista», «sin lectura»/«ninguna»).
   // El vigía avisa si salió sin la lectura del dólar (BOLETIN_SIN_LECTURA); nunca se reenvía.
   if (!force) {
+    // The watchdog reads these: consecutive sends without the AI reading, and the images the email links.
+    let previo = {};
+    try { previo = JSON.parse(fs.readFileSync(LAST, "utf8")); } catch {}
     fs.writeFileSync(LAST, JSON.stringify({
       date: today, sentAt: new Date().toISOString(), recipients: totalActivos,
       lectura_dolar: lecturaDolarOut?.horizontes ? lecturaDolarFuente : "sin lectura",
       lecturas_empresas: lecturasEmpresasFuente,
+      dias_sin_ia: lecturaDolarFuente === "llm" ? 0 : (previo.dias_sin_ia || 0) + 1,
+      imagenes: imgEnvSend?.archivos ? [...imgEnvSend.archivos].map((n) => `${imgEnvSend.base}/${n}`) : [],
     }) + "\n");
   }
 }

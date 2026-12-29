@@ -59,6 +59,23 @@ export async function leerCrudo(url, { fetchImpl = fetch, espera = 10000, intent
   }
 }
 
+// What a green send can still get wrong: images that no longer load in the inbox, and the AI reading
+// silently falling back to the deterministic one day after day.
+export async function checkCalidadBoletin({ fetchImpl = fetch, espera } = {}) {
+  const repo = process.env.GITHUB_REPOSITORY || "Wagustin/macro-data-explorer";
+  const r = await leerCrudo(`https://raw.githubusercontent.com/${repo}/main/data/boletin-last.json?t=${Date.now()}`, { fetchImpl, espera });
+  if (!r.ok) throw new Error(`no se pudo leer el registro de envío (HTTP ${r.status})`);
+  const d = await r.json();
+  const rotas = [];
+  for (const url of d.imagenes || []) {
+    const img = await leerCrudo(url, { fetchImpl, espera });
+    if (!img.ok) rotas.push(`${url.split("/").slice(-2).join("/")} (HTTP ${img.status})`);
+  }
+  if (rotas.length) throw new Error(`imágenes del correo del ${d.date} que no cargan: ${rotas.join(", ")}`);
+  if (d.dias_sin_ia >= 3) throw new Error(`${d.dias_sin_ia} envíos seguidos sin la lectura del dólar con IA`);
+  return `${(d.imagenes || []).length} imágenes cargan; envíos seguidos sin IA: ${d.dias_sin_ia ?? "sin registrar"}`;
+}
+
 const checks = [
   ["Portada", async () => {
     const r = await get("/");
@@ -163,6 +180,7 @@ const checks = [
     if (d.date !== today) throw new Error(`no se ha enviado hoy (último envío: ${d.date || "nunca"})`);
     return `enviado a ${d.recipients} destinatario(s)`;
   }],
+  ["Calidad del boletín (IA e imágenes)", () => checkCalidadBoletin()],
 ];
 
 async function gh(method, path, body) {
