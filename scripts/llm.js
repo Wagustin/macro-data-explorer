@@ -1,12 +1,12 @@
-// Shared LLM call for the daily jobs. Writer chain: NVIDIA NIM models in NIM_MODELOS order (Qwen4 35B A3B
-// first, since the 16-Dec-2026 eval: 35/48 guards at ~2.5 s median vs 30/48 and timeouts for Nemotron Ultra),
-// then Nemotron Super and Lightning, then Google Gemini (2.5/2.0 flash first) as the last resort. Returns parsed JSON or null.
+// Shared LLM call for the daily jobs. Writer chain: NVIDIA NIM models in NIM_MODELOS order (Nemotron Super
+// first since 29-Dec-2026: 9-14 s per newsletter draft while Qwen4 took 13-60 s), then Qwen4 and Lightning,
+// then Google Gemini as the last resort. Returns parsed JSON or null.
 // Probe of 27-Dec-2026: Ultra answered 404; MiniMax, Bolt, GLM, Kimi and Step timed out; Super and
 // Lightning approved an invented fact when reviewing, so they write but never review.
 // REVISORES is the second-opinion list used by modelosRevisor() / revisarNIM(). askNIM() is the single-model
 // NIM call (no fallback) for callers that must pin one model.
 // Env: NVIDIA_API_KEY, GEMINI_API_KEY (either is enough), NIM_REVIEW_MODEL (optional reviewer, tried first).
-export const NIM_MODELOS = ["qwen/qwen4-35b-a3b", "nvidia/nemotron-3.5-super-vl-120b-a12b", "nvidia/nemotron-3.5-lightning-30b-a3b"];
+export const NIM_MODELOS = ["nvidia/nemotron-3.5-super-vl-120b-a12b", "qwen/qwen4-35b-a3b", "nvidia/nemotron-3.5-lightning-30b-a3b"];
 export const REVISORES = ["qwen/qwen4-35b-a3b"];
 // Probe of 28-Dec-2026: these answered in under 2 s. 2.5-flash-lite is still listed by the API but answers 404,
 // and the omni models answered 429.

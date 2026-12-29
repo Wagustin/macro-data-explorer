@@ -615,29 +615,34 @@ Devuelve SOLO este JSON:
 {"contexto":[{"texto":"frase sin dirección","hechos":["id"]}],"al_alza":[{"texto":"frase","hechos":["id"]}],"a_la_baja":[{"texto":"frase","hechos":["id"]}],"resumen":"máximo 45 palabras"}`;
 }
 
-function promptRevision(nombreHor, texto, hechosIds, hechos) {
+function promptRevision(nombreHor, texto, hechosIds, hechos, rango) {
   const citados = (hechosIds || []).map((id) => hechos.find((h) => h.id === id)).filter(Boolean);
   const lista = citados.map((h) => `${h.id}|${h.fuente}|${h.texto}`).join("\n") || "(sin hechos citados)";
-  return `Eres el revisor de PerData. Otro modelo redactó la lectura del horizonte ${nombreHor} a partir de los hechos citados; tú no redactas, solo compruebas.
+  // The writer must quote the range, so the reviewer needs it too: without it every correct summary
+  // was rejected as «adds figures» (newsletters up to 29-Dec-2026 went out deterministic).
+  const lineaRango = rango ? `\nRango estadístico del horizonte (dato válido, el texto puede citarlo): P10 S/ ${n3(rango.p10)}, centro S/ ${n3(rango.p50)}, P90 S/ ${n3(rango.p90)}${rango.fecha ? `, fecha objetivo ${rango.fecha} (${fechaLarga(rango.fecha)})` : ""}.` : "";
+  return `Eres el revisor de PerData. Otro modelo redactó la lectura del horizonte ${nombreHor} a partir de los hechos citados y del rango estadístico; tú no redactas, solo compruebas.
 
 Hechos citados (formato: id|fuente|hecho):
 ${lista}
+${lineaRango}
 
 Lectura redactada:
-${String(texto || "").slice(0, 600)}
+${String(texto || "").slice(0, 4000)}
 
 Evalúa solo estos tres puntos:
-(a) Fidelidad: el texto no añade hechos, cifras, causas ni nombres que no estén en los hechos citados.
+(a) Fidelidad: el texto no añade hechos, cifras, causas ni nombres que no estén en los hechos citados o en el rango estadístico.
 (b) El texto no afirma dirección («subirá», «bajará») ni causas («provoca», «hará»), no recomienda comprar o vender y no nombra TimesFM; un factor con dirección se describe como algo que «suele acompañar» al sol.
 (c) El español es correcto, con tildes, sin emojis ni palabras cortadas.
+La lectura junta los puntos y su resumen, así que la misma información aparece dos veces a propósito. NUNCA pongas "ok": false por redundancia, repetición o estilo: eso no es (a), (b) ni (c).
 
 Devuelve SOLO este JSON:
 {"ok": true|false, "motivo": "si ok es false, una frase con lo que falla; si es true, cadena vacía"}`;
 }
 
 // ---------- 4. Revisor: un modelo distinto del redactor (lista de llm.js; Gemini de respaldo) ----------
-function revisorNIM(nombreHor, texto, hechosIds, hechos, modeloRedactor) {
-  return revisarNIM(promptRevision(nombreHor, texto, hechosIds, hechos), { excluir: modeloRedactor, gemini: true });
+function revisorNIM(nombreHor, texto, hechosIds, hechos, modeloRedactor, rango) {
+  return revisarNIM(promptRevision(nombreHor, texto, hechosIds, hechos, rango), { excluir: modeloRedactor, gemini: true });
 }
 
 // ---------- 5. Versión determinista ----------
@@ -987,7 +992,7 @@ export async function lecturaDolar(datos, opciones = {}) {
         }
         const { mal, ...candLimpio } = cand;
         const ids = [...candLimpio.al_alza, ...candLimpio.a_la_baja, ...(candLimpio.contexto || [])].flatMap((p) => p.hechos);
-        const rev = await revisar(nombreHor, textoDe(candLimpio), ids, hechos, res.model);
+        const rev = await revisar(nombreHor, textoDe(candLimpio), ids, hechos, res.model, rango);
         if (!rev) {
           // revisor caído: solo pasa lo que cumple forma y cifras (ya comprobado)
           salida = candLimpio;

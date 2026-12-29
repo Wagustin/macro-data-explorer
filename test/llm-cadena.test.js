@@ -48,10 +48,10 @@ test("NIM_MODELOS y REVISORES no contienen modelos retirados", () => {
   for (const id of [...NIM_MODELOS, ...REVISORES]) {
     assert.equal(RETIRADOS.includes(id), false, `modelo retirado en la lista: ${id}`);
   }
-  assert.equal(NIM_MODELOS[0], "qwen/qwen4-35b-a3b");
+  assert.equal(NIM_MODELOS[0], "nvidia/nemotron-3.5-super-vl-120b-a12b");
 });
 
-test("askJSON: si qwen responde 200 se usa qwen y su cuerpo no lleva thinking", async () => {
+test("askJSON: si el primero responde 200 se usa ese y no se llama a otro", async () => {
   const original = globalThis.fetch;
   const cuerpos = [];
   globalThis.fetch = async (url, opts) => {
@@ -60,10 +60,9 @@ test("askJSON: si qwen responde 200 se usa qwen y su cuerpo no lleva thinking", 
   };
   try {
     const res = await conClaves(() => askJSON("prueba"));
-    assert.equal(res.model, "qwen/qwen4-35b-a3b");
+    assert.equal(res.model, "nvidia/nemotron-3.5-super-vl-120b-a12b");
     assert.deepEqual(res.out, { ok: true });
     assert.equal(cuerpos.length, 1);
-    assert.equal("thinking" in cuerpos[0], false);
   } finally {
     globalThis.fetch = original;
   }
@@ -172,13 +171,13 @@ test("askJSON: el redactor que agotó el tiempo se salta en la siguiente llamada
   globalThis.fetch = async (url, opts) => {
     const { model } = JSON.parse(opts.body);
     llamadas.push(model);
-    if (model === "qwen/qwen4-35b-a3b") timeout();
+    if (model === "nvidia/nemotron-3.5-super-vl-120b-a12b") timeout();
     return chatOk({ ok: true });
   };
   try {
-    assert.equal((await conClaves(() => askJSON("a"))).model, "nvidia/nemotron-3.5-super-vl-120b-a12b");
-    assert.equal((await conClaves(() => askJSON("b"))).model, "nvidia/nemotron-3.5-super-vl-120b-a12b");
-    assert.deepEqual(llamadas, ["qwen/qwen4-35b-a3b", "nvidia/nemotron-3.5-super-vl-120b-a12b", "nvidia/nemotron-3.5-super-vl-120b-a12b"]);
+    assert.equal((await conClaves(() => askJSON("a"))).model, "qwen/qwen4-35b-a3b");
+    assert.equal((await conClaves(() => askJSON("b"))).model, "qwen/qwen4-35b-a3b");
+    assert.deepEqual(llamadas, ["nvidia/nemotron-3.5-super-vl-120b-a12b", "qwen/qwen4-35b-a3b", "qwen/qwen4-35b-a3b"]);
   } finally {
     globalThis.fetch = original;
     olvidarModelosSinRespuesta();

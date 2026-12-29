@@ -243,20 +243,22 @@ function factsLista(datos) {
 }
 
 function promptRevision(datos, texto, hechosIds, hechos) {
-  const citados = (hechosIds || []).map((id) => hechos.find((h) => h.id === id)).filter(Boolean);
-  const lista = citados.map((h) => `${h.id}|${h.fuente}|${h.texto}`).join("\n") || "(sin hechos citados)";
-  return `Eres el revisor de PerData. Otro modelo redactó la lectura de ${datos?.nombre || datos?.nemo || "la empresa"} a partir de los hechos citados; tú no redactas, solo compruebas.
+  // Every fact the writer was given, not only the ones its points cite: the summary often mentions a
+  // real fact without citing it, and that is not an invention.
+  const lista = (hechos || []).map((h) => `${h.id}|${h.fuente}|${h.texto}`).join("\n") || "(sin hechos)";
+  return `Eres el revisor de PerData. Otro modelo redactó la lectura de ${datos?.nombre || datos?.nemo || "la empresa"} a partir de estos hechos; tú no redactas, solo compruebas.
 
-Hechos citados (formato: id|fuente|hecho):
+Hechos disponibles (formato: id|fuente|hecho):
 ${lista}
 
 Lectura redactada:
-${String(texto || "").slice(0, 600)}
+${String(texto || "").slice(0, 4000)}
 
 Evalúa solo estos tres puntos:
-(a) Fidelidad: el texto no añade hechos, cifras, causas ni nombres que no estén en los hechos citados, y no inventa qué produce ni a qué se dedica la empresa.
+(a) Fidelidad: el texto no añade hechos, cifras, causas ni nombres que no estén en los hechos disponibles, y no inventa qué produce ni a qué se dedica la empresa.
 (b) El texto no afirma dirección («subirá», «bajará»), no recomienda comprar o vender, no nombra TimesFM y no da dirección a un factor sin relación documentada.
 (c) El español es correcto, con tildes, sin emojis ni palabras cortadas.
+La lectura junta los puntos y su resumen, así que la misma información aparece dos veces a propósito. NUNCA pongas "ok": false por redundancia, repetición o estilo: eso no es (a), (b) ni (c).
 
 Devuelve SOLO este JSON:
 {"ok": true|false, "motivo": "si ok es false, una frase con lo que falla; si es true, cadena vacía"}`;
