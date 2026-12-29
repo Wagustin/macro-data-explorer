@@ -1,11 +1,11 @@
 {
- "actualizado": "2026-12-29T20:33:13.645Z",
+ "actualizado": "2026-12-29T23:32:31.085Z",
  "modelo": "nvidia/nemotron-3.5-super-vl-120b-a12b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "El dólar supera los S/3,50 en el mercado peruano",
-   "nota": "El tipo de cambio cerró por encima de los S/3,50. La mayor demanda de divisas y la menor liquidez de fin de año explicaron el movimiento. También influyeron los mayores rendimientos de los bonos estadounidenses y las tensiones geopolíticas.",
+   "titulo": "El dólar supera los tres con cincuenta soles",
+   "nota": "El tipo de cambio cerró por encima de los tres con cincuenta soles por mayor demanda de divisas y menor liquidez de fin de año. También se reportó que el dólar subió ante mayores rendimientos de los bonos estadounidenses y tensiones geopolíticas.",
    "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
@@ -14,12 +14,6 @@
      "fuente": "El Comercio Economía",
      "url": "https://elcomercio.pe/economia/peru/el-dolar-cierra-por-encima-de-los-s350-ante-mayor-demanda-de-divisas-y-menor-liquidez-de-fin-de-ano-l-ultimas-noticia/",
      "fecha": "2026-12-29T19:59:56.000Z"
-    },
-    {
-     "titulo": "Precio del dólar subió por encima de S/3,50 en Perú: Así cerró el tipo de cambio hoy 29 de diciembre",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/28/precio-del-dolar-hoy-en-peru-cotizacion-de-apertura-del-28-de-diciembre/",
-     "fecha": "2026-12-29T19:12:10.000Z"
     },
     {
      "titulo": "El dólar supera los S/3,50 ante mayores rendimientos de los bonos estadounidenses y tensiones geopolíticas",
@@ -35,8 +29,8 @@
    }
   },
   {
-   "titulo": "Starlink recibe contrato de setecientos cincuenta y dos millones",
-   "nota": "El Estado adjudicó un contrato de setecientos cincuenta y dos millones de soles a Starlink para llevar internet a colegios y centros de salud. La asignación se hizo sin competencia y generó cuestionamientos sobre los requisitos técnicos.",
+   "titulo": "Starlink recibe contrato de setecientos cincuenta y dos millones de soles",
+   "nota": "El gobierno adjudicó un contrato de setecientos cincuenta y dos millones de soles a Starlink para llevar internet a colegios y centros de salud. La adjudicación se realizó sin competencia y se cuestionan los requisitos técnicos.",
    "tema": "Bolsa y empresas",
    "empresas": [],
    "fuentes": [
@@ -60,17 +54,55 @@
    }
   },
   {
-   "titulo": "Construcción en Perú crecerá más de nueve por ciento en dos mil veintiséis",
-   "nota": "El sector construcción cerrará dos mil veintiséis con una expansión mayor al nueve por ciento. Será el mejor resultado en catorce años.",
+   "titulo": "Proyectos de infraestructura por mil quinientos millones sin adjudicar",
+   "nota": "Seis proyectos por mil quinientos nueve millones de dólares quedaron sin adjudicar en dos mil veintiséis. Esto compromete inversiones en infraestructura en el país.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Construcción en Perú crecerá más de 9% en 2026 y alcanzará su mayor expansión desde 2012",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/29/construccion-en-peru-crecera-mas-de-9-en-2026-y-alcanzara-su-mayor-expansion-desde-2012/",
-     "fecha": "2026-12-29T19:46:25.000Z"
+     "titulo": "Seis proyectos por US$1.509 millones quedaron sin adjudicar en 2026 y comprometen inversiones en infraestructura",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/29/seis-proyectos-por-us1509-millones-quedaron-sin-adjudicar-en-2026-y-comprometen-inversiones-en-infraestructura-hnews-1401541",
+     "fecha": "2026-12-29T19:08:42.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "qwen/qwen4-35b-a3b",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Estatuto de emergencia eléctrica y costos para usuarios",
+   "nota": "El gobierno permite que empresas eléctricas cobren a usuarios gastos adicionales por el Fenómeno El Niño en sus recibos de luz. El viceministro de Electricidad afirmó que el sobrecosto para hogares será insignificante.",
+   "tema": "Energía",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Gobierno permite que empresas eléctricas cobren a usuarios gastos adicionales por el FEN en sus recibos de luz",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/28/recibos-de-luz-podrian-subir-por-el-nino-gobierno-autoriza-cobro-de-gastos-extraordinarios-y-suspende-compensaciones-por-cortes-hnews-2003484",
+     "fecha": "2026-12-29T03:56:09.000Z"
     },
+    {
+     "titulo": "Viceministro de Electricidad afirma que sobrecosto que pagarán hogares \"será insignificante\"",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/economia/economia/viceministro-de-electricidad-afirma-que-sobrecosto-que-pagaran-hogares-sera-insignificante-noticia-1724824",
+     "fecha": "2026-12-29T15:45:41.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "qwen/qwen4-35b-a3b",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Construcción crecerá más de nueve por ciento en dos mil veintiséis",
+   "nota": "La construcción en Perú cerrará dos mil veintiséis con una expansión mayor a nueve por ciento. Este será su mejor resultado en catorce años.",
+   "tema": "Economía y fiscal",
+   "empresas": [],
+   "fuentes": [
     {
      "titulo": "Construcción en Perú cerrará 2026 con expansión mayor a 9%, su mejor resultado en 14 años",
      "fuente": "Agencia Andina",
@@ -85,84 +117,22 @@
    }
   },
   {
-   "titulo": "Andino Capital solicita crear empresa de créditos",
-   "nota": "Andino Capital presentó una solicitud a la SBS para conformar una empresa de crédito enfocada en grandes empresas. La firma ya acumuló setecientos millones de dólares en colocaciones previas.",
-   "tema": "Bolsa y empresas",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Andino Capital presenta solicitud a la SBS para conformar una empresa de crédito enfocada en las grandes empresas",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/negocios/andino-capital-presenta-solicitud-a-la-sbs-para-conformar-una-empresa-de-credito-enfocada-en-las-grandes-empresas-noticia/",
-     "fecha": "2026-12-29T18:42:45.000Z"
-    },
-    {
-     "titulo": "Andino Capital solicita autorización de la SBS para crear empresa de créditos tras acumular USD 700 millones en colocaciones",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/29/andino-capital-solicita-autorizacion-de-la-sbs-para-crear-empresa-de-creditos-tras-acumular-usd-700-millones-en-colocaciones/",
-     "fecha": "2026-12-29T16:14:34.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Wall Street opera con pocos cambios tras ataque a Cuba",
-   "nota": "Wall Street opera con pocos cambios tras el ataque de Estados Unidos a Cuba. El Dow Jones abrió en terreno mixto y casi plano con una leve caída. Las tensiones comerciales con China desafían el regreso del rally de Santa Claus.",
+   "titulo": "Ataque de Estados Unidos a Cuba afecta a Wall Street",
+   "nota": "El ataque de Estados Unidos a Cuba desafía el regreso del rally de Santa Claus a Wall Street. Esta acción abre un nuevo frente en la estrategia de Trump para América Latina.",
    "tema": "Mundo",
    "empresas": [],
    "fuentes": [
-    {
-     "titulo": "Wall Street opera con pocos cambios tras ataque a Cuba y tensiones comerciales con China",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mercados/wall-street-opera-con-pocos-cambios-tras-ataque-a-cuba-y-tensiones-comerciales-con-china/",
-     "fecha": "2026-12-29T20:25:03.000Z"
-    },
-    {
-     "titulo": "Wall Street abre en terreno mixto, casi plano, y el Dow Jones baja UN leve 0,01%",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/wall-street-abre-en-terreno-mixto-casi-plano-y-el-dow-jones-baja-un-leve-001-l-mercados-l-wall-street-l-ultimas-noticia/",
-     "fecha": "2026-12-29T17:16:29.000Z"
-    },
     {
      "titulo": "Ataque de EE.UU. a Cuba desafía el regreso del rally de Santa Claus a Wall Street",
      "fuente": "Bloomberg Línea",
      "url": "https://www.bloomberglinea.com/mercados/ataque-de-eeuu-a-cuba-desafia-el-regreso-del-rally-de-santa-claus-a-wall-street/",
      "fecha": "2026-12-29T12:34:33.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Decreto de emergencia eléctrica genera debate sobre tarifas",
-   "nota": "El gobierno declaró emergencia en el sistema eléctrico ante sobrecostos de distribuidoras. Mientras algunas entidades advierten que los usuarios podrían pagar más, el Ministerio de Energía y Minas niega que las tarifas reguladas suban.",
-   "tema": "Energía",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Emergencia en el sistema eléctrico: Sobrecostos de distribuidoras se trasladarán a los usuarios finales, ¿subirá el recibo de luz?",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/emergencia-en-el-sistema-electrico-sobrecostos-de-distribuidoras-se-trasladaran-a-los-usuarios-finales-impactara-en-el-recibo-de-luz-noticia/",
-     "fecha": "2026-12-29T20:22:20.000Z"
     },
     {
-     "titulo": "Minem: costos operativos de empresas eléctricas no serán trasladados a usuarios",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-minem-costos-operativos-empresas-electricas-no-seran-trasladados-a-usuarios-1105471.aspx",
-     "fecha": "2026-12-29T19:34:25.000Z"
-    },
-    {
-     "titulo": "Minem señala que no existe motivo para que la tarifa del usuario regulado suba por el decreto de emergencia eléctrica",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/minem-senala-que-no-existe-motivo-para-que-la-tarifa-del-usuario-regulado-suba-por-el-decreto-de-emergencia-electrica-l-fenomeno-el-nino-l-ultimas-noticia/",
-     "fecha": "2026-12-29T14:02:18.000Z"
+     "titulo": "Ataque de Trump a Cuba abre un nuevo frente en su estrategia para América Latina",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mundo/estados-unidos/ataque-de-trump-a-cuba-abre-un-nuevo-frente-en-su-estrategia-para-america-latina/",
+     "fecha": "2026-12-29T10:10:16.000Z"
     }
    ],
    "revision": {
