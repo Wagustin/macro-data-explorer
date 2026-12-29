@@ -1,33 +1,45 @@
 {
- "actualizado": "2026-12-29T13:04:57.776Z",
+ "actualizado": "2026-12-29T16:04:13.355Z",
  "modelo": "nvidia/nemotron-3.5-super-vl-120b-a12b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "El Gobierno autoriza transferir más de mil ciento cincuenta y cuatro millones de soles para emergencias",
-   "nota": "El Ministerio de Economía y Finanzas autorizó créditos suplementarios y transferencias por más de mil ciento cincuenta y cuatro millones de soles para atender emergencias por el fenómeno El Niño y la seguridad ciudadana.",
-   "tema": "Economía y fiscal",
+   "titulo": "El dólar supera los S/3,50 por bonos de EE. UU. y tensiones",
+   "nota": "El precio del dólar superó los S/3,50 en Perú. Esto ocurre ante mayores rendimientos de los bonos estadounidenses y tensiones geopolíticas. El tipo de cambio abrió así el 29 de diciembre.",
+   "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "MEF: Autorizan créditos suplementarios y transferencias por más de S/1 154 millones para emergencias FEN y atender la seguridad ciudadana",
-     "fuente": "Ministerio de Economía y Finanzas",
-     "url": "https://www.gob.pe/institucion/mef/noticias/1482274-mef-autorizan-creditos-suplementarios-y-transferencias-por-mas-de-s-1-154-millones-para-emergencias-fen-y-atender-la-seguridad-ciudadana",
-     "fecha": "2026-12-29T13:01:10.572Z"
+     "titulo": "El dólar supera los S/3,50 ante mayores rendimientos de los bonos estadounidenses y tensiones geopolíticas",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/el-dolar-supera-los-s350-ante-mayores-rendimientos-de-los-bonos-estadounidenses-y-tensiones-geopoliticas-l-ultimas-noticia/",
+     "fecha": "2026-12-29T15:38:52.000Z"
+    },
+    {
+     "titulo": "Precio del dólar supera los S/3,50 hoy en Perú: Así abrió el tipo de cambio del 29 de diciembre",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/28/precio-del-dolar-hoy-en-peru-cotizacion-de-apertura-del-28-de-diciembre/",
+     "fecha": "2026-12-29T14:12:58.000Z"
     }
    ],
    "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
+    "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
    }
   },
   {
-   "titulo": "Gobierno permite cobros adicionales en recibos de luz",
-   "nota": "Las empresas eléctricas podrán cobrar gastos adicionales a los usuarios en sus recibos de luz. Estos sobrecostos servirán para atender la emergencia eléctrica.",
+   "titulo": "Emergencia eléctrica traslada sobrecostos a usuarios finales",
+   "nota": "El Gobierno permite que las empresas eléctricas cobren gastos adicionales por el Fenómeno El Niño en los recibos de luz. Las distribuidoras podrán trasladar los sobrecostos de la emergencia eléctrica a los usuarios finales.",
    "tema": "Energía",
    "empresas": [],
    "fuentes": [
+    {
+     "titulo": "Emergencia en el sistema eléctrico: Sobrecostos de distribuidoras se trasladarán a los usuarios finales, ¿subirá el recibo de luz?",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/emergencia-en-el-sistema-electrico-sobrecostos-de-distribuidoras-se-trasladaran-a-los-usuarios-finales-impactara-en-el-recibo-de-luz-noticia/",
+     "fecha": "2026-12-29T15:16:13.000Z"
+    },
     {
      "titulo": "Gobierno permite que empresas eléctricas cobren a usuarios gastos adicionales por el FEN en sus recibos de luz",
      "fuente": "La República Economía",
@@ -42,17 +54,74 @@
     }
    ],
    "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
+    "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
    }
   },
   {
-   "titulo": "El oro rebota por encima de tres mil seiscientos dólares mientras el dólar retrocede",
-   "nota": "El precio del oro superó los tres mil seiscientos dólares mientras el dólar retrocedió tras los ataques de Estados Unidos a Cuba, según reportes de mercados internacionales.",
-   "tema": "Dólar y BCRP",
+   "titulo": "Bolsa de Valores de Lima presenta ganancias",
+   "nota": "La Bolsa de Valores de Lima presenta ganancias mientras Wall Street inicia con índices mixtos. Este movimiento ocurre en el contexto de los mercados bursátiles.",
+   "tema": "Bolsa y empresas",
+   "empresas": [
+    "BVLC1"
+   ],
+   "fuentes": [
+    {
+     "titulo": "Bolsa de Valores de Lima presenta ganancias mientras Wall Street incia con índices mixtos",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-bolsa-valores-lima-presenta-ganancias-mientras-wall-street-incia-indices-mixtos-1105428.aspx",
+     "fecha": "2026-12-29T14:47:04.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Perú autoriza préstamo del Banco Mundial para corredor turístico",
+   "nota": "Perú autorizó un préstamo de 77,2 millones de dólares con el Banco Mundial. El financiamiento es para el corredor turístico Arequipa-Colca. El MEF aprobó la operación de endeudamiento con el BIRF.",
+   "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
+    {
+     "titulo": "Perú autoriza préstamo de USD 77,2 millones con el Banco Mundial para financiar el corredor turístico Arequipa-Colca",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/29/peru-aprueba-prestamo-de-usd-772-millones-con-el-banco-mundial-para-financiar-el-corredor-turistico-arequipa-colca/",
+     "fecha": "2026-12-29T15:41:12.000Z"
+    },
+    {
+     "titulo": "MEF aprobó operación de endeudamiento por US$ 77 millones con el BIRF",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-mef-aprobo-operacion-endeudamiento-77-millones-con-birf-1105410.aspx",
+     "fecha": "2026-12-29T13:29:23.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Wall Street opera con pocos cambios tras ataque a Cuba y tensiones comerciales con China",
+   "tema": "Mundo",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Wall Street opera con pocos cambios tras ataque a Cuba y tensiones comerciales con China",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mercados/wall-street-opera-con-pocos-cambios-tras-ataque-a-cuba-y-tensiones-comerciales-con-china/",
+     "fecha": "2026-12-29T14:44:21.000Z"
+    },
+    {
+     "titulo": "Ataque de EE.UU. a Cuba desafía el regreso del rally de Santa Claus a Wall Street",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mercados/ataque-de-eeuu-a-cuba-desafia-el-regreso-del-rally-de-santa-claus-a-wall-street/",
+     "fecha": "2026-12-29T12:34:33.000Z"
+    },
     {
      "titulo": "El oro rebota por encima de US$3.600 mientras el dólar retrocede tras los ataques de EE.UU. a Cuba",
      "fuente": "Bloomberg Línea",
@@ -61,101 +130,9 @@
     }
    ],
    "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Fondo CRECER adjudica S/520,7 millones en garantías para las MYPE en sus primeras subastas",
-   "tema": "Bolsa y empresas",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Fondo CRECER adjudica S/520,7 millones en garantías para las MYPE en sus primeras subastas",
-     "fuente": "Ministerio de Economía y Finanzas",
-     "url": "https://www.gob.pe/institucion/mef/noticias/1485135-fondo-crecer-adjudica-s-520-7-millones-en-garantias-para-las-mype-en-sus-primeras-subastas",
-     "fecha": "2026-12-29T13:01:10.572Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
+    "modelo": "Gemini models/gemini-3.5-flash-lite",
     "ok": false,
-    "motivo": "La nota añade el hecho de que el monto 'busca impulsar el acceso al financiamiento para las MYPE', lo cual no aparece en el titular de la fuente."
-   }
-  },
-  {
-   "titulo": "El MEF impulsa una reforma para acelerar trámites de inversión privada",
-   "nota": "El Ministerio de Economía y Finanzas impulsará una reforma para acelerar los trámites y fomentar el crecimiento de la inversión privada en el país.",
-   "tema": "Economía y fiscal",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "MEF impulsará una reforma para acelerar los trámites e impulsar el crecimiento de la inversión privada",
-     "fuente": "Ministerio de Economía y Finanzas",
-     "url": "https://www.gob.pe/institucion/mef/noticias/1483444-mef-impulsara-una-reforma-para-acelerar-los-tramites-e-impulsar-el-crecimiento-de-la-inversion-privada",
-     "fecha": "2026-12-29T13:01:10.572Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "EE.UU. ataca a Cuba y divide a América Latina",
-   "nota": "Estados Unidos realizó un bombardeo contra Cuba. La respuesta de Cuba fue la ruptura de relaciones diplomáticas. Este hecho pone a prueba el dominio de EE.UU. en la región.",
-   "tema": "Mundo",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Ataque de EE.UU. a Cuba desafía el regreso del rally de Santa Claus a Wall Street",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mercados/ataque-de-eeuu-a-cuba-desafia-el-regreso-del-rally-de-santa-claus-a-wall-street/",
-     "fecha": "2026-12-29T12:34:33.000Z"
-    },
-    {
-     "titulo": "Donald Trump no informó a Vladímir Putin sobre planes de EE. UU. de atacar Cuba, aseguró el Kremlin",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/mundo/actualidad/donald-trump-no-informo-a-vladimir-putin-sobre-planes-de-ee-uu-de-atacar-cuba-aseguro-el-kremlin-noticia-1724781",
-     "fecha": "2026-12-29T10:15:02.000Z"
-    },
-    {
-     "titulo": "Ataque de Trump a Cuba abre un nuevo frente en su estrategia para América Latina",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mundo/estados-unidos/ataque-de-trump-a-cuba-abre-un-nuevo-frente-en-su-estrategia-para-america-latina/",
-     "fecha": "2026-12-29T10:10:16.000Z"
-    },
-    {
-     "titulo": "Cuatro cazas, bombas pequeñas y mal tiempo: así fue el \"meticuloso\" ataque de EEUU a Cuba",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/mundo/actualidad/cuatro-cazas-bombas-pequenas-y-mal-tiempo-asi-fue-el-meticuloso-ataque-de-eeuu-a-cuba-noticia-1724769",
-     "fecha": "2026-12-29T05:31:42.000Z"
-    },
-    {
-     "titulo": "Bombardeo de Trump a Cuba pone a prueba el dominio de EE.UU. y divide a América Latina",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mundo/estados-unidos/bombardeo-de-trump-a-cuba-pone-a-prueba-el-dominio-de-eeuu-y-divide-a-america-latina/",
-     "fecha": "2026-12-29T03:55:57.000Z"
-    },
-    {
-     "titulo": "¿Qué pasó en Cuba hoy, 28 de diciembre tras bombardeo de EE.UU.?",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/actualidad/en-vivo-que-esta-pasando-en-cuba-hoy-28-de-diciembre-tras-bombardeo-de-eeuu/",
-     "fecha": "2026-12-29T01:11:59.000Z"
-    },
-    {
-     "titulo": "Respuesta de Cuba al bombardeo de EE.UU. en La Habana, ruptura de lazos y balance de Trump",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mundo/respuesta-de-cuba-al-bombardeo-de-eeuu-en-la-habana-ruptura-de-lazos-y-balance-de-trump/",
-     "fecha": "2026-12-29T00:19:48.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
+    "motivo": "El oro rebota por encima de US$3.600 introduce la cifra 3.600 que no está explícitamente en los titulares, aunque la nota la escriba en letras."
    }
   }
  ]

@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-29T13:01:35.039Z",
+  "actualizado": "2026-12-29T16:01:40.372Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -29,12 +29,12 @@
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 53
+      "items": 58
     },
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 18
+      "items": 14
     },
     "la_republica": {
       "nombre": "La República Economía",
@@ -44,7 +44,7 @@
     "infobae": {
       "nombre": "Infobae Perú",
       "ok": true,
-      "items": 17
+      "items": 24
     },
     "semana_economica": {
       "nombre": "Semana Económica",
@@ -54,7 +54,7 @@
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
       "ok": true,
-      "items": 38
+      "items": 36
     },
     "mining_com": {
       "nombre": "Mining.com",
@@ -64,229 +64,301 @@
   },
   "noticias": [
     {
-      "id": "mef-5222b87446",
-      "titulo": "Gobierno despliega acciones preventivas ante riesgo de lluvias y desbordes en San Juan de Lurigancho",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1491722-gobierno-despliega-acciones-preventivas-ante-riesgo-de-lluvias-y-desbordes-en-san-juan-de-lurigancho",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
+      "id": "infobae-16d71113cd",
+      "titulo": "Documentos de propiedades, vehículos y empresas: Sunarp digitaliza más de 8 millones de títulos archivados",
+      "url": "https://www.infobae.com/peru/2026/12/29/documentos-de-propiedades-vehiculos-y-empresas-sunarp-digitaliza-mas-de-8-millones-de-titulos-archivados/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-29T15:54:18.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-6ffba712d8",
+      "titulo": "Estos fueron los drones por los que EE.UU. atacó a Cuba",
+      "url": "https://www.bloomberglinea.com/mundo/estos-fueron-los-drones-por-los-que-eeuu-ataco-a-cuba/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-29T15:53:29.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-38134a4ed1",
+      "titulo": "Andino Capital solicita autorización de la SBS para crear empresa de créditos tras acumular USD 700 millones en colocaciones",
+      "url": "https://www.infobae.com/peru/2026/12/29/andino-capital-solicita-autorizacion-de-la-sbs-para-crear-empresa-de-creditos-tras-acumular-usd-700-millones-en-colocaciones/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-29T15:44:22.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-f2890c7408",
+      "titulo": "Perú autoriza préstamo de USD 77,2 millones con el Banco Mundial para financiar el corredor turístico Arequipa-Colca",
+      "url": "https://www.infobae.com/peru/2026/12/29/peru-aprueba-prestamo-de-usd-772-millones-con-el-banco-mundial-para-financiar-el-corredor-turistico-arequipa-colca/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-29T15:41:12.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-5b4145528c",
+      "titulo": "El dólar supera los S/3,50 ante mayores rendimientos de los bonos estadounidenses y tensiones geopolíticas",
+      "url": "https://elcomercio.pe/economia/peru/el-dolar-supera-los-s350-ante-mayores-rendimientos-de-los-bonos-estadounidenses-y-tensiones-geopoliticas-l-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-29T15:38:52.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-2ab9690d7d",
+      "titulo": "MTPE suscribe más de 40 convenios para ampliar oportunidades de empleo formal",
+      "url": "https://andina.pe/agencia/noticia-mtpe-suscribe-mas-40-convenios-para-ampliar-oportunidades-empleo-formal-1105432.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-29T15:30:21.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "el_comercio-687ee5a53c",
+      "titulo": "El Niño y el sistema eléctrico: ¿por qué bajará el voltaje de la electricidad y cómo impactará en los electrodomésticos?",
+      "url": "https://elcomercio.pe/economia/peru/el-nino-y-el-sistema-electrico-por-que-bajara-el-voltaje-de-la-electricidad-en-el-peru-y-que-pasara-con-los-electrodomesticos-fen-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-29T15:25:18.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-d2bcd6107d",
+      "titulo": "Vivo evalúa traer celulares plegables al Perú en 2027, ¿cuál será el impacto del costo de las memorias en los smartphones el próximo año?",
+      "url": "https://elcomercio.pe/economia/dia-1/vivo-preve-crecer-un-digito-este-ano-y-evalua-traer-celulares-plegables-al-peru-en-2027-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-29T15:16:48.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-a8a1db1bc3",
+      "titulo": "Platanitos pisa fuerte con su expansión para el 2027 e impulsa lo que llama el “Netflix de los zapatos”, ¿de qué trata?",
+      "url": "https://elcomercio.pe/economia/platanitos-abrira-pisa-fuerte-con-su-expansion-para-el-2027-e-impulsa-lo-que-llama-el-netflix-de-los-zapatos-de-que-trata-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-29T15:16:28.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-6f94833de7",
+      "titulo": "Emergencia en el sistema eléctrico: Sobrecostos de distribuidoras se trasladarán a los usuarios finales, ¿subirá el recibo de luz?",
+      "url": "https://elcomercio.pe/economia/emergencia-en-el-sistema-electrico-sobrecostos-de-distribuidoras-se-trasladaran-a-los-usuarios-finales-impactara-en-el-recibo-de-luz-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-29T15:16:13.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-461649769f",
+      "titulo": "Emergencia eléctrica: ¿qué medidas evalúan las empresas privadas para ahorrar energía?",
+      "url": "https://elcomercio.pe/economia/emergencia-electrica-que-medidas-evaluan-las-empresas-privadas-para-ahorrar-energia-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-29T15:16:01.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-7515645134",
+      "titulo": "La ofensiva de Trump contra Cuba carece de una estrategia clara",
+      "url": "https://www.bloomberglinea.com/opinion/la-ofensiva-de-trump-contra-cuba-carece-de-una-estrategia-clara/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-29T15:07:16.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-7a228f5849",
+      "titulo": "Petro-Perú anuncia fortalecimiento en el abastecimiento de combustible en Ucayali",
+      "url": "https://elcomercio.pe/economia/peru/petro-peru-anuncia-fortalecimiento-en-el-abastecimiento-de-combustible-en-ucayali-l-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-29T15:01:22.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-b327df8621",
+      "titulo": "López Aliaga resalta proyecto de US$70 millones para convertir el Matute de Alianza Lima en “el estadio más moderno del Perú”",
+      "url": "https://www.infobae.com/peru/2026/12/28/rafael-lopez-aliaga-resalta-proyecto-de-us70-millones-para-convertir-el-matute-de-alianza-lima-en-el-estadio-mas-moderno-del-peru/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-29T14:57:55.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-837163210e",
+      "titulo": "Bolsa de Valores de Lima presenta ganancias mientras Wall Street incia con índices mixtos",
+      "url": "https://andina.pe/agencia/noticia-bolsa-valores-lima-presenta-ganancias-mientras-wall-street-incia-indices-mixtos-1105428.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-29T14:47:04.000Z",
       "categoria": "Bolsa y empresas",
       "semaforo": "VERDE"
     },
     {
-      "id": "mef-accb17cfde",
-      "titulo": "MEF proyecta un fuerte repunte de la economía desde mayo de 2027, tras los efectos más intensos de fenómeno El Niño",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1491283-mef-proyecta-un-fuerte-repunte-de-la-economia-desde-mayo-de-2027-tras-los-efectos-mas-intensos-de-fenomeno-el-nino",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
+      "id": "rpp-9baf74712d",
+      "titulo": "Irán negó haber suministrado drones de ataque a Cuba, tal como asegura Estados Unidos",
+      "url": "https://rpp.pe/mundo/medio-oriente/iran-nego-haber-suministrado-drones-de-ataque-a-cuba-tal-como-asegura-estados-unidos-noticia-1724814",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-29T14:45:23.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-fb7abeda36",
+      "titulo": "Wall Street opera con pocos cambios tras ataque a Cuba y tensiones comerciales con China",
+      "url": "https://www.bloomberglinea.com/mercados/wall-street-opera-con-pocos-cambios-tras-ataque-a-cuba-y-tensiones-comerciales-con-china/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-29T14:44:21.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-586b0ce115",
+      "titulo": "Bono FEN de S/200 comenzó a pagarse: revisa con tu DNI si eres beneficiario",
+      "url": "https://www.infobae.com/peru/2026/12/27/bono-fen-de-s200-comienza-a-pagarse-hoy-revisa-con-tu-dni-si-eres-beneficiario-este-domingo-27-de-diciembre/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-29T14:34:48.000Z",
       "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-a6b0e44beb",
+      "titulo": "¿Cuál es la cotización del dólar hoy martes 29 de diciembre del 2026?",
+      "url": "https://andina.pe/agencia/noticia-cual-es-cotizacion-del-dolar-hoy-martes-29-diciembre-del-2026-1105424.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-29T14:30:17.000Z",
+      "categoria": "Dólar y BCRP",
       "semaforo": "VERDE"
     },
     {
-      "id": "mef-0216efa3f1",
-      "titulo": "Comunicado Nº 0001-2026-EF/52.01",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1490880-comunicado-n-0001-2026-ef-52-01",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
-      "categoria": "Otros",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-7ec6162557",
-      "titulo": "Gobierno aprueba transferencia de recursos para el Fondo Crecer y a FEDETUR ante el fenómeno El Niño",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1490232-gobierno-aprueba-transferencia-de-recursos-para-el-fondo-crecer-y-a-fedetur-ante-el-fenomeno-el-nino",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
-      "categoria": "Otros",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-ec9ef01da2",
-      "titulo": "Gobierno aprueba Plan Estratégico Multisectorial que contiene 23 medidas para impulsar la inclusión financiera al 2030",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1489364-gobierno-aprueba-plan-estrategico-multisectorial-que-contiene-23-medidas-para-impulsar-la-inclusion-financiera-al-2030",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
+      "id": "infobae-fee08c9455",
+      "titulo": "LINK del bono FEN de S/200: Cómo consultar con DNI para saber si eres beneficiario del apoyo económico",
+      "url": "https://www.infobae.com/peru/2026/12/24/bono-fen-de-s200-link-ya-se-puede-consultar-con-dni-para-saber-si-cobraras/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-29T14:25:32.000Z",
       "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
+      "semaforo": "AMARILLO"
     },
     {
-      "id": "mef-a3d23492a6",
-      "titulo": "Gobierno articula acciones con autoridades electas para hacer frente al fenómeno El Niño en Lima y Callao",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1487920-gobierno-articula-acciones-con-autoridades-electas-para-hacer-frente-al-fenomeno-el-nino-en-lima-y-callao",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
+      "id": "el_comercio-8272994649",
+      "titulo": "Precio del dólar en Perú hoy, martes 29 de diciembre: conoce cuál es el tipo de cambio",
+      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-hoy-martes-29-de-diciembre-cual-es-el-tipo-de-cambio-bcrp-compra-y-venta-dolares-sbs-cotizacion-lbposting-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-29T14:24:48.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-102c226b25",
+      "titulo": "Bono FEN de S/200 y S/500: Quiénes pueden recibir ambos beneficios y cuáles son los requisitos",
+      "url": "https://www.infobae.com/peru/2026/12/26/bono-fen-de-s200-y-s500-diferencias-requisitos-y-quienes-pueden-recibir-ambos-beneficios/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-29T14:24:20.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-59c76aa5b4",
+      "titulo": "Bono FEN de S/200: consulta si estás en la lista de beneficiarios y cuándo podrás cobrar el subsidio",
+      "url": "https://www.infobae.com/peru/2026/12/28/bono-fen-de-s200-consulta-si-estas-en-la-lista-de-beneficiarios-y-cuando-podras-cobrar-el-subsidio/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-29T14:21:07.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "bloomberg_linea-a791e13f0d",
+      "titulo": "Google prueba un agente de IA que organiza correos y agenda de toda la familia para competir con OpenAI y Meta",
+      "url": "https://www.bloomberglinea.com/negocios/google-prueba-un-agente-de-ia-que-organiza-correos-y-agenda-de-toda-la-familia-para-competir-con-openai-y-meta/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-29T14:17:34.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "infobae-1683e9fb66",
+      "titulo": "Empresas podrán pagar menos impuestos por financiar sueldos, suplementos y equipos para deportistas desde 2027",
+      "url": "https://www.infobae.com/peru/2026/12/29/empresas-podran-pagar-menos-impuestos-por-financiar-sueldos-suplementos-y-equipos-para-deportistas-desde-2027/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-29T14:16:22.000Z",
       "categoria": "Bolsa y empresas",
-      "semaforo": "VERDE"
+      "semaforo": "AMARILLO"
     },
     {
-      "id": "mef-9292ac162a",
-      "titulo": "Perú fortalece su agenda de inversiones y reformas económicas en encuentro de alto nivel de la OCDE en París",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1485750-peru-fortalece-su-agenda-de-inversiones-y-reformas-economicas-en-encuentro-de-alto-nivel-de-la-ocde-en-paris",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
+      "id": "infobae-067b14f344",
+      "titulo": "Precio del dólar supera los S/3,50 hoy en Perú: Así abrió el tipo de cambio del 29 de diciembre",
+      "url": "https://www.infobae.com/peru/2026/12/28/precio-del-dolar-hoy-en-peru-cotizacion-de-apertura-del-28-de-diciembre/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-29T14:12:58.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-4056f38e8d",
+      "titulo": "Minem señala que no existe motivo para que la tarifa del usuario regulado suba por el decreto de emergencia eléctrica",
+      "url": "https://elcomercio.pe/economia/peru/minem-senala-que-no-existe-motivo-para-que-la-tarifa-del-usuario-regulado-suba-por-el-decreto-de-emergencia-electrica-l-fenomeno-el-nino-l-ultimas-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-29T14:02:18.000Z",
+      "categoria": "Energía",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-74043304b5",
+      "titulo": "INPE:Gobierno aprueba aumentar remuneración de servidores de carrera pública penitenciaria",
+      "url": "https://andina.pe/agencia/noticia-inpegobierno-aprueba-aumentar-remuneracion-servidores-carrera-publica-penitenciaria-1105417.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-29T13:58:24.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "VERDE"
     },
     {
-      "id": "mef-cfe3150fac",
-      "titulo": "Fondo CRECER adjudica S/520,7 millones en garantías para las MYPE en sus primeras subastas",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1485135-fondo-crecer-adjudica-s-520-7-millones-en-garantias-para-las-mype-en-sus-primeras-subastas",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
+      "id": "infobae-a3f1bb8863",
+      "titulo": "BCRP lanza nueva moneda de S/1 de plata de la Serie Iberoamericana, con atractivo turístico del Cusco",
+      "url": "https://www.infobae.com/peru/2026/12/29/bcrp-lanza-nueva-moneda-de-s1-de-plata-de-la-serie-iberoamericana-con-atractivo-turistico-del-cusco/",
+      "fuente": "Infobae Perú",
+      "fecha_iso": "2026-12-29T13:56:48.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
     },
     {
-      "id": "mef-6a5f1349ad",
-      "titulo": "Gobierno dará bonos de S/200 y S/500 para proteger a las familias frente al fenómeno El Niño",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1484399-gobierno-dara-bonos-de-s-200-y-s-500-para-proteger-a-las-familias-frente-al-fenomeno-el-nino",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "VERDE"
+      "id": "bloomberg_linea-9a8d3f2668",
+      "titulo": "La soja repunta en Chicago ante mayores inspecciones en EE.UU. y riesgos climáticos en Brasil",
+      "url": "https://www.bloomberglinea.com/mercados/la-soja-repunta-en-chicago-ante-mayores-inspecciones-en-eeuu-y-riesgos-climaticos-en-brasil/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-29T13:53:09.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
     },
     {
-      "id": "mef-18619474ca",
-      "titulo": "MEF impulsará una reforma para acelerar los trámites e impulsar el crecimiento de la inversión privada",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1483444-mef-impulsara-una-reforma-para-acelerar-los-tramites-e-impulsar-el-crecimiento-de-la-inversion-privada",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-34780b9f78",
-      "titulo": "Certificación y previsión presupuestaria para gastos corrientes e inversiones",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1483346-certificacion-y-prevision-presupuestaria-para-gastos-corrientes-e-inversiones",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-6c203b94ed",
-      "titulo": "MEF fortalece su presencia en regiones con nueva sede del CONECTAMEF Amazonas",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1482336-mef-fortalece-su-presencia-en-regiones-con-nueva-sede-del-conectamef-amazonas",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-c743fae9f4",
-      "titulo": "MEF: Autorizan créditos suplementarios y transferencias por más de S/1 154 millones para emergencias FEN y atender la seguridad ciudadana",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1482274-mef-autorizan-creditos-suplementarios-y-transferencias-por-mas-de-s-1-154-millones-para-emergencias-fen-y-atender-la-seguridad-ciudadana",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-593d7ce06f",
-      "titulo": "MEF compartió en la OCDE experiencia peruana sobre financiamiento de desarrollo sostenible",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1481828-mef-compartio-en-la-ocde-experiencia-peruana-sobre-financiamiento-de-desarrollo-sostenible",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-45db98a422",
-      "titulo": "Ministro de Economía y Finanzas: “La inclusión social está en la agenda del MEF”",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1481371-ministro-de-economia-y-finanzas-la-inclusion-social-esta-en-la-agenda-del-mef",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-511707905b",
-      "titulo": "MEF: Economía peruana mantiene su resiliencia y fortaleza fiscal para afrontar el fenómeno El Niño",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1480772-mef-economia-peruana-mantiene-su-resiliencia-y-fortaleza-fiscal-para-afrontar-el-fenomeno-el-nino",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-5f470d8d21",
-      "titulo": "Resultados finales del cumplimiento de las Metas de los Indicadores del Tramo I del Convenio de Apoyo Presupuestario",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1480485-resultados-finales-del-cumplimiento-de-las-metas-de-los-indicadores-del-tramo-i-del-convenio-de-apoyo-presupuestario",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
+      "id": "el_comercio-ff633acc31",
+      "titulo": "Desde enero, usar el aeropuerto Jorge Chávez subirá de precio por aumento de la TUUA de salida: ¿Cómo se estimará el costo extra final?",
+      "url": "https://elcomercio.pe/economia/peru/tuua-de-salida-del-jorge-chavez-subira-desde-enero-en-medio-de-disputa-por-inversiones-de-lap-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-29T13:44:33.000Z",
       "categoria": "Otros",
-      "semaforo": "VERDE"
+      "semaforo": "AMARILLO"
     },
     {
-      "id": "mef-5d8341534a",
-      "titulo": "A los pliegos del gobierno nacional, gobiernos regionales y gobiernos locales",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1479866-a-los-pliegos-del-gobierno-nacional-gobiernos-regionales-y-gobiernos-locales",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
-      "categoria": "Otros",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-d438658482",
-      "titulo": "El Gobierno pone en marcha nuevas garantías y facilidades de pago para proteger a las MYPE ante el Fenómeno El Niño",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1477860-el-gobierno-pone-en-marcha-nuevas-garantias-y-facilidades-de-pago-para-proteger-a-las-mype-ante-el-fenomeno-el-nino",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
+      "id": "andina-adfaefad69",
+      "titulo": "MEF aprobó operación de endeudamiento por US$ 77 millones con el BIRF",
+      "url": "https://andina.pe/agencia/noticia-mef-aprobo-operacion-endeudamiento-77-millones-con-birf-1105410.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-29T13:29:23.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "VERDE"
     },
     {
-      "id": "mef-4b0bec3479",
-      "titulo": "Diálogo y coordinación entre el Ejecutivo y el Congreso hacen posible un hito histórico en la aprobación del Presupuesto Público 2027",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1477800-dialogo-y-coordinacion-entre-el-ejecutivo-y-el-congreso-hacen-posible-un-hito-historico-en-la-aprobacion-del-presupuesto-publico-2027",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-312cdab6f3",
-      "titulo": "MEF presenta estrategia para fortalecer la capacidad financiera del país frente a desastres",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1475567-mef-presenta-estrategia-para-fortalecer-la-capacidad-financiera-del-pais-frente-a-desastres",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-03cbb46793",
-      "titulo": "MEF impulsa la transformación digital de la inversión pública con la implementación de la metodología BIM",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1475331-mef-impulsa-la-transformacion-digital-de-la-inversion-publica-con-la-implementacion-de-la-metodologia-bim",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-57050dbd5c",
-      "titulo": "MEF: Perú es uno de los países con un mejor manejo de deuda pública de Latinoamérica",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1474890-mef-peru-es-uno-de-los-paises-con-un-mejor-manejo-de-deuda-publica-de-latinoamerica",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-811c317d59",
-      "titulo": "MEF destaca aprobación de tres medidas para fortalecer la prevención de desastres, la industria editorial y la transparencia tributaria",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1472763-mef-destaca-aprobacion-de-tres-medidas-para-fortalecer-la-prevencion-de-desastres-la-industria-editorial-y-la-transparencia-tributaria",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "mef-9be7ec84d1",
-      "titulo": "MEF impulsa una nueva forma de programar y priorizar el gasto público",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1472477-mef-impulsa-una-nueva-forma-de-programar-y-priorizar-el-gasto-publico",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-29T13:01:10.572Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
+      "id": "bloomberg_linea-7f569c0d34",
+      "titulo": "EE.UU. retira a fabricante china de chips CXMT de la lista negra del Pentágono",
+      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/eeuu-retira-a-fabricante-china-de-chips-cxmt-de-la-lista-negra-del-pentagono/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-29T13:02:56.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
     },
     {
       "id": "infobae-d302ec333a",
@@ -370,39 +442,12 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "el_comercio-d2bcd6107d",
-      "titulo": "Vivo evalúa traer celulares plegables al Perú en 2027, ¿cuál será el impacto del costo de las memorias en los smartphones el próximo año?",
-      "url": "https://elcomercio.pe/economia/dia-1/vivo-preve-crecer-un-digito-este-ano-y-evalua-traer-celulares-plegables-al-peru-en-2027-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-29T11:25:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-a8a1db1bc3",
-      "titulo": "Platanitos abrirá pisa fuerte con su expansión para el 2027 e impulsa lo que llama el “Netflix de los zapatos”, ¿de qué trata?",
-      "url": "https://elcomercio.pe/economia/platanitos-abrira-pisa-fuerte-con-su-expansion-para-el-2027-e-impulsa-lo-que-llama-el-netflix-de-los-zapatos-de-que-trata-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-29T11:10:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "rpp-1c7e583723",
       "titulo": "Precio del dólar Perú y tipo de cambio hoy 29 de diciembre del 2026",
       "url": "https://rpp.pe/economia/economia/precio-del-dolar-peru-y-tipo-de-cambio-hoy-29-de-diciembre-del-2026-noticia-1724786",
       "fuente": "RPP Noticias",
       "fecha_iso": "2026-12-29T11:05:39.000Z",
       "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-461649769f",
-      "titulo": "Emergencia eléctrica: ¿qué medidas evalúan las empresas privadas para ahorrar energía?",
-      "url": "https://elcomercio.pe/economia/emergencia-electrica-que-medidas-evaluan-las-empresas-privadas-para-ahorrar-energia-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-29T11:00:01.000Z",
-      "categoria": "Energía",
       "semaforo": "AMARILLO"
     },
     {
@@ -532,24 +577,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "el_comercio-8272994649",
-      "titulo": "Precio del dólar en Perú hoy, martes 29 de diciembre: conoce cuál es el tipo de cambio",
-      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-hoy-martes-29-de-diciembre-cual-es-el-tipo-de-cambio-bcrp-compra-y-venta-dolares-sbs-cotizacion-lbposting-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-29T03:30:42.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-83d6952bb7",
-      "titulo": "Pekín insiste en que Taiwán constituye una \"línea roja\" que no se puede traspasar",
-      "url": "https://rpp.pe/mundo/china/pekin-insiste-en-que-taiwan-constituye-una-linea-roja-que-no-se-puede-traspasar-noticia-1724765",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-29T03:23:07.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "andina-a3f64f06d5",
       "titulo": "MEF autoriza S/ 658 millones para fortalecer servicios de salud ante fenómeno El Niño",
       "url": "https://andina.pe/agencia/noticia-mef-autoriza-s-658-millones-para-fortalecer-servicios-salud-ante-fenomeno-nino-1105387.aspx",
@@ -557,24 +584,6 @@
       "fecha_iso": "2026-12-29T03:17:36.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "el_comercio-6f94833de7",
-      "titulo": "Emergencia en el sistema eléctrico: Sobrecostos de distribuidoras se trasladarán a los usuarios finales, ¿subirá el recibo de luz?",
-      "url": "https://elcomercio.pe/economia/emergencia-en-el-sistema-electrico-sobrecostos-de-distribuidoras-se-trasladaran-a-los-usuarios-finales-impactara-en-el-recibo-de-luz-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-29T03:15:00.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-491834a0e6",
-      "titulo": "Consejo de Seguridad de la ONU celebrará este martes una sesión sobre ataques de EE. UU. a Cuba",
-      "url": "https://rpp.pe/mundo/actualidad/consejo-de-seguridad-de-la-onu-celebrara-este-martes-una-sesion-sobre-ataques-de-ee-uu-a-cuba-noticia-1724763",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-29T03:09:13.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
     },
     {
       "id": "andina-2981a500a5",
@@ -593,15 +602,6 @@
       "fecha_iso": "2026-12-29T02:00:00.000Z",
       "categoria": "Energía",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "infobae-b327df8621",
-      "titulo": "López Aliaga resalta proyecto de US$70 millones para convertir el Matute de Alianza Lima en “el estadio más moderno del Perú”",
-      "url": "https://www.infobae.com/peru/2026/12/28/rafael-lopez-aliaga-resalta-proyecto-de-us70-millones-para-convertir-el-matute-de-alianza-lima-en-el-estadio-mas-moderno-del-peru/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-29T01:59:14.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
     },
     {
       "id": "infobae-79cbb45e1f",
@@ -649,15 +649,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "rpp-2d41a2b40b",
-      "titulo": "\"Estamos en un mundo Donroe de uso de la fuerza\": Andrés Gómez de la Torre analizó el impacto del ataque militar de EE. UU. a Cuba",
-      "url": "https://rpp.pe/mundo/latinoamerica/estamos-en-un-mundo-donroe-de-uso-de-la-fuerza-andres-gomez-de-la-torre-analizo-el-impacto-del-ataque-militar-de-ee-uu-a-cuba-noticia-1724755",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-29T01:13:16.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "bloomberg_linea-90c6e91140",
       "titulo": "¿Qué pasó en Cuba hoy, 28 de diciembre tras bombardeo de EE.UU.?",
       "url": "https://www.bloomberglinea.com/actualidad/en-vivo-que-esta-pasando-en-cuba-hoy-28-de-diciembre-tras-bombardeo-de-eeuu/",
@@ -690,15 +681,6 @@
       "url": "https://www.infobae.com/peru/2026/12/29/veronika-mendoza-rechaza-ataque-de-eeuu-contra-regimen-de-cuba-y-usuarios-responden-los-cubanos-estan-celebrando/",
       "fuente": "Infobae Perú",
       "fecha_iso": "2026-12-29T00:50:45.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-1630dc78e5",
-      "titulo": "Reggiardo califica de “valiente” decisión de Trump de atacar instalaciones militares en Cuba",
-      "url": "https://rpp.pe/lima/actualidad/reggiardo-califica-de-valiente-decision-de-trump-de-atacar-instalaciones-militares-en-cuba-noticia-1724754",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-29T00:48:34.000Z",
       "categoria": "Mundo",
       "semaforo": "AMARILLO"
     },
@@ -754,15 +736,6 @@
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-29T00:19:09.000Z",
       "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-e9afeb9faf",
-      "titulo": "Protestas en Santiago, Bogotá y São Paulo para repudiar el ataque militar de EE. UU. a Cuba: \"¡Fuera yanquis!\"",
-      "url": "https://rpp.pe/mundo/actualidad/protestas-en-santiago-bogota-y-sao-paulo-para-repudiar-el-ataque-militar-de-ee-uu-a-cuba-fuera-yanquis-noticia-1724751",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-29T00:10:39.000Z",
-      "categoria": "Mundo",
       "semaforo": "AMARILLO"
     },
     {
@@ -910,24 +883,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "rpp-9944b89e87",
-      "titulo": "Irán sobre el ataque militar a Cuba: \"EE. UU. es una amenaza para la paz y la seguridad internacionales\"",
-      "url": "https://rpp.pe/mundo/actualidad/iran-sobre-el-ataque-militar-a-cuba-ee-uu-es-una-amenaza-para-la-paz-y-la-seguridad-internacionales-noticia-1724738",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-28T22:58:48.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "rpp-3b60160837",
-      "titulo": "Hasta 20 mil pescadores no recibieron el bono de S/1.500 por fallas en los registros, reconoce ministro de la Producción",
-      "url": "https://rpp.pe/economia/economia/bono-de-s-1500-para-pescadores-hasta-20-mil-personas-no-recibieron-el-subsidio-por-fallas-en-los-registros-reconoce-produce-noticia-1724745",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-28T22:54:49.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "infobae-d6ee7bca97",
       "titulo": "Operación militar de Estados Unidos en Cuba: Cancillería explica cómo conocer la situación de los peruanos en la isla",
       "url": "https://www.infobae.com/peru/2026/12/28/operacion-militar-de-estados-unidos-en-cuba-cancilleria-explica-como-conocer-la-situacion-de-los-peruanos-en-la-isla/",
@@ -1036,15 +991,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "infobae-59c76aa5b4",
-      "titulo": "Bono FEN de S/200: consulta si estás en la lista de beneficiarios y cuándo podrás cobrar el subsidio",
-      "url": "https://www.infobae.com/peru/2026/12/28/bono-fen-de-s200-consulta-si-estas-en-la-lista-de-beneficiarios-y-cuando-podras-cobrar-el-subsidio/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-28T21:00:26.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "andina-c1cc38ff13",
       "titulo": "Dólar alcanza los S/ 3.50 ante tensión entre EE.UU. y Cuba: perspectivas de fin de año",
       "url": "https://andina.pe/agencia/noticia-dolar-alcanza-los-s-350-ante-tension-entre-eeuu-y-cuba-perspectivas-fin-ano-1105348.aspx",
@@ -1063,21 +1009,39 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "infobae-c171d49c32",
-      "titulo": "Estos distritos de Lima Norte podrían sufrir cortes de luz por el alto consumo eléctrico ante el calor extremo",
-      "url": "https://www.infobae.com/peru/2026/12/28/estos-distritos-de-lima-norte-podrian-sufrir-cortes-de-luz-por-el-alto-consumo-electrico-ante-el-calor-extremo/",
-      "fuente": "Infobae Perú",
-      "fecha_iso": "2026-12-28T20:54:10.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "bloomberg_linea-5f48acddae",
       "titulo": "El oro cae ante el fortalecimiento del dólar y la escalada de tensiones entre EE.UU. y Cuba",
       "url": "https://www.bloomberglinea.com/mercados/el-oro-cae-ante-la-escalada-del-conflicto-en-medio-oriente-y-la-fortaleza-del-dolar/",
       "fuente": "Bloomberg Línea",
       "fecha_iso": "2026-12-28T20:31:37.000Z",
       "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-8400385fec",
+      "titulo": "Minem: conoce cómo ahorrar energía y contribuir a garantizar el suministro eléctrico",
+      "url": "https://andina.pe/agencia/noticia-minem-conoce-como-ahorrar-energia-y-contribuir-a-garantizar-suministro-electrico-1105345.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-28T20:23:22.000Z",
+      "categoria": "Energía",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "bloomberg_linea-7862fe6e4a",
+      "titulo": "Ataque de Trump a Cuba pone a prueba a los demócratas antes de asumir el control del Congreso de EE.UU.",
+      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/ataque-de-trump-a-cuba-pone-a-prueba-a-los-democratas-antes-de-asumir-el-control-del-congreso-de-eeuu/",
+      "fuente": "Bloomberg Línea",
+      "fecha_iso": "2026-12-28T20:12:36.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "el_comercio-a9ce314225",
+      "titulo": "Gobierno oficializa declaratoria de emergencia del Sistema Eléctrico Nacional",
+      "url": "https://elcomercio.pe/economia/peru/gobierno-oficializa-declaratoria-de-emergencia-al-sistema-electrico-nacional-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-28T20:08:41.000Z",
+      "categoria": "Energía",
       "semaforo": "AMARILLO"
     }
   ]
