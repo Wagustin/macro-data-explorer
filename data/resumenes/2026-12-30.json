@@ -1,89 +1,179 @@
 {
- "actualizado": "2026-12-30T20:02:21.162Z",
- "modelo": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "actualizado": "2026-12-30T23:04:24.281Z",
+ "modelo": "qwen/qwen4-35b-a3b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Gobierno oficializa nuevas reglas del déficit fiscal hasta 2031",
-   "nota": "El Ministerio de Economía y Finanzas modificó las reglas macrofiscales con nuevos límites de déficit hasta el año 2031. El límite del déficit fiscal para el 2027 pasa a 2,4 por ciento del PBI en medio de El Niño.",
+   "titulo": "Gobierno aplaza meta de déficit fiscal hasta el año 2031",
+   "nota": "La autoridad decidió posponer para 2031 el plazo previsto para reducir el déficit fiscal al 1 por ciento. Con esta postergación, el Ejecutivo amplía el espacio disponible para aumentar el gasto público.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Perú modifica reglas macrofiscales con nuevos límites de déficit hasta el 2031",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-peru-modifica-reglas-macrofiscales-nuevos-limites-deficit-hasta-2031-1105564.aspx",
-     "fecha": "2026-12-30T14:31:38.000Z"
-    },
-    {
-     "titulo": "Oficializan cambio de reglas fiscales peruanas: El límite del déficit fiscal para el 2027 pasa a 2,4% del PBI en medio de El Niño",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/oficializan-cambio-de-reglas-fiscales-peruanas-el-limite-del-deficit-fiscal-para-el-2027-pasa-a-24-del-pbi-en-medio-de-el-nino-noticia/",
-     "fecha": "2026-12-30T12:50:13.000Z"
+     "titulo": "Gobierno posterga hasta 2031 la reducción del déficit fiscal al 1% y amplía margen para gastar",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/30/gobierno-posterga-hasta-2031-la-reduccion-del-deficit-fiscal-al-1-y-amplia-margen-para-gastar-hnews-2806170",
+     "fecha": "2026-12-30T20:54:00.000Z"
     }
    ],
    "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
+    "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
    }
   },
   {
-   "titulo": "Emergencia eléctrica genera debate sobre el recibo de luz",
-   "nota": "El sistema eléctrico peruano enfrenta una emergencia y se evalúan medidas para ahorrar energía. Las empresas privadas analizan el impacto de los sobrecostos de las distribuidoras en las tarifas finales para los usuarios.",
-   "tema": "Energía",
+   "titulo": "Dólar cierra por debajo de S/ 3.50 y sol destaca en la región",
+   "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Emergencia eléctrica: ¿qué medidas evalúan las empresas privadas para ahorrar energía?",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/emergencia-electrica-que-medidas-evaluan-las-empresas-privadas-para-ahorrar-energia-noticia/",
-     "fecha": "2026-12-30T19:08:27.000Z"
+     "titulo": "Dólar cierra por debajo de S/ 3.50 y sol destaca en la región",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-dolar-cierra-debajo-s-350-y-sol-destaca-la-region-1105624.aspx",
+     "fecha": "2026-12-30T21:05:51.000Z"
     },
     {
-     "titulo": "Emergencia del sistema eléctrico: ¿qué impacto tendrá realmente el sobrecosto de las distribuidoras en los recibos de luz?",
+     "titulo": "El dólar retrocede por debajo de los S/3,50 y el sol destaca entre las monedas de la región",
      "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/emergencia-del-sistema-electrico-que-impacto-tendra-realmente-el-sobrecosto-de-las-distribuidoras-en-los-recibos-de-luz-noticia/",
-     "fecha": "2026-12-30T18:39:43.000Z"
+     "url": "https://elcomercio.pe/economia/peru/el-dolar-retrocede-por-debajo-de-los-s350-y-el-sol-destaca-entre-las-monedas-de-la-region-l-ultimas-noticia/",
+     "fecha": "2026-12-30T20:19:41.000Z"
     },
+    {
+     "titulo": "Precio del dólar bajó hoy en Perú: Así cerró el tipo de cambio este 30 de diciembre",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/30/dolar-hoy-en-peru-cotizacion-de-apertura-del-30-de-diciembre/",
+     "fecha": "2026-12-30T19:00:30.000Z"
+    },
+    {
+     "titulo": "¿Cuál es la cotización del dólar hoy miércoles 30 de diciembre del 2026?",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-cual-es-cotizacion-del-dolar-hoy-miercoles-30-diciembre-del-2026-1105566.aspx",
+     "fecha": "2026-12-30T14:40:47.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": false,
+    "motivo": "El año 2026 mencionado en la fuente 87 no está incluido en la nota redactada."
+   }
+  },
+  {
+   "titulo": "El Niño golpearía la producción de palta peruana en 2027",
+   "nota": "Moody's Local advirtió que un fenómeno El Niño extraordinario podría reducir hasta un 45 por ciento la producción peruana de palta en 2027, lo que pondría a prueba la resiliencia financiera de los agroexportadores del sector.",
+   "tema": "Economía y fiscal",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Moody’s Local advierte que El Niño extraordinario podría recortar hasta 45% la producción peruana de palta en 2027",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/moodys-local-advierte-que-el-nino-extraordinario-podria-recortar-hasta-45-la-produccion-peruana-de-palta-en-2027-fen-fenomeno-de-el-nino-noticia/",
+     "fecha": "2026-12-30T20:17:49.000Z"
+    },
+    {
+     "titulo": "El Niño pondrá a prueba la resiliencia financiera de agroexportadores de palta en 2027",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/el-nino-pondra-a-prueba-la-resiliencia-financiera-de-agroexportadores-de-palta-en-2027-segun-moodys-noticia/",
+     "fecha": "2026-12-30T22:14:00.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Crisis energética: sobrecostos de distribuidoras presionan las tarifas",
+   "nota": "El decreto de emergencia eléctrica plantea trasladar los sobrecostos de las empresas distribuidoras a los usuarios finales, aunque el Ministerio de Energía y Minas descartó un alza en la tarifa del usuario regulado. La Sociedad Nacional de Minería, Petróleo y Energía descartó un racionamiento generalizado de electricidad en el país.",
+   "tema": "Energía",
+   "empresas": [],
+   "fuentes": [
     {
      "titulo": "Emergencia en el sistema eléctrico: Sobrecostos de distribuidoras se trasladarán a los usuarios finales, ¿subirá el recibo de luz?",
      "fuente": "El Comercio Economía",
      "url": "https://elcomercio.pe/economia/emergencia-en-el-sistema-electrico-sobrecostos-de-distribuidoras-se-trasladaran-a-los-usuarios-finales-impactara-en-el-recibo-de-luz-noticia/",
      "fecha": "2026-12-30T18:15:15.000Z"
+    },
+    {
+     "titulo": "Emergencia del sistema eléctrico: ¿qué impacto tendrá realmente el sobrecosto de las distribuidoras en los recibos de luz?",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/emergencia-del-sistema-electrico-que-impacto-tendra-realmente-el-sobrecosto-de-las-distribuidoras-en-los-recibos-de-luz-noticia/",
+     "fecha": "2026-12-30T20:53:22.000Z"
+    },
+    {
+     "titulo": "Minem señala que no existe motivo para que la tarifa del usuario regulado suba por el decreto de emergencia eléctrica",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/minem-senala-que-no-existe-motivo-para-que-la-tarifa-del-usuario-regulado-suba-por-el-decreto-de-emergencia-electrica-l-fenomeno-el-nino-l-ultimas-noticia/",
+     "fecha": "2026-12-30T18:11:36.000Z"
+    },
+    {
+     "titulo": "SNMPE: no se prevé un racionamiento generalizado de electricidad en el país",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/snmpe-no-se-preve-un-racionamiento-generalizado-de-electricidad-en-el-pais-noticia/",
+     "fecha": "2026-12-30T22:11:55.000Z"
+    },
+    {
+     "titulo": "SNMPE descarta un racionamiento generalizado de electricidad en el país",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/snmpe-descarta-un-racionamiento-generalizado-de-electricidad-en-el-pais-l-fenomeno-el-nino-l-fen-l-ultimas-noticia/",
+     "fecha": "2026-12-30T17:12:39.000Z"
     }
    ],
    "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
+    "modelo": "Gemini models/gemini-3.5-flash-lite",
     "ok": true,
     "motivo": ""
    }
   },
   {
-   "titulo": "Plata sufre fuerte caída y apunta a su peor año desde 1981",
-   "nota": "La plata se desploma un 40 por ciento y apunta a su peor año desde 1981. Se presentan proyecciones para el año 2027 respecto a este metal.",
+   "titulo": "Plata se desploma 40 por ciento hacia su peor año desde 1981",
+   "nota": "El precio de la plata cayó un 40 por ciento y apunta a su peor desempeño anual desde 1981, con proyecciones de mayor volatilidad para 2027. En paralelo, la producción de cobre de Codelco retrocedió 21 por ciento y la estatal debe acelerar su ritmo en diciembre para cumplir su meta anual.",
    "tema": "Minería y metales",
-   "empresas": [],
+   "empresas": [
+    "BVN",
+    "COMPARC1",
+    "MINSURI1",
+    "CASTROC1"
+   ],
    "fuentes": [
     {
      "titulo": "¿Por qué la plata se desploma un 40% y apunta a su peor año desde 1981? Estas son las proyecciones para 2027",
      "fuente": "Bloomberg Línea",
      "url": "https://www.bloomberglinea.com/mercados/por-que-la-plata-se-desploma-un-40-y-apunta-a-su-peor-ano-desde-1981-estas-son-las-proyecciones-para-2027/",
      "fecha": "2026-12-30T15:59:04.000Z"
+    },
+    {
+     "titulo": "Producción de cobre de Codelco cae 21% y exige acelerar el ritmo en diciembre para cumplir su meta",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/latinoamerica/chile/produccion-de-cobre-de-codelco-cae-21-y-exige-acelerar-el-ritmo-en-diciembre-para-cumplir-su-meta/",
+     "fecha": "2026-12-30T20:52:03.000Z"
     }
    ],
    "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
+    "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
    }
   },
   {
-   "titulo": "Tesla cae y Wall Street espera actas de la Fed",
-   "nota": "Tesla enfrenta su primera caída anual desde 2022 por el enfriamiento del entusiasmo por la inteligencia artificial. Wall Street abrió de forma mixta y casi plana mientras espera las actas de la Reserva Federal.",
+   "titulo": "China prepara represalias ante restricciones de EE.UU. a chips",
+   "nota": "China estaría preparando represalias limitadas frente a nuevas restricciones estadounidenses a la exportación de semiconductores. Wall Street cerró en terreno negativo, arrastrado por las empresas tecnológicas, en un ambiente de incertidumbre global por el comercio de chips y el enfriamiento del entusiasmo en inteligencia artificial.",
    "tema": "Mundo",
    "empresas": [],
    "fuentes": [
+    {
+     "titulo": "China prepara represalias limitadas ante nuevas restricciones de EE.UU. a los chips",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mundo/estados-unidos/china-prepara-represalias-limitadas-ante-nuevas-restricciones-de-eeuu-a-los-chips/",
+     "fecha": "2026-12-30T16:16:48.000Z"
+    },
+    {
+     "titulo": "Wall Street cierra en rojo arrastrado por las tecnológicas",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/mercados/wall-street-cierra-en-rojo-arrastrado-por-las-tecnologicas-l-mercados-l-wall-street-l-ultimas-noticia/",
+     "fecha": "2026-12-30T22:07:55.000Z"
+    },
     {
      "titulo": "Tesla se encamina a su primera caída anual desde 2022 ante el enfriamiento del entusiasmo por la IA",
      "fuente": "Bloomberg Línea",
@@ -91,62 +181,14 @@
      "fecha": "2026-12-30T19:03:27.000Z"
     },
     {
-     "titulo": "Wall Street abre mixto, casi plano, a la espera de las actas de la Fed",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/mercados/wall-street-abre-mixto-casi-plano-a-la-espera-de-las-actas-de-la-fed-l-mercados-l-wall-street-l-ultimas-noticia/",
-     "fecha": "2026-12-30T16:04:25.000Z"
+     "titulo": "La paradoja de la IA, según BofA: tanto su éxito como su fracaso podrían sacudir los mercados",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mercados/la-paradoja-de-la-ia-segun-bofa-tanto-su-exito-como-su-fracaso-podrian-sacudir-los-mercados/",
+     "fecha": "2026-12-30T16:35:14.000Z"
     }
    ],
    "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Bolsa de Valores de Lima presenta ganancias",
-   "nota": "La Bolsa de Valores de Lima presenta ganancias en sintonía con el avance de Wall Street. Este movimiento se da en el contexto de los mercados bursátiles.",
-   "tema": "Bolsa y empresas",
-   "empresas": [
-    "BVLC1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "Bolsa de Valores de Lima presenta ganancias en sintonía con avance de Wall Street",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-bolsa-valores-lima-presenta-ganancias-sintonia-avance-wall-street-1105571.aspx",
-     "fecha": "2026-12-30T14:50:30.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Bono FEN de 200 soles inicia pagos a beneficiarios",
-   "nota": "El MEF habilitó recursos para que más de un millón trescientas mil personas cobren el Bono FEN de 200 soles. El gobierno inició los pagos por Interbank y Yape para los beneficiarios.",
-   "tema": "Economía y fiscal",
-   "empresas": [
-    "INTERBC1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "Bono FEN de S/ 200: MEF habilitó recursos para que cobren más de 1.3 millones de personas",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-bono-fen-s-200-mef-habilito-recursos-para-cobren-mas-13-millones-personas-1105606.aspx",
-     "fecha": "2026-12-30T19:57:31.000Z"
-    },
-    {
-     "titulo": "Bono FEN de S/200: Gobierno inicia pagos por Interbank y Yape, ¿cómo saber si eres beneficiario y dónde cobrar?",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/economia/economia/bono-fen-de-s-200-gobierno-inicia-pagos-por-interbank-y-yape-como-saber-si-eres-beneficiario-y-donde-cobrar-noticia-1725013",
-     "fecha": "2026-12-30T17:33:27.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
+    "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
    }
