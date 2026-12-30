@@ -1,44 +1,11 @@
 {
- "actualizado": "2026-12-30T06:22:53.930Z",
+ "actualizado": "2026-12-30T09:32:06.068Z",
  "modelo": "nvidia/nemotron-3.5-super-vl-120b-a12b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Wall Street cierra en rojo por caída tecnológica y bonos",
-   "nota": "Wall Street cerró en rojo tras bajar las tecnológicas y subir el rendimiento de los bonos. La bolsa de Lima presentó ganancias mientras Wall Street inició con índices mixtos. Wall Street abrió en terreno mixto y casi plano, con el Dow Jones bajando un leve 0,01 por ciento.",
-   "tema": "Bolsa y empresas",
-   "empresas": [
-    "BVLC1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "Wall Street cierra en rojo tras bajar las tecnológicas y subir el rendimiento de los bonos",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/mercados/wall-street-cierra-en-rojo-tras-bajar-las-tecnologicas-y-subir-el-rendimiento-de-los-bonos-l-mercados-l-wall-street-l-ultimas-noticia/",
-     "fecha": "2026-12-29T22:02:45.000Z"
-    },
-    {
-     "titulo": "Bolsa de Valores de Lima presenta ganancias mientras Wall Street incia con índices mixtos",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-bolsa-valores-lima-presenta-ganancias-mientras-wall-street-incia-indices-mixtos-1105428.aspx",
-     "fecha": "2026-12-29T14:47:04.000Z"
-    },
-    {
-     "titulo": "Wall Street abre en terreno mixto, casi plano, y el Dow Jones baja UN leve 0,01%",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/wall-street-abre-en-terreno-mixto-casi-plano-y-el-dow-jones-baja-un-leve-001-l-mercados-l-wall-street-l-ultimas-noticia/",
-     "fecha": "2026-12-29T17:16:29.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Dólar supera los tres con cincuenta soles en Perú",
-   "nota": "El dólar cerró por encima de los tres con cincuenta soles ante mayor demanda de divisas y menor liquidez de fin de año. El dólar superó los tres con cincuenta soles por mayores rendimientos de los bonos estadounidenses y tensiones geopolíticas.",
+   "titulo": "El dólar supera los tres con cincuenta soles",
+   "nota": "El dólar cerró por encima de los tres con cincuenta soles ante mayor demanda de divisas y menor liquidez de fin de año. También subió por mayores rendimientos de los bonos estadounidenses y tensiones geopolíticas.",
    "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
@@ -56,15 +23,40 @@
     }
    ],
    "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
+    "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
    }
   },
   {
-   "titulo": "Starlink obtiene contrato de setecientos cincuenta y dos millones de soles",
-   "nota": "Starlink obtuvo un contrato de setecientos cincuenta y dos millones de soles en Perú. La PCM lo adjudicó sin competencia y cuestionaron los requisitos técnicos.",
-   "tema": "Economía y fiscal",
+   "titulo": "Wall Street cierra en rojo por bonos y tecnología",
+   "nota": "Wall Street cerró en rojo tras bajar las tecnológicas y subir el rendimiento de los bonos. La apertura del mercado fue mixta y casi plana, con una leve caída del Dow Jones.",
+   "tema": "Bolsa y empresas",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Wall Street cierra en rojo tras bajar las tecnológicas y subir el rendimiento de los bonos",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/mercados/wall-street-cierra-en-rojo-tras-bajar-las-tecnologicas-y-subir-el-rendimiento-de-los-bonos-l-mercados-l-wall-street-l-ultimas-noticia/",
+     "fecha": "2026-12-29T22:02:45.000Z"
+    },
+    {
+     "titulo": "Wall Street abre en terreno mixto, casi plano, y el Dow Jones baja UN leve 0,01%",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/wall-street-abre-en-terreno-mixto-casi-plano-y-el-dow-jones-baja-un-leve-001-l-mercados-l-wall-street-l-ultimas-noticia/",
+     "fecha": "2026-12-29T17:16:29.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Starlink obtiene contrato de setecientos cincuenta y dos millones",
+   "nota": "Starlink obtuvo un contrato de setecientos cincuenta y dos millones de soles en Perú, adjudicado por la PCM sin competencia. El mismo monto se destina a llevar internet a colegios y centros de salud.",
+   "tema": "Bolsa y empresas",
    "empresas": [],
    "fuentes": [
     {
@@ -72,25 +64,81 @@
      "fuente": "La República Economía",
      "url": "https://larepublica.pe/economia/2026/12/28/starlink-obtiene-contrato-de-s752-millones-en-peru-pcm-lo-adjudico-sin-competencia-y-cuestionan-requisitos-tecnicos-608272",
      "fecha": "2026-12-29T19:27:32.000Z"
+    },
+    {
+     "titulo": "Perú elige a empresa de Elon Musk para llevar internet a colegios y centros de salud por un monto de S/752.3 millones",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/peru-elige-a-empresa-de-elon-musk-para-llevar-internet-a-colegios-y-centros-de-salud-por-un-monto-de-s7523-millones-l-ultimas-noticia/",
+     "fecha": "2026-12-29T16:47:20.000Z"
     }
    ],
    "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
+    "modelo": "Gemini models/gemini-3.5-flash-lite",
     "ok": true,
     "motivo": ""
    }
   },
   {
-   "titulo": "Construcción crecerá más de nueve por ciento en dos mil veintiséis",
-   "nota": "La construcción en Perú crecerá más de nueve por ciento en dos mil veintiséis y alcanzará su mayor expansión desde dos mil doce. El sector cerrará dos mil veintiséis con una expansión mayor a nueve por ciento, su mejor resultado en catorce años.",
+   "titulo": "Cobre, estaño y plomo caen en cotización internacional",
+   "nota": "El cobre, estaño y plomo registraron caídas en su cotización internacional de metales. El oro se encamina a su cuarta caída mensual ante el repunte de rendimientos de bonos en EE. UU.",
+   "tema": "Minería y metales",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Minem: cobre, estaño y plomo registran caídas en cotización internacional de metales",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-minem-cobre-estano-y-plomo-registran-caidas-cotizacion-internacional-metales-1105511.aspx",
+     "fecha": "2026-12-30T01:00:00.000Z"
+    },
+    {
+     "titulo": "El oro se encamina a su cuarta caída mensual ante repunte de rendimientos de bonos en EE.UU.",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mercados/el-oro-se-encamina-a-su-cuarta-caida-mensual-ante-repunte-de-rendimientos-de-bonos-en-eeuu/",
+     "fecha": "2026-12-30T08:12:21.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Emergencia eléctrica genera debate sobre posibles alzas en el recibo de luz",
+   "nota": "Se analiza si los sobrecostos de las distribuidoras se trasladarán a los usuarios finales. La lideresa de Fuerza Popular aseguró que no habrá incrementos en las tarifas eléctricas tras la declaratoria de emergencia.",
+   "tema": "Energía",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Emergencia en el sistema eléctrico: Sobrecostos de distribuidoras se trasladarán a los usuarios finales, ¿subirá el recibo de luz?",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/emergencia-en-el-sistema-electrico-sobrecostos-de-distribuidoras-se-trasladaran-a-los-usuarios-finales-impactara-en-el-recibo-de-luz-noticia/",
+     "fecha": "2026-12-30T00:21:36.000Z"
+    },
+    {
+     "titulo": "Keiko Fujimori descarta aumento de tarifas eléctricas tras declaratoria de emergencia",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/keiko-fujimori-descarta-aumento-de-tarifas-electricas-tras-declaratoria-de-emergencia-ultimas-noticia/",
+     "fecha": "2026-12-29T20:52:43.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Proyectos sin adjudicar pese al crecimiento de la construcción",
+   "nota": "Seis proyectos por mil quinientos nueve millones de dólares quedaron sin adjudicar en dos mil veintiséis. La construcción en Perú cerrará ese año con una expansión mayor al nueve por ciento.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Construcción en Perú crecerá más de 9% en 2026 y alcanzará su mayor expansión desde 2012",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/29/construccion-en-peru-crecera-mas-de-9-en-2026-y-alcanzara-su-mayor-expansion-desde-2012/",
-     "fecha": "2026-12-29T19:46:25.000Z"
+     "titulo": "Seis proyectos por US$1.509 millones quedaron sin adjudicar en 2026 y comprometen inversiones en infraestructura",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/29/seis-proyectos-por-us1509-millones-quedaron-sin-adjudicar-en-2026-y-comprometen-inversiones-en-infraestructura-hnews-1401541",
+     "fecha": "2026-12-29T19:08:42.000Z"
     },
     {
      "titulo": "Construcción en Perú cerrará 2026 con expansión mayor a 9%, su mejor resultado en 14 años",
@@ -100,57 +148,7 @@
     }
    ],
    "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Statkraft construye segundo parque eólico en Lambayeque",
-   "nota": "La empresa Statkraft avanza con un segundo parque eólico en Lambayeque. La inversión estimada asciende a cuatrocientos setenta y seis millones de dólares.",
-   "tema": "Energía",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Statkraft avanza con segundo parque eólico en Lambayeque: inversión estimada asciende a US$476 millones",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/statkraft-avanza-con-segundo-parque-eolico-en-lambayeque-inversion-estimada-asciende-a-us476-millones-l-ultimas-noticia/",
-     "fecha": "2026-12-29T21:37:29.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "EE. UU. ataca a Cuba y genera tensiones internacionales",
-   "nota": "Estados Unidos atacó a Cuba, lo que provocó una tensa sesión de la ONU que rechazó la acción y pidió levantar el embargo. China y Rusia criticaron el ataque ante la ONU, mientras que Putin expresó su respaldo a Cuba.",
-   "tema": "Mundo",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Una tensa sesión de la ONU rechaza el ataque de EE. UU. a Cuba y pide levantar el embargo",
-     "fuente": "RPP Noticias",
-     "url": "https://rpp.pe/mundo/actualidad/una-tensa-sesion-de-la-onu-rechaza-el-ataque-de-ee-uu-a-cuba-y-pide-levantar-el-embargo-noticia-1724886",
-     "fecha": "2026-12-29T21:33:41.000Z"
-    },
-    {
-     "titulo": "China y Rusia critican ante la ONU el ataque de EE.UU. contra Cuba y cuestionan los argumentos de Trump",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/2026/12/29/china-y-rusia-critican-ante-la-onu-el-ataque-de-eeuu-contra-cuba-y-cuestionan-los-argumentos-de-trump/",
-     "fecha": "2026-12-29T23:50:15.000Z"
-    },
-    {
-     "titulo": "Putin expresa su respaldo a Cuba tras los ataques militares de EE.UU. contra la isla",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/2026/12/29/putin-expresa-su-respaldo-a-cuba-tras-los-ataques-militares-de-eeuu-contra-la-isla/",
-     "fecha": "2026-12-29T16:48:16.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
+    "modelo": "Gemini models/gemini-3.5-flash-lite",
     "ok": true,
     "motivo": ""
    }
