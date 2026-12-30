@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-30T05:31:41.250Z",
+  "actualizado": "2026-12-30T06:22:33.657Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -34,7 +34,7 @@
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 9
+      "items": 10
     },
     "la_republica": {
       "nombre": "La República Economía",
@@ -48,8 +48,8 @@
     },
     "semana_economica": {
       "nombre": "Semana Económica",
-      "ok": false,
-      "items": 0
+      "ok": true,
+      "items": 15
     },
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
@@ -63,6 +63,15 @@
     }
   },
   "noticias": [
+    {
+      "id": "rpp-3185dd5385",
+      "titulo": "Trump ante presidentes de América Latina: \"Utilizaremos todos los medios necesarios para impulsar nuestra nueva y reforzada doctrina Monroe\"",
+      "url": "https://rpp.pe/mundo/actualidad/donald-trump-utilizaremos-todos-los-medios-necesarios-para-impulsar-nuestra-nueva-y-reforzada-doctrina-monroe-noticia-1724934",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-30T05:37:42.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
     {
       "id": "bloomberg_linea-6dfa0018ad",
       "titulo": "Honduras sopesa los resultados de su relación con China mientras Taiwán espera un acercamiento",
@@ -151,6 +160,15 @@
       "fuente": "Infobae Perú",
       "fecha_iso": "2026-12-30T00:48:56.000Z",
       "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "semana_economica-610f76778f",
+      "titulo": "Ciberataque contra Google: roban el código fuente de dos modelos de la familia Gemini 4",
+      "url": "https://www.semanaeconomica.com/management/tecnologia/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-12-30T00:48:46.000Z",
+      "categoria": "Otros",
       "semaforo": "AMARILLO"
     },
     {
@@ -685,6 +703,15 @@
       "semaforo": "AMARILLO"
     },
     {
+      "id": "semana_economica-230d9e5afb",
+      "titulo": "Mapfre: “Proyectamos que el mercado de seguros de vida crezca más de 20% [en 2027]”",
+      "url": "https://www.semanaeconomica.com/economia-finanzas/Seguros/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-12-29T16:35:15.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "bloomberg_linea-4d207e1e77",
       "titulo": "Hacker vulnera un sistema de Google y accede a copias del código de dos modelos de IA Gemini",
       "url": "https://www.bloomberglinea.com/negocios/hacker-vulnera-un-sistema-de-google-y-accede-a-copias-del-codigo-de-dos-modelos-de-ia-gemini/",
@@ -997,51 +1024,6 @@
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-29T00:19:09.000Z",
       "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-2f18d0288d",
-      "titulo": "Raúl Castro, Díaz-Canel y otros: quién controla Cuba y qué figuras podrían tomar el poder ante presión de Trump",
-      "url": "https://www.bloomberglinea.com/mundo/estados-unidos/raul-castro-diaz-canel-y-otros-quien-controla-cuba-y-que-figuras-podrian-tomar-el-poder-ante-presion-de-trump/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-29T00:05:12.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-ada711ee04",
-      "titulo": "Ataque de Estados Unidos a Cuba: Sheinbaum confirma que México seguirá enviando ayuda humanitaria a la isla",
-      "url": "https://www.bloomberglinea.com/latinoamerica/mexico/ataque-de-estados-unidos-a-cuba-sheinbaum-confirma-que-mexico-seguira-enviando-ayuda-humanitaria-a-la-isla/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-29T00:02:03.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "la_republica-463d638adf",
-      "titulo": "Pasajeros pagarán más por usar el aeropuerto Jorge Chávez desde enero de 2027: ¿cuáles serán las nuevas tarifas?",
-      "url": "https://larepublica.pe/economia/2026/12/28/pasajeros-pagaran-mas-por-usar-el-aeropuerto-jorge-chavez-desde-enero-de-2027-cuales-seran-las-nuevas-tarifas-hnews-1820504",
-      "fuente": "La República Economía",
-      "fecha_iso": "2026-12-28T23:26:47.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-82cb34a655",
-      "titulo": "Coca- Cola Perú: “Lideramos en gaseosas. En el resto del portafolio tenemos un rol más de ‘challenger’”",
-      "url": "https://elcomercio.pe/economia/dia-1/coca-cola-peru-la-categoria-de-aguas-embotelladas-viene-creciendo-a-doble-digito-como-responde-la-empresa-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-28T23:02:19.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-666ed2084d",
-      "titulo": "Luz del Sur sobre emergencia eléctrica por El Niño: “Los cortes programados están en aumento por las obras de reforzamiento que estamos realizando”",
-      "url": "https://elcomercio.pe/economia/dia-1/luz-del-sur-sobre-emergencia-electrica-por-el-nino-los-cortes-de-luz-estan-en-aumento-por-las-obras-de-reforzamiento-que-estamos-realizando-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2026-12-28T23:01:31.000Z",
-      "categoria": "Energía",
       "semaforo": "AMARILLO"
     }
   ]

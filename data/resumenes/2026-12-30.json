@@ -1,31 +1,77 @@
 {
- "actualizado": "2026-12-30T05:32:00.419Z",
+ "actualizado": "2026-12-30T06:22:53.930Z",
  "modelo": "nvidia/nemotron-3.5-super-vl-120b-a12b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Autoridades evalúan impacto de emergencia eléctrica en recibos",
-   "nota": "El sistema eléctrico fue declarado en emergencia y se analizan los sobrecostos de las distribuidoras. El Minem aclaró que los usuarios no asumirán los costos operativos durante el fenómeno El Niño. Keiko Fujimori descartó un aumento de las tarifas eléctricas tras la declaratoria.",
-   "tema": "Energía",
+   "titulo": "Wall Street cierra en rojo por caída tecnológica y bonos",
+   "nota": "Wall Street cerró en rojo tras bajar las tecnológicas y subir el rendimiento de los bonos. La bolsa de Lima presentó ganancias mientras Wall Street inició con índices mixtos. Wall Street abrió en terreno mixto y casi plano, con el Dow Jones bajando un leve 0,01 por ciento.",
+   "tema": "Bolsa y empresas",
+   "empresas": [
+    "BVLC1"
+   ],
+   "fuentes": [
+    {
+     "titulo": "Wall Street cierra en rojo tras bajar las tecnológicas y subir el rendimiento de los bonos",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/mercados/wall-street-cierra-en-rojo-tras-bajar-las-tecnologicas-y-subir-el-rendimiento-de-los-bonos-l-mercados-l-wall-street-l-ultimas-noticia/",
+     "fecha": "2026-12-29T22:02:45.000Z"
+    },
+    {
+     "titulo": "Bolsa de Valores de Lima presenta ganancias mientras Wall Street incia con índices mixtos",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-bolsa-valores-lima-presenta-ganancias-mientras-wall-street-incia-indices-mixtos-1105428.aspx",
+     "fecha": "2026-12-29T14:47:04.000Z"
+    },
+    {
+     "titulo": "Wall Street abre en terreno mixto, casi plano, y el Dow Jones baja UN leve 0,01%",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/wall-street-abre-en-terreno-mixto-casi-plano-y-el-dow-jones-baja-un-leve-001-l-mercados-l-wall-street-l-ultimas-noticia/",
+     "fecha": "2026-12-29T17:16:29.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "qwen/qwen4-35b-a3b",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Dólar supera los tres con cincuenta soles en Perú",
+   "nota": "El dólar cerró por encima de los tres con cincuenta soles ante mayor demanda de divisas y menor liquidez de fin de año. El dólar superó los tres con cincuenta soles por mayores rendimientos de los bonos estadounidenses y tensiones geopolíticas.",
+   "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Emergencia en el sistema eléctrico: Sobrecostos de distribuidoras se trasladarán a los usuarios finales, ¿subirá el recibo de luz?",
+     "titulo": "El dólar cierra por encima de los S/3,50 ante mayor demanda de divisas y menor liquidez de fin de año",
      "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/emergencia-en-el-sistema-electrico-sobrecostos-de-distribuidoras-se-trasladaran-a-los-usuarios-finales-impactara-en-el-recibo-de-luz-noticia/",
-     "fecha": "2026-12-30T00:21:36.000Z"
+     "url": "https://elcomercio.pe/economia/peru/el-dolar-cierra-por-encima-de-los-s350-ante-mayor-demanda-de-divisas-y-menor-liquidez-de-fin-de-ano-l-ultimas-noticia/",
+     "fecha": "2026-12-29T19:59:56.000Z"
     },
     {
-     "titulo": "Recibos de luz: Minem aclara que los usuarios no asumirán los costos operativos de las empresas eléctricas durante el fenómeno El Niño",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/29/recibos-de-luz-minem-aclara-que-los-usuarios-no-asumiran-los-costos-operativos-de-las-empresas-electricas-durante-el-fenomeno-el-nino/",
-     "fecha": "2026-12-29T23:33:38.000Z"
-    },
-    {
-     "titulo": "Keiko Fujimori descarta aumento de tarifas eléctricas tras declaratoria de emergencia",
+     "titulo": "El dólar supera los S/3,50 ante mayores rendimientos de los bonos estadounidenses y tensiones geopolíticas",
      "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/keiko-fujimori-descarta-aumento-de-tarifas-electricas-tras-declaratoria-de-emergencia-ultimas-noticia/",
-     "fecha": "2026-12-29T20:52:43.000Z"
+     "url": "https://elcomercio.pe/economia/peru/el-dolar-supera-los-s350-ante-mayores-rendimientos-de-los-bonos-estadounidenses-y-tensiones-geopoliticas-l-ultimas-noticia/",
+     "fecha": "2026-12-29T15:38:52.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "qwen/qwen4-35b-a3b",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Starlink obtiene contrato de setecientos cincuenta y dos millones de soles",
+   "nota": "Starlink obtuvo un contrato de setecientos cincuenta y dos millones de soles en Perú. La PCM lo adjudicó sin competencia y cuestionaron los requisitos técnicos.",
+   "tema": "Economía y fiscal",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Starlink obtiene contrato de S/752 millones en Perú: PCM lo adjudicó sin competencia y cuestionan requisitos técnicos",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/28/starlink-obtiene-contrato-de-s752-millones-en-peru-pcm-lo-adjudico-sin-competencia-y-cuestionan-requisitos-tecnicos-608272",
+     "fecha": "2026-12-29T19:27:32.000Z"
     }
    ],
    "revision": {
@@ -36,7 +82,7 @@
   },
   {
    "titulo": "Construcción crecerá más de nueve por ciento en dos mil veintiséis",
-   "nota": "La construcción en Perú crecerá más de nueve por ciento en dos mil veintiséis y alcanzará su mayor expansión desde dos mil doce. El sector cerrará el año con una expansión mayor a nueve por ciento, su mejor resultado en catorce años.",
+   "nota": "La construcción en Perú crecerá más de nueve por ciento en dos mil veintiséis y alcanzará su mayor expansión desde dos mil doce. El sector cerrará dos mil veintiséis con una expansión mayor a nueve por ciento, su mejor resultado en catorce años.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
@@ -60,49 +106,16 @@
    }
   },
   {
-   "titulo": "Wall Street cierra en rojo por caída de tecnológicas",
-   "nota": "Wall Street cerró en rojo tras la baja de las tecnológicas y el aumento del rendimiento de los bonos. La bolsa de valores de Lima presentó ganancias mientras Wall Street inició con índices mixtos.",
-   "tema": "Bolsa y empresas",
-   "empresas": [
-    "BVLC1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "Wall Street cierra en rojo tras bajar las tecnológicas y subir el rendimiento de los bonos",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/mercados/wall-street-cierra-en-rojo-tras-bajar-las-tecnologicas-y-subir-el-rendimiento-de-los-bonos-l-mercados-l-wall-street-l-ultimas-noticia/",
-     "fecha": "2026-12-29T22:02:45.000Z"
-    },
-    {
-     "titulo": "Bolsa de Valores de Lima presenta ganancias mientras Wall Street incia con índices mixtos",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-bolsa-valores-lima-presenta-ganancias-mientras-wall-street-incia-indices-mixtos-1105428.aspx",
-     "fecha": "2026-12-29T14:47:04.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Starlink obtiene contrato de setecientos cincuenta y dos millones de soles",
-   "nota": "Starlink obtuvo un contrato de setecientos cincuenta y dos millones de soles en Perú, adjudicado por la PCM sin competencia. Perú eligió a la empresa de Elon Musk para llevar internet a colegios y centros de salud por un monto de setecientos cincuenta y dos punto tres millones de soles.",
-   "tema": "Economía y fiscal",
+   "titulo": "Statkraft construye segundo parque eólico en Lambayeque",
+   "nota": "La empresa Statkraft avanza con un segundo parque eólico en Lambayeque. La inversión estimada asciende a cuatrocientos setenta y seis millones de dólares.",
+   "tema": "Energía",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Starlink obtiene contrato de S/752 millones en Perú: PCM lo adjudicó sin competencia y cuestionan requisitos técnicos",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/28/starlink-obtiene-contrato-de-s752-millones-en-peru-pcm-lo-adjudico-sin-competencia-y-cuestionan-requisitos-tecnicos-608272",
-     "fecha": "2026-12-29T19:27:32.000Z"
-    },
-    {
-     "titulo": "Perú elige a empresa de Elon Musk para llevar internet a colegios y centros de salud por un monto de S/752.3 millones",
+     "titulo": "Statkraft avanza con segundo parque eólico en Lambayeque: inversión estimada asciende a US$476 millones",
      "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/peru-elige-a-empresa-de-elon-musk-para-llevar-internet-a-colegios-y-centros-de-salud-por-un-monto-de-s7523-millones-l-ultimas-noticia/",
-     "fecha": "2026-12-29T16:47:20.000Z"
+     "url": "https://elcomercio.pe/economia/peru/statkraft-avanza-con-segundo-parque-eolico-en-lambayeque-inversion-estimada-asciende-a-us476-millones-l-ultimas-noticia/",
+     "fecha": "2026-12-29T21:37:29.000Z"
     }
    ],
    "revision": {
@@ -112,49 +125,28 @@
    }
   },
   {
-   "titulo": "Perupetro aprobó contratos y convenios en dos mil veintiséis",
-   "nota": "Perupetro aprobó cuatro nuevos contratos y seis convenios de evaluación técnica en dos mil veintiséis. Petro-Perú anunció el fortalecimiento en el abastecimiento de combustible en Ucayali.",
-   "tema": "Energía",
-   "empresas": [
-    "PETROBC1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "Perupetro aprobó 4 nuevos contratos y 6 convenios de evaluación técnica en 2026",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-perupetro-aprobo-4-nuevos-contratos-y-6-convenios-evaluacion-tecnica-2026-1105459.aspx",
-     "fecha": "2026-12-29T18:48:47.000Z"
-    },
-    {
-     "titulo": "Petro-Perú anuncia fortalecimiento en el abastecimiento de combustible en Ucayali",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/petro-peru-anuncia-fortalecimiento-en-el-abastecimiento-de-combustible-en-ucayali-l-ultimas-noticia/",
-     "fecha": "2026-12-29T15:01:22.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Ataque de Estados Unidos a Cuba afecta el rally de Santa Claus",
-   "nota": "El ataque de Estados Unidos a Cuba desafía el regreso del rally de Santa Claus a Wall Street. Este hecho abre un nuevo frente en la estrategia de Trump para América Latina.",
+   "titulo": "EE. UU. ataca a Cuba y genera tensiones internacionales",
+   "nota": "Estados Unidos atacó a Cuba, lo que provocó una tensa sesión de la ONU que rechazó la acción y pidió levantar el embargo. China y Rusia criticaron el ataque ante la ONU, mientras que Putin expresó su respaldo a Cuba.",
    "tema": "Mundo",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Ataque de EE.UU. a Cuba desafía el regreso del rally de Santa Claus a Wall Street",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mercados/ataque-de-eeuu-a-cuba-desafia-el-regreso-del-rally-de-santa-claus-a-wall-street/",
-     "fecha": "2026-12-29T12:34:33.000Z"
+     "titulo": "Una tensa sesión de la ONU rechaza el ataque de EE. UU. a Cuba y pide levantar el embargo",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/mundo/actualidad/una-tensa-sesion-de-la-onu-rechaza-el-ataque-de-ee-uu-a-cuba-y-pide-levantar-el-embargo-noticia-1724886",
+     "fecha": "2026-12-29T21:33:41.000Z"
     },
     {
-     "titulo": "Ataque de Trump a Cuba abre un nuevo frente en su estrategia para América Latina",
+     "titulo": "China y Rusia critican ante la ONU el ataque de EE.UU. contra Cuba y cuestionan los argumentos de Trump",
      "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mundo/estados-unidos/ataque-de-trump-a-cuba-abre-un-nuevo-frente-en-su-estrategia-para-america-latina/",
-     "fecha": "2026-12-29T10:10:16.000Z"
+     "url": "https://www.bloomberglinea.com/2026/12/29/china-y-rusia-critican-ante-la-onu-el-ataque-de-eeuu-contra-cuba-y-cuestionan-los-argumentos-de-trump/",
+     "fecha": "2026-12-29T23:50:15.000Z"
+    },
+    {
+     "titulo": "Putin expresa su respaldo a Cuba tras los ataques militares de EE.UU. contra la isla",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/2026/12/29/putin-expresa-su-respaldo-a-cuba-tras-los-ataques-militares-de-eeuu-contra-la-isla/",
+     "fecha": "2026-12-29T16:48:16.000Z"
     }
    ],
    "revision": {

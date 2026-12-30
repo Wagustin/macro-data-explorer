@@ -1,52 +1,55 @@
 # Sombra de clasificación de noticias
 
-Generado 2026-12-30 05:31 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
+Generado 2026-12-30 06:22 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
 Acuerdo con producción, no precisión: producción no es la verdad. Para decidir, revisar a mano una muestra de los desacuerdos.
 
 ## Últimos 7 días
 
-Titulares comparados: 143. Corridas: 66 (preguntas 639, fallos 496). Latencia mediana 116 ms, p90 210 ms.
+Titulares comparados: 147. Corridas: 66 (preguntas 635, fallos 488). Latencia mediana 117 ms, p90 210 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 61/143 (43 %) | 52/99 (53 %) | 2 | 42 | 43 | 56 |
-| tema | 109/132 (83 %) | 104/121 (86 %) | 0 | 11 | 16 | 105 |
-| sentimiento | 103/132 (78 %) | 92/118 (78 %) | 0 | 14 | 14 | 104 |
-| relevante sí/no | 131/143 (92 %) | | | | | |
+| relevancia | 62/147 (42 %) | 52/102 (51 %) | 2 | 43 | 45 | 57 |
+| tema | 112/135 (83 %) | 107/124 (86 %) | 0 | 11 | 18 | 106 |
+| sentimiento | 105/135 (78 %) | 94/121 (78 %) | 0 | 14 | 14 | 107 |
+| relevante sí/no | 134/147 (91 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
-| ALTA | 3 | 4 | 24 | 0 |
-| MEDIA | 0 | 5 | 38 | 0 |
-| BAJA | 0 | 4 | 47 | 5 |
-| NINGUNA | 1 | 0 | 6 | 6 |
+| ALTA | 3 | 4 | 25 | 0 |
+| MEDIA | 0 | 5 | 39 | 0 |
+| BAJA | 0 | 4 | 48 | 5 |
+| NINGUNA | 1 | 0 | 7 | 6 |
 
 ## Desde el inicio
 
-Titulares comparados: 600. Corridas: 125 (preguntas 1384, fallos 784). Latencia mediana 114 ms, p90 218 ms.
+Titulares comparados: 604. Corridas: 126 (preguntas 1388, fallos 784). Latencia mediana 114 ms, p90 218 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 205/600 (34 %) | 160/416 (38 %) | 9 | 175 | 191 | 225 |
-| tema | 369/529 (70 %) | 349/472 (74 %) | 4 | 53 | 78 | 394 |
-| sentimiento | 347/529 (66 %) | 293/437 (67 %) | 1 | 91 | 91 | 346 |
-| relevante sí/no | 538/600 (90 %) | | | | | |
+| relevancia | 206/604 (34 %) | 160/419 (38 %) | 9 | 176 | 193 | 226 |
+| tema | 372/532 (70 %) | 352/475 (74 %) | 4 | 53 | 80 | 395 |
+| sentimiento | 349/532 (66 %) | 295/440 (67 %) | 1 | 91 | 91 | 349 |
+| relevante sí/no | 541/604 (90 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
-| ALTA | 11 | 33 | 148 | 5 |
-| MEDIA | 2 | 16 | 137 | 3 |
-| BAJA | 0 | 13 | 139 | 10 |
-| NINGUNA | 1 | 1 | 42 | 39 |
+| ALTA | 11 | 33 | 149 | 5 |
+| MEDIA | 2 | 16 | 138 | 3 |
+| BAJA | 0 | 13 | 140 | 10 |
+| NINGUNA | 1 | 1 | 43 | 39 |
 
 ## Desacuerdos recientes (máx. 25)
 
 | Fecha | Titular | Producción (rel / tema / sent.) | Sombra (rel / tema / sent.) | Confianza |
 |---|---|---|---|---|
+| 2026-12-30 | De Gaulle, Echeverría, Uribe… ¿Fujimori? | NINGUNA / - / - | BAJA / Mundo / NEUTRO | 0.88 / 0.95 / 0.99 |
+| 2026-12-30 | Trump ante presidentes de América Latina: "Utilizaremos todos los medios necesarios para … | ALTA / Mundo / NEUTRO | BAJA / Mundo / NEUTRO | 0.95 / 1.00 / 0.97 |
+| 2026-12-30 | Mapfre: “Proyectamos que el mercado de seguros de vida crezca más de 20% [en 2027]” | MEDIA / Bolsa y empresas / POSITIVO | BAJA / Bolsa y empresas / NEUTRO | 0.93 / 0.87 / 0.96 |
 | 2026-12-30 | Cobalto, níquel y otros recursos naturales: ¿la riqueza que persigue Trump en Cuba? | MEDIA / Mundo / NEUTRO | BAJA / Minería y metales / NEUTRO | 0.99 / 0.99 / 1.00 |
 | 2026-12-30 | ProInversión prevé firmar en enero adenda para tren Lima–Chosica | ALTA / Economía y fiscal / POSITIVO | BAJA / Economía y fiscal / NEUTRO | 0.82 / 0.92 / 0.98 |
 | 2026-12-30 | Mongolia entroniza a niño de 11 años nacido en EE. UU. como máximo líder budista y reaviv… | BAJA / Mundo / NEUTRO | NINGUNA / Mundo / NEUTRO | 0.81 / 1.00 / 1.00 |
@@ -69,6 +72,3 @@ Relevancia (filas: producción; columnas: sombra)
 | 2026-12-29 | AlaCena apunta a duplicar el consumo per cápita de salsas envasadas hacia el 2028, ¿cuál … | BAJA / Bolsa y empresas / POSITIVO | MEDIA / Bolsa y empresas / NEUTRO | 0.50 / 0.99 / 0.97 |
 | 2026-12-29 | Respuesta de Cuba al bombardeo de EE.UU. en La Habana, ruptura de lazos y balance de Trump | ALTA / Mundo / NEGATIVO | BAJA / Mundo / NEUTRO | 0.97 / 1.00 / 1.00 |
 | 2026-12-29 | Ministro Sheput descarta imponer cambios de horarios laborales al sector privado por emer… | BAJA / Economía y fiscal / NEUTRO | BAJA / Energía / NEUTRO | 0.97 / 0.98 / 0.99 |
-| 2026-12-29 | Sheput anuncia que decreto laboral por emergencia eléctrica regirá hasta el 31 de marzo y… | MEDIA / Economía y fiscal / NEUTRO | BAJA / Energía / NEUTRO | 0.66 / 0.94 / 1.00 |
-| 2026-12-29 | ¿Qué pasó en Cuba hoy, 28 de diciembre tras bombardeo de EE.UU.? | ALTA / Mundo / NEGATIVO | BAJA / Mundo / NEUTRO | 0.67 / 1.00 / 1.00 |
-| 2026-12-29 | Jorge Toyama, abogado laboralista, analiza las medidas de protección a trabajadores ante … | BAJA / Energía / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.96 / 1.00 / 1.00 |

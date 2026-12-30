@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-30T05:31:45.290Z",
+ "actualizado": "2026-12-30T06:22:37.244Z",
  "modelo": "nvidia/nemotron-3.5-super-vl-120b-a12b",
  "items": {
   "el_comercio-54c9e3b341": {
@@ -41,12 +41,6 @@
   "el_comercio-05a0511d1a": {
    "relevancia": "BAJA",
    "tema": "Economía y fiscal",
-   "sentimiento": "NEUTRO",
-   "empresas": []
-  },
-  "bloomberg_linea-ada711ee04": {
-   "relevancia": "BAJA",
-   "tema": "Mundo",
    "sentimiento": "NEUTRO",
    "empresas": []
   },
@@ -101,18 +95,6 @@
   "bloomberg_linea-26aabc04f7": {
    "relevancia": "ALTA",
    "tema": "Mundo",
-   "sentimiento": "NEGATIVO",
-   "empresas": []
-  },
-  "bloomberg_linea-2f18d0288d": {
-   "relevancia": "BAJA",
-   "tema": "Mundo",
-   "sentimiento": "NEUTRO",
-   "empresas": []
-  },
-  "la_republica-463d638adf": {
-   "relevancia": "MEDIA",
-   "tema": "Economía y fiscal",
    "sentimiento": "NEGATIVO",
    "empresas": []
   },
@@ -612,20 +594,6 @@
    "sentimiento": "NEUTRO",
    "empresas": []
   },
-  "el_comercio-82cb34a655": {
-   "relevancia": "BAJA",
-   "tema": "Bolsa y empresas",
-   "sentimiento": "NEUTRO",
-   "empresas": []
-  },
-  "el_comercio-666ed2084d": {
-   "relevancia": "MEDIA",
-   "tema": "Energía",
-   "sentimiento": "NEUTRO",
-   "empresas": [
-    "LUSURC1"
-   ]
-  },
   "bloomberg_linea-6dfa0018ad": {
    "relevancia": "MEDIA",
    "tema": "Mundo",
@@ -661,10 +629,29 @@
    "tema": "Mundo",
    "sentimiento": "NEUTRO",
    "empresas": []
+  },
+  "rpp-3185dd5385": {
+   "relevancia": "ALTA",
+   "tema": "Mundo",
+   "sentimiento": "NEUTRO",
+   "empresas": []
+  },
+  "semana_economica-610f76778f": {
+   "relevancia": "BAJA",
+   "tema": "Mundo",
+   "sentimiento": "NEUTRO",
+   "empresas": []
+  },
+  "semana_economica-230d9e5afb": {
+   "relevancia": "MEDIA",
+   "tema": "Bolsa y empresas",
+   "sentimiento": "POSITIVO",
+   "empresas": [
+    "MAPFSGC1"
+   ]
   }
  },
  "descartados": [
-  "rpp-4235e912dc",
   "infobae-8ba7110920",
   "infobae-cc36ea9211",
   "rpp-f2053447b2",
@@ -1663,6 +1650,7 @@
   "infobae-9a701f021e",
   "infobae-c50fe3f594",
   "andina-efbc502b91",
-  "infobae-27eb8e7f7b"
+  "infobae-27eb8e7f7b",
+  "semana_economica-8d5a1784ca"
  ]
 }
