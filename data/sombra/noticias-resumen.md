@@ -1,52 +1,53 @@
 # Sombra de clasificación de noticias
 
-Generado 2026-12-30 23:02 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
+Generado 2026-12-30 23:37 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
 Acuerdo con producción, no precisión: producción no es la verdad. Para decidir, revisar a mano una muestra de los desacuerdos.
 
 ## Últimos 7 días
 
-Titulares comparados: 304. Corridas: 66 (preguntas 744, fallos 440). Latencia mediana 114 ms, p90 215 ms.
+Titulares comparados: 306. Corridas: 66 (preguntas 738, fallos 432). Latencia mediana 114 ms, p90 216 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 125/304 (41 %) | 93/201 (46 %) | 2 | 101 | 99 | 102 |
-| tema | 208/278 (75 %) | 198/252 (79 %) | 3 | 23 | 39 | 213 |
-| sentimiento | 216/278 (78 %) | 196/243 (81 %) | 1 | 34 | 47 | 196 |
-| relevante sí/no | 279/304 (92 %) | | | | | |
+| relevancia | 126/306 (41 %) | 94/203 (46 %) | 2 | 101 | 100 | 103 |
+| tema | 209/279 (75 %) | 199/253 (79 %) | 3 | 23 | 39 | 214 |
+| sentimiento | 216/279 (77 %) | 196/244 (80 %) | 1 | 34 | 48 | 196 |
+| relevante sí/no | 281/306 (92 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
-| ALTA | 9 | 14 | 53 | 0 |
+| ALTA | 9 | 15 | 53 | 0 |
 | MEDIA | 0 | 18 | 82 | 0 |
 | BAJA | 0 | 5 | 81 | 11 |
-| NINGUNA | 1 | 0 | 13 | 17 |
+| NINGUNA | 1 | 0 | 13 | 18 |
 
 ## Desde el inicio
 
-Titulares comparados: 761. Corridas: 132 (preguntas 1545, fallos 784). Latencia mediana 113 ms, p90 218 ms.
+Titulares comparados: 763. Corridas: 133 (preguntas 1547, fallos 784). Latencia mediana 114 ms, p90 221 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 269/761 (35 %) | 201/518 (39 %) | 9 | 234 | 247 | 271 |
-| tema | 468/675 (69 %) | 443/603 (73 %) | 7 | 65 | 101 | 502 |
-| sentimiento | 460/675 (68 %) | 397/562 (71 %) | 2 | 111 | 124 | 438 |
-| relevante sí/no | 686/761 (90 %) | | | | | |
+| relevancia | 270/763 (35 %) | 202/520 (39 %) | 9 | 234 | 248 | 272 |
+| tema | 469/676 (69 %) | 444/604 (74 %) | 7 | 65 | 101 | 503 |
+| sentimiento | 460/676 (68 %) | 397/563 (71 %) | 2 | 111 | 125 | 438 |
+| relevante sí/no | 688/763 (90 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
-| ALTA | 17 | 43 | 177 | 5 |
+| ALTA | 17 | 44 | 177 | 5 |
 | MEDIA | 2 | 29 | 181 | 3 |
 | BAJA | 0 | 14 | 173 | 16 |
-| NINGUNA | 1 | 1 | 49 | 50 |
+| NINGUNA | 1 | 1 | 49 | 51 |
 
 ## Desacuerdos recientes (máx. 25)
 
 | Fecha | Titular | Producción (rel / tema / sent.) | Sombra (rel / tema / sent.) | Confianza |
 |---|---|---|---|---|
+| 2026-12-30 | Andino Global presenta solicitud para listar sus acciones en la Bolsa de Valores de Lima | ALTA / Bolsa y empresas / POSITIVO | MEDIA / Bolsa y empresas / NEUTRO | 0.93 / 1.00 / 0.82 |
 | 2026-12-30 | Volodímir Zelenski aseguró que Rusia lanzó misiles norcoreanos contra Ucrania este miérco… | ALTA / Mundo / NEGATIVO | BAJA / Mundo / NEUTRO | 0.92 / 1.00 / 1.00 |
 | 2026-12-30 | Bono Preventivo FEN de S/ 200: MEF habilitó recursos para más de 1.3 millones de personas | ALTA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.83 / 1.00 / 0.94 |
 | 2026-12-30 | El 64,9% de los hogares tuvo servicio de Internet en el tercer trimestre de 2026 | BAJA / Mundo / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 1.00 / 0.93 / 0.97 |
@@ -71,4 +72,3 @@ Relevancia (filas: producción; columnas: sombra)
 | 2026-12-30 | Reforma previsional desde enero: AFP crearán cuentas especiales para aportes por consumo | ALTA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.68 / 1.00 / 1.00 |
 | 2026-12-30 | Casas de apuestas con bono de bienvenida en Perú: 7 bonos comparados | NINGUNA / Mundo / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.89 / 0.87 / 1.00 |
 | 2026-12-30 | Bono FEN de S/200 y S/500: Los beneficiarios que pueden recibir ambos pagos y los requisi… | ALTA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.97 / 1.00 / 0.92 |
-| 2026-12-30 | Bono FEN de S/200 comenzó a pagarse: revisa con tu DNI si eres beneficiario | ALTA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.94 / 1.00 / 0.83 |

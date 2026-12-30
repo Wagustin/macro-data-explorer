@@ -1,14 +1,32 @@
 {
- "actualizado": "2026-12-30T23:04:24.281Z",
- "modelo": "qwen/qwen4-35b-a3b",
+ "actualizado": "2026-12-30T23:38:20.432Z",
+ "modelo": "nvidia/nemotron-3.5-super-vl-120b-a12b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Gobierno aplaza meta de déficit fiscal hasta el año 2031",
-   "nota": "La autoridad decidió posponer para 2031 el plazo previsto para reducir el déficit fiscal al 1 por ciento. Con esta postergación, el Ejecutivo amplía el espacio disponible para aumentar el gasto público.",
+   "titulo": "MEF habilita recursos para el Bono Preventivo FEN",
+   "nota": "El Ministerio de Economía y Finanzas habilitó recursos para que más de un millón trescientas mil personas cobren el bono de doscientos soles. Además, el Gobierno posterga hasta dos mil treinta y uno la reducción del déficit fiscal al uno por ciento.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
+    {
+     "titulo": "MEF habilita recursos para que 1,3 millones cobren 200 soles de Bono Preventivo FEN 2026-2027",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/mef-habilita-recursos-a-entidades-financieras-para-que-13-millones-cobren-el-bono-preventivo-frente-al-fenomeno-el-nino-ultimas-noticia/",
+     "fecha": "2026-12-30T21:18:55.000Z"
+    },
+    {
+     "titulo": "Bono Preventivo FEN de S/ 200: MEF habilitó recursos para más de 1.3 millones de personas",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-bono-preventivo-fen-s-200-mef-habilito-recursos-para-mas-13-millones-personas-1105606.aspx",
+     "fecha": "2026-12-30T19:57:31.000Z"
+    },
+    {
+     "titulo": "MEF habilitó recursos a entidades financieras para que más de 1.3 millones de beneficiarios cobren el Bono Preventivo FEN",
+     "fuente": "Ministerio de Economía y Finanzas",
+     "url": "https://www.gob.pe/institucion/mef/noticias/1493368-mef-habilito-recursos-a-entidades-financieras-para-que-mas-de-1-3-millones-de-beneficiarios-cobren-el-bono-preventivo-fen",
+     "fecha": "2026-12-30T19:05:00.000Z"
+    },
     {
      "titulo": "Gobierno posterga hasta 2031 la reducción del déficit fiscal al 1% y amplía margen para gastar",
      "fuente": "La República Economía",
@@ -17,78 +35,56 @@
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
+    "modelo": "qwen/qwen4-35b-a3b",
     "ok": true,
     "motivo": ""
    }
   },
   {
-   "titulo": "Dólar cierra por debajo de S/ 3.50 y sol destaca en la región",
-   "tema": "Dólar y BCRP",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Dólar cierra por debajo de S/ 3.50 y sol destaca en la región",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-dolar-cierra-debajo-s-350-y-sol-destaca-la-region-1105624.aspx",
-     "fecha": "2026-12-30T21:05:51.000Z"
-    },
-    {
-     "titulo": "El dólar retrocede por debajo de los S/3,50 y el sol destaca entre las monedas de la región",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/el-dolar-retrocede-por-debajo-de-los-s350-y-el-sol-destaca-entre-las-monedas-de-la-region-l-ultimas-noticia/",
-     "fecha": "2026-12-30T20:19:41.000Z"
-    },
-    {
-     "titulo": "Precio del dólar bajó hoy en Perú: Así cerró el tipo de cambio este 30 de diciembre",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/30/dolar-hoy-en-peru-cotizacion-de-apertura-del-30-de-diciembre/",
-     "fecha": "2026-12-30T19:00:30.000Z"
-    },
-    {
-     "titulo": "¿Cuál es la cotización del dólar hoy miércoles 30 de diciembre del 2026?",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-cual-es-cotizacion-del-dolar-hoy-miercoles-30-diciembre-del-2026-1105566.aspx",
-     "fecha": "2026-12-30T14:40:47.000Z"
-    }
+   "titulo": "Andino Global solicita listar sus acciones en la Bolsa de Valores de Lima",
+   "nota": "La empresa Andino Global presentó una solicitud para listar sus acciones en la Bolsa de Valores de Lima. Por otro lado, la Bolsa de Valores de Lima presentó ganancias en sintonía con el avance de Wall Street.",
+   "tema": "Bolsa y empresas",
+   "empresas": [
+    "BVLC1"
    ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": false,
-    "motivo": "El año 2026 mencionado en la fuente 87 no está incluido en la nota redactada."
-   }
-  },
-  {
-   "titulo": "El Niño golpearía la producción de palta peruana en 2027",
-   "nota": "Moody's Local advirtió que un fenómeno El Niño extraordinario podría reducir hasta un 45 por ciento la producción peruana de palta en 2027, lo que pondría a prueba la resiliencia financiera de los agroexportadores del sector.",
-   "tema": "Economía y fiscal",
-   "empresas": [],
    "fuentes": [
     {
-     "titulo": "Moody’s Local advierte que El Niño extraordinario podría recortar hasta 45% la producción peruana de palta en 2027",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/moodys-local-advierte-que-el-nino-extraordinario-podria-recortar-hasta-45-la-produccion-peruana-de-palta-en-2027-fen-fenomeno-de-el-nino-noticia/",
-     "fecha": "2026-12-30T20:17:49.000Z"
-    },
-    {
-     "titulo": "El Niño pondrá a prueba la resiliencia financiera de agroexportadores de palta en 2027",
+     "titulo": "Andino Global presenta solicitud para listar sus acciones en la Bolsa de Valores de Lima",
      "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/el-nino-pondra-a-prueba-la-resiliencia-financiera-de-agroexportadores-de-palta-en-2027-segun-moodys-noticia/",
-     "fecha": "2026-12-30T22:14:00.000Z"
+     "url": "https://gestion.pe/economia/empresas/matriz-de-andino-investment-holding-apunta-a-la-bolsa-de-lima-tras-su-ingreso-al-mercado-espanol-noticia/",
+     "fecha": "2026-12-30T23:08:24.000Z"
+    },
+    {
+     "titulo": "Bolsa de Valores de Lima presenta ganancias en sintonía con avance de Wall Street",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-bolsa-valores-lima-presenta-ganancias-sintonia-avance-wall-street-1105571.aspx",
+     "fecha": "2026-12-30T14:50:30.000Z"
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
+    "modelo": "qwen/qwen4-35b-a3b",
     "ok": true,
     "motivo": ""
    }
   },
   {
-   "titulo": "Crisis energética: sobrecostos de distribuidoras presionan las tarifas",
-   "nota": "El decreto de emergencia eléctrica plantea trasladar los sobrecostos de las empresas distribuidoras a los usuarios finales, aunque el Ministerio de Energía y Minas descartó un alza en la tarifa del usuario regulado. La Sociedad Nacional de Minería, Petróleo y Energía descartó un racionamiento generalizado de electricidad en el país.",
+   "titulo": "El sector eléctrico enfrenta una emergencia por sobrecostos y El Niño",
+   "nota": "El Ministerio de Energía y Minas descartó alzas de tarifas eléctricas ante el fenómeno El Niño y señaló que no existe motivo para que la tarifa del usuario regulado suba por el decreto de emergencia eléctrica. No obstante, se reporta que los sobrecostos de las distribuidoras se trasladarán a los usuarios finales, lo que podría subir el recibo de luz.",
    "tema": "Energía",
    "empresas": [],
    "fuentes": [
+    {
+     "titulo": "Emergencia del sistema eléctrico: ¿qué impacto tendrá realmente el sobrecosto de las distribuidoras en los recibos de luz?",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/emergencia-del-sistema-electrico-que-impacto-tendra-realmente-el-sobrecosto-de-las-distribuidoras-en-los-recibos-de-luz-noticia/",
+     "fecha": "2026-12-30T23:04:38.000Z"
+    },
+    {
+     "titulo": "Ministerio de Energía y Minas descarta alza de tarifas eléctricas ante fenómeno El Niño",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-ministerio-energia-y-minas-descarta-alza-tarifas-electricas-ante-fenomeno-nino-1105621.aspx",
+     "fecha": "2026-12-30T21:28:47.000Z"
+    },
     {
      "titulo": "Emergencia en el sistema eléctrico: Sobrecostos de distribuidoras se trasladarán a los usuarios finales, ¿subirá el recibo de luz?",
      "fuente": "El Comercio Economía",
@@ -96,16 +92,34 @@
      "fecha": "2026-12-30T18:15:15.000Z"
     },
     {
-     "titulo": "Emergencia del sistema eléctrico: ¿qué impacto tendrá realmente el sobrecosto de las distribuidoras en los recibos de luz?",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/emergencia-del-sistema-electrico-que-impacto-tendra-realmente-el-sobrecosto-de-las-distribuidoras-en-los-recibos-de-luz-noticia/",
-     "fecha": "2026-12-30T20:53:22.000Z"
-    },
-    {
      "titulo": "Minem señala que no existe motivo para que la tarifa del usuario regulado suba por el decreto de emergencia eléctrica",
      "fuente": "El Comercio Economía",
      "url": "https://elcomercio.pe/economia/peru/minem-senala-que-no-existe-motivo-para-que-la-tarifa-del-usuario-regulado-suba-por-el-decreto-de-emergencia-electrica-l-fenomeno-el-nino-l-ultimas-noticia/",
      "fecha": "2026-12-30T18:11:36.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "qwen/qwen4-35b-a3b",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "La producción de cobre de Codelco cae un veintiuno por ciento",
+   "nota": "La producción de cobre de Codelco cayó un veintiuno por ciento y exige acelerar el ritmo en diciembre para cumplir su meta. Asimismo, la Sociedad Nacional de Minería, Petróleo y Energía descartó un racionamiento generalizado de electricidad en el país.",
+   "tema": "Minería y metales",
+   "empresas": [
+    "BVN",
+    "COMPARC1",
+    "MINSURI1",
+    "CASTROC1"
+   ],
+   "fuentes": [
+    {
+     "titulo": "Producción de cobre de Codelco cae 21% y exige acelerar el ritmo en diciembre para cumplir su meta",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/latinoamerica/chile/produccion-de-cobre-de-codelco-cae-21-y-exige-acelerar-el-ritmo-en-diciembre-para-cumplir-su-meta/",
+     "fecha": "2026-12-30T20:52:03.000Z"
     },
     {
      "titulo": "SNMPE: no se prevé un racionamiento generalizado de electricidad en el país",
@@ -121,53 +135,19 @@
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-3.5-flash-lite",
+    "modelo": "qwen/qwen4-35b-a3b",
     "ok": true,
     "motivo": ""
    }
   },
   {
-   "titulo": "Plata se desploma 40 por ciento hacia su peor año desde 1981",
-   "nota": "El precio de la plata cayó un 40 por ciento y apunta a su peor desempeño anual desde 1981, con proyecciones de mayor volatilidad para 2027. En paralelo, la producción de cobre de Codelco retrocedió 21 por ciento y la estatal debe acelerar su ritmo en diciembre para cumplir su meta anual.",
-   "tema": "Minería y metales",
-   "empresas": [
-    "BVN",
-    "COMPARC1",
-    "MINSURI1",
-    "CASTROC1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "¿Por qué la plata se desploma un 40% y apunta a su peor año desde 1981? Estas son las proyecciones para 2027",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mercados/por-que-la-plata-se-desploma-un-40-y-apunta-a-su-peor-ano-desde-1981-estas-son-las-proyecciones-para-2027/",
-     "fecha": "2026-12-30T15:59:04.000Z"
-    },
-    {
-     "titulo": "Producción de cobre de Codelco cae 21% y exige acelerar el ritmo en diciembre para cumplir su meta",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/latinoamerica/chile/produccion-de-cobre-de-codelco-cae-21-y-exige-acelerar-el-ritmo-en-diciembre-para-cumplir-su-meta/",
-     "fecha": "2026-12-30T20:52:03.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "China prepara represalias ante restricciones de EE.UU. a chips",
-   "nota": "China estaría preparando represalias limitadas frente a nuevas restricciones estadounidenses a la exportación de semiconductores. Wall Street cerró en terreno negativo, arrastrado por las empresas tecnológicas, en un ambiente de incertidumbre global por el comercio de chips y el enfriamiento del entusiasmo en inteligencia artificial.",
+   "titulo": "Wall Street cae y la bolsa de Lima sube",
+   "nota": "Wall Street cerró en rojo arrastrado por las tecnológicas. La bolsa de valores de Lima presentó ganancias. Tesla se encamina a su primera caída anual desde dos mil veintidós.",
    "tema": "Mundo",
-   "empresas": [],
+   "empresas": [
+    "BVLC1"
+   ],
    "fuentes": [
-    {
-     "titulo": "China prepara represalias limitadas ante nuevas restricciones de EE.UU. a los chips",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mundo/estados-unidos/china-prepara-represalias-limitadas-ante-nuevas-restricciones-de-eeuu-a-los-chips/",
-     "fecha": "2026-12-30T16:16:48.000Z"
-    },
     {
      "titulo": "Wall Street cierra en rojo arrastrado por las tecnológicas",
      "fuente": "El Comercio Economía",
@@ -175,20 +155,20 @@
      "fecha": "2026-12-30T22:07:55.000Z"
     },
     {
+     "titulo": "Bolsa de Valores de Lima presenta ganancias en sintonía con avance de Wall Street",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-bolsa-valores-lima-presenta-ganancias-sintonia-avance-wall-street-1105571.aspx",
+     "fecha": "2026-12-30T14:50:30.000Z"
+    },
+    {
      "titulo": "Tesla se encamina a su primera caída anual desde 2022 ante el enfriamiento del entusiasmo por la IA",
      "fuente": "Bloomberg Línea",
      "url": "https://www.bloomberglinea.com/mercados/tesla-se-encamina-a-su-primera-caida-anual-desde-2022-ante-el-enfriamiento-del-entusiasmo-por-la-ia/",
      "fecha": "2026-12-30T19:03:27.000Z"
-    },
-    {
-     "titulo": "La paradoja de la IA, según BofA: tanto su éxito como su fracaso podrían sacudir los mercados",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mercados/la-paradoja-de-la-ia-segun-bofa-tanto-su-exito-como-su-fracaso-podrian-sacudir-los-mercados/",
-     "fecha": "2026-12-30T16:35:14.000Z"
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
+    "modelo": "qwen/qwen4-35b-a3b",
     "ok": true,
     "motivo": ""
    }
