@@ -1,18 +1,18 @@
 # Sombra de clasificación de noticias
 
-Generado 2026-12-31 23:01 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
+Generado 2026-12-31 23:35 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
 Acuerdo con producción, no precisión: producción no es la verdad. Para decidir, revisar a mano una muestra de los desacuerdos.
 
 ## Últimos 7 días
 
-Titulares comparados: 473. Corridas: 66 (preguntas 842, fallos 369). Latencia mediana 113 ms, p90 228 ms.
+Titulares comparados: 474. Corridas: 67 (preguntas 843, fallos 369). Latencia mediana 113 ms, p90 230 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 210/473 (44 %) | 158/328 (48 %) | 3 | 142 | 163 | 165 |
-| tema | 322/424 (76 %) | 304/382 (80 %) | 5 | 37 | 64 | 318 |
-| sentimiento | 327/424 (77 %) | 294/366 (80 %) | 1 | 57 | 74 | 292 |
-| relevante sí/no | 442/473 (93 %) | | | | | |
+| relevancia | 211/474 (45 %) | 159/329 (48 %) | 3 | 142 | 163 | 166 |
+| tema | 322/425 (76 %) | 304/383 (79 %) | 5 | 37 | 64 | 319 |
+| sentimiento | 328/425 (77 %) | 295/367 (80 %) | 1 | 57 | 74 | 293 |
+| relevante sí/no | 443/474 (93 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
@@ -20,19 +20,19 @@ Relevancia (filas: producción; columnas: sombra)
 |---|---|---|---|---|
 | ALTA | 15 | 21 | 75 | 0 |
 | MEDIA | 0 | 22 | 127 | 0 |
-| BAJA | 0 | 9 | 132 | 15 |
+| BAJA | 0 | 9 | 133 | 15 |
 | NINGUNA | 1 | 0 | 15 | 41 |
 
 ## Desde el inicio
 
-Titulares comparados: 930. Corridas: 141 (preguntas 1715, fallos 785). Latencia mediana 112 ms, p90 225 ms.
+Titulares comparados: 931. Corridas: 142 (preguntas 1716, fallos 785). Latencia mediana 112 ms, p90 227 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 354/930 (38 %) | 266/645 (41 %) | 10 | 275 | 311 | 334 |
-| tema | 582/821 (71 %) | 549/733 (75 %) | 9 | 79 | 126 | 607 |
-| sentimiento | 571/821 (70 %) | 495/685 (72 %) | 2 | 134 | 151 | 534 |
-| relevante sí/no | 849/930 (91 %) | | | | | |
+| relevancia | 355/931 (38 %) | 267/646 (41 %) | 10 | 275 | 311 | 335 |
+| tema | 582/822 (71 %) | 549/734 (75 %) | 9 | 79 | 126 | 608 |
+| sentimiento | 572/822 (70 %) | 496/686 (72 %) | 2 | 134 | 151 | 535 |
+| relevante sí/no | 850/931 (91 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
@@ -40,13 +40,14 @@ Relevancia (filas: producción; columnas: sombra)
 |---|---|---|---|---|
 | ALTA | 23 | 50 | 199 | 5 |
 | MEDIA | 2 | 33 | 226 | 3 |
-| BAJA | 0 | 18 | 224 | 20 |
+| BAJA | 0 | 18 | 225 | 20 |
 | NINGUNA | 1 | 1 | 51 | 74 |
 
 ## Desacuerdos recientes (máx. 25)
 
 | Fecha | Titular | Producción (rel / tema / sent.) | Sombra (rel / tema / sent.) | Confianza |
 |---|---|---|---|---|
+| 2026-12-31 | Argentina anuncia "pasaporte de oro" para extranjeros: podrán adquirirlo desde los US$350… | BAJA / Mundo / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.98 / 0.97 / 0.99 |
 | 2026-12-31 | Minem descarta que apagones en Lima respondan a un exceso de consumo y pide investigación | MEDIA / Energía / NEUTRO | BAJA / Energía / NEUTRO | 0.97 / 1.00 / 0.98 |
 | 2026-12-31 | CCL: Perú debe acelerar 75 proyectos eléctricos por US$11.394 millones para fortalecer su… | ALTA / Energía / POSITIVO | BAJA / Energía / POSITIVO | 0.64 / 1.00 / 0.53 |
 | 2026-12-31 | El TC decidirá en 2027 la libertad de Vladimiro Montesinos | BAJA / Mundo / NEUTRO | NINGUNA / Mundo / NEUTRO | 0.86 / 0.85 / 0.99 |
@@ -71,4 +72,3 @@ Relevancia (filas: producción; columnas: sombra)
 | 2026-12-31 | Mineros inscritos en Reinfo ingresarán a periodo de adecuación en 2027 | MEDIA / Minería y metales / NEUTRO | BAJA / Minería y metales / NEUTRO | 0.75 / 1.00 / 0.99 |
 | 2026-12-31 | Buenaventura proyecta invertir US$46.9 millones en mina de oro La Zanja | MEDIA / Minería y metales / POSITIVO | BAJA / Minería y metales / NEUTRO | 0.53 / 1.00 / 0.74 |
 | 2026-12-31 | Minem y Senace impulsarán la Ventanilla Única Digital del Sector Minería | MEDIA / Minería y metales / POSITIVO | BAJA / Minería y metales / NEUTRO | 0.92 / 1.00 / 0.88 |
-| 2026-12-31 | Huaicos pueden dejar sin mercadería a los negocios: cómo prepararse ante el cierre de car… | BAJA / Mundo / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.77 / 0.97 / 0.52 |
