@@ -1,11 +1,30 @@
 {
- "actualizado": "2026-12-31T15:33:09.901Z",
+ "actualizado": "2026-12-31T17:11:45.450Z",
  "modelo": "nvidia/nemotron-3.5-super-vl-120b-a12b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Perú aumenta su cuota en el FMI a más de dos mil setecientos millones de dólares",
-   "nota": "Perú elevó cincuenta por ciento su cuota en el Fondo Monetario Internacional. Pasó de mil ochocientos siete millones a dos mil setecientos diez millones de dólares a partir de dos mil veintisiete.",
+   "titulo": "El dólar cerró 2026 con un avance del 3,9 por ciento",
+   "nota": "El dólar inició la última jornada del año en tres punto cinco cero dos soles. Durante todo el dos mil veintiséis acumuló un avance del tres punto nueve por ciento.",
+   "tema": "Dólar y BCRP",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "El dólar inicia la última jornada del año en S/3,502 y acumula un avance de 3,9% durante 2026",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/el-dolar-inicia-la-ultima-jornada-del-ano-en-s3502-y-acumula-un-avance-de-39-durante-2026-l-ultimas-noticia/",
+     "fecha": "2026-12-31T14:38:27.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Perú aumenta su cuota en el FMI en un cincuenta por ciento",
+   "nota": "El país elevó su cuota en el Fondo Monetario Internacional en un cincuenta por ciento. Pasará de mil ochocientos siete millones a dos mil setecientos diez millones de dólares a partir del dos mil veintisiete.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
@@ -17,41 +36,14 @@
     }
    ],
    "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
+    "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
    }
   },
   {
-   "titulo": "El cobre y el petróleo disparados mientras Wall Street cierra 2026 a la baja",
-   "nota": "Wall Street cayó en su última sesión del año tras la fuerte subida del cobre y el petróleo. La Bolsa de Valores de Lima presentó ganancias mientras caía el mercado neoyorquino.",
-   "tema": "Bolsa y empresas",
-   "empresas": [
-    "BVLC1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "Bolsa de Valores de Lima presenta ganancias mientras cae Wall Street en última sesión 2026",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-bolsa-valores-lima-presenta-ganancias-mientras-cae-wall-street-ultima-sesion-2026-1105716.aspx",
-     "fecha": "2026-12-31T14:53:05.000Z"
-    },
-    {
-     "titulo": "Wall Street cae en la última sesión de 2026 tras la disparada del cobre y el petróleo",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mercados/wall-street-cae-en-la-ultima-sesion-de-2026-tras-la-disparada-del-cobre-y-el-petroleo/",
-     "fecha": "2026-12-31T14:40:13.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Arancel de Trump al cobre refinado sacude los mercados de metales",
-   "nota": "El arancel del quince por ciento al cobre refinado anunciado por Trump afectó los mercados internacionales de metales.",
+   "titulo": "Arancel de Trump al cobre refinado sacude mercados",
+   "nota": "El arancel del quince por ciento al cobre refinado anunciado por Trump afecta los mercados de metales. Esta medida genera incertidumbre en el sector minero.",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
@@ -63,33 +55,58 @@
     }
    ],
    "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
+    "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
    }
   },
   {
-   "titulo": "El oro se encamina a su peor año desde dos mil trece",
-   "nota": "El oro registra su peor desempeño anual desde dos mil trece y el quinto peor de los últimos cincuenta años.",
-   "tema": "Minería y metales",
+   "titulo": "Wall Street cae en la última sesión de dos mil veintiséis",
+   "nota": "Wall Street abrió en rojo el último día del año, aunque se encamina a cerrar en positivo. La caída se produjo tras la disparada del cobre y el petróleo.",
+   "tema": "Mundo",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "El oro se encamina a registrar su peor año desde 2013 y el quinto peor de los últimos 50 años",
+     "titulo": "Wall Street abre en rojo el último día de 2026, pero se encamina a cerrar año en positivo",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/wall-street-abre-en-rojo-el-ultimo-dia-de-2026-pero-se-encamina-a-cerrar-ano-en-positivo-l-mercados-l-wall-street-l-ultimas-noticia/",
+     "fecha": "2026-12-31T16:25:43.000Z"
+    },
+    {
+     "titulo": "Wall Street cae en la última sesión de 2026 tras la disparada del cobre y el petróleo",
      "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mercados/el-oro-se-encamina-a-registrar-su-peor-ano-desde-2013-y-el-quinto-peor-de-los-ultimos-50-anos/",
-     "fecha": "2026-12-31T07:00:05.000Z"
+     "url": "https://www.bloomberglinea.com/mercados/wall-street-cae-en-la-ultima-sesion-de-2026-tras-la-disparada-del-cobre-y-el-petroleo/",
+     "fecha": "2026-12-31T14:40:13.000Z"
     }
    ],
    "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
+    "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
    }
   },
   {
-   "titulo": "MEF afina nueva ley para la inversión pública ante posible adelanto del Congreso",
-   "nota": "El Ministerio de Economía y Finanzas prepara una nueva ley para la inversión pública, aunque el Congreso podría aprobar una iniciativa antes.",
+   "titulo": "Ministro descarta elevación de tarifas eléctricas",
+   "nota": "El ministro de Energía y Minas descartó que se eleve el precio de las tarifas eléctricas. También indicó que no habrá cargos adicionales para los usuarios.",
+   "tema": "Energía",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Ministro de Energía y Minas descarta elevación de tarifas eléctricas y cargos adicionales",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-ministro-energia-y-minas-descarta-elevacion-tarifas-electricas-y-cargos-adicionales-1105717.aspx",
+     "fecha": "2026-12-31T16:12:44.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "MEF afina nueva ley para la inversión pública",
+   "nota": "El Ministerio de Economía y Finanzas prepara una nueva ley para la inversión pública. El Congreso podría adelantarse a la aprobación de esta normativa.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
@@ -101,26 +118,7 @@
     }
    ],
    "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Usuarios asumirían más de un millón seiscientos mil dólares por sobrecostos eléctricos",
-   "nota": "Los usuarios asumirían más de un millón seiscientos mil dólares en sus recibos por sobrecostos de la emergencia eléctrica.",
-   "tema": "Energía",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Usuarios asumirían más de USD 1,6 millones en sus recibos por sobrecostos de la emergencia eléctrica",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/31/usuarios-pagarian-mas-de-usd-16-millones-por-los-sobrecostos-de-la-emergencia-electrica-nacional/",
-     "fecha": "2026-12-31T10:48:02.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
+    "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
    }

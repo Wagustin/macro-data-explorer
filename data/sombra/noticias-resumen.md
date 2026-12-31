@@ -1,52 +1,64 @@
 # Sombra de clasificación de noticias
 
-Generado 2026-12-31 15:31 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
+Generado 2026-12-31 17:11 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
 Acuerdo con producción, no precisión: producción no es la verdad. Para decidir, revisar a mano una muestra de los desacuerdos.
 
 ## Últimos 7 días
 
-Titulares comparados: 407. Corridas: 66 (preguntas 800, fallos 393). Latencia mediana 113 ms, p90 223 ms.
+Titulares comparados: 423. Corridas: 66 (preguntas 808, fallos 385). Latencia mediana 114 ms, p90 228 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 175/407 (43 %) | 134/281 (48 %) | 2 | 124 | 138 | 143 |
-| tema | 280/367 (76 %) | 265/331 (80 %) | 5 | 31 | 54 | 277 |
-| sentimiento | 287/367 (78 %) | 261/324 (81 %) | 1 | 42 | 66 | 258 |
-| relevante sí/no | 378/407 (93 %) | | | | | |
+| relevancia | 180/423 (43 %) | 139/295 (47 %) | 3 | 125 | 146 | 149 |
+| tema | 291/382 (76 %) | 276/345 (80 %) | 5 | 32 | 56 | 289 |
+| sentimiento | 297/382 (78 %) | 270/336 (80 %) | 1 | 45 | 68 | 268 |
+| relevante sí/no | 393/423 (93 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
-| ALTA | 12 | 18 | 70 | 0 |
-| MEDIA | 0 | 19 | 107 | 0 |
-| BAJA | 0 | 8 | 111 | 14 |
-| NINGUNA | 1 | 0 | 14 | 33 |
+| ALTA | 13 | 19 | 72 | 0 |
+| MEDIA | 0 | 19 | 113 | 0 |
+| BAJA | 0 | 9 | 115 | 14 |
+| NINGUNA | 1 | 0 | 15 | 33 |
 
 ## Desde el inicio
 
-Titulares comparados: 864. Corridas: 138 (preguntas 1649, fallos 785). Latencia mediana 113 ms, p90 223 ms.
+Titulares comparados: 880. Corridas: 139 (preguntas 1665, fallos 785). Latencia mediana 113 ms, p90 225 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 319/864 (37 %) | 242/598 (40 %) | 9 | 257 | 286 | 312 |
-| tema | 540/764 (71 %) | 510/682 (75 %) | 9 | 73 | 116 | 566 |
-| sentimiento | 531/764 (70 %) | 462/643 (72 %) | 2 | 119 | 143 | 500 |
-| relevante sí/no | 785/864 (91 %) | | | | | |
+| relevancia | 324/880 (37 %) | 247/612 (40 %) | 10 | 258 | 294 | 318 |
+| tema | 551/779 (71 %) | 521/696 (75 %) | 9 | 74 | 118 | 578 |
+| sentimiento | 541/779 (69 %) | 471/655 (72 %) | 2 | 122 | 145 | 510 |
+| relevante sí/no | 800/880 (91 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
-| ALTA | 20 | 47 | 194 | 5 |
-| MEDIA | 2 | 30 | 206 | 3 |
-| BAJA | 0 | 17 | 203 | 19 |
-| NINGUNA | 1 | 1 | 50 | 66 |
+| ALTA | 21 | 48 | 196 | 5 |
+| MEDIA | 2 | 30 | 212 | 3 |
+| BAJA | 0 | 18 | 207 | 19 |
+| NINGUNA | 1 | 1 | 51 | 66 |
 
 ## Desacuerdos recientes (máx. 25)
 
 | Fecha | Titular | Producción (rel / tema / sent.) | Sombra (rel / tema / sent.) | Confianza |
 |---|---|---|---|---|
+| 2026-12-31 | Desde mañana rige Ley MAPE: quien efectúe práctica minera ilegal será sujeto de denuncia | MEDIA / Minería y metales / NEUTRO | BAJA / Minería y metales / NEUTRO | 0.85 / 1.00 / 0.97 |
+| 2026-12-31 | Nativo con capital para planta de oro en Arequipa: recibe desembolso de Chancery Royalty | MEDIA / Minería y metales / POSITIVO | BAJA / Minería y metales / NEUTRO | 0.89 / 0.98 / 0.74 |
+| 2026-12-31 | Perú: Minem anuncia próximos cambios a Ley de Hidrocarburos para atraer inversiones | ALTA / Energía / POSITIVO | MEDIA / Energía / NEUTRO | 0.50 / 0.96 / 0.83 |
+| 2026-12-31 | Ministro de Energía y Minas descarta elevación de tarifas eléctricas y cargos adicionales | ALTA / Energía / POSITIVO | BAJA / Energía / NEUTRO | 0.90 / 0.99 / 0.82 |
+| 2026-12-31 | Midis publica cronograma de pagos del Bono FEN de S/200 por Yape e Interbank: ¿quiénes co… | MEDIA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.93 / 1.00 / 0.99 |
+| 2026-12-31 | UIT 2027: trabajadores con este nivel de ingresos no pagarán Impuesto a la Renta | MEDIA / Economía y fiscal / POSITIVO | BAJA / Economía y fiscal / NEUTRO | 0.94 / 1.00 / 0.97 |
+| 2026-12-31 | Wall Street abre en rojo el último día de 2026, pero se encamina a cerrar año en positivo | ALTA / Mundo / NEUTRO | BAJA / Bolsa y empresas / NEUTRO | 0.80 / 0.94 / 0.98 |
+| 2026-12-31 | Aumento de UIT para el 2027 genera mayores ingresos para trabajadores formales | MEDIA / Economía y fiscal / POSITIVO | BAJA / Economía y fiscal / NEUTRO | 0.87 / 1.00 / 0.77 |
+| 2026-12-31 | Bancos en Perú: ¿habrá atención presencial el viernes 1 de enero por Año Nuevo? | BAJA / Dólar y BCRP / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.99 / 0.99 / 1.00 |
+| 2026-12-31 | Ni el oro fue refugio, ni la IA una garantía: ocho lecciones de 2026 para invertir en 2027 | MEDIA / Mundo / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.99 / 0.56 / 1.00 |
+| 2026-12-31 | “Los ordeñamos como a vacas”, la polémica frase sobre sus clientes más exclusivos que gol… | BAJA / Mundo / NEUTRO | MEDIA / Bolsa y empresas / NEUTRO | 0.89 / 0.99 / 1.00 |
+| 2026-12-31 | ¿Abrirán los supermercados el 1 de enero de 2027? Estos son los horarios de atención por … | NINGUNA / - / - | BAJA / Economía y fiscal / NEUTRO | 0.95 / 0.72 / 1.00 |
 | 2026-12-31 | Miguel Ángel Torres defiende la Ley MAPE y anticipa resultados en la formalización minera… | MEDIA / Minería y metales / POSITIVO | BAJA / Minería y metales / NEUTRO | 0.89 / 0.93 / 0.94 |
 | 2026-12-31 | Perú eleva 50% su cuota en el FMI y pasa de USD 1.807 millones a USD 2.710 millones desde… | ALTA / Economía y fiscal / POSITIVO | BAJA / Economía y fiscal / NEUTRO | 0.94 / 1.00 / 0.95 |
 | 2026-12-31 | Donald Trump firmó la ley que restringe vehículos chinos en EE.UU. durante quince años [F… | ALTA / Mundo / NEGATIVO | MEDIA / Mundo / NEUTRO | 0.65 / 0.85 / 0.99 |
@@ -60,15 +72,3 @@ Relevancia (filas: producción; columnas: sombra)
 | 2026-12-31 | Aprueban nueva escala para trabajadores de la Sunat luego de 13 años: Sueldos alcanzan lo… | MEDIA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.96 / 1.00 / 0.97 |
 | 2026-12-31 | Pota y langostinos lideran las exportaciones de mariscos entre enero y octubre en el Perú | MEDIA / Economía y fiscal / POSITIVO | BAJA / Economía y fiscal / NEUTRO | 0.97 / 1.00 / 0.93 |
 | 2026-12-31 | Desde mañana rige Ley MAPE: quien efectúe práctica ilegal minera será sujeto de denuncia | MEDIA / Minería y metales / NEUTRO | BAJA / Minería y metales / NEUTRO | 0.83 / 1.00 / 0.96 |
-| 2026-12-31 | PedidosYa y una logística a prueba ante El Niño: medidas y nuevos proveedores | BAJA / Bolsa y empresas / NEUTRO | MEDIA / Bolsa y empresas / NEUTRO | 0.59 / 0.99 / 1.00 |
-| 2026-12-31 | Arancel de Trump del 15% al cobre refinado sacude los mercados de metales | ALTA / Minería y metales / POSITIVO | ALTA / Minería y metales / NEUTRO | 0.92 / 0.99 / 0.77 |
-| 2026-12-31 | Gobierno oficializa nuevo horario laboral y programar vacaciones en el sector público: ri… | MEDIA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.96 / 1.00 / 1.00 |
-| 2026-12-31 | Sunat fija nuevos plazos para declarar la renta anual 2026: ¿personas naturales y MYPE vu… | MEDIA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.96 / 1.00 / 1.00 |
-| 2026-12-31 | Impuesto a la Renta 2026: Sunat fija fechas para presentar la declaración anual y pagar t… | MEDIA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.92 / 1.00 / 1.00 |
-| 2026-12-31 | Perú mantendrá en 2027 los aranceles aplicados al arroz pese a reclamos de productores po… | MEDIA / Mundo / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.84 / 1.00 / 0.99 |
-| 2026-12-31 | Indecopi: ante lluvias e interrupción de vías los pasajeros aéreos deben tomar medidas ex… | BAJA / Mundo / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.95 / 0.92 / 0.99 |
-| 2026-12-31 | Wall Street cae en la última sesión de 2026 tras la disparada del cobre y el petróleo | ALTA / Mundo / POSITIVO | BAJA / Bolsa y empresas / NEUTRO | 0.80 / 0.99 / 0.97 |
-| 2026-12-31 | MEF aprueba el bono de S/300 para trabajadores de Educación: Destinan más de S/11 millones | MEDIA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.87 / 1.00 / 0.94 |
-| 2026-12-31 | ¿Cuál es la cotización del dólar hoy jueves 31 de diciembre del 2026? | ALTA / Dólar y BCRP / NEUTRO | BAJA / Dólar y BCRP / NEUTRO | 0.76 / 1.00 / 1.00 |
-| 2026-12-31 | Xi Jinping reivindica la "histórica" cumbre con Donald Trump y Vladímir Putin en su discu… | ALTA / Mundo / NEUTRO | BAJA / Mundo / NEUTRO | 0.98 / 1.00 / 1.00 |
-| 2026-12-31 | Bolsa de Valores de Lima presenta ganancias mientras cae Wall Street en última sesión 2026 | ALTA / Bolsa y empresas / POSITIVO | BAJA / Bolsa y empresas / POSITIVO | 0.55 / 1.00 / 0.99 |
