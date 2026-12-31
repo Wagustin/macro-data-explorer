@@ -1,10 +1,11 @@
 {
- "actualizado": "2026-12-31T05:35:24.830Z",
+ "actualizado": "2026-12-31T06:19:11.905Z",
  "modelo": "nvidia/nemotron-3.5-super-vl-120b-a12b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Dólar cierra por debajo de S/ 3.50 y sol destaca en la región",
+   "titulo": "El dólar cierra por debajo de 3.50 soles",
+   "nota": "El tipo de cambio terminó por debajo de los 3.50 soles. El sol resaltó entre las monedas de la región.",
    "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
@@ -22,77 +23,14 @@
     }
    ],
    "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": false,
-    "motivo": "El título atribuye al dólar el destaque en la región ('y destaca en la región'), cuando ambas fuentes señalan que es el sol quien destaca entre las monedas de la región."
-   }
-  },
-  {
-   "titulo": "Glencore invierte en PPX y retoma participación en minera",
-   "nota": "Glencore realizó una inversión en PPX. La empresa retomará el 9.99 por ciento en una minera que impulsa un proyecto en Perú.",
-   "tema": "Minería y metales",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Glencore invierte en PPX y retomará el 9.99% en minera que impulsa proyecto en Perú",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/empresas/glencore-invierte-us-18-millones-en-ppx-mining-para-impulsar-proyecto-igor-en-la-libertad-noticia/",
-     "fecha": "2026-12-31T00:25:00.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Andino Global presenta solicitud para listar acciones en la Bolsa de Lima",
-   "nota": "Andino Global presentó una solicitud para que sus acciones sean listadas en la Bolsa de Lima. La empresa busca ingresar al mercado bursátil local.",
-   "tema": "Bolsa y empresas",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Andino Global presenta solicitud para listar sus acciones en la Bolsa de Lima",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/empresas/matriz-de-andino-investment-holding-apunta-a-la-bolsa-de-lima-tras-su-ingreso-al-mercado-espanol-noticia/",
-     "fecha": "2026-12-31T00:15:44.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Emergencia eléctrica traslada sobrecostos a los usuarios finales",
-   "nota": "Ante la emergencia en el sistema eléctrico, los sobrecostos de las distribuidoras se trasladarán a los usuarios finales, lo que podría subir el recibo de luz. El Ministerio de Energía y Minas señaló que no existe motivo para que la tarifa del usuario regulado suba por el decreto de emergencia.",
-   "tema": "Energía",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Emergencia en el sistema eléctrico: Sobrecostos de distribuidoras se trasladarán a los usuarios finales, ¿subirá el recibo de luz?",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/emergencia-en-el-sistema-electrico-sobrecostos-de-distribuidoras-se-trasladaran-a-los-usuarios-finales-impactara-en-el-recibo-de-luz-noticia/",
-     "fecha": "2026-12-30T18:15:15.000Z"
-    },
-    {
-     "titulo": "Minem señala que no existe motivo para que la tarifa del usuario regulado suba por el decreto de emergencia eléctrica",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/minem-senala-que-no-existe-motivo-para-que-la-tarifa-del-usuario-regulado-suba-por-el-decreto-de-emergencia-electrica-l-fenomeno-el-nino-l-ultimas-noticia/",
-     "fecha": "2026-12-30T18:11:36.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
+    "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
    }
   },
   {
    "titulo": "Wall Street cierra en rojo arrastrado por las tecnológicas",
-   "nota": "La bolsa de Wall Street cerró con números rojos. El descenso fue provocado por el desempeño de las empresas tecnológicas.",
+   "nota": "La bolsa de Wall Street terminó con pérdidas en su última sesión del año. La caída fue liderada por el sector tecnológico.",
    "tema": "Mundo",
    "empresas": [],
    "fuentes": [
@@ -104,38 +42,83 @@
     }
    ],
    "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
+    "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
    }
   },
   {
-   "titulo": "MEF habilita recursos para el Bono Preventivo FEN de 200 soles",
-   "nota": "El Ministerio de Economía y Finanzas habilitó recursos para que más de 1.3 millones de personas cobren el Bono Preventivo FEN de 200 soles. El pago comenzó a realizarse y los beneficiarios pueden consultar con su DNI.",
+   "titulo": "Glencore invierte en PPX y retomará participación en minera",
+   "nota": "Glencore realizó una inversión en PPX y retomará el 9.99 por ciento de una minera que impulsa un proyecto en Perú.",
+   "tema": "Minería y metales",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Glencore invierte en PPX y retomará el 9.99% en minera que impulsa proyecto en Perú",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/empresas/glencore-invierte-us-18-millones-en-ppx-mining-para-impulsar-proyecto-igor-en-la-libertad-noticia/",
+     "fecha": "2026-12-31T00:25:00.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-3.5-flash-lite",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Andino Global solicita listar sus acciones en la Bolsa de Lima",
+   "nota": "La empresa Andino Global presentó una solicitud para que sus acciones se coticen en la Bolsa de Valores de Lima.",
+   "tema": "Bolsa y empresas",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Andino Global presenta solicitud para listar sus acciones en la Bolsa de Lima",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/empresas/matriz-de-andino-investment-holding-apunta-a-la-bolsa-de-lima-tras-su-ingreso-al-mercado-espanol-noticia/",
+     "fecha": "2026-12-31T00:15:44.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "MEF posterga reducción del déficit fiscal al uno por ciento hasta 2031",
+   "nota": "El Gobierno aplazó hasta 2031 la meta de reducir el déficit fiscal al uno por ciento. Esto amplía el margen para el gasto público.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "MEF habilita recursos para que 1,3 millones cobren 200 soles de Bono Preventivo FEN 2026-2027",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/mef-habilita-recursos-a-entidades-financieras-para-que-13-millones-cobren-el-bono-preventivo-frente-al-fenomeno-el-nino-ultimas-noticia/",
-     "fecha": "2026-12-30T21:18:55.000Z"
-    },
-    {
-     "titulo": "Bono Preventivo FEN de S/ 200: MEF habilitó recursos para más de 1.3 millones de personas",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-bono-preventivo-fen-s-200-mef-habilito-recursos-para-mas-13-millones-personas-1105606.aspx",
-     "fecha": "2026-12-30T19:57:31.000Z"
-    },
-    {
-     "titulo": "Bono FEN de S/200 comenzó a pagarse: revisa con tu DNI si eres beneficiario",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/27/bono-fen-de-s200-comienza-a-pagarse-hoy-revisa-con-tu-dni-si-eres-beneficiario-este-domingo-27-de-diciembre/",
-     "fecha": "2026-12-30T17:08:15.000Z"
+     "titulo": "Gobierno posterga hasta 2031 la reducción del déficit fiscal al 1% y amplía margen para gastar",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/30/gobierno-posterga-hasta-2031-la-reduccion-del-deficit-fiscal-al-1-y-amplia-margen-para-gastar-hnews-2806170",
+     "fecha": "2026-12-30T20:54:00.000Z"
     }
    ],
    "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Sobrecostos de distribuidoras eléctricas se trasladarán a los usuarios",
+   "nota": "La emergencia en el sistema eléctrico implica que los sobrecostos de las distribuidoras llegarán a los recibos finales de los usuarios.",
+   "tema": "Energía",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Emergencia en el sistema eléctrico: Sobrecostos de distribuidoras se trasladarán a los usuarios finales, ¿subirá el recibo de luz?",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/emergencia-en-el-sistema-electrico-sobrecostos-de-distribuidoras-se-trasladaran-a-los-usuarios-finales-impactara-en-el-recibo-de-luz-noticia/",
+     "fecha": "2026-12-30T18:15:15.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
    }
