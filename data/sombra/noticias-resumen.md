@@ -1,52 +1,55 @@
 # Sombra de clasificación de noticias
 
-Generado 2026-12-31 02:31 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
+Generado 2026-12-31 05:31 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
 Acuerdo con producción, no precisión: producción no es la verdad. Para decidir, revisar a mano una muestra de los desacuerdos.
 
 ## Últimos 7 días
 
-Titulares comparados: 318. Corridas: 66 (preguntas 742, fallos 424). Latencia mediana 114 ms, p90 217 ms.
+Titulares comparados: 328. Corridas: 66 (preguntas 744, fallos 416). Latencia mediana 115 ms, p90 222 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 135/318 (42 %) | 101/213 (47 %) | 2 | 103 | 107 | 106 |
-| tema | 216/289 (75 %) | 206/263 (78 %) | 3 | 23 | 42 | 221 |
-| sentimiento | 225/289 (78 %) | 204/253 (81 %) | 1 | 35 | 49 | 204 |
-| relevante sí/no | 292/318 (92 %) | | | | | |
+| relevancia | 142/328 (43 %) | 108/223 (48 %) | 2 | 103 | 111 | 112 |
+| tema | 223/296 (75 %) | 211/268 (79 %) | 3 | 25 | 43 | 225 |
+| sentimiento | 232/296 (78 %) | 210/259 (81 %) | 1 | 36 | 49 | 210 |
+| relevante sí/no | 302/328 (92 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
-| ALTA | 9 | 16 | 54 | 0 |
-| MEDIA | 0 | 18 | 82 | 0 |
-| BAJA | 0 | 5 | 87 | 12 |
-| NINGUNA | 1 | 0 | 13 | 21 |
+| ALTA | 9 | 16 | 56 | 0 |
+| MEDIA | 0 | 18 | 83 | 0 |
+| BAJA | 0 | 5 | 91 | 12 |
+| NINGUNA | 1 | 0 | 13 | 24 |
 
 ## Desde el inicio
 
-Titulares comparados: 775. Corridas: 134 (preguntas 1559, fallos 784). Latencia mediana 114 ms, p90 221 ms.
+Titulares comparados: 785. Corridas: 135 (preguntas 1569, fallos 784). Latencia mediana 114 ms, p90 223 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 279/775 (36 %) | 209/530 (39 %) | 9 | 236 | 255 | 275 |
-| tema | 476/686 (69 %) | 451/614 (73 %) | 7 | 65 | 104 | 510 |
-| sentimiento | 469/686 (68 %) | 405/572 (71 %) | 2 | 112 | 126 | 446 |
-| relevante sí/no | 699/775 (90 %) | | | | | |
+| relevancia | 286/785 (36 %) | 216/540 (40 %) | 9 | 236 | 259 | 281 |
+| tema | 483/693 (70 %) | 456/619 (74 %) | 7 | 67 | 105 | 514 |
+| sentimiento | 476/693 (69 %) | 411/578 (71 %) | 2 | 113 | 126 | 452 |
+| relevante sí/no | 709/785 (90 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
-| ALTA | 17 | 45 | 178 | 5 |
-| MEDIA | 2 | 29 | 181 | 3 |
-| BAJA | 0 | 14 | 179 | 17 |
-| NINGUNA | 1 | 1 | 49 | 54 |
+| ALTA | 17 | 45 | 180 | 5 |
+| MEDIA | 2 | 29 | 182 | 3 |
+| BAJA | 0 | 14 | 183 | 17 |
+| NINGUNA | 1 | 1 | 49 | 57 |
 
 ## Desacuerdos recientes (máx. 25)
 
 | Fecha | Titular | Producción (rel / tema / sent.) | Sombra (rel / tema / sent.) | Confianza |
 |---|---|---|---|---|
+| 2026-12-31 | MEF aprueba nuevas escalas remunerativas para trabajadores de Sunat e IPEN | MEDIA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.88 / 1.00 / 1.00 |
+| 2026-12-31 | Precio del dólar en Perú: conoce cuál es el tipo de cambio del jueves 31 de diciembre | ALTA / Dólar y BCRP / NEUTRO | BAJA / Dólar y BCRP / NEUTRO | 0.91 / 1.00 / 1.00 |
+| 2026-12-31 | Precio del dólar hoy en Perú, jueves 31 de diciembre: revisa el tipo de cambio en bancos … | ALTA / Dólar y BCRP / NEUTRO | BAJA / Dólar y BCRP / NEUTRO | 0.89 / 0.99 / 1.00 |
 | 2026-12-31 | Bolsas asiáticas caen en la última jornada del año ante señales de una Fed más restrictiva | ALTA / Mundo / NEGATIVO | BAJA / Bolsa y empresas / NEGATIVO | 0.83 / 0.99 / 0.64 |
 | 2026-12-31 | Glencore invierte en PPX y retomará el 9.99% en minera que impulsa proyecto en Perú | ALTA / Minería y metales / POSITIVO | MEDIA / Minería y metales / NEUTRO | 0.94 / 0.86 / 0.81 |
 | 2026-12-31 | Servir y ONP culminan programa de prácticas para jóvenes 2026 | BAJA / Economía y fiscal / NEUTRO | NINGUNA / Mundo / NEUTRO | 0.84 / 0.84 / 1.00 |
@@ -69,6 +72,3 @@ Relevancia (filas: producción; columnas: sombra)
 | 2026-12-30 | Conoce las medidas prioritarias de ahorro y eficiencia energética ante altas temperaturas | ALTA / Economía y fiscal / NEUTRO | BAJA / Energía / NEUTRO | 0.89 / 1.00 / 1.00 |
 | 2026-12-30 | Bono Moto 200: ¿cómo saber si eres beneficiario y dónde consultar con tu DNI? | BAJA / Mundo / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.95 / 1.00 / 0.99 |
 | 2026-12-30 | Ministerio de Energía y Minas descarta alza de tarifas eléctricas ante fenómeno El Niño | ALTA / Economía y fiscal / NEUTRO | BAJA / Energía / NEUTRO | 0.86 / 1.00 / 0.77 |
-| 2026-12-30 | Produce: operaciones de factoring crecieron 16% y superaron los S/ 54,000 millones | MEDIA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / POSITIVO | 0.92 / 0.99 / 0.62 |
-| 2026-12-30 | Wall Street cierra en rojo arrastrado por las tecnológicas | ALTA / Mundo / NEGATIVO | BAJA / Bolsa y empresas / NEUTRO | 0.84 / 0.98 / 0.65 |
-| 2026-12-30 | Grupo Gloria concreta compra del 55% de Cemix Ecuador por US$ 13.5 millones | ALTA / Minería y metales / POSITIVO | MEDIA / Bolsa y empresas / NEUTRO | 0.84 / 1.00 / 0.99 |

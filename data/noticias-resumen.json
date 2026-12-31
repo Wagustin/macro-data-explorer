@@ -1,11 +1,10 @@
 {
- "actualizado": "2026-12-31T02:32:38.585Z",
+ "actualizado": "2026-12-31T05:35:24.830Z",
  "modelo": "nvidia/nemotron-3.5-super-vl-120b-a12b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "El sol cierra por debajo de 3.50 y destaca en la región",
-   "nota": "El tipo de cambio en Perú cerró por debajo de S/ 3.50 y el sol destacó entre las monedas de la región. Esta información fue reportada por varias fuentes el miércoles 30 de diciembre.",
+   "titulo": "Dólar cierra por debajo de S/ 3.50 y sol destaca en la región",
    "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
@@ -20,23 +19,17 @@
      "fuente": "El Comercio Economía",
      "url": "https://elcomercio.pe/economia/peru/el-dolar-retrocede-por-debajo-de-los-s350-y-el-sol-destaca-entre-las-monedas-de-la-region-l-ultimas-noticia/",
      "fecha": "2026-12-30T20:19:41.000Z"
-    },
-    {
-     "titulo": "Precio del dólar hoy en Perú: Así se cotiza el tipo de cambio este 30 de diciembre",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/30/dolar-hoy-en-peru-cotizacion-de-apertura-del-30-de-diciembre/",
-     "fecha": "2026-12-30T17:37:39.000Z"
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
+    "modelo": "qwen/qwen4-35b-a3b",
+    "ok": false,
+    "motivo": "El título atribuye al dólar el destaque en la región ('y destaca en la región'), cuando ambas fuentes señalan que es el sol quien destaca entre las monedas de la región."
    }
   },
   {
-   "titulo": "Glencore invierte en PPX y retoma participación minera",
-   "nota": "Glencore invierte en PPX y retomará el 9.99 por ciento en una minera que impulsa un proyecto en Perú. La operación representa un movimiento relevante en el sector de minería y metales.",
+   "titulo": "Glencore invierte en PPX y retoma participación en minera",
+   "nota": "Glencore realizó una inversión en PPX. La empresa retomará el 9.99 por ciento en una minera que impulsa un proyecto en Perú.",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
@@ -48,14 +41,14 @@
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
+    "modelo": "qwen/qwen4-35b-a3b",
     "ok": true,
     "motivo": ""
    }
   },
   {
-   "titulo": "Andino Global solicita listar acciones en Bolsa de Lima",
-   "nota": "Andino Global presentó una solicitud para listar sus acciones en la Bolsa de Lima. Este movimiento busca ampliar la oferta de empresas listadas en el mercado bursátil peruano.",
+   "titulo": "Andino Global presenta solicitud para listar acciones en la Bolsa de Lima",
+   "nota": "Andino Global presentó una solicitud para que sus acciones sean listadas en la Bolsa de Lima. La empresa busca ingresar al mercado bursátil local.",
    "tema": "Bolsa y empresas",
    "empresas": [],
    "fuentes": [
@@ -67,76 +60,14 @@
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
+    "modelo": "qwen/qwen4-35b-a3b",
     "ok": true,
     "motivo": ""
    }
   },
   {
-   "titulo": "MEF habilita recursos para bono preventivo FEN",
-   "nota": "El Ministerio de Economía y Finanzas habilitó recursos para que más de 1.3 millones de personas cobren el Bono Preventivo FEN de 200 soles. El pago comenzó a realizarse y los beneficiarios pueden consultar con su DNI.",
-   "tema": "Economía y fiscal",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "MEF habilita recursos para que 1,3 millones cobren 200 soles de Bono Preventivo FEN 2026-2027",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/mef-habilita-recursos-a-entidades-financieras-para-que-13-millones-cobren-el-bono-preventivo-frente-al-fenomeno-el-nino-ultimas-noticia/",
-     "fecha": "2026-12-30T21:18:55.000Z"
-    },
-    {
-     "titulo": "Bono Preventivo FEN de S/ 200: MEF habilitó recursos para más de 1.3 millones de personas",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-bono-preventivo-fen-s-200-mef-habilito-recursos-para-mas-13-millones-personas-1105606.aspx",
-     "fecha": "2026-12-30T19:57:31.000Z"
-    },
-    {
-     "titulo": "MEF habilitó recursos a entidades financieras para que más de 1.3 millones de beneficiarios cobren el Bono Preventivo FEN",
-     "fuente": "Ministerio de Economía y Finanzas",
-     "url": "https://www.gob.pe/institucion/mef/noticias/1493368-mef-habilito-recursos-a-entidades-financieras-para-que-mas-de-1-3-millones-de-beneficiarios-cobren-el-bono-preventivo-fen",
-     "fecha": "2026-12-30T19:05:00.000Z"
-    },
-    {
-     "titulo": "Bono FEN de S/200 comenzó a pagarse: revisa con tu DNI si eres beneficiario",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/27/bono-fen-de-s200-comienza-a-pagarse-hoy-revisa-con-tu-dni-si-eres-beneficiario-este-domingo-27-de-diciembre/",
-     "fecha": "2026-12-30T17:08:15.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Wall Street cierra en rojo por tecnológicas",
-   "nota": "Wall Street cerró en rojo arrastrado por las tecnológicas al final del año. Las bolsas asiáticas también cayeron ante señales de una Reserva Federal más restrictiva.",
-   "tema": "Mundo",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Bolsas asiáticas caen en la última jornada del año ante señales de una Fed más restrictiva",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mercados/bolsas-asiaticas-caen-en-la-ultima-jornada-del-ano-ante-senales-de-una-fed-mas-restrictiva/",
-     "fecha": "2026-12-31T00:36:14.000Z"
-    },
-    {
-     "titulo": "Wall Street cierra en rojo arrastrado por las tecnológicas",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/mercados/wall-street-cierra-en-rojo-arrastrado-por-las-tecnologicas-l-mercados-l-wall-street-l-ultimas-noticia/",
-     "fecha": "2026-12-30T22:07:55.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Emergencia eléctrica genera debate sobre posibles alzas en el recibo de luz",
-   "nota": "El sistema eléctrico enfrenta una emergencia que podría generar sobrecostos para las distribuidoras. El Ministerio de Energía y Minas indicó que no hay motivo para que la tarifa del usuario regulado suba por el decreto.",
+   "titulo": "Emergencia eléctrica traslada sobrecostos a los usuarios finales",
+   "nota": "Ante la emergencia en el sistema eléctrico, los sobrecostos de las distribuidoras se trasladarán a los usuarios finales, lo que podría subir el recibo de luz. El Ministerio de Energía y Minas señaló que no existe motivo para que la tarifa del usuario regulado suba por el decreto de emergencia.",
    "tema": "Energía",
    "empresas": [],
    "fuentes": [
@@ -154,7 +85,57 @@
     }
    ],
    "revision": {
-    "modelo": "Gemini models/gemini-3.5-flash-lite",
+    "modelo": "qwen/qwen4-35b-a3b",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Wall Street cierra en rojo arrastrado por las tecnológicas",
+   "nota": "La bolsa de Wall Street cerró con números rojos. El descenso fue provocado por el desempeño de las empresas tecnológicas.",
+   "tema": "Mundo",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Wall Street cierra en rojo arrastrado por las tecnológicas",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/mercados/wall-street-cierra-en-rojo-arrastrado-por-las-tecnologicas-l-mercados-l-wall-street-l-ultimas-noticia/",
+     "fecha": "2026-12-30T22:07:55.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "qwen/qwen4-35b-a3b",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "MEF habilita recursos para el Bono Preventivo FEN de 200 soles",
+   "nota": "El Ministerio de Economía y Finanzas habilitó recursos para que más de 1.3 millones de personas cobren el Bono Preventivo FEN de 200 soles. El pago comenzó a realizarse y los beneficiarios pueden consultar con su DNI.",
+   "tema": "Economía y fiscal",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "MEF habilita recursos para que 1,3 millones cobren 200 soles de Bono Preventivo FEN 2026-2027",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/mef-habilita-recursos-a-entidades-financieras-para-que-13-millones-cobren-el-bono-preventivo-frente-al-fenomeno-el-nino-ultimas-noticia/",
+     "fecha": "2026-12-30T21:18:55.000Z"
+    },
+    {
+     "titulo": "Bono Preventivo FEN de S/ 200: MEF habilitó recursos para más de 1.3 millones de personas",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-bono-preventivo-fen-s-200-mef-habilito-recursos-para-mas-13-millones-personas-1105606.aspx",
+     "fecha": "2026-12-30T19:57:31.000Z"
+    },
+    {
+     "titulo": "Bono FEN de S/200 comenzó a pagarse: revisa con tu DNI si eres beneficiario",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/27/bono-fen-de-s200-comienza-a-pagarse-hoy-revisa-con-tu-dni-si-eres-beneficiario-este-domingo-27-de-diciembre/",
+     "fecha": "2026-12-30T17:08:15.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "qwen/qwen4-35b-a3b",
     "ok": true,
     "motivo": ""
    }

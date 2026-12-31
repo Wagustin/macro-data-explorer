@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-31T02:31:33.591Z",
+  "actualizado": "2026-12-31T05:31:48.232Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -8,8 +8,8 @@
     },
     "mef": {
       "nombre": "Ministerio de Economía y Finanzas",
-      "ok": true,
-      "items": 25
+      "ok": false,
+      "items": 0
     },
     "inei": {
       "nombre": "Instituto Nacional de Estadística e Informática",
@@ -24,17 +24,17 @@
     "gestion": {
       "nombre": "Gestión",
       "ok": true,
-      "items": 69
+      "items": 67
     },
     "el_comercio": {
       "nombre": "El Comercio Economía",
       "ok": true,
-      "items": 55
+      "items": 46
     },
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 12
+      "items": 14
     },
     "la_republica": {
       "nombre": "La República Economía",
@@ -63,6 +63,141 @@
     }
   },
   "noticias": [
+    {
+      "id": "la_republica-88fdd3f39a",
+      "titulo": "Precio del dólar hoy en Perú, jueves 31 de diciembre: revisa el tipo de cambio en bancos y casas de cambio",
+      "url": "https://larepublica.pe/economia/precio-del-dolar/2026/12/31/precio-del-dolar-hoy-en-peru-jueves-31-de-diciembre-revisa-el-tipo-de-cambio-en-bancos-y-casas-de-cambio-2465160",
+      "fuente": "La República Economía",
+      "fecha_iso": "2026-12-31T05:00:00.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-39a8d3ca8f",
+      "titulo": "Estados Unidos recomienda a sus ciudadanos abandonar Cuba en una nueva alerta de seguridad",
+      "url": "https://rpp.pe/mundo/actualidad/estados-unidos-recomienda-a-sus-ciudadanos-abandonar-cuba-en-una-nueva-alerta-de-seguridad-noticia-1725087",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2026-12-31T04:44:25.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-4383f6b1bc",
+      "titulo": "Inacal implementa laboratorios de metrología y aprueba 402 normas técnicas",
+      "url": "https://andina.pe/agencia/noticia-inacal-implementa-laboratorios-metrologia-y-aprueba-402-normas-tecnicas-1105649.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-31T04:00:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "gestion-5d88c27201",
+      "titulo": "General Motors ampliará su portafolio en Perú con buses y vehículos Heavy Duty en 2027",
+      "url": "https://gestion.pe/economia/empresas/general-motors-automotriz-estadounidense-que-ve-chevrolet-e-isuza-ampliara-su-portafolio-en-peru-con-buses-y-vehiculos-heavy-duty-en-2027-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-31T04:00:00.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-22e25a7532",
+      "titulo": "Gobierno sube valor de la UIT a S/ 5,700 para este 2027, ¿qué implica esto?",
+      "url": "https://gestion.pe/economia/gobierno-sube-valor-de-la-uit-a-s-5700-para-este-2027-que-implica-esto-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-31T03:38:59.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-a9673b3dd2",
+      "titulo": "Corporación USIL reordena plana directiva: nueva rectora y cambios en gestión en USIL",
+      "url": "https://gestion.pe/economia/empresas/corporacion-usil-cambia-su-plana-academica-y-de-gestion-en-la-usil-con-foco-en-tecnologia-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-31T03:33:09.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-2ea9ea1f98",
+      "titulo": "OECE presenta nuevo observatorio de contrataciones públicas para reforzar transparencia",
+      "url": "https://andina.pe/agencia/noticia-oece-presenta-nuevo-observatorio-contrataciones-publicas-para-reforzar-transparencia-1105670.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-31T03:31:02.000Z",
+      "categoria": "Otros",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "gestion-c323d37fa8",
+      "titulo": "Bono Moto 200: ¿cómo saber si eres beneficiario y dónde consultar con tu DNI?",
+      "url": "https://gestion.pe/economia/bono-moto-200-como-saber-si-eres-beneficiario-y-donde-consultar-con-tu-dni-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-31T03:27:47.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-fc44738f1d",
+      "titulo": "Construcción 2027: este grupo moverá la aguja en el norte y un proyecto lo “acompañará”",
+      "url": "https://gestion.pe/economia/construccion-2027-en-peru-este-grupo-movera-la-aguja-en-el-norte-y-un-proyecto-lo-acompanara-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-31T03:19:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-c9f0d75a93",
+      "titulo": "Construcción informal “impulsó” gran parte de ingresos por ventas de materiales en 2026",
+      "url": "https://gestion.pe/economia/construccion-informal-en-peru-impulso-gran-parte-de-ingresos-por-ventas-de-materiales-en-2026-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-31T03:18:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-567b0248a8",
+      "titulo": "MEF aprueba nuevas escalas remunerativas para trabajadores de Sunat e IPEN",
+      "url": "https://andina.pe/agencia/noticia-mef-aprueba-nuevas-escalas-remunerativas-para-trabajadores-sunat-e-ipen-1105666.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-31T03:01:42.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "andina-f45c9928e3",
+      "titulo": "Indecopi alerta sobre posibles fallas en neumáticos de 121 vehículos",
+      "url": "https://andina.pe/agencia/noticia-indecopi-alerta-sobre-posibles-fallas-neumaticos-121-vehiculos-1105646.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2026-12-31T03:00:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "el_comercio-49f197e667",
+      "titulo": "Precio del dólar en Perú: conoce cuál es el tipo de cambio del jueves 31 de diciembre",
+      "url": "https://elcomercio.pe/economia/mercados/precio-del-dolar-hoy-en-peru-jueves-31-de-diciembre-cual-es-la-cotizacion-tipo-de-cambio-segun-bcrp-sunat-ocona-compra-y-venta-dolares-sbs-cotizacion-noticia/",
+      "fuente": "El Comercio Economía",
+      "fecha_iso": "2026-12-31T02:47:22.000Z",
+      "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-bbfb001323",
+      "titulo": "¿Buscas empleo? Avisos que exigen competencias en IA se triplican y estas áreas son clave",
+      "url": "https://gestion.pe/economia/ia-y-empleo-en-peru-avisos-que-exigen-competencias-en-inteligencia-artificial-se-triplican-y-estas-areas-son-la-clave-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-31T02:47:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-ba7178c9c4",
+      "titulo": "Empresa que opera sedes de los Panamericanos busca crecer en colegios, hospitales y minería",
+      "url": "https://gestion.pe/economia/empresas/tras-los-panamericanos-equans-busca-crecer-en-colegios-hospitales-y-mineria-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-31T02:30:00.000Z",
+      "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
     {
       "id": "gestion-143b650f2e",
       "titulo": "Minam y su nueva apuesta: creará ranking de consultoras ambientales para advertir a empresas",
@@ -100,24 +235,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-fc44738f1d",
-      "titulo": "Construcción 2027: este grupo moverá la aguja en el norte y un proyecto lo “acompañará”",
-      "url": "https://gestion.pe/economia/construccion-2027-en-peru-este-grupo-movera-la-aguja-en-el-norte-y-un-proyecto-lo-acompanara-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-31T01:18:56.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-c9f0d75a93",
-      "titulo": "Construcción informal “impulsó” gran parte de ingresos por ventas de materiales en 2026",
-      "url": "https://gestion.pe/economia/construccion-informal-en-peru-impulso-gran-parte-de-ingresos-por-ventas-de-materiales-en-2026-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-31T01:18:09.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-be3cd7c763",
       "titulo": "Más de 30 alertas por vías bloqueadas, mientras camiones pierden US$ 1 millón al día",
       "url": "https://gestion.pe/economia/lluvias-y-huaicos-por-el-nino-mas-de-30-alertas-por-vias-bloqueadas-mientras-camiones-pierden-us-1-millon-al-dia-noticia/",
@@ -151,15 +268,6 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-12-31T00:45:00.000Z",
       "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-5d88c27201",
-      "titulo": "General Motors ampliará su portafolio en Perú con buses y vehículos Heavy Duty en 2027",
-      "url": "https://gestion.pe/economia/empresas/general-motors-automotriz-estadounidense-que-ve-chevrolet-e-isuza-ampliara-su-portafolio-en-peru-con-buses-y-vehiculos-heavy-duty-en-2027-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-31T00:44:13.000Z",
-      "categoria": "Bolsa y empresas",
       "semaforo": "AMARILLO"
     },
     {
@@ -226,15 +334,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-c323d37fa8",
-      "titulo": "Bono Moto 200: ¿cómo saber si eres beneficiario y dónde consultar con tu DNI?",
-      "url": "https://gestion.pe/economia/bono-moto-200-como-saber-si-eres-beneficiario-y-donde-consultar-con-tu-dni-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-31T00:16:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-126d0da71f",
       "titulo": "Andino Global presenta solicitud para listar sus acciones en la Bolsa de Lima",
       "url": "https://gestion.pe/economia/empresas/matriz-de-andino-investment-holding-apunta-a-la-bolsa-de-lima-tras-su-ingreso-al-mercado-espanol-noticia/",
@@ -260,15 +359,6 @@
       "fecha_iso": "2026-12-31T00:00:00.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "VERDE"
-    },
-    {
-      "id": "gestion-a9673b3dd2",
-      "titulo": "Corporación USIL reordena plana directiva: nueva rectora y cambios en gestión en USIL",
-      "url": "https://gestion.pe/economia/empresas/corporacion-usil-cambia-su-plana-academica-y-de-gestion-en-la-usil-con-foco-en-tecnologia-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-30T23:50:41.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "AMARILLO"
     },
     {
       "id": "gestion-d1fa229ca5",
@@ -451,15 +541,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-bbfb001323",
-      "titulo": "¿Buscas empleo? Avisos que exigen competencias en IA se triplican y estas áreas son clave",
-      "url": "https://gestion.pe/economia/ia-y-empleo-en-peru-avisos-que-exigen-competencias-en-inteligencia-artificial-se-triplican-y-estas-areas-son-la-clave-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-30T21:22:23.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-2d845a8932",
       "titulo": "Aeropuerto Jorge Chávez: cuestionan reciente alza de tarifas, ¿qué responde Ositrán?",
       "url": "https://gestion.pe/economia/aeropuerto-internacional-jorge-chavez-aerolineas-y-ccl-cuestionan-reciente-alza-de-tarifas-que-responde-ositran-noticia/",
@@ -586,15 +667,6 @@
       "semaforo": "VERDE"
     },
     {
-      "id": "rpp-f10ecd7019",
-      "titulo": "Volodímir Zelenski aseguró que Rusia lanzó misiles norcoreanos contra Ucrania este miércoles",
-      "url": "https://rpp.pe/mundo/actualidad/volodimir-zelenski-aseguro-que-rusia-lanzo-misiles-norcoreanos-contra-ucrania-este-miercoles-noticia-1725009",
-      "fuente": "RPP Noticias",
-      "fecha_iso": "2026-12-30T19:55:00.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "andina-1ced5bd0d6",
       "titulo": "Sistema eléctrico peruano se encuentra en capacidad de afrontar los efectos de El Niño",
       "url": "https://andina.pe/agencia/noticia-sistema-electrico-peruano-se-encuentra-capacidad-afrontar-los-efectos-de-nino-1105599.aspx",
@@ -620,15 +692,6 @@
       "fecha_iso": "2026-12-30T19:26:32.000Z",
       "categoria": "Dólar y BCRP",
       "semaforo": "AMARILLO"
-    },
-    {
-      "id": "mef-e32bbde728",
-      "titulo": "MEF habilitó recursos a entidades financieras para que más de 1.3 millones de beneficiarios cobren el Bono Preventivo FEN",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1493368-mef-habilito-recursos-a-entidades-financieras-para-que-mas-de-1-3-millones-de-beneficiarios-cobren-el-bono-preventivo-fen",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-30T19:05:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
     },
     {
       "id": "bloomberg_linea-c63439bd7d",
@@ -856,15 +919,6 @@
       "semaforo": "VERDE"
     },
     {
-      "id": "andina-40277305b0",
-      "titulo": "Reforma previsional desde enero: AFP crearán cuentas especiales para aportes por consumo",
-      "url": "https://andina.pe/agencia/noticia-reforma-previsional-desde-enero-afp-crearan-cuentas-especiales-para-aportes-consumo-1105577.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-30T15:38:33.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "VERDE"
-    },
-    {
       "id": "la_republica-05fac56791",
       "titulo": "UIT sube a S/5.700 para 2027: trabajadores podrán descontar más ingresos y cambiarán las multas",
       "url": "https://larepublica.pe/economia/2026/12/30/uit-sube-a-s5700-para-2027-trabajadores-podran-descontar-mas-ingresos-y-cambiaran-las-multas-hnews-2216310",
@@ -872,15 +926,6 @@
       "fecha_iso": "2026-12-30T15:13:21.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-bba202a4eb",
-      "titulo": "Conoce aquí los efectos que tendrá el nuevo valor de la UIT para este 2027",
-      "url": "https://andina.pe/agencia/noticia-conoce-aqui-los-efectos-tendra-nuevo-valor-de-uit-para-este-2027-1105569.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-30T15:02:03.000Z",
-      "categoria": "Otros",
-      "semaforo": "VERDE"
     },
     {
       "id": "infobae-184849f391",
@@ -899,15 +944,6 @@
       "fecha_iso": "2026-12-30T14:54:36.000Z",
       "categoria": "Dólar y BCRP",
       "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-681d850d8a",
-      "titulo": "Bolsa de Valores de Lima presenta ganancias en sintonía con avance de Wall Street",
-      "url": "https://andina.pe/agencia/noticia-bolsa-valores-lima-presenta-ganancias-sintonia-avance-wall-street-1105571.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-30T14:50:30.000Z",
-      "categoria": "Bolsa y empresas",
-      "semaforo": "VERDE"
     },
     {
       "id": "la_republica-798094ff90",
@@ -946,15 +982,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "andina-b794de9380",
-      "titulo": "¿Cuál es la cotización del dólar hoy miércoles 30 de diciembre del 2026?",
-      "url": "https://andina.pe/agencia/noticia-cual-es-cotizacion-del-dolar-hoy-miercoles-30-diciembre-del-2026-1105566.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-30T14:40:47.000Z",
-      "categoria": "Dólar y BCRP",
-      "semaforo": "VERDE"
-    },
-    {
       "id": "gestion-08c3a4222d",
       "titulo": "Puerto de Arica amplía almacenes para captar más carga peruana: creció 154% en 10 años",
       "url": "https://gestion.pe/economia/empresas/puerto-arica-busca-captar-mas-carga-del-sur-peruano-los-proyectos-que-alista-el-terminal-chileno-noticia/",
@@ -962,15 +989,6 @@
       "fecha_iso": "2026-12-30T14:37:54.000Z",
       "categoria": "Otros",
       "semaforo": "AMARILLO"
-    },
-    {
-      "id": "mef-49921eb6a5",
-      "titulo": "Gobierno aprueba en S/5700 el valor de la Unidad Impositiva Tributaria (UIT) para el año 2027",
-      "url": "https://www.gob.pe/institucion/mef/noticias/1493151-gobierno-aprueba-en-s-5700-el-valor-de-la-unidad-impositiva-tributaria-uit-para-el-ano-2027",
-      "fuente": "Ministerio de Economía y Finanzas",
-      "fecha_iso": "2026-12-30T14:35:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "VERDE"
     },
     {
       "id": "infobae-a8ee93d5ca",
@@ -997,51 +1015,6 @@
       "fuente": "Infobae Perú",
       "fecha_iso": "2026-12-30T14:17:31.000Z",
       "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-2f2f966681",
-      "titulo": "China concentra 43.6% de las exportaciones peruanas de mariscos: ¿cuánto se vendió en 2026?",
-      "url": "https://gestion.pe/economia/empresas/el-nino-costero-impacta-en-las-exportaciones-de-mariscos-y-china-sigue-como-principal-destino-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-30T14:03:10.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-f358118d4b",
-      "titulo": "Tarifa de luz: costos operativos de eléctricas no afectarán, pero uso de grupo electrógeno sí",
-      "url": "https://gestion.pe/economia/sistema-electrico-en-emergencia-en-peru-medidas-impactarian-en-tarifa-de-luz-esto-responde-minem-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-30T14:00:00.000Z",
-      "categoria": "Energía",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-dc07ff5269",
-      "titulo": "Divemotor alista taller para Quellaveco y va por US$ 230 millones en buses y vans",
-      "url": "https://gestion.pe/economia/empresas/divemotor-y-su-apuesta-por-quellaveco-el-plan-para-su-negocio-de-buses-y-vans-en-2027-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-30T13:22:44.000Z",
-      "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "bloomberg_linea-e37f9b3e17",
-      "titulo": "Las materias primas ganadoras y perdedoras en un 2026 convulso para el petróleo, oro, cobre y agro",
-      "url": "https://www.bloomberglinea.com/mercados/las-materias-primas-ganadoras-y-perdedoras-en-un-2026-convulso-para-el-petroleo-oro-cobre-y-agro/",
-      "fuente": "Bloomberg Línea",
-      "fecha_iso": "2026-12-30T13:13:58.000Z",
-      "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-22e25a7532",
-      "titulo": "Gobierno sube valor de la UIT a S/ 5,700 para este 2027, ¿qué implica esto?",
-      "url": "https://gestion.pe/economia/gobierno-sube-valor-de-la-uit-a-s-5700-para-este-2027-que-implica-esto-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-30T13:09:09.000Z",
-      "categoria": "Otros",
       "semaforo": "AMARILLO"
     }
   ]
