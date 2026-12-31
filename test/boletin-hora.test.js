@@ -198,3 +198,27 @@ test("wrangler.jsonc programa el cron de las 10:50 UTC lunes a sábado además d
   const wrangler = JSON.parse(fs.readFileSync(path.join(rootDir, "wrangler.jsonc"), "utf8"));
   assert.deepEqual(wrangler.triggers?.crons, ["*/30 * * * *", "50 10 * * 1-6", "15,45 * * * *"]);
 });
+
+// A real send must finish: writing the record crashed on 30 and 31-Dec-2026 after the emails had gone out,
+// and every test above stops before that line. Runs on a copy so data/ is not touched.
+test("scripts/boletin.js: un envío completo termina y deja el registro del día", () => {
+  const copia = fs.mkdtempSync(path.join(os.tmpdir(), "boletin-envio-"));
+  try {
+    // Code is copied; everything else is linked, except the record the send writes.
+    for (const d of ["scripts", "api"]) fs.cpSync(path.join(rootDir, d), path.join(copia, d), { recursive: true });
+    for (const f of fs.readdirSync(rootDir)) if (!["scripts", "api", "data", ".git"].includes(f)) fs.symlinkSync(path.join(rootDir, f), path.join(copia, f));
+    fs.mkdirSync(path.join(copia, "data"));
+    for (const f of fs.readdirSync(path.join(rootDir, "data"))) if (f !== "boletin-last.json") fs.symlinkSync(path.join(rootDir, "data", f), path.join(copia, "data", f));
+    fs.copyFileSync(path.join(rootDir, "data/boletin-last.json"), path.join(copia, "data/boletin-last.json"));
+    const salida = execFileSync(process.execPath, ["--import", preloadDataUrl(), "scripts/boletin.js"], {
+      cwd: copia, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"],
+      env: { ...process.env, BOLETIN_TEST_NOW: "2099-12-03T11:00:00Z", RESEND_API_KEY: "re_test", BOLETIN_TO: "dueno@perdata.site", SUPABASE_URL: "", SUPABASE_SERVICE_KEY: "", NVIDIA_API_KEY: "", GEMINI_API_KEY: "", BOLETIN_IMG_CMD: "", BOLETIN_IMG_BASE: "", FORCE: "" },
+    });
+    assert.match(salida, /Enviado a 1 destinatario/);
+    const registro = JSON.parse(fs.readFileSync(path.join(copia, "data/boletin-last.json"), "utf8"));
+    assert.equal(registro.date, "2099-12-03");
+    assert.deepEqual(registro.imagenes, []);
+  } finally {
+    fs.rmSync(copia, { recursive: true, force: true });
+  }
+});

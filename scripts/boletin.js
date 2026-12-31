@@ -1332,6 +1332,8 @@ if (!DRY && !PREVIEW) {
   const list = force ? activos : activos.filter((x) => !alreadySent.has(x.email));
 
   let sent = 0;
+  // Declared out here: the send record below lists the images the email links.
+  let imgEnvSend = null;
   let omitidos = activos.length - list.length;
   let totalActivos = activos.length;
 
@@ -1380,7 +1382,6 @@ if (!DRY && !PREVIEW) {
     // Imágenes del envío: manda la base ya configurada; si no hay, se publican
     // los PNG del día y el correo los referencia. Si algo falla, el correo sale
     // sin imágenes (el envío nunca se rompe).
-    let imgEnvSend = null;
     if (process.env.BOLETIN_IMG_BASE) imgEnvSend = { base: process.env.BOLETIN_IMG_BASE };
     else if (process.env.BOLETIN_IMG_CMD) imgEnvSend = await publicarGraficos(today, paidCards);
     const htmlCompletoSend = compactar(render(f, dateLabel, lecturaDolarOut?.horizontes ? lecturaDolarOut : null, imgEnvSend));
