@@ -1,14 +1,32 @@
 {
- "actualizado": "2026-12-31T17:11:45.450Z",
+ "actualizado": "2026-12-31T20:02:43.900Z",
  "modelo": "nvidia/nemotron-3.5-super-vl-120b-a12b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "El dólar cerró 2026 con un avance del 3,9 por ciento",
-   "nota": "El dólar inició la última jornada del año en tres punto cinco cero dos soles. Durante todo el dos mil veintiséis acumuló un avance del tres punto nueve por ciento.",
+   "titulo": "El dólar cerró el 2026 en S/3,48",
+   "nota": "El tipo de cambio terminó el año en S/3,48 tras el repunte del cobre y el mejor desempeño del sol en la región. La moneda inició la última jornada del año en S/3,502.",
    "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
+    {
+     "titulo": "El dólar cierra el 2026 en S/3,48 tras fuerte repunte del cobre y el mejor desempeño del sol en la región",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/el-dolar-cierra-el-2026-en-s348-tras-fuerte-repunte-del-cobre-y-el-mejor-desempeno-del-sol-en-la-region-l-ultimas-noticia/",
+     "fecha": "2026-12-31T19:51:32.000Z"
+    },
+    {
+     "titulo": "Precio del dólar cayó hoy en Perú: Así cerró el tipo de cambio este 31 de diciembre",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/30/dolar-hoy-en-peru-cotizacion-de-apertura-del-30-de-diciembre/",
+     "fecha": "2026-12-31T19:20:47.000Z"
+    },
+    {
+     "titulo": "Así cerró el dólar el 2026: ¿en cuánto terminó el tipo de cambio este jueves 31 de diciembre?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/mercados/tipo-de-cambio-dolar-hoy-en-peru-cuanto-esta-el-precio-del-dolar-este-jueves-31-de-diciembre-dolares-a-soles-compra-y-venta-bcrp-noticia/",
+     "fecha": "2026-12-31T19:09:41.000Z"
+    },
     {
      "titulo": "El dólar inicia la última jornada del año en S/3,502 y acumula un avance de 3,9% durante 2026",
      "fuente": "El Comercio Economía",
@@ -23,35 +41,36 @@
    }
   },
   {
-   "titulo": "Perú aumenta su cuota en el FMI en un cincuenta por ciento",
-   "nota": "El país elevó su cuota en el Fondo Monetario Internacional en un cincuenta por ciento. Pasará de mil ochocientos siete millones a dos mil setecientos diez millones de dólares a partir del dos mil veintisiete.",
-   "tema": "Economía y fiscal",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Perú eleva 50% su cuota en el FMI y pasa de USD 1.807 millones a USD 2.710 millones desde 2027",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/31/peru-eleva-50-su-cuota-en-el-fmi-y-pasa-de-usd-1807-millones-a-usd-2710-millones-desde-2027/",
-     "fecha": "2026-12-31T14:22:09.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "Gemini models/gemini-2.5-flash",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Arancel de Trump al cobre refinado sacude mercados",
-   "nota": "El arancel del quince por ciento al cobre refinado anunciado por Trump afecta los mercados de metales. Esta medida genera incertidumbre en el sector minero.",
+   "titulo": "Donald Trump anuncia un arancel del 15% a las importaciones de cobre",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Arancel de Trump del 15% al cobre refinado sacude los mercados de metales",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/mundo/internacional/arancel-de-trump-del-15-al-cobre-refinado-sacude-los-mercados-de-metales-noticia/",
-     "fecha": "2026-12-31T14:21:31.000Z"
+     "titulo": "Donald Trump anuncia un arancel del 15% a las importaciones de cobre",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/donald-trump-anuncia-un-arancel-del-15-a-las-importaciones-de-cobre-l-ultimas-noticia/",
+     "fecha": "2026-12-31T18:31:48.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": false,
+    "motivo": "El titular y la nota afirman que Estados Unidos 'impuso' o 'aplicó' el arancel, mientras que la fuente solo indica que Donald Trump 'anuncia' la medida."
+   }
+  },
+  {
+   "titulo": "Dos mil millones de dólares respaldan pagos de Petroperú",
+   "nota": "ProInversión informó que dos mil millones de dólares respaldan el cumplimiento de pagos a acreedores de Petroperú. La medida busca garantizar los compromisos financieros de la empresa estatal.",
+   "tema": "Economía y fiscal",
+   "empresas": [
+    "PETROBC1"
+   ],
+   "fuentes": [
+    {
+     "titulo": "ProInversión: US$ 2,000 millones respaldan cumplimiento de pagos a acreedores de Petroperú",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-proinversion-2000-millones-respaldan-cumplimiento-pagos-a-acreedores-petroperu-1105757.aspx",
+     "fecha": "2026-12-31T18:07:37.000Z"
     }
    ],
    "revision": {
@@ -61,8 +80,8 @@
    }
   },
   {
-   "titulo": "Wall Street cae en la última sesión de dos mil veintiséis",
-   "nota": "Wall Street abrió en rojo el último día del año, aunque se encamina a cerrar en positivo. La caída se produjo tras la disparada del cobre y el petróleo.",
+   "titulo": "Wall Street cerró el año en positivo pese a caída",
+   "nota": "Wall Street abrió en rojo el último día de 2026, pero se encamina a cerrar el año en positivo. La caída se dio tras la disparada del cobre y el petróleo.",
    "tema": "Mundo",
    "empresas": [],
    "fuentes": [
@@ -86,16 +105,16 @@
    }
   },
   {
-   "titulo": "Ministro descarta elevación de tarifas eléctricas",
-   "nota": "El ministro de Energía y Minas descartó que se eleve el precio de las tarifas eléctricas. También indicó que no habrá cargos adicionales para los usuarios.",
-   "tema": "Energía",
+   "titulo": "Gobierno posterga reducción del déficit fiscal al 2031",
+   "nota": "El Gobierno posterga hasta 2031 la reducción del déficit fiscal al uno por ciento. Esta decisión amplía el margen para gastar en los próximos años.",
+   "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Ministro de Energía y Minas descarta elevación de tarifas eléctricas y cargos adicionales",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-ministro-energia-y-minas-descarta-elevacion-tarifas-electricas-y-cargos-adicionales-1105717.aspx",
-     "fecha": "2026-12-31T16:12:44.000Z"
+     "titulo": "Gobierno posterga hasta 2031 la reducción del déficit fiscal al 1% y amplía margen para gastar",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2026/12/30/gobierno-posterga-hasta-2031-la-reduccion-del-deficit-fiscal-al-1-y-amplia-margen-para-gastar-hnews-2806170",
+     "fecha": "2026-12-31T18:38:23.000Z"
     }
    ],
    "revision": {
@@ -105,16 +124,18 @@
    }
   },
   {
-   "titulo": "MEF afina nueva ley para la inversión pública",
-   "nota": "El Ministerio de Economía y Finanzas prepara una nueva ley para la inversión pública. El Congreso podría adelantarse a la aprobación de esta normativa.",
-   "tema": "Economía y fiscal",
-   "empresas": [],
+   "titulo": "Bolsa de Valores de Lima presenta ganancias",
+   "nota": "La Bolsa de Valores de Lima presenta ganancias mientras cae Wall Street en la última sesión de 2026. El mercado local mostró un comportamiento diferente al de Estados Unidos.",
+   "tema": "Bolsa y empresas",
+   "empresas": [
+    "BVLC1"
+   ],
    "fuentes": [
     {
-     "titulo": "MEF afina nueva ley para la inversión pública, pero el Congreso podría “adelantarse”",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/mef-quiere-una-nueva-ley-para-la-inversion-publica-pero-el-congreso-de-peru-ya-avanza-con-5-ajustes-a-la-norma-noticia/",
-     "fecha": "2026-12-31T15:01:36.000Z"
+     "titulo": "Bolsa de Valores de Lima presenta ganancias mientras cae Wall Street en última sesión 2026",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-bolsa-valores-lima-presenta-ganancias-mientras-cae-wall-street-ultima-sesion-2026-1105716.aspx",
+     "fecha": "2026-12-31T14:53:05.000Z"
     }
    ],
    "revision": {
