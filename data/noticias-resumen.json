@@ -1,11 +1,76 @@
 {
- "actualizado": "2026-12-31T12:32:23.229Z",
+ "actualizado": "2026-12-31T15:33:09.901Z",
  "modelo": "nvidia/nemotron-3.5-super-vl-120b-a12b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "El oro registra su peor año desde 2013",
-   "nota": "El oro se encamina a registrar su peor año desde 2013 y el quinto peor de los últimos 50 años.",
+   "titulo": "Perú aumenta su cuota en el FMI a más de dos mil setecientos millones de dólares",
+   "nota": "Perú elevó cincuenta por ciento su cuota en el Fondo Monetario Internacional. Pasó de mil ochocientos siete millones a dos mil setecientos diez millones de dólares a partir de dos mil veintisiete.",
+   "tema": "Economía y fiscal",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Perú eleva 50% su cuota en el FMI y pasa de USD 1.807 millones a USD 2.710 millones desde 2027",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/31/peru-eleva-50-su-cuota-en-el-fmi-y-pasa-de-usd-1807-millones-a-usd-2710-millones-desde-2027/",
+     "fecha": "2026-12-31T14:22:09.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "qwen/qwen4-35b-a3b",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "El cobre y el petróleo disparados mientras Wall Street cierra 2026 a la baja",
+   "nota": "Wall Street cayó en su última sesión del año tras la fuerte subida del cobre y el petróleo. La Bolsa de Valores de Lima presentó ganancias mientras caía el mercado neoyorquino.",
+   "tema": "Bolsa y empresas",
+   "empresas": [
+    "BVLC1"
+   ],
+   "fuentes": [
+    {
+     "titulo": "Bolsa de Valores de Lima presenta ganancias mientras cae Wall Street en última sesión 2026",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-bolsa-valores-lima-presenta-ganancias-mientras-cae-wall-street-ultima-sesion-2026-1105716.aspx",
+     "fecha": "2026-12-31T14:53:05.000Z"
+    },
+    {
+     "titulo": "Wall Street cae en la última sesión de 2026 tras la disparada del cobre y el petróleo",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mercados/wall-street-cae-en-la-ultima-sesion-de-2026-tras-la-disparada-del-cobre-y-el-petroleo/",
+     "fecha": "2026-12-31T14:40:13.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "qwen/qwen4-35b-a3b",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Arancel de Trump al cobre refinado sacude los mercados de metales",
+   "nota": "El arancel del quince por ciento al cobre refinado anunciado por Trump afectó los mercados internacionales de metales.",
+   "tema": "Minería y metales",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Arancel de Trump del 15% al cobre refinado sacude los mercados de metales",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/mundo/internacional/arancel-de-trump-del-15-al-cobre-refinado-sacude-los-mercados-de-metales-noticia/",
+     "fecha": "2026-12-31T14:21:31.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "qwen/qwen4-35b-a3b",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "El oro se encamina a su peor año desde dos mil trece",
+   "nota": "El oro registra su peor desempeño anual desde dos mil trece y el quinto peor de los últimos cincuenta años.",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
@@ -23,92 +88,35 @@
    }
   },
   {
-   "titulo": "Glencore invierte en minera PPX en Perú",
-   "nota": "Glencore invierte en PPX y retomará el 9.99 por ciento en una minera que impulsa un proyecto en Perú.",
-   "tema": "Minería y metales",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Glencore invierte en PPX y retomará el 9.99% en minera que impulsa proyecto en Perú",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/empresas/glencore-invierte-us-18-millones-en-ppx-mining-para-impulsar-proyecto-igor-en-la-libertad-noticia/",
-     "fecha": "2026-12-31T00:25:00.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Andino Global pide listar acciones en Bolsa de Lima",
-   "nota": "Andino Global presenta solicitud para listar sus acciones en la Bolsa de Lima.",
-   "tema": "Bolsa y empresas",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Andino Global presenta solicitud para listar sus acciones en la Bolsa de Lima",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/empresas/matriz-de-andino-investment-holding-apunta-a-la-bolsa-de-lima-tras-su-ingreso-al-mercado-espanol-noticia/",
-     "fecha": "2026-12-31T00:15:44.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Wall Street termina la sesión con pérdidas",
-   "nota": "Las acciones tecnológicas provocaron una caída en el mercado. El índice bursátil cerró la jornada en rojo.",
-   "tema": "Mundo",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Wall Street cierra en rojo arrastrado por las tecnológicas",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/mercados/wall-street-cierra-en-rojo-arrastrado-por-las-tecnologicas-l-mercados-l-wall-street-l-ultimas-noticia/",
-     "fecha": "2026-12-30T22:07:55.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Bolsas asiáticas caen ante señales de la Fed",
-   "nota": "Las bolsas asiáticas caen en la última jornada del año ante señales de una Reserva Federal más restrictiva.",
-   "tema": "Mundo",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Bolsas asiáticas caen en la última jornada del año ante señales de una Fed más restrictiva",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mercados/bolsas-asiaticas-caen-en-la-ultima-jornada-del-ano-ante-senales-de-una-fed-mas-restrictiva/",
-     "fecha": "2026-12-31T00:36:14.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Gobierno evalúa emergencia nivel 5 por El Niño",
-   "nota": "El Gobierno evalúa declarar emergencia nivel 5 por el Fenómeno El Niño y despliega un decreto de urgencia para evacuar aguas.",
+   "titulo": "MEF afina nueva ley para la inversión pública ante posible adelanto del Congreso",
+   "nota": "El Ministerio de Economía y Finanzas prepara una nueva ley para la inversión pública, aunque el Congreso podría aprobar una iniciativa antes.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Ministro de Vivienda sobre el Fenómeno El Niño: Gobierno evalúa emergencia nivel 5 y despliega decreto de urgencia para evacuar aguas",
+     "titulo": "MEF afina nueva ley para la inversión pública, pero el Congreso podría “adelantarse”",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/mef-quiere-una-nueva-ley-para-la-inversion-publica-pero-el-congreso-de-peru-ya-avanza-con-5-ajustes-a-la-norma-noticia/",
+     "fecha": "2026-12-31T15:01:36.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "qwen/qwen4-35b-a3b",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Usuarios asumirían más de un millón seiscientos mil dólares por sobrecostos eléctricos",
+   "nota": "Los usuarios asumirían más de un millón seiscientos mil dólares en sus recibos por sobrecostos de la emergencia eléctrica.",
+   "tema": "Energía",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Usuarios asumirían más de USD 1,6 millones en sus recibos por sobrecostos de la emergencia eléctrica",
      "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2026/12/31/ministro-de-vivienda-sobre-el-fenomeno-el-nino-gobierno-evalua-emergencia-nivel-5-y-despliega-decreto-de-urgencia-para-evacuar-aguas/",
-     "fecha": "2026-12-31T11:20:32.000Z"
+     "url": "https://www.infobae.com/peru/2026/12/31/usuarios-pagarian-mas-de-usd-16-millones-por-los-sobrecostos-de-la-emergencia-electrica-nacional/",
+     "fecha": "2026-12-31T10:48:02.000Z"
     }
    ],
    "revision": {
