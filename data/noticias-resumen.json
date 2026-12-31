@@ -1,11 +1,80 @@
 {
- "actualizado": "2026-12-30T23:38:20.432Z",
+ "actualizado": "2026-12-31T02:32:38.585Z",
  "modelo": "nvidia/nemotron-3.5-super-vl-120b-a12b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "MEF habilita recursos para el Bono Preventivo FEN",
-   "nota": "El Ministerio de Economía y Finanzas habilitó recursos para que más de un millón trescientas mil personas cobren el bono de doscientos soles. Además, el Gobierno posterga hasta dos mil treinta y uno la reducción del déficit fiscal al uno por ciento.",
+   "titulo": "El sol cierra por debajo de 3.50 y destaca en la región",
+   "nota": "El tipo de cambio en Perú cerró por debajo de S/ 3.50 y el sol destacó entre las monedas de la región. Esta información fue reportada por varias fuentes el miércoles 30 de diciembre.",
+   "tema": "Dólar y BCRP",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Dólar cierra por debajo de S/ 3.50 y sol destaca en la región",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-dolar-cierra-debajo-s-350-y-sol-destaca-la-region-1105624.aspx",
+     "fecha": "2026-12-30T21:05:51.000Z"
+    },
+    {
+     "titulo": "El dólar retrocede por debajo de los S/3,50 y el sol destaca entre las monedas de la región",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/el-dolar-retrocede-por-debajo-de-los-s350-y-el-sol-destaca-entre-las-monedas-de-la-region-l-ultimas-noticia/",
+     "fecha": "2026-12-30T20:19:41.000Z"
+    },
+    {
+     "titulo": "Precio del dólar hoy en Perú: Así se cotiza el tipo de cambio este 30 de diciembre",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/30/dolar-hoy-en-peru-cotizacion-de-apertura-del-30-de-diciembre/",
+     "fecha": "2026-12-30T17:37:39.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Glencore invierte en PPX y retoma participación minera",
+   "nota": "Glencore invierte en PPX y retomará el 9.99 por ciento en una minera que impulsa un proyecto en Perú. La operación representa un movimiento relevante en el sector de minería y metales.",
+   "tema": "Minería y metales",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Glencore invierte en PPX y retomará el 9.99% en minera que impulsa proyecto en Perú",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/empresas/glencore-invierte-us-18-millones-en-ppx-mining-para-impulsar-proyecto-igor-en-la-libertad-noticia/",
+     "fecha": "2026-12-31T00:25:00.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Andino Global solicita listar acciones en Bolsa de Lima",
+   "nota": "Andino Global presentó una solicitud para listar sus acciones en la Bolsa de Lima. Este movimiento busca ampliar la oferta de empresas listadas en el mercado bursátil peruano.",
+   "tema": "Bolsa y empresas",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Andino Global presenta solicitud para listar sus acciones en la Bolsa de Lima",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/empresas/matriz-de-andino-investment-holding-apunta-a-la-bolsa-de-lima-tras-su-ingreso-al-mercado-espanol-noticia/",
+     "fecha": "2026-12-31T00:15:44.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "MEF habilita recursos para bono preventivo FEN",
+   "nota": "El Ministerio de Economía y Finanzas habilitó recursos para que más de 1.3 millones de personas cobren el Bono Preventivo FEN de 200 soles. El pago comenzó a realizarse y los beneficiarios pueden consultar con su DNI.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
@@ -28,63 +97,49 @@
      "fecha": "2026-12-30T19:05:00.000Z"
     },
     {
-     "titulo": "Gobierno posterga hasta 2031 la reducción del déficit fiscal al 1% y amplía margen para gastar",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/30/gobierno-posterga-hasta-2031-la-reduccion-del-deficit-fiscal-al-1-y-amplia-margen-para-gastar-hnews-2806170",
-     "fecha": "2026-12-30T20:54:00.000Z"
+     "titulo": "Bono FEN de S/200 comenzó a pagarse: revisa con tu DNI si eres beneficiario",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2026/12/27/bono-fen-de-s200-comienza-a-pagarse-hoy-revisa-con-tu-dni-si-eres-beneficiario-este-domingo-27-de-diciembre/",
+     "fecha": "2026-12-30T17:08:15.000Z"
     }
    ],
    "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
+    "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
    }
   },
   {
-   "titulo": "Andino Global solicita listar sus acciones en la Bolsa de Valores de Lima",
-   "nota": "La empresa Andino Global presentó una solicitud para listar sus acciones en la Bolsa de Valores de Lima. Por otro lado, la Bolsa de Valores de Lima presentó ganancias en sintonía con el avance de Wall Street.",
-   "tema": "Bolsa y empresas",
-   "empresas": [
-    "BVLC1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "Andino Global presenta solicitud para listar sus acciones en la Bolsa de Valores de Lima",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/empresas/matriz-de-andino-investment-holding-apunta-a-la-bolsa-de-lima-tras-su-ingreso-al-mercado-espanol-noticia/",
-     "fecha": "2026-12-30T23:08:24.000Z"
-    },
-    {
-     "titulo": "Bolsa de Valores de Lima presenta ganancias en sintonía con avance de Wall Street",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-bolsa-valores-lima-presenta-ganancias-sintonia-avance-wall-street-1105571.aspx",
-     "fecha": "2026-12-30T14:50:30.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "El sector eléctrico enfrenta una emergencia por sobrecostos y El Niño",
-   "nota": "El Ministerio de Energía y Minas descartó alzas de tarifas eléctricas ante el fenómeno El Niño y señaló que no existe motivo para que la tarifa del usuario regulado suba por el decreto de emergencia eléctrica. No obstante, se reporta que los sobrecostos de las distribuidoras se trasladarán a los usuarios finales, lo que podría subir el recibo de luz.",
-   "tema": "Energía",
+   "titulo": "Wall Street cierra en rojo por tecnológicas",
+   "nota": "Wall Street cerró en rojo arrastrado por las tecnológicas al final del año. Las bolsas asiáticas también cayeron ante señales de una Reserva Federal más restrictiva.",
+   "tema": "Mundo",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Emergencia del sistema eléctrico: ¿qué impacto tendrá realmente el sobrecosto de las distribuidoras en los recibos de luz?",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/emergencia-del-sistema-electrico-que-impacto-tendra-realmente-el-sobrecosto-de-las-distribuidoras-en-los-recibos-de-luz-noticia/",
-     "fecha": "2026-12-30T23:04:38.000Z"
+     "titulo": "Bolsas asiáticas caen en la última jornada del año ante señales de una Fed más restrictiva",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mercados/bolsas-asiaticas-caen-en-la-ultima-jornada-del-ano-ante-senales-de-una-fed-mas-restrictiva/",
+     "fecha": "2026-12-31T00:36:14.000Z"
     },
     {
-     "titulo": "Ministerio de Energía y Minas descarta alza de tarifas eléctricas ante fenómeno El Niño",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-ministerio-energia-y-minas-descarta-alza-tarifas-electricas-ante-fenomeno-nino-1105621.aspx",
-     "fecha": "2026-12-30T21:28:47.000Z"
-    },
+     "titulo": "Wall Street cierra en rojo arrastrado por las tecnológicas",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/mercados/wall-street-cierra-en-rojo-arrastrado-por-las-tecnologicas-l-mercados-l-wall-street-l-ultimas-noticia/",
+     "fecha": "2026-12-30T22:07:55.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Emergencia eléctrica genera debate sobre posibles alzas en el recibo de luz",
+   "nota": "El sistema eléctrico enfrenta una emergencia que podría generar sobrecostos para las distribuidoras. El Ministerio de Energía y Minas indicó que no hay motivo para que la tarifa del usuario regulado suba por el decreto.",
+   "tema": "Energía",
+   "empresas": [],
+   "fuentes": [
     {
      "titulo": "Emergencia en el sistema eléctrico: Sobrecostos de distribuidoras se trasladarán a los usuarios finales, ¿subirá el recibo de luz?",
      "fuente": "El Comercio Economía",
@@ -99,76 +154,7 @@
     }
    ],
    "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "La producción de cobre de Codelco cae un veintiuno por ciento",
-   "nota": "La producción de cobre de Codelco cayó un veintiuno por ciento y exige acelerar el ritmo en diciembre para cumplir su meta. Asimismo, la Sociedad Nacional de Minería, Petróleo y Energía descartó un racionamiento generalizado de electricidad en el país.",
-   "tema": "Minería y metales",
-   "empresas": [
-    "BVN",
-    "COMPARC1",
-    "MINSURI1",
-    "CASTROC1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "Producción de cobre de Codelco cae 21% y exige acelerar el ritmo en diciembre para cumplir su meta",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/latinoamerica/chile/produccion-de-cobre-de-codelco-cae-21-y-exige-acelerar-el-ritmo-en-diciembre-para-cumplir-su-meta/",
-     "fecha": "2026-12-30T20:52:03.000Z"
-    },
-    {
-     "titulo": "SNMPE: no se prevé un racionamiento generalizado de electricidad en el país",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/snmpe-no-se-preve-un-racionamiento-generalizado-de-electricidad-en-el-pais-noticia/",
-     "fecha": "2026-12-30T22:11:55.000Z"
-    },
-    {
-     "titulo": "SNMPE descarta un racionamiento generalizado de electricidad en el país",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/snmpe-descarta-un-racionamiento-generalizado-de-electricidad-en-el-pais-l-fenomeno-el-nino-l-fen-l-ultimas-noticia/",
-     "fecha": "2026-12-30T17:12:39.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Wall Street cae y la bolsa de Lima sube",
-   "nota": "Wall Street cerró en rojo arrastrado por las tecnológicas. La bolsa de valores de Lima presentó ganancias. Tesla se encamina a su primera caída anual desde dos mil veintidós.",
-   "tema": "Mundo",
-   "empresas": [
-    "BVLC1"
-   ],
-   "fuentes": [
-    {
-     "titulo": "Wall Street cierra en rojo arrastrado por las tecnológicas",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/mercados/wall-street-cierra-en-rojo-arrastrado-por-las-tecnologicas-l-mercados-l-wall-street-l-ultimas-noticia/",
-     "fecha": "2026-12-30T22:07:55.000Z"
-    },
-    {
-     "titulo": "Bolsa de Valores de Lima presenta ganancias en sintonía con avance de Wall Street",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-bolsa-valores-lima-presenta-ganancias-sintonia-avance-wall-street-1105571.aspx",
-     "fecha": "2026-12-30T14:50:30.000Z"
-    },
-    {
-     "titulo": "Tesla se encamina a su primera caída anual desde 2022 ante el enfriamiento del entusiasmo por la IA",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mercados/tesla-se-encamina-a-su-primera-caida-anual-desde-2022-ante-el-enfriamiento-del-entusiasmo-por-la-ia/",
-     "fecha": "2026-12-30T19:03:27.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
+    "modelo": "Gemini models/gemini-3.5-flash-lite",
     "ok": true,
     "motivo": ""
    }

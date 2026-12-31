@@ -1,52 +1,56 @@
 # Sombra de clasificación de noticias
 
-Generado 2026-12-30 23:37 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
+Generado 2026-12-31 02:31 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
 Acuerdo con producción, no precisión: producción no es la verdad. Para decidir, revisar a mano una muestra de los desacuerdos.
 
 ## Últimos 7 días
 
-Titulares comparados: 306. Corridas: 66 (preguntas 738, fallos 432). Latencia mediana 114 ms, p90 216 ms.
+Titulares comparados: 318. Corridas: 66 (preguntas 742, fallos 424). Latencia mediana 114 ms, p90 217 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 126/306 (41 %) | 94/203 (46 %) | 2 | 101 | 100 | 103 |
-| tema | 209/279 (75 %) | 199/253 (79 %) | 3 | 23 | 39 | 214 |
-| sentimiento | 216/279 (77 %) | 196/244 (80 %) | 1 | 34 | 48 | 196 |
-| relevante sí/no | 281/306 (92 %) | | | | | |
+| relevancia | 135/318 (42 %) | 101/213 (47 %) | 2 | 103 | 107 | 106 |
+| tema | 216/289 (75 %) | 206/263 (78 %) | 3 | 23 | 42 | 221 |
+| sentimiento | 225/289 (78 %) | 204/253 (81 %) | 1 | 35 | 49 | 204 |
+| relevante sí/no | 292/318 (92 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
-| ALTA | 9 | 15 | 53 | 0 |
+| ALTA | 9 | 16 | 54 | 0 |
 | MEDIA | 0 | 18 | 82 | 0 |
-| BAJA | 0 | 5 | 81 | 11 |
-| NINGUNA | 1 | 0 | 13 | 18 |
+| BAJA | 0 | 5 | 87 | 12 |
+| NINGUNA | 1 | 0 | 13 | 21 |
 
 ## Desde el inicio
 
-Titulares comparados: 763. Corridas: 133 (preguntas 1547, fallos 784). Latencia mediana 114 ms, p90 221 ms.
+Titulares comparados: 775. Corridas: 134 (preguntas 1559, fallos 784). Latencia mediana 114 ms, p90 221 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 270/763 (35 %) | 202/520 (39 %) | 9 | 234 | 248 | 272 |
-| tema | 469/676 (69 %) | 444/604 (74 %) | 7 | 65 | 101 | 503 |
-| sentimiento | 460/676 (68 %) | 397/563 (71 %) | 2 | 111 | 125 | 438 |
-| relevante sí/no | 688/763 (90 %) | | | | | |
+| relevancia | 279/775 (36 %) | 209/530 (39 %) | 9 | 236 | 255 | 275 |
+| tema | 476/686 (69 %) | 451/614 (73 %) | 7 | 65 | 104 | 510 |
+| sentimiento | 469/686 (68 %) | 405/572 (71 %) | 2 | 112 | 126 | 446 |
+| relevante sí/no | 699/775 (90 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
-| ALTA | 17 | 44 | 177 | 5 |
+| ALTA | 17 | 45 | 178 | 5 |
 | MEDIA | 2 | 29 | 181 | 3 |
-| BAJA | 0 | 14 | 173 | 16 |
-| NINGUNA | 1 | 1 | 49 | 51 |
+| BAJA | 0 | 14 | 179 | 17 |
+| NINGUNA | 1 | 1 | 49 | 54 |
 
 ## Desacuerdos recientes (máx. 25)
 
 | Fecha | Titular | Producción (rel / tema / sent.) | Sombra (rel / tema / sent.) | Confianza |
 |---|---|---|---|---|
+| 2026-12-31 | Bolsas asiáticas caen en la última jornada del año ante señales de una Fed más restrictiva | ALTA / Mundo / NEGATIVO | BAJA / Bolsa y empresas / NEGATIVO | 0.83 / 0.99 / 0.64 |
+| 2026-12-31 | Glencore invierte en PPX y retomará el 9.99% en minera que impulsa proyecto en Perú | ALTA / Minería y metales / POSITIVO | MEDIA / Minería y metales / NEUTRO | 0.94 / 0.86 / 0.81 |
+| 2026-12-31 | Servir y ONP culminan programa de prácticas para jóvenes 2026 | BAJA / Economía y fiscal / NEUTRO | NINGUNA / Mundo / NEUTRO | 0.84 / 0.84 / 1.00 |
+| 2026-12-31 | Agrobanco obtiene por primera vez certificación Great Place to Work | BAJA / Economía y fiscal / NEUTRO | BAJA / Bolsa y empresas / NEUTRO | 0.83 / 1.00 / 0.99 |
 | 2026-12-30 | Andino Global presenta solicitud para listar sus acciones en la Bolsa de Valores de Lima | ALTA / Bolsa y empresas / POSITIVO | MEDIA / Bolsa y empresas / NEUTRO | 0.93 / 1.00 / 0.82 |
 | 2026-12-30 | Volodímir Zelenski aseguró que Rusia lanzó misiles norcoreanos contra Ucrania este miérco… | ALTA / Mundo / NEGATIVO | BAJA / Mundo / NEUTRO | 0.92 / 1.00 / 1.00 |
 | 2026-12-30 | Bono Preventivo FEN de S/ 200: MEF habilitó recursos para más de 1.3 millones de personas | ALTA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.83 / 1.00 / 0.94 |
@@ -68,7 +72,3 @@ Relevancia (filas: producción; columnas: sombra)
 | 2026-12-30 | Produce: operaciones de factoring crecieron 16% y superaron los S/ 54,000 millones | MEDIA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / POSITIVO | 0.92 / 0.99 / 0.62 |
 | 2026-12-30 | Wall Street cierra en rojo arrastrado por las tecnológicas | ALTA / Mundo / NEGATIVO | BAJA / Bolsa y empresas / NEUTRO | 0.84 / 0.98 / 0.65 |
 | 2026-12-30 | Grupo Gloria concreta compra del 55% de Cemix Ecuador por US$ 13.5 millones | ALTA / Minería y metales / POSITIVO | MEDIA / Bolsa y empresas / NEUTRO | 0.84 / 1.00 / 0.99 |
-| 2026-12-30 | SNMPE: no se prevé un racionamiento generalizado de electricidad en el país | ALTA / Energía / NEUTRO | BAJA / Energía / POSITIVO | 0.98 / 1.00 / 0.61 |
-| 2026-12-30 | Reforma previsional desde enero: AFP crearán cuentas especiales para aportes por consumo | ALTA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.68 / 1.00 / 1.00 |
-| 2026-12-30 | Casas de apuestas con bono de bienvenida en Perú: 7 bonos comparados | NINGUNA / Mundo / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.89 / 0.87 / 1.00 |
-| 2026-12-30 | Bono FEN de S/200 y S/500: Los beneficiarios que pueden recibir ambos pagos y los requisi… | ALTA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.97 / 1.00 / 0.92 |
