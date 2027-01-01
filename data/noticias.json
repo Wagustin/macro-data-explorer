@@ -1,5 +1,5 @@
 {
-  "actualizado": "2027-01-01T06:52:10.517Z",
+  "actualizado": "2027-01-01T10:01:31.999Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -8,13 +8,13 @@
     },
     "mef": {
       "nombre": "Ministerio de Economía y Finanzas",
-      "ok": true,
-      "items": 25
+      "ok": false,
+      "items": 0
     },
     "inei": {
       "nombre": "Instituto Nacional de Estadística e Informática",
-      "ok": true,
-      "items": 25
+      "ok": false,
+      "items": 0
     },
     "bcrp": {
       "nombre": "Banco Central de Reserva del Perú",
@@ -48,8 +48,8 @@
     },
     "semana_economica": {
       "nombre": "Semana Económica",
-      "ok": true,
-      "items": 15
+      "ok": false,
+      "items": 0
     },
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
@@ -63,6 +63,33 @@
     }
   },
   "noticias": [
+    {
+      "id": "andina-fff950ca9d",
+      "titulo": "Cinco claves para preparar tu negocio ante los desafíos de los próximos meses",
+      "url": "https://andina.pe/agencia/noticia-cinco-claves-para-preparar-tu-negocio-ante-los-desafios-los-proximos-meses-1105801.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2027-01-01T10:00:00.000Z",
+      "categoria": "Bolsa y empresas",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": "gestion-606cb1a1e1",
+      "titulo": "PedidosYa y una logística a prueba ante El Niño: medidas y nuevos proveedores",
+      "url": "https://gestion.pe/economia/empresas/pedidosya-ve-potencial-para-duplicar-negocio-de-supermercados-e-impulsa-crecimiento-en-periferias-de-lima-y-provincias-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2027-01-01T09:00:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "andina-fc25b3354e",
+      "titulo": "AAP: comercio automotor creció 24.34% entre enero y octubre de 2026",
+      "url": "https://andina.pe/agencia/noticia-aap-comercio-automotor-crecio-2434-entre-enero-y-octubre-2026-1105798.aspx",
+      "fuente": "Agencia Andina",
+      "fecha_iso": "2027-01-01T08:00:00.000Z",
+      "categoria": "Otros",
+      "semaforo": "VERDE"
+    },
     {
       "id": "gestion-06aa25ee76",
       "titulo": "¿Un giro para las mypes? Gobierno alista nuevo régimen laboral para este grupo",
@@ -223,15 +250,6 @@
       "fuente": "El Comercio Economía",
       "fecha_iso": "2027-01-01T01:38:57.000Z",
       "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-606cb1a1e1",
-      "titulo": "PedidosYa y una logística a prueba ante El Niño: medidas y nuevos proveedores",
-      "url": "https://gestion.pe/economia/empresas/pedidosya-ve-potencial-para-duplicar-negocio-de-supermercados-e-impulsa-crecimiento-en-periferias-de-lima-y-provincias-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2027-01-01T01:15:00.000Z",
-      "categoria": "Otros",
       "semaforo": "AMARILLO"
     },
     {
@@ -586,15 +604,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "semana_economica-8ca2d914c3",
-      "titulo": "Donald Trump prohíbe el ingreso de vehículos chinos a Estados Unidos hasta 2042: Pekín advierte posibles represalias",
-      "url": "https://www.semanaeconomica.com/economia-finanzas/economia-internacional/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-31T21:21:21.000Z",
-      "categoria": "Mundo",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "el_comercio-dfae54e1fa",
       "titulo": "Observatorio de precios de alimentos: consulta cuánto cuesta hoy la canasta básica en Lima",
       "url": "https://elcomercio.pe/ecdata/mercado-mayorista-canasta-basica-observatorio-de-precios-de-alimentos-mef-midagri-keiko-fujimori-noticia/",
@@ -736,15 +745,6 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-12-31T19:09:41.000Z",
       "categoria": "Dólar y BCRP",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "semana_economica-47c7f782d5",
-      "titulo": "FEN afecta más de 50.000 hectáreas y amenaza con reducir 30% los envíos agrícolas: mango, uva y palta entre los más golpeados",
-      "url": "https://www.semanaeconomica.com/sectores-empresas/agropecuario/",
-      "fuente": "Semana Económica",
-      "fecha_iso": "2026-12-31T18:44:02.000Z",
-      "categoria": "Otros",
       "semaforo": "AMARILLO"
     },
     {
@@ -1018,21 +1018,30 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "andina-9b9d67ff36",
-      "titulo": "¿Tienes CTS acumulada? Hoy 31 de diciembre vence plazo para retirar el 100% de tus fondos",
-      "url": "https://andina.pe/agencia/noticia-tienes-cts-acumulada-hoy-31-diciembre-vence-plazo-para-retirar-100-tus-fondos-1103294.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-31T15:22:44.000Z",
-      "categoria": "Otros",
-      "semaforo": "VERDE"
-    },
-    {
       "id": "el_comercio-9ae49e792f",
       "titulo": "Corte Federal de Estados Unidos autoriza distribuir US$150 millones a 1.387 peruanos que demandaron a Doe Run",
       "url": "https://elcomercio.pe/economia/peru/corte-federal-de-estados-unidos-autoriza-distribuir-us150-millones-a-1387-peruanos-que-demandaron-a-doe-run-l-ultimas-noticia/",
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-31T15:22:07.000Z",
       "categoria": "Minería y metales",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-9de07a0e65",
+      "titulo": "El Niño pondrá a prueba la resiliencia financiera de agroexportadores de palta en 2027",
+      "url": "https://gestion.pe/economia/el-nino-pondra-a-prueba-la-resiliencia-financiera-de-agroexportadores-de-palta-en-2027-segun-moodys-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-31T15:05:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "gestion-20cc5924fb",
+      "titulo": "SKY Airline abre ruta Lima-Río y competirá con Latam: apunta a 22,000 pasajeros",
+      "url": "https://gestion.pe/economia/empresas/sky-airline-aerolinea-chilena-low-cost-abre-ruta-lima-rio-y-proyecta-transportar-22000-pasajeros-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2026-12-31T14:54:25.000Z",
+      "categoria": "Otros",
       "semaforo": "AMARILLO"
     }
   ]
