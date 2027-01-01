@@ -1,11 +1,11 @@
 {
- "actualizado": "2026-12-31T23:36:32.988Z",
+ "actualizado": "2027-01-01T02:31:51.055Z",
  "modelo": "nvidia/nemotron-3.5-super-vl-120b-a12b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "El dólar cerró el 2026 en S/ 3,484",
-   "nota": "El tipo de cambio terminó el año en S/ 3,484. El sol registró el mejor desempeño en la región durante 2026. El precio del cobre tuvo un fuerte repunte.",
+   "titulo": "El dólar cerró el 2026 en S/ 3,484 por el cobre",
+   "nota": "El tipo de cambio terminó el año en S/ 3,484 tras el avance del precio del cobre. El sol tuvo el mejor desempeño de la región durante 2026.",
    "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
@@ -20,17 +20,23 @@
      "fuente": "Agencia Andina",
      "url": "https://andina.pe/agencia/noticia-dolar-cierra-2026-s-3484-tras-avance-del-precio-del-cobre-1105781.aspx",
      "fecha": "2026-12-31T21:00:00.000Z"
+    },
+    {
+     "titulo": "Así cerró el dólar el 2026: ¿en cuánto terminó el tipo de cambio este jueves 31 de diciembre?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/mercados/tipo-de-cambio-dolar-hoy-en-peru-cuanto-esta-el-precio-del-dolar-este-jueves-31-de-diciembre-dolares-a-soles-compra-y-venta-bcrp-noticia/",
+     "fecha": "2026-12-31T19:09:41.000Z"
     }
    ],
    "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
+    "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
    }
   },
   {
    "titulo": "Trump impone arancel del 15 por ciento al cobre refinado",
-   "nota": "Estados Unidos anunció un arancel del 15 por ciento a las importaciones de cobre refinado. Esta medida sacudió los mercados internacionales de metales.",
+   "nota": "Estados Unidos anunció un arancel del 15 por ciento a las importaciones de cobre refinado. Esta medida sacude los mercados internacionales de metales y afecta al sector minero.",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
@@ -48,14 +54,14 @@
     }
    ],
    "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
+    "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
    }
   },
   {
    "titulo": "Perú debe acelerar 75 proyectos eléctricos por 11 mil 394 millones de dólares",
-   "nota": "La Cámara de Comercio de Lima indicó que el país necesita acelerar 75 proyectos eléctricos.",
+   "nota": "Esta acción busca fortalecer el suministro de energía en el territorio nacional.",
    "tema": "Energía",
    "empresas": [],
    "fuentes": [
@@ -67,14 +73,35 @@
     }
    ],
    "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
+    "modelo": "Gemini models/gemini-2.5-flash",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Cementos Pacasmayo sale de la Bolsa de Nueva York",
+   "nota": "La empresa Cementos Pacasmayo formalizó ante la SEC su salida de la Bolsa de Nueva York. Este movimiento representa un cambio significativo en la presencia bursátil de la compañía.",
+   "tema": "Bolsa y empresas",
+   "empresas": [
+    "CPAC"
+   ],
+   "fuentes": [
+    {
+     "titulo": "Cementos Pacasmayo formaliza ante la SEC su salida de la Bolsa de Nueva York",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/empresas/cementos-pacasmayo-de-holcim-formaliza-ante-la-sec-el-proceso-para-terminar-sus-reportes-en-eeuu-noticia/",
+     "fecha": "2027-01-01T00:12:00.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
    }
   },
   {
    "titulo": "Gobierno posterga reducción del déficit fiscal al 1 por ciento hasta 2031",
-   "nota": "El Gobierno aplazó hasta 2031 la meta de reducir el déficit fiscal al 1 por ciento del PBI. Esta decisión amplía el margen para el gasto público en los próximos años.",
+   "nota": "El Gobierno aplazó hasta 2031 la meta de reducir el déficit fiscal al 1 por ciento. Esta decisión amplía el margen para el gasto público en los próximos años.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
@@ -86,33 +113,14 @@
     }
    ],
    "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
+    "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
    }
   },
   {
-   "titulo": "Bolsa de Valores de Lima proyecta ganancias para 2026",
-   "nota": "La Bolsa de Valores de Lima cerraría 2026 con ganancias de hasta 14 por ciento. Esta proyección fue reportada por la Agencia Andina.",
-   "tema": "Bolsa y empresas",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Bolsa de Valores de Lima cerraría 2026 con ganancias de hasta 14%",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-bolsa-valores-lima-cerraria-2026-ganancias-hasta-14-1105793.aspx",
-     "fecha": "2026-12-31T23:00:00.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Wall Street cerró el 2026 en positivo marcada por la guerra y la IA",
-   "nota": "Wall Street finalizó el año 2026 con resultados positivos. El comportamiento del mercado estuvo influenciado por la guerra y el avance de la inteligencia artificial.",
+   "titulo": "Wall Street cerró el 2026 en positivo entre guerra e IA",
+   "nota": "Wall Street finalizó el año 2026 con ganancias. El año estuvo marcado por la guerra y la inteligencia artificial.",
    "tema": "Mundo",
    "empresas": [],
    "fuentes": [
@@ -124,7 +132,7 @@
     }
    ],
    "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
+    "modelo": "Gemini models/gemini-2.5-flash",
     "ok": true,
     "motivo": ""
    }
