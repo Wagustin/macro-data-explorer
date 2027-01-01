@@ -1,19 +1,25 @@
 {
- "actualizado": "2027-01-01T13:02:16.415Z",
+ "actualizado": "2027-01-01T16:02:05.232Z",
  "modelo": "nvidia/nemotron-3.5-super-vl-120b-a12b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "El oro cierra su peor año desde 2013",
-   "nota": "El oro cerró su peor año desde 2013 y el quinto peor de los últimos 50 años. Esta información fue reportada por Bloomberg Línea.",
-   "tema": "Minería y metales",
+   "titulo": "Inflación cerró 2026 en su nivel más alto desde 2022",
+   "nota": "La inflación en Perú terminó el 2026 en 7,5 por ciento, superando los pronósticos del Banco Central de Reserva. En Lima Metropolitana la variación fue de 7,46 por ciento, la más alta desde mayo de 2023.",
+   "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "El oro cierra su peor año desde 2013 y el quinto peor de los últimos 50 años",
-     "fuente": "Bloomberg Línea",
-     "url": "https://www.bloomberglinea.com/mercados/el-oro-se-encamina-a-registrar-su-peor-ano-desde-2013-y-el-quinto-peor-de-los-ultimos-50-anos/",
-     "fecha": "2026-12-31T22:14:55.000Z"
+     "titulo": "La inflación en Perú terminó el 2026 en 7,5% y rompió los pronósticos del BCR: Es su nivel más alto en un cierre de año desde el 2022",
+     "fuente": "RPP Noticias",
+     "url": "https://rpp.pe/economia/economia/la-inflacion-en-peru-termino-el-2026-en-75-y-rompio-los-pronosticos-del-bcr-es-su-nivel-mas-alto-en-un-cierre-de-ano-desde-el-2022-noticia-1725270",
+     "fecha": "2027-01-01T15:00:27.000Z"
+    },
+    {
+     "titulo": "Inflación en Lima se ubicó en 7,46% al cierre del 2026, la variación más alta desde mayo de 2023",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/inflacion-cerro-el-2026-con-un-crecimiento-de-746-en-lima-metropolitana-noticia/",
+     "fecha": "2027-01-01T14:27:13.000Z"
     }
    ],
    "revision": {
@@ -23,18 +29,16 @@
    }
   },
   {
-   "titulo": "Cementos Pacasmayo sale de la Bolsa de Nueva York",
-   "nota": "Cementos Pacasmayo formalizó ante la SEC su salida de la Bolsa de Nueva York. La empresa peruana decidió retirarse del mercado neoyorquino.",
-   "tema": "Bolsa y empresas",
-   "empresas": [
-    "CPAC"
-   ],
+   "titulo": "El dólar cerró el 2026 en 3,48 soles",
+   "nota": "El tipo de cambio terminó el año en 3,48 soles. Esto ocurrió tras un fuerte repunte del cobre y el mejor desempeño del sol en la región.",
+   "tema": "Dólar y BCRP",
+   "empresas": [],
    "fuentes": [
     {
-     "titulo": "Cementos Pacasmayo formaliza ante la SEC su salida de la Bolsa de Nueva York",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/empresas/cementos-pacasmayo-de-holcim-formaliza-ante-la-sec-el-proceso-para-terminar-sus-reportes-en-eeuu-noticia/",
-     "fecha": "2027-01-01T00:12:00.000Z"
+     "titulo": "El dólar cierra el 2026 en S/3,48 tras fuerte repunte del cobre y el mejor desempeño del sol en la región",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/el-dolar-cierra-el-2026-en-s348-tras-fuerte-repunte-del-cobre-y-el-mejor-desempeno-del-sol-en-la-region-l-ultimas-noticia/",
+     "fecha": "2026-12-31T21:51:19.000Z"
     }
    ],
    "revision": {
@@ -44,8 +48,8 @@
    }
   },
   {
-   "titulo": "Nuevo arancel al cobre refinado genera movimiento en los mercados",
-   "nota": "El arancel del quince por ciento al cobre refinado anunciado por Trump sacude los mercados de metales. Esta medida genera incertidumbre en el comercio internacional de este material.",
+   "titulo": "Arancel de Trump al cobre refinado sacude mercados",
+   "nota": "Estados Unidos aplicó un arancel del 15 por ciento al cobre refinado, lo que generó movimientos en los mercados internacionales de metales.",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
@@ -63,8 +67,27 @@
    }
   },
   {
+   "titulo": "Bolsa de Valores de Lima cerraría 2026 con ganancias",
+   "nota": "La Bolsa de Valores de Lima cerraría el 2026 con ganancias de hasta 14 por ciento, aunque el fenómeno El Niño marcaría el desempeño del mercado en 2027.",
+   "tema": "Bolsa y empresas",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "BVL cerraría el 2026 con ganancias de hasta 14%, pero el fenómeno El Niño marcaría el desempeño del mercado en 2027",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2027/01/01/bvl-cerraria-el-2026-con-ganancias-de-hasta-14-pero-el-fenomeno-el-nino-marcaria-el-desempeno-del-mercado-en-2027/",
+     "fecha": "2027-01-01T00:20:50.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "qwen/qwen4-35b-a3b",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
    "titulo": "Minem aprueba Plan de Transmisión Eléctrica 2027-2036",
-   "nota": "El Ministerio de Energía y Minas aprobó el Plan de Transmisión Eléctrica 2027-2036. El plan incluye 17 proyectos vinculantes para el país.",
+   "nota": "El Ministerio de Energía y Minas aprobó el Plan de Transmisión Eléctrica para el periodo 2027-2036, que incluye 17 proyectos vinculantes.",
    "tema": "Energía",
    "empresas": [],
    "fuentes": [
@@ -82,8 +105,8 @@
    }
   },
   {
-   "titulo": "Wall Street cierra el 2026 en positivo",
-   "nota": "Wall Street cerró el año 2026 en positivo en un año marcado por la guerra y la inteligencia artificial. El desempeño bursátil estadounidense mostró ganancias al finalizar el periodo.",
+   "titulo": "Wall Street cerró 2026 en positivo",
+   "nota": "Wall Street cerró el año 2026 con resultados positivos en un periodo marcado por la guerra y el avance de la inteligencia artificial.",
    "tema": "Mundo",
    "empresas": [],
    "fuentes": [
@@ -92,25 +115,6 @@
      "fuente": "El Comercio Economía",
      "url": "https://elcomercio.pe/economia/mercados/wall-street-cierra-el-2026-en-positivo-en-un-ano-marcado-por-la-guerra-y-la-ia-l-mercados-l-wall-street-l-ultimas-noticia/",
      "fecha": "2026-12-31T21:59:46.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Gobierno sube valor de la UIT para el 2027",
-   "nota": "Esta medida tiene implicancias en el sistema tributario y fiscal del país.",
-   "tema": "Economía y fiscal",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Gobierno sube valor de la UIT a S/ 5,700 para este 2027, ¿qué implica esto?",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/gobierno-sube-valor-de-la-uit-a-s-5700-para-este-2027-que-implica-esto-noticia/",
-     "fecha": "2027-01-01T02:16:00.000Z"
     }
    ],
    "revision": {
