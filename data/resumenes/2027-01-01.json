@@ -1,50 +1,19 @@
 {
- "actualizado": "2027-01-01T10:01:52.704Z",
+ "actualizado": "2027-01-01T13:02:16.415Z",
  "modelo": "nvidia/nemotron-3.5-super-vl-120b-a12b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "El dólar cerró el 2026 en S/ 3,484 impulsado por el cobre",
-   "nota": "El tipo de cambio terminó el año en S/ 3,484 tras un fuerte repunte del precio del cobre. El sol tuvo el mejor desempeño de la región durante 2026.",
-   "tema": "Dólar y BCRP",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "El dólar cierra el 2026 en S/3,48 tras fuerte repunte del cobre y el mejor desempeño del sol en la región",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/el-dolar-cierra-el-2026-en-s348-tras-fuerte-repunte-del-cobre-y-el-mejor-desempeno-del-sol-en-la-region-l-ultimas-noticia/",
-     "fecha": "2026-12-31T21:51:19.000Z"
-    },
-    {
-     "titulo": "Dólar cierra el 2026 en S/ 3.484 tras avance del precio del cobre",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-dolar-cierra-2026-s-3484-tras-avance-del-precio-del-cobre-1105781.aspx",
-     "fecha": "2026-12-31T21:00:00.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Trump impone arancel del 15 por ciento al cobre refinado",
-   "nota": "Estados Unidos anunció un arancel del 15 por ciento a las importaciones de cobre refinado. La medida sacude los mercados internacionales de metales.",
+   "titulo": "El oro cierra su peor año desde 2013",
+   "nota": "El oro cerró su peor año desde 2013 y el quinto peor de los últimos 50 años. Esta información fue reportada por Bloomberg Línea.",
    "tema": "Minería y metales",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Arancel de Trump del 15% al cobre refinado sacude los mercados de metales",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/mundo/internacional/arancel-de-trump-del-15-al-cobre-refinado-sacude-los-mercados-de-metales-noticia/",
-     "fecha": "2026-12-31T22:21:00.000Z"
-    },
-    {
-     "titulo": "Donald Trump anuncia un arancel del 15% a las importaciones de cobre",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/donald-trump-anuncia-un-arancel-del-15-a-las-importaciones-de-cobre-l-ultimas-noticia/",
-     "fecha": "2026-12-31T18:31:48.000Z"
+     "titulo": "El oro cierra su peor año desde 2013 y el quinto peor de los últimos 50 años",
+     "fuente": "Bloomberg Línea",
+     "url": "https://www.bloomberglinea.com/mercados/el-oro-se-encamina-a-registrar-su-peor-ano-desde-2013-y-el-quinto-peor-de-los-ultimos-50-anos/",
+     "fecha": "2026-12-31T22:14:55.000Z"
     }
    ],
    "revision": {
@@ -54,7 +23,8 @@
    }
   },
   {
-   "titulo": "Cementos Pacasmayo formaliza ante la SEC su salida de la Bolsa de Nueva York",
+   "titulo": "Cementos Pacasmayo sale de la Bolsa de Nueva York",
+   "nota": "Cementos Pacasmayo formalizó ante la SEC su salida de la Bolsa de Nueva York. La empresa peruana decidió retirarse del mercado neoyorquino.",
    "tema": "Bolsa y empresas",
    "empresas": [
     "CPAC"
@@ -69,21 +39,40 @@
    ],
    "revision": {
     "modelo": "qwen/qwen4-35b-a3b",
-    "ok": false,
-    "motivo": "La nota afirma que 'la compañía deja de cotizar en la bolsa de Nueva York' como hecho consumado, pero el titular de la fuente solo indica que formalizó el trámite ante la SEC; la salida aún no se ha concretado, por lo que se añade un hecho no presente en la fuente."
+    "ok": true,
+    "motivo": ""
    }
   },
   {
-   "titulo": "Perú debe acelerar 75 proyectos eléctricos por 11,394 millones de dólares",
-   "nota": "El país necesita impulsar 75 proyectos eléctricos por un monto de 11,394 millones de dólares. Esta acción permitirá fortalecer el suministro de energía en el territorio nacional.",
+   "titulo": "Nuevo arancel al cobre refinado genera movimiento en los mercados",
+   "nota": "El arancel del quince por ciento al cobre refinado anunciado por Trump sacude los mercados de metales. Esta medida genera incertidumbre en el comercio internacional de este material.",
+   "tema": "Minería y metales",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Arancel de Trump del 15% al cobre refinado sacude los mercados de metales",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/mundo/internacional/arancel-de-trump-del-15-al-cobre-refinado-sacude-los-mercados-de-metales-noticia/",
+     "fecha": "2026-12-31T22:21:00.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "qwen/qwen4-35b-a3b",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Minem aprueba Plan de Transmisión Eléctrica 2027-2036",
+   "nota": "El Ministerio de Energía y Minas aprobó el Plan de Transmisión Eléctrica 2027-2036. El plan incluye 17 proyectos vinculantes para el país.",
    "tema": "Energía",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "CCL: Perú debe acelerar 75 proyectos eléctricos por US$11.394 millones para fortalecer suministro de energía",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/ccl-peru-debe-acelerar-75-proyectos-electricos-por-us11394-millones-para-fortalecer-suministro-de-energia-l-ultimas-noticia/",
-     "fecha": "2026-12-31T20:03:59.000Z"
+     "titulo": "Minem aprueba Plan de Transmisión Eléctrica 2027-2036 con 17 proyectos vinculantes",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-minem-aprueba-plan-transmision-electrica-20272036-17-proyectos-vinculantes-1105814.aspx",
+     "fecha": "2027-01-01T03:00:00.000Z"
     }
    ],
    "revision": {
@@ -93,41 +82,35 @@
    }
   },
   {
-   "titulo": "Gobierno posterga reducción del déficit fiscal al 1 por ciento hasta 2031",
-   "nota": "El Gobierno aplazó hasta 2031 la meta de reducir el déficit fiscal al 1 por ciento. Esta decisión amplía el margen para el gasto público en los próximos años.",
+   "titulo": "Wall Street cierra el 2026 en positivo",
+   "nota": "Wall Street cerró el año 2026 en positivo en un año marcado por la guerra y la inteligencia artificial. El desempeño bursátil estadounidense mostró ganancias al finalizar el periodo.",
+   "tema": "Mundo",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Wall Street cierra el 2026 en positivo en un año marcado por la guerra y la IA",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/mercados/wall-street-cierra-el-2026-en-positivo-en-un-ano-marcado-por-la-guerra-y-la-ia-l-mercados-l-wall-street-l-ultimas-noticia/",
+     "fecha": "2026-12-31T21:59:46.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "qwen/qwen4-35b-a3b",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Gobierno sube valor de la UIT para el 2027",
+   "nota": "Esta medida tiene implicancias en el sistema tributario y fiscal del país.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "Gobierno posterga hasta 2031 la reducción del déficit fiscal al 1% y amplía margen para gastar",
-     "fuente": "La República Economía",
-     "url": "https://larepublica.pe/economia/2026/12/30/gobierno-posterga-hasta-2031-la-reduccion-del-deficit-fiscal-al-1-y-amplia-margen-para-gastar-hnews-2806170",
-     "fecha": "2026-12-31T18:38:23.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Bolsa de Valores de Lima cerraría 2026 con ganancias de hasta 14 por ciento",
-   "nota": "La BVL proyecta cerrar el año con ganancias de hasta 14 por ciento. El fenómeno El Niño marcaría el desempeño del mercado durante 2027.",
-   "tema": "Bolsa y empresas",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "BVL cerraría el 2026 con ganancias de hasta 14%, pero el fenómeno El Niño marcaría el desempeño del mercado en 2027",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2027/01/01/bvl-cerraria-el-2026-con-ganancias-de-hasta-14-pero-el-fenomeno-el-nino-marcaria-el-desempeno-del-mercado-en-2027/",
-     "fecha": "2027-01-01T00:20:50.000Z"
-    },
-    {
-     "titulo": "Bolsa de Valores de Lima cerraría 2026 con ganancias de hasta 14%",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-bolsa-valores-lima-cerraria-2026-ganancias-hasta-14-1105793.aspx",
-     "fecha": "2026-12-31T23:00:00.000Z"
+     "titulo": "Gobierno sube valor de la UIT a S/ 5,700 para este 2027, ¿qué implica esto?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/gobierno-sube-valor-de-la-uit-a-s-5700-para-este-2027-que-implica-esto-noticia/",
+     "fecha": "2027-01-01T02:16:00.000Z"
     }
    ],
    "revision": {
