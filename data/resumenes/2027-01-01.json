@@ -1,11 +1,11 @@
 {
- "actualizado": "2027-01-01T17:23:44.932Z",
+ "actualizado": "2027-01-01T20:32:08.051Z",
  "modelo": "nvidia/nemotron-3.5-super-vl-120b-a12b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Inflación cerró 2026 en 7,46 por ciento en Perú",
-   "nota": "La inflación en Perú terminó el 2026 en 7,46 por ciento, su nivel más alto desde mayo de 2023. Alimentos y transporte presionaron el bolsillo de los hogares. Lima Metropolitana registró la misma variación al cierre del año.",
+   "titulo": "Inflación cerró 2026 en 7,46 por ciento en Lima Metropolitana",
+   "nota": "La inflación en Lima Metropolitana subió 7,46 por ciento en el año 2026. Este nivel es el más alto desde mayo de 2023 y rompió los pronósticos del Banco Central de Reserva.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
@@ -40,10 +40,10 @@
      "fecha": "2027-01-01T13:41:48.000Z"
     },
     {
-     "titulo": "El Niño pasa factura al Perú: Lima Metropolitana cierra el 2026 con inflación 7,46%",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2027/01/01/el-nino-pasa-factura-al-peru-lima-metropolitana-cierra-el-2026-con-inflacion-746/",
-     "fecha": "2027-01-01T13:35:12.000Z"
+     "titulo": "INEI: Precios al consumidor de Lima Metropolitana subieron 7,46% en el año 2026",
+     "fuente": "Instituto Nacional de Estadística e Informática",
+     "url": "https://www.gob.pe/institucion/inei/noticias/1493908-inei-precios-al-consumidor-de-lima-metropolitana-subieron-7-46-en-el-ano-2026",
+     "fecha": "2027-01-01T13:00:00.000Z"
     }
    ],
    "revision": {
@@ -53,8 +53,8 @@
    }
   },
   {
-   "titulo": "Reforma previsional entra en vigor este año",
-   "nota": "Desde el primero de enero rigen nuevas reglas para las AFP y la ONP por la reforma previsional. También sube el valor de la UIT a cinco mil setecientos soles. Estas medidas afectan impuestos, CTS y jubilación.",
+   "titulo": "Reforma previsional y cambios tributarios rigen desde enero",
+   "nota": "Desde el primero de enero entran en vigor nuevas reglas para las AFP y la ONP por la reforma previsional. También sube el valor de la UIT a cinco mil setecientos soles y cambian horarios en el sector público.",
    "tema": "Economía y fiscal",
    "empresas": [
     "INTEGRC1",
@@ -95,9 +95,47 @@
    }
   },
   {
-   "titulo": "Perú aumenta su cuota en el FMI en cincuenta por ciento",
-   "nota": "Perú elevó en cincuenta por ciento su cuota en el Fondo Monetario Internacional. Esta decisión implica un cambio en la posición financiera del país ante el organismo.",
-   "tema": "Economía y fiscal",
+   "titulo": "Minem aprueba plan de transmisión eléctrica 2027-2036",
+   "nota": "El Ministerio de Energía y Minas aprobó el Plan de Transmisión Eléctrica 2027-2036. El plan incluye diecisiete proyectos vinculantes para el país.",
+   "tema": "Energía",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Minem aprueba Plan de Transmisión Eléctrica 2027-2036 con 17 proyectos vinculantes",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-minem-aprueba-plan-transmision-electrica-20272036-17-proyectos-vinculantes-1105814.aspx",
+     "fecha": "2027-01-01T03:00:00.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "qwen/qwen4-35b-a3b",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Divemotor busca 230 millones en buses y vans",
+   "nota": "La empresa prepara un taller para Quellaveco. Divemotor pretende obtener doscientos treinta millones de dólares en vehículos. El plan incluye buses y vans.",
+   "tema": "Minería y metales",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Divemotor alista taller para Quellaveco y va por US$ 230 millones en buses y vans",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/empresas/divemotor-y-su-apuesta-por-quellaveco-el-plan-para-su-negocio-de-buses-y-vans-en-2027-noticia/",
+     "fecha": "2027-01-01T10:00:00.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "qwen/qwen4-35b-a3b",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Perú aumenta su cuota en el Fondo Monetario Internacional",
+   "nota": "Perú elevó en cincuenta por ciento su cuota en el Fondo Monetario Internacional. Esta decisión implica un mayor compromiso financiero del país con el organismo.",
+   "tema": "Dólar y BCRP",
    "empresas": [],
    "fuentes": [
     {
@@ -114,62 +152,16 @@
    }
   },
   {
-   "titulo": "Bolsa de Lima cerraría 2026 con ganancias de hasta catorce por ciento",
-   "nota": "La Bolsa de Valores de Lima cerraría el 2026 con ganancias de hasta catorce por ciento. El fenómeno El Niño marcaría el desempeño del mercado en 2027.",
+   "titulo": "Exportaciones de mariscos caen seis punto seis por ciento",
+   "nota": "Las exportaciones de mariscos cayeron seis punto seis por ciento pese a que los envíos de pota crecieron cuarenta y tres punto ocho por ciento. La pota pierde valor en el mercado internacional.",
    "tema": "Bolsa y empresas",
    "empresas": [],
    "fuentes": [
     {
-     "titulo": "BVL cerraría el 2026 con ganancias de hasta 14%, pero el fenómeno El Niño marcaría el desempeño del mercado en 2027",
-     "fuente": "Infobae Perú",
-     "url": "https://www.infobae.com/peru/2027/01/01/bvl-cerraria-el-2026-con-ganancias-de-hasta-14-pero-el-fenomeno-el-nino-marcaria-el-desempeno-del-mercado-en-2027/",
-     "fecha": "2027-01-01T00:20:50.000Z"
-    },
-    {
-     "titulo": "Bolsa de Valores de Lima cerraría 2026 con ganancias de hasta 14%",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-bolsa-valores-lima-cerraria-2026-ganancias-hasta-14-1105793.aspx",
-     "fecha": "2026-12-31T23:00:00.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Cementos Pacasmayo formaliza su salida de la Bolsa de Nueva York",
-   "nota": "La empresa Cementos Pacasmayo presentó ante la SEC su retiro de la Bolsa de Nueva York. Este proceso marca el fin de su cotización en ese mercado financiero estadounidense.",
-   "tema": "Bolsa y empresas",
-   "empresas": [
-    "CPAC"
-   ],
-   "fuentes": [
-    {
-     "titulo": "Cementos Pacasmayo formaliza ante la SEC su salida de la Bolsa de Nueva York",
-     "fuente": "Gestión",
-     "url": "https://gestion.pe/economia/empresas/cementos-pacasmayo-de-holcim-formaliza-ante-la-sec-el-proceso-para-terminar-sus-reportes-en-eeuu-noticia/",
-     "fecha": "2027-01-01T00:12:00.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Minem aprueba Plan de Transmisión Eléctrica 2027-2036",
-   "nota": "El Ministerio de Energía y Minas aprobó el Plan de Transmisión Eléctrica 2027-2036. El plan incluye diecisiete proyectos vinculantes.",
-   "tema": "Energía",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Minem aprueba Plan de Transmisión Eléctrica 2027-2036 con 17 proyectos vinculantes",
-     "fuente": "Agencia Andina",
-     "url": "https://andina.pe/agencia/noticia-minem-aprueba-plan-transmision-electrica-20272036-17-proyectos-vinculantes-1105814.aspx",
-     "fecha": "2027-01-01T03:00:00.000Z"
+     "titulo": "Exportaciones de mariscos caen 6,6%: la pota pierde valor pese a que sus envíos crecen 43,8%",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/exportaciones-de-mariscos-caen-66-la-pota-pierde-valor-pese-a-que-sus-envios-crecen-438-adex-noticia/",
+     "fecha": "2027-01-01T17:12:23.000Z"
     }
    ],
    "revision": {
