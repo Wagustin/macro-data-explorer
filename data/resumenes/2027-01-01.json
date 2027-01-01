@@ -1,14 +1,32 @@
 {
- "actualizado": "2027-01-01T16:02:05.232Z",
+ "actualizado": "2027-01-01T17:23:44.932Z",
  "modelo": "nvidia/nemotron-3.5-super-vl-120b-a12b",
  "nota": "Notas redactadas por PerData Engine con ayuda de IA a partir de titulares públicos",
  "historias": [
   {
-   "titulo": "Inflación cerró 2026 en su nivel más alto desde 2022",
-   "nota": "La inflación en Perú terminó el 2026 en 7,5 por ciento, superando los pronósticos del Banco Central de Reserva. En Lima Metropolitana la variación fue de 7,46 por ciento, la más alta desde mayo de 2023.",
+   "titulo": "Inflación cerró 2026 en 7,46 por ciento en Perú",
+   "nota": "La inflación en Perú terminó el 2026 en 7,46 por ciento, su nivel más alto desde mayo de 2023. Alimentos y transporte presionaron el bolsillo de los hogares. Lima Metropolitana registró la misma variación al cierre del año.",
    "tema": "Economía y fiscal",
    "empresas": [],
    "fuentes": [
+    {
+     "titulo": "Inflación en Perú cerró el 2026 en 7,46% y alimentos y transporte presionaron el bolsillo de los hogares",
+     "fuente": "La República Economía",
+     "url": "https://larepublica.pe/economia/2027/01/01/inflacion-en-peru-cerro-el-2026-en-746-y-alimentos-y-transporte-presionaron-el-bolsillo-de-los-hogares-hnews-19120",
+     "fecha": "2027-01-01T16:55:50.000Z"
+    },
+    {
+     "titulo": "Inflación rompe barrera del 7% y toca su mayor nivel desde 2023: ¿qué productos presionaron?",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/inflacion-rompe-la-barrera-del-7-en-diciembre-2026-y-sube-a-su-mayor-nivel-desde-2023-golpe-al-poder-adquisitivo-de-los-hogares-noticia/",
+     "fecha": "2027-01-01T16:34:00.000Z"
+    },
+    {
+     "titulo": "Inflación en Lima se ubicó en 7,46% al cierre del 2026, la variación más alta desde mayo de 2023",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/inflacion-cerro-el-2026-con-un-crecimiento-de-746-en-lima-metropolitana-noticia/",
+     "fecha": "2027-01-01T16:11:39.000Z"
+    },
     {
      "titulo": "La inflación en Perú terminó el 2026 en 7,5% y rompió los pronósticos del BCR: Es su nivel más alto en un cierre de año desde el 2022",
      "fuente": "RPP Noticias",
@@ -16,10 +34,16 @@
      "fecha": "2027-01-01T15:00:27.000Z"
     },
     {
-     "titulo": "Inflación en Lima se ubicó en 7,46% al cierre del 2026, la variación más alta desde mayo de 2023",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/inflacion-cerro-el-2026-con-un-crecimiento-de-746-en-lima-metropolitana-noticia/",
-     "fecha": "2027-01-01T14:27:13.000Z"
+     "titulo": "INEI: Inflación en Lima Metropolitana subió 7.46% en 2026",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-inei-inflacion-lima-metropolitana-subio-746-2026-1105831.aspx",
+     "fecha": "2027-01-01T13:41:48.000Z"
+    },
+    {
+     "titulo": "El Niño pasa factura al Perú: Lima Metropolitana cierra el 2026 con inflación 7,46%",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2027/01/01/el-nino-pasa-factura-al-peru-lima-metropolitana-cierra-el-2026-con-inflacion-746/",
+     "fecha": "2027-01-01T13:35:12.000Z"
     }
    ],
    "revision": {
@@ -29,35 +53,39 @@
    }
   },
   {
-   "titulo": "El dólar cerró el 2026 en 3,48 soles",
-   "nota": "El tipo de cambio terminó el año en 3,48 soles. Esto ocurrió tras un fuerte repunte del cobre y el mejor desempeño del sol en la región.",
-   "tema": "Dólar y BCRP",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "El dólar cierra el 2026 en S/3,48 tras fuerte repunte del cobre y el mejor desempeño del sol en la región",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/peru/el-dolar-cierra-el-2026-en-s348-tras-fuerte-repunte-del-cobre-y-el-mejor-desempeno-del-sol-en-la-region-l-ultimas-noticia/",
-     "fecha": "2026-12-31T21:51:19.000Z"
-    }
+   "titulo": "Reforma previsional entra en vigor este año",
+   "nota": "Desde el primero de enero rigen nuevas reglas para las AFP y la ONP por la reforma previsional. También sube el valor de la UIT a cinco mil setecientos soles. Estas medidas afectan impuestos, CTS y jubilación.",
+   "tema": "Economía y fiscal",
+   "empresas": [
+    "INTEGRC1",
+    "HABITAC1",
+    "PRIMAC1",
+    "PROFUTC1"
    ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Arancel de Trump al cobre refinado sacude mercados",
-   "nota": "Estados Unidos aplicó un arancel del 15 por ciento al cobre refinado, lo que generó movimientos en los mercados internacionales de metales.",
-   "tema": "Minería y metales",
-   "empresas": [],
    "fuentes": [
     {
-     "titulo": "Arancel de Trump del 15% al cobre refinado sacude los mercados de metales",
+     "titulo": "Desde hoy 1 de enero, esto es todo lo que cambia en las AFP y ONP por la reforma previsional",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2027/01/01/desde-hoy-1-de-enero-esto-es-todo-lo-que-cambia-en-las-afp-y-onp-por-la-reforma-previsional/",
+     "fecha": "2027-01-01T16:42:09.000Z"
+    },
+    {
+     "titulo": "Desde hoy sube valor de la UIT a S/ 5,700, ¿qué implica esto?",
      "fuente": "Gestión",
-     "url": "https://gestion.pe/mundo/internacional/arancel-de-trump-del-15-al-cobre-refinado-sacude-los-mercados-de-metales-noticia/",
-     "fecha": "2026-12-31T22:21:00.000Z"
+     "url": "https://gestion.pe/economia/gobierno-sube-valor-de-la-uit-a-s-5700-para-este-2027-que-implica-esto-noticia/",
+     "fecha": "2027-01-01T15:46:12.000Z"
+    },
+    {
+     "titulo": "Perú inicia el 2027 con nuevas reglas: sube la UIT, cambian los horarios en el sector público y hay modificaciones en impuestos, CTS y jubilación",
+     "fuente": "Infobae Perú",
+     "url": "https://www.infobae.com/peru/2027/01/01/peru-inicia-el-2027-con-nuevas-reglas-sube-la-uit-cambian-los-horarios-en-el-sector-publico-y-hay-modificaciones-en-impuestos-cts-y-jubilacion/",
+     "fecha": "2027-01-01T15:40:30.000Z"
+    },
+    {
+     "titulo": "Desde hoy rige la reforma previsional: conoce aquí las principales medidas",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-desde-hoy-rige-reforma-previsional-conoce-aqui-las-principales-medidas-1043681.aspx",
+     "fecha": "2027-01-01T13:25:23.000Z"
     }
    ],
    "revision": {
@@ -67,8 +95,27 @@
    }
   },
   {
-   "titulo": "Bolsa de Valores de Lima cerraría 2026 con ganancias",
-   "nota": "La Bolsa de Valores de Lima cerraría el 2026 con ganancias de hasta 14 por ciento, aunque el fenómeno El Niño marcaría el desempeño del mercado en 2027.",
+   "titulo": "Perú aumenta su cuota en el FMI en cincuenta por ciento",
+   "nota": "Perú elevó en cincuenta por ciento su cuota en el Fondo Monetario Internacional. Esta decisión implica un cambio en la posición financiera del país ante el organismo.",
+   "tema": "Economía y fiscal",
+   "empresas": [],
+   "fuentes": [
+    {
+     "titulo": "Perú eleva en 50% su cuota en el FMI: ¿a cuánto asciende ahora y qué implica para el país?",
+     "fuente": "El Comercio Economía",
+     "url": "https://elcomercio.pe/economia/peru/peru-eleva-en-50-su-cuota-en-el-fmi-a-cuanto-asciende-ahora-y-que-implica-para-el-pais-bcr-mef-noticia/",
+     "fecha": "2027-01-01T16:07:50.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "qwen/qwen4-35b-a3b",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Bolsa de Lima cerraría 2026 con ganancias de hasta catorce por ciento",
+   "nota": "La Bolsa de Valores de Lima cerraría el 2026 con ganancias de hasta catorce por ciento. El fenómeno El Niño marcaría el desempeño del mercado en 2027.",
    "tema": "Bolsa y empresas",
    "empresas": [],
    "fuentes": [
@@ -77,6 +124,33 @@
      "fuente": "Infobae Perú",
      "url": "https://www.infobae.com/peru/2027/01/01/bvl-cerraria-el-2026-con-ganancias-de-hasta-14-pero-el-fenomeno-el-nino-marcaria-el-desempeno-del-mercado-en-2027/",
      "fecha": "2027-01-01T00:20:50.000Z"
+    },
+    {
+     "titulo": "Bolsa de Valores de Lima cerraría 2026 con ganancias de hasta 14%",
+     "fuente": "Agencia Andina",
+     "url": "https://andina.pe/agencia/noticia-bolsa-valores-lima-cerraria-2026-ganancias-hasta-14-1105793.aspx",
+     "fecha": "2026-12-31T23:00:00.000Z"
+    }
+   ],
+   "revision": {
+    "modelo": "qwen/qwen4-35b-a3b",
+    "ok": true,
+    "motivo": ""
+   }
+  },
+  {
+   "titulo": "Cementos Pacasmayo formaliza su salida de la Bolsa de Nueva York",
+   "nota": "La empresa Cementos Pacasmayo presentó ante la SEC su retiro de la Bolsa de Nueva York. Este proceso marca el fin de su cotización en ese mercado financiero estadounidense.",
+   "tema": "Bolsa y empresas",
+   "empresas": [
+    "CPAC"
+   ],
+   "fuentes": [
+    {
+     "titulo": "Cementos Pacasmayo formaliza ante la SEC su salida de la Bolsa de Nueva York",
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/economia/empresas/cementos-pacasmayo-de-holcim-formaliza-ante-la-sec-el-proceso-para-terminar-sus-reportes-en-eeuu-noticia/",
+     "fecha": "2027-01-01T00:12:00.000Z"
     }
    ],
    "revision": {
@@ -87,7 +161,7 @@
   },
   {
    "titulo": "Minem aprueba Plan de Transmisión Eléctrica 2027-2036",
-   "nota": "El Ministerio de Energía y Minas aprobó el Plan de Transmisión Eléctrica para el periodo 2027-2036, que incluye 17 proyectos vinculantes.",
+   "nota": "El Ministerio de Energía y Minas aprobó el Plan de Transmisión Eléctrica 2027-2036. El plan incluye diecisiete proyectos vinculantes.",
    "tema": "Energía",
    "empresas": [],
    "fuentes": [
@@ -96,25 +170,6 @@
      "fuente": "Agencia Andina",
      "url": "https://andina.pe/agencia/noticia-minem-aprueba-plan-transmision-electrica-20272036-17-proyectos-vinculantes-1105814.aspx",
      "fecha": "2027-01-01T03:00:00.000Z"
-    }
-   ],
-   "revision": {
-    "modelo": "qwen/qwen4-35b-a3b",
-    "ok": true,
-    "motivo": ""
-   }
-  },
-  {
-   "titulo": "Wall Street cerró 2026 en positivo",
-   "nota": "Wall Street cerró el año 2026 con resultados positivos en un periodo marcado por la guerra y el avance de la inteligencia artificial.",
-   "tema": "Mundo",
-   "empresas": [],
-   "fuentes": [
-    {
-     "titulo": "Wall Street cierra el 2026 en positivo en un año marcado por la guerra y la IA",
-     "fuente": "El Comercio Economía",
-     "url": "https://elcomercio.pe/economia/mercados/wall-street-cierra-el-2026-en-positivo-en-un-ano-marcado-por-la-guerra-y-la-ia-l-mercados-l-wall-street-l-ultimas-noticia/",
-     "fecha": "2026-12-31T21:59:46.000Z"
     }
    ],
    "revision": {

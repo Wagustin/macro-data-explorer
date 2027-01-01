@@ -1,52 +1,59 @@
 # Sombra de clasificación de noticias
 
-Generado 2027-01-01 16:01 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
+Generado 2027-01-01 17:23 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
 Acuerdo con producción, no precisión: producción no es la verdad. Para decidir, revisar a mano una muestra de los desacuerdos.
 
 ## Últimos 7 días
 
-Titulares comparados: 527. Corridas: 67 (preguntas 848, fallos 321). Latencia mediana 113 ms, p90 243 ms.
+Titulares comparados: 537. Corridas: 67 (preguntas 850, fallos 313). Latencia mediana 114 ms, p90 250 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 227/527 (43 %) | 169/360 (47 %) | 3 | 164 | 182 | 178 |
-| tema | 364/473 (77 %) | 343/427 (80 %) | 5 | 41 | 70 | 357 |
-| sentimiento | 368/473 (78 %) | 332/409 (81 %) | 1 | 63 | 78 | 331 |
-| relevante sí/no | 490/527 (93 %) | | | | | |
+| relevancia | 231/537 (43 %) | 172/364 (47 %) | 3 | 170 | 184 | 180 |
+| tema | 370/483 (77 %) | 349/437 (80 %) | 5 | 41 | 72 | 365 |
+| sentimiento | 375/483 (78 %) | 336/414 (81 %) | 1 | 68 | 78 | 336 |
+| relevante sí/no | 500/537 (93 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
-| ALTA | 16 | 28 | 88 | 1 |
-| MEDIA | 0 | 24 | 138 | 0 |
-| BAJA | 0 | 9 | 144 | 16 |
+| ALTA | 16 | 29 | 91 | 1 |
+| MEDIA | 0 | 24 | 140 | 0 |
+| BAJA | 0 | 9 | 148 | 16 |
 | NINGUNA | 1 | 0 | 19 | 43 |
 
 ## Desde el inicio
 
-Titulares comparados: 984. Corridas: 148 (preguntas 1769, fallos 785). Latencia mediana 113 ms, p90 233 ms.
+Titulares comparados: 994. Corridas: 149 (preguntas 1779, fallos 785). Latencia mediana 113 ms, p90 237 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 371/984 (38 %) | 277/677 (41 %) | 10 | 297 | 330 | 347 |
-| tema | 624/870 (72 %) | 588/778 (76 %) | 9 | 83 | 132 | 646 |
-| sentimiento | 612/870 (70 %) | 533/728 (73 %) | 2 | 140 | 155 | 573 |
-| relevante sí/no | 897/984 (91 %) | | | | | |
+| relevancia | 375/994 (38 %) | 280/681 (41 %) | 10 | 303 | 332 | 349 |
+| tema | 630/880 (72 %) | 594/788 (75 %) | 9 | 83 | 134 | 654 |
+| sentimiento | 619/880 (70 %) | 537/733 (73 %) | 2 | 145 | 155 | 578 |
+| relevante sí/no | 907/994 (91 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
-| ALTA | 24 | 57 | 212 | 6 |
-| MEDIA | 2 | 35 | 237 | 3 |
-| BAJA | 0 | 18 | 236 | 21 |
+| ALTA | 24 | 58 | 215 | 6 |
+| MEDIA | 2 | 35 | 239 | 3 |
+| BAJA | 0 | 18 | 240 | 21 |
 | NINGUNA | 1 | 1 | 55 | 76 |
 
 ## Desacuerdos recientes (máx. 25)
 
 | Fecha | Titular | Producción (rel / tema / sent.) | Sombra (rel / tema / sent.) | Confianza |
 |---|---|---|---|---|
+| 2027-01-01 | Inversión pública: Perú dejó S/ 12,126 millones para proyectos sin ejecutar, ¿quién quedó… | ALTA / Economía y fiscal / NEGATIVO | BAJA / Economía y fiscal / NEUTRO | 0.87 / 1.00 / 0.58 |
+| 2027-01-01 | Calor en el aeropuerto Jorge Chávez: Ositrán endurece supervisión del sistema de climatiz… | BAJA / Economía y fiscal / NEUTRO | BAJA / Energía / NEUTRO | 0.81 / 0.92 / 0.99 |
+| 2027-01-01 | Perú eleva en 50% su cuota en el FMI: ¿a cuánto asciende ahora y qué implica para el país? | ALTA / Mundo / POSITIVO | BAJA / Economía y fiscal / NEUTRO | 0.75 / 1.00 / 0.99 |
+| 2027-01-01 | Desde hoy 1 de enero, esto es todo lo que cambia en las AFP y ONP por la reforma previsio… | ALTA / Economía y fiscal / NEUTRO | MEDIA / Economía y fiscal / NEUTRO | 0.65 / 1.00 / 1.00 |
+| 2027-01-01 | Exportaciones de mariscos caen 6,6%: la pota pierde valor pese a que sus envíos crecen 43… | MEDIA / Minería y metales / NEGATIVO | BAJA / Economía y fiscal / NEUTRO | 0.65 / 0.99 / 0.65 |
+| 2027-01-01 | Inflación en Perú cerró el 2026 en 7,46% y alimentos y transporte presionaron el bolsillo… | ALTA / Economía y fiscal / NEGATIVO | BAJA / Economía y fiscal / NEGATIVO | 0.57 / 1.00 / 0.70 |
+| 2027-01-01 | Moody's: El Niño pondrá a prueba la resiliencia de agroexportadores de palta en el 2027 | MEDIA / Mundo / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.64 / 0.96 / 0.75 |
 | 2027-01-01 | Bonos del Fondo Mivivienda aumentarán en 2027 con nuevo valor de la UIT | MEDIA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.77 / 1.00 / 0.98 |
 | 2027-01-01 | Desde hoy rige la reforma previsional: conoce aquí las principales medidas | ALTA / Economía y fiscal / NEUTRO | MEDIA / Economía y fiscal / NEUTRO | 0.61 / 1.00 / 1.00 |
 | 2027-01-01 | El Niño pasa factura al Perú: Lima Metropolitana cierra el 2026 con inflación 7,46% | ALTA / Economía y fiscal / NEGATIVO | BAJA / Economía y fiscal / NEGATIVO | 0.86 / 1.00 / 0.99 |
@@ -65,10 +72,3 @@ Relevancia (filas: producción; columnas: sombra)
 | 2027-01-01 | Medicinas y días sin trabajar: ¿cuánto le cuesta a una familia enfermarse de dengue? | BAJA / Economía y fiscal / NEGATIVO | BAJA / Economía y fiscal / NEUTRO | 0.98 / 1.00 / 0.99 |
 | 2027-01-01 | 7 claves que marcarán el rumbo de la economía peruana en 2027 | ALTA / Economía y fiscal / NEUTRO | MEDIA / Economía y fiscal / NEUTRO | 0.56 / 1.00 / 1.00 |
 | 2027-01-01 | Covisol y nuevas obras en Autopista del Sol: S/ 29.7 millones por ejecutar, ¿qué cambiará? | BAJA / Bolsa y empresas / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.68 / 0.98 / 0.97 |
-| 2027-01-01 | Servicios es el protagonista: sector llega a 2.4 millones de empleos, ¿qué rubro destacó? | MEDIA / Economía y fiscal / POSITIVO | BAJA / Economía y fiscal / POSITIVO | 0.97 / 1.00 / 0.80 |
-| 2027-01-01 | Civa proyecta crecer 15% este 2027 y evalúa nuevas rutas pese al impacto de El Niño | MEDIA / Bolsa y empresas / POSITIVO | MEDIA / Bolsa y empresas / NEUTRO | 0.67 / 0.97 / 0.59 |
-| 2027-01-01 | Precio del dólar Perú y tipo de cambio hoy 01 de enero del 2027 | ALTA / Dólar y BCRP / NEUTRO | BAJA / Dólar y BCRP / NEUTRO | 0.81 / 0.99 / 1.00 |
-| 2027-01-01 | Argentina: dólar blue hoy a cuánto cotiza este viernes 01 de enero | MEDIA / Dólar y BCRP / NEUTRO | BAJA / Dólar y BCRP / NEUTRO | 0.99 / 0.92 / 1.00 |
-| 2027-01-01 | Hugo Perea, economista jefe para Perú del BBVA Research: “Anticipamos solo un ajuste del … | ALTA / Dólar y BCRP / NEUTRO | BAJA / Dólar y BCRP / NEUTRO | 0.94 / 0.52 / 1.00 |
-| 2027-01-01 | En su primera misa del 2027, el papa León XIV pide desarmar la tecnología y prevenir los … | BAJA / Mundo / NEUTRO | NINGUNA / Mundo / NEUTRO | 0.89 / 1.00 / 1.00 |
-| 2027-01-01 | Pistas regionales | NINGUNA / - / - | BAJA / Economía y fiscal / NEUTRO | 0.96 / 1.00 / 1.00 |
