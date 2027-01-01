@@ -1,5 +1,5 @@
 {
-  "actualizado": "2027-01-01T05:31:32.048Z",
+  "actualizado": "2027-01-01T06:52:10.517Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -48,8 +48,8 @@
     },
     "semana_economica": {
       "nombre": "Semana Económica",
-      "ok": false,
-      "items": 0
+      "ok": true,
+      "items": 15
     },
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
@@ -63,6 +63,15 @@
     }
   },
   "noticias": [
+    {
+      "id": "gestion-06aa25ee76",
+      "titulo": "¿Un giro para las mypes? Gobierno alista nuevo régimen laboral para este grupo",
+      "url": "https://gestion.pe/economia/management-empleo/gobierno-de-keiko-fujimori-alista-nuevo-regimen-laboral-para-las-mypes-lo-que-adelanta-juan-sheput-ministro-de-trabajo-noticia/",
+      "fuente": "Gestión",
+      "fecha_iso": "2027-01-01T06:00:00.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
     {
       "id": "la_republica-204e1f5093",
       "titulo": "Precio del dólar hoy en Perú, viernes 1 de enero: revisa el tipo de cambio en bancos y casas de cambio",
@@ -217,15 +226,6 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-41b5c67bf9",
-      "titulo": "Gobierno pone en la mira 58 feriados regionales: ¿qué cambios prepara el MTPE?",
-      "url": "https://gestion.pe/economia/management-empleo/feriados-gobierno-de-keiko-fujimori-pone-en-la-mira-a-los-58-dias-regionales-que-cambios-prepara-el-mtpe-esto-dice-el-ministro-juan-sheput-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2027-01-01T01:15:00.000Z",
-      "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
       "id": "gestion-606cb1a1e1",
       "titulo": "PedidosYa y una logística a prueba ante El Niño: medidas y nuevos proveedores",
       "url": "https://gestion.pe/economia/empresas/pedidosya-ve-potencial-para-duplicar-negocio-de-supermercados-e-impulsa-crecimiento-en-periferias-de-lima-y-provincias-noticia/",
@@ -235,12 +235,12 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-06aa25ee76",
-      "titulo": "¿Un giro para las mypes? Gobierno alista nuevo régimen laboral para este grupo",
-      "url": "https://gestion.pe/economia/management-empleo/gobierno-de-keiko-fujimori-alista-nuevo-regimen-laboral-para-las-mypes-lo-que-adelanta-juan-sheput-ministro-de-trabajo-noticia/",
+      "id": "gestion-41b5c67bf9",
+      "titulo": "Gobierno pone en la mira 58 feriados regionales: ¿qué cambios prepara el MTPE?",
+      "url": "https://gestion.pe/economia/management-empleo/feriados-gobierno-de-keiko-fujimori-pone-en-la-mira-a-los-58-dias-regionales-que-cambios-prepara-el-mtpe-esto-dice-el-ministro-juan-sheput-noticia/",
       "fuente": "Gestión",
-      "fecha_iso": "2027-01-01T01:10:00.000Z",
-      "categoria": "Economía y fiscal",
+      "fecha_iso": "2027-01-01T01:15:00.000Z",
+      "categoria": "Otros",
       "semaforo": "AMARILLO"
     },
     {
@@ -586,6 +586,15 @@
       "semaforo": "AMARILLO"
     },
     {
+      "id": "semana_economica-8ca2d914c3",
+      "titulo": "Donald Trump prohíbe el ingreso de vehículos chinos a Estados Unidos hasta 2042: Pekín advierte posibles represalias",
+      "url": "https://www.semanaeconomica.com/economia-finanzas/economia-internacional/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-12-31T21:21:21.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "el_comercio-dfae54e1fa",
       "titulo": "Observatorio de precios de alimentos: consulta cuánto cuesta hoy la canasta básica en Lima",
       "url": "https://elcomercio.pe/ecdata/mercado-mayorista-canasta-basica-observatorio-de-precios-de-alimentos-mef-midagri-keiko-fujimori-noticia/",
@@ -727,6 +736,15 @@
       "fuente": "Gestión",
       "fecha_iso": "2026-12-31T19:09:41.000Z",
       "categoria": "Dólar y BCRP",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "semana_economica-47c7f782d5",
+      "titulo": "FEN afecta más de 50.000 hectáreas y amenaza con reducir 30% los envíos agrícolas: mango, uva y palta entre los más golpeados",
+      "url": "https://www.semanaeconomica.com/sectores-empresas/agropecuario/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2026-12-31T18:44:02.000Z",
+      "categoria": "Otros",
       "semaforo": "AMARILLO"
     },
     {
@@ -1015,33 +1033,6 @@
       "fuente": "El Comercio Economía",
       "fecha_iso": "2026-12-31T15:22:07.000Z",
       "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "andina-1ada0161f8",
-      "titulo": "Ministerio de Agricultura inscribió 21,500 títulos rurales durante este 2026",
-      "url": "https://andina.pe/agencia/noticia-ministerio-agricultura-inscribio-21500-titulos-rurales-durante-este-2026-1105710.aspx",
-      "fuente": "Agencia Andina",
-      "fecha_iso": "2026-12-31T15:09:14.000Z",
-      "categoria": "Otros",
-      "semaforo": "VERDE"
-    },
-    {
-      "id": "gestion-9de07a0e65",
-      "titulo": "El Niño pondrá a prueba la resiliencia financiera de agroexportadores de palta en 2027",
-      "url": "https://gestion.pe/economia/el-nino-pondra-a-prueba-la-resiliencia-financiera-de-agroexportadores-de-palta-en-2027-segun-moodys-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-31T15:05:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-20cc5924fb",
-      "titulo": "SKY Airline abre ruta Lima-Río y competirá con Latam: apunta a 22,000 pasajeros",
-      "url": "https://gestion.pe/economia/empresas/sky-airline-aerolinea-chilena-low-cost-abre-ruta-lima-rio-y-proyecta-transportar-22000-pasajeros-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2026-12-31T14:54:25.000Z",
-      "categoria": "Otros",
       "semaforo": "AMARILLO"
     }
   ]
