@@ -1,52 +1,57 @@
 # Sombra de clasificación de noticias
 
-Generado 2027-01-02 12:01 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
+Generado 2027-01-02 13:41 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
 Acuerdo con producción, no precisión: producción no es la verdad. Para decidir, revisar a mano una muestra de los desacuerdos.
 
 ## Últimos 7 días
 
-Titulares comparados: 599. Corridas: 66 (preguntas 858, fallos 259). Latencia mediana 115 ms, p90 612 ms.
+Titulares comparados: 607. Corridas: 66 (preguntas 861, fallos 254). Latencia mediana 115 ms, p90 819 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 256/599 (43 %) | 191/400 (48 %) | 5 | 194 | 202 | 198 |
-| tema | 422/545 (77 %) | 399/495 (81 %) | 5 | 45 | 80 | 415 |
-| sentimiento | 425/545 (78 %) | 381/463 (82 %) | 1 | 81 | 89 | 374 |
-| relevante sí/no | 557/599 (93 %) | | | | | |
+| relevancia | 259/607 (43 %) | 193/405 (48 %) | 6 | 196 | 205 | 200 |
+| tema | 429/553 (78 %) | 406/502 (81 %) | 5 | 46 | 80 | 422 |
+| sentimiento | 431/553 (78 %) | 387/471 (82 %) | 1 | 81 | 91 | 380 |
+| relevante sí/no | 565/607 (93 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
-| ALTA | 16 | 39 | 101 | 1 |
-| MEDIA | 0 | 26 | 151 | 0 |
-| BAJA | 0 | 10 | 171 | 21 |
+| ALTA | 16 | 40 | 104 | 1 |
+| MEDIA | 0 | 27 | 152 | 0 |
+| BAJA | 0 | 10 | 173 | 21 |
 | NINGUNA | 1 | 0 | 19 | 43 |
 
 ## Desde el inicio
 
-Titulares comparados: 1056. Corridas: 155 (preguntas 1843, fallos 787). Latencia mediana 114 ms, p90 271 ms.
+Titulares comparados: 1064. Corridas: 156 (preguntas 1854, fallos 790). Latencia mediana 114 ms, p90 278 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 400/1056 (38 %) | 299/717 (42 %) | 12 | 327 | 350 | 367 |
-| tema | 682/942 (72 %) | 644/846 (76 %) | 9 | 87 | 142 | 704 |
-| sentimiento | 669/942 (71 %) | 582/782 (74 %) | 2 | 158 | 166 | 616 |
-| relevante sí/no | 964/1056 (91 %) | | | | | |
+| relevancia | 403/1064 (38 %) | 301/722 (42 %) | 13 | 329 | 353 | 369 |
+| tema | 689/950 (73 %) | 651/853 (76 %) | 9 | 88 | 142 | 711 |
+| sentimiento | 675/950 (71 %) | 588/790 (74 %) | 2 | 158 | 168 | 622 |
+| relevante sí/no | 972/1064 (91 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
-| ALTA | 24 | 68 | 225 | 6 |
-| MEDIA | 2 | 37 | 250 | 3 |
-| BAJA | 0 | 19 | 263 | 26 |
+| ALTA | 24 | 69 | 228 | 6 |
+| MEDIA | 2 | 38 | 251 | 3 |
+| BAJA | 0 | 19 | 265 | 26 |
 | NINGUNA | 1 | 1 | 55 | 76 |
 
 ## Desacuerdos recientes (máx. 25)
 
 | Fecha | Titular | Producción (rel / tema / sent.) | Sombra (rel / tema / sent.) | Confianza |
 |---|---|---|---|---|
+| 2027-01-02 | Chavimochic, una oportunidad para el Perú | MEDIA / Economía y fiscal / POSITIVO | BAJA / Energía / POSITIVO | 0.52 / 0.55 / 0.90 |
+| 2027-01-02 | ¿Cuánto crecerá la economía peruana en el quinquenio? Miremos más allá de los próximos 12… | ALTA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.94 / 1.00 / 1.00 |
+| 2027-01-02 | Irán responde con ataques en todo el Golfo tras una nueva ola de bombardeos de EE.UU. e I… | ALTA / Mundo / NEGATIVO | MEDIA / Mundo / NEUTRO | 0.93 / 1.00 / 0.87 |
+| 2027-01-02 | Inversión pública: OCDE identifica margen de mejora de hasta 40% en su eficiencia | ALTA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEUTRO | 0.99 / 0.99 / 1.00 |
+| 2027-01-02 | Al menos 97 muertos en los ataques de EE.UU. e Israel contra Irán, según el balance ofici… | ALTA / Mundo / NEGATIVO | BAJA / Mundo / NEUTRO | 0.73 / 1.00 / 0.98 |
 | 2027-01-02 | Precio del dólar hoy en Perú, sábado 2 de enero: revisa el tipo de cambio en bancos y cas… | ALTA / Dólar y BCRP / NEUTRO | BAJA / Dólar y BCRP / NEUTRO | 0.85 / 1.00 / 1.00 |
 | 2027-01-02 | Inmobiliaria chilena invertiría hasta US$ 250 millones en Lima con cinco proyectos multif… | MEDIA / Bolsa y empresas / POSITIVO | BAJA / Bolsa y empresas / POSITIVO | 0.53 / 0.88 / 0.95 |
 | 2027-01-02 | Backus frente a empresario: la disputa por Oktoberfest que llegó a Indecopi, ¿quién ganó? | BAJA / Bolsa y empresas / NEUTRO | NINGUNA / Bolsa y empresas / NEUTRO | 0.57 / 0.99 / 1.00 |
@@ -67,8 +72,3 @@ Relevancia (filas: producción; columnas: sombra)
 | 2027-01-02 | Media Luna Roja dice que ataques de EE. UU. e Israel alcanzan 27 provincias iraníes y dej… | ALTA / Mundo / NEUTRO | BAJA / Mundo / NEUTRO | 0.81 / 1.00 / 0.99 |
 | 2027-01-02 | EE. UU. e Israel lanzan nuevos ataques a gran escala contra Irán | ALTA / Mundo / NEGATIVO | MEDIA / Mundo / NEUTRO | 0.59 / 1.00 / 0.52 |
 | 2027-01-02 | Israel informa de una operación conjunta contra Irán para frenar su programa nuclear | ALTA / Mundo / NEUTRO | BAJA / Mundo / NEUTRO | 0.70 / 0.99 / 0.99 |
-| 2027-01-02 | Ventas del comercio minorista en Perú crecieron 10,5% en 2026 y superaron los S/ 58.000 m… | MEDIA / Economía y fiscal / POSITIVO | BAJA / Economía y fiscal / POSITIVO | 0.74 / 1.00 / 0.98 |
-| 2027-01-02 | Estados Unidos e Israel lanzan nuevos ataques aéreos contra Irán | ALTA / Mundo / NEGATIVO | MEDIA / Mundo / NEUTRO | 0.58 / 1.00 / 0.70 |
-| 2027-01-02 | Trump confirmó ataques con drones, cazas y misiles contra Irán | ALTA / Mundo / NEGATIVO | MEDIA / Mundo / NEUTRO | 0.68 / 1.00 / 0.56 |
-| 2027-01-02 | Perú tardaría hasta 2031 en recuperar la llegada de turistas extranjeros previa a la pand… | BAJA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEGATIVO | 0.82 / 1.00 / 0.92 |
-| 2027-01-02 | Israel cancela actividades no esenciales el sábado por los lanzamientos de misiles iraníes | MEDIA / Mundo / NEUTRO | BAJA / Mundo / NEUTRO | 0.87 / 1.00 / 1.00 |
