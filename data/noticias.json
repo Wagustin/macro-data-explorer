@@ -1,5 +1,5 @@
 {
-  "actualizado": "2027-01-02T05:31:30.647Z",
+  "actualizado": "2027-01-02T06:09:11.938Z",
   "fuentes": {
     "andina": {
       "nombre": "Agencia Andina",
@@ -34,7 +34,7 @@
     "rpp": {
       "nombre": "RPP Noticias",
       "ok": true,
-      "items": 16
+      "items": 19
     },
     "la_republica": {
       "nombre": "La República Economía",
@@ -48,8 +48,8 @@
     },
     "semana_economica": {
       "nombre": "Semana Económica",
-      "ok": false,
-      "items": 0
+      "ok": true,
+      "items": 15
     },
     "bloomberg_linea": {
       "nombre": "Bloomberg Línea",
@@ -63,6 +63,33 @@
     }
   },
   "noticias": [
+    {
+      "id": "rpp-5269f224ca",
+      "titulo": "Israel lanza una nueva oleada de ataques contra misiles y sistemas de defensa de Irán",
+      "url": "https://rpp.pe/mundo/actualidad/israel-lanza-una-nueva-oleada-de-ataques-contra-misiles-y-sistemas-de-defensa-de-iran-noticia-1725352",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2027-01-02T05:48:42.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-404b686b48",
+      "titulo": "Australia y Nueva Zelanda expresan su \"preocupación\" por el reinicio del conflicto en Irán",
+      "url": "https://rpp.pe/mundo/medio-oriente/australia-y-nueva-zelanda-expresan-su-preocupacion-por-el-reinicio-del-conflicto-en-iran-noticia-1725353",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2027-01-02T05:46:47.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
+    {
+      "id": "rpp-98b02b79cc",
+      "titulo": "EE. UU. e Israel atacan de nuevo a Irán, que responde con represalias en Oriente Medio",
+      "url": "https://rpp.pe/mundo/actualidad/ee-uu-e-israel-atacan-de-nuevo-a-iran-que-responde-con-represalias-en-oriente-medio-noticia-1725351",
+      "fuente": "RPP Noticias",
+      "fecha_iso": "2027-01-02T05:36:19.000Z",
+      "categoria": "Mundo",
+      "semaforo": "AMARILLO"
+    },
     {
       "id": "rpp-3abf98286a",
       "titulo": "Media Luna Roja dice que ataques de EE. UU. e Israel alcanzan 27 provincias iraníes y dejan 10 muertos",
@@ -586,6 +613,15 @@
       "semaforo": "AMARILLO"
     },
     {
+      "id": "semana_economica-15e78d237e",
+      "titulo": "Inflación anual cierra en 7.46%: transporte y alimentos impulsaron las alzas",
+      "url": "https://www.semanaeconomica.com/economia-finanzas/politica-monetaria/",
+      "fuente": "Semana Económica",
+      "fecha_iso": "2027-01-01T16:51:26.000Z",
+      "categoria": "Economía y fiscal",
+      "semaforo": "AMARILLO"
+    },
+    {
       "id": "el_comercio-446b05a3c9",
       "titulo": "BCR pone en circulación monedas de plata de la XIV serie Iberoamericana",
       "url": "https://elcomercio.pe/economia/peru/bcr-pone-en-circulacion-monedas-de-plata-de-la-xiv-serie-iberoamericana-l-ultimas-noticia/",
@@ -667,18 +703,18 @@
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-4973edb367",
-      "titulo": "¿Trabajas en turismo? Mincetur busca activar un registro de beneficiarios del sector",
-      "url": "https://gestion.pe/economia/turismo-en-peru-mincetur-busca-activar-el-registro-de-beneficiarios-del-sector-que-requisitos-se-plantean-noticia/",
+      "id": "gestion-21de648504",
+      "titulo": "Servicios es el protagonista: sector llega a 2.4 millones de empleos, ¿qué rubro destacó?",
+      "url": "https://gestion.pe/economia/servicios-es-protagonista-en-empleo-formal-sector-llega-a-24-millones-de-empleos-que-rubro-destaco-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2027-01-01T16:27:00.000Z",
       "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     },
     {
-      "id": "gestion-21de648504",
-      "titulo": "Servicios es el protagonista: sector llega a 2.4 millones de empleos, ¿qué rubro destacó?",
-      "url": "https://gestion.pe/economia/servicios-es-protagonista-en-empleo-formal-sector-llega-a-24-millones-de-empleos-que-rubro-destaco-noticia/",
+      "id": "gestion-4973edb367",
+      "titulo": "¿Trabajas en turismo? Mincetur busca activar un registro de beneficiarios del sector",
+      "url": "https://gestion.pe/economia/turismo-en-peru-mincetur-busca-activar-el-registro-de-beneficiarios-del-sector-que-requisitos-se-plantean-noticia/",
       "fuente": "Gestión",
       "fecha_iso": "2027-01-01T16:27:00.000Z",
       "categoria": "Economía y fiscal",
@@ -1078,42 +1114,6 @@
       "fuente": "Gestión",
       "fecha_iso": "2027-01-01T02:45:00.000Z",
       "categoria": "Otros",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-ba7178c9c4",
-      "titulo": "Empresa que opera sedes de los Panamericanos busca crecer en colegios, hospitales y minería",
-      "url": "https://gestion.pe/economia/empresas/tras-los-panamericanos-equans-busca-crecer-en-colegios-hospitales-y-mineria-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2027-01-01T02:30:00.000Z",
-      "categoria": "Minería y metales",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-7526c91fd4",
-      "titulo": "El 87.5% de ejecutivos advierte impacto de El Niño en el empleo: ¿dónde habrá más contrataciones?",
-      "url": "https://gestion.pe/economia/empresas/el-nino-y-empleo-ejecutivo-que-sectores-contrataran-mas-personal-en-peru-durante-2027-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2027-01-01T01:45:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "el_comercio-1500cb17fd",
-      "titulo": "Turismo por fin de año cae 15% debido al fenómeno de El Niño: el golpe es más fuerte en el norte, ¿seguirá así y qué pasa con los otros destinos?",
-      "url": "https://elcomercio.pe/economia/turismo-por-fin-de-ano-cae-15-debido-al-fenomeno-de-el-nino-el-golpe-es-mas-fuerte-en-el-norte-que-otros-destinos-se-activan-norte-viajes-noticia/",
-      "fuente": "El Comercio Economía",
-      "fecha_iso": "2027-01-01T01:10:00.000Z",
-      "categoria": "Economía y fiscal",
-      "semaforo": "AMARILLO"
-    },
-    {
-      "id": "gestion-beef0a52b9",
-      "titulo": "Apuestas económicas que alimentan el optimismo en 2027 tras El Niño",
-      "url": "https://gestion.pe/economia/peru-despues-de-el-nino-las-apuestas-economicas-que-alimentan-el-optimismo-en-2027-noticia/",
-      "fuente": "Gestión",
-      "fecha_iso": "2027-01-01T01:01:00.000Z",
-      "categoria": "Economía y fiscal",
       "semaforo": "AMARILLO"
     }
   ]

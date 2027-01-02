@@ -1,52 +1,55 @@
 # Sombra de clasificación de noticias
 
-Generado 2027-01-02 05:31 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
+Generado 2027-01-02 06:09 UTC. Modelo en sombra: nvidia/nemotron-3.5-decision-8b. Datos desde 2026-12-17.
 Acuerdo con producción, no precisión: producción no es la verdad. Para decidir, revisar a mano una muestra de los desacuerdos.
 
 ## Últimos 7 días
 
-Titulares comparados: 585. Corridas: 66 (preguntas 858, fallos 273). Latencia mediana 114 ms, p90 360 ms.
+Titulares comparados: 589. Corridas: 67 (preguntas 862, fallos 273). Latencia mediana 115 ms, p90 360 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 251/585 (43 %) | 189/394 (48 %) | 5 | 186 | 198 | 196 |
-| tema | 410/531 (77 %) | 388/483 (80 %) | 5 | 43 | 77 | 406 |
-| sentimiento | 413/531 (78 %) | 371/452 (82 %) | 1 | 78 | 89 | 363 |
-| relevante sí/no | 545/585 (93 %) | | | | | |
+| relevancia | 252/589 (43 %) | 190/396 (48 %) | 5 | 188 | 199 | 197 |
+| tema | 414/535 (77 %) | 392/487 (80 %) | 5 | 43 | 77 | 410 |
+| sentimiento | 415/535 (78 %) | 372/454 (82 %) | 1 | 80 | 89 | 365 |
+| relevante sí/no | 549/589 (93 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
-| ALTA | 16 | 37 | 98 | 1 |
+| ALTA | 16 | 39 | 99 | 1 |
 | MEDIA | 0 | 25 | 150 | 0 |
-| BAJA | 0 | 9 | 167 | 19 |
+| BAJA | 0 | 9 | 168 | 19 |
 | NINGUNA | 1 | 0 | 19 | 43 |
 
 ## Desde el inicio
 
-Titulares comparados: 1042. Corridas: 153 (preguntas 1827, fallos 785). Latencia mediana 114 ms, p90 266 ms.
+Titulares comparados: 1046. Corridas: 154 (preguntas 1831, fallos 785). Latencia mediana 114 ms, p90 266 ms.
 
 | Campo | Acuerdo | Con confianza >= 0,8 | <0,5 | 0,5-0,8 | 0,8-0,95 | >=0,95 |
 |---|---|---|---|---|---|---|
-| relevancia | 395/1042 (38 %) | 297/711 (42 %) | 12 | 319 | 346 | 365 |
-| tema | 670/928 (72 %) | 633/834 (76 %) | 9 | 85 | 139 | 695 |
-| sentimiento | 657/928 (71 %) | 572/771 (74 %) | 2 | 155 | 166 | 605 |
-| relevante sí/no | 952/1042 (91 %) | | | | | |
+| relevancia | 396/1046 (38 %) | 298/713 (42 %) | 12 | 321 | 347 | 366 |
+| tema | 674/932 (72 %) | 637/838 (76 %) | 9 | 85 | 139 | 699 |
+| sentimiento | 659/932 (71 %) | 573/773 (74 %) | 2 | 157 | 166 | 607 |
+| relevante sí/no | 956/1046 (91 %) | | | | | |
 
 Relevancia (filas: producción; columnas: sombra)
 
 | | ALTA | MEDIA | BAJA | NINGUNA |
 |---|---|---|---|---|
-| ALTA | 24 | 66 | 222 | 6 |
+| ALTA | 24 | 68 | 223 | 6 |
 | MEDIA | 2 | 36 | 249 | 3 |
-| BAJA | 0 | 18 | 259 | 24 |
+| BAJA | 0 | 18 | 260 | 24 |
 | NINGUNA | 1 | 1 | 55 | 76 |
 
 ## Desacuerdos recientes (máx. 25)
 
 | Fecha | Titular | Producción (rel / tema / sent.) | Sombra (rel / tema / sent.) | Confianza |
 |---|---|---|---|---|
+| 2027-01-02 | EE. UU. e Israel atacan de nuevo a Irán, que responde con represalias en Oriente Medio | ALTA / Mundo / NEGATIVO | MEDIA / Mundo / NEGATIVO | 0.79 / 1.00 / 0.64 |
+| 2027-01-02 | Israel lanza una nueva oleada de ataques contra misiles y sistemas de defensa de Irán | ALTA / Mundo / NEGATIVO | MEDIA / Mundo / NEUTRO | 0.58 / 1.00 / 0.97 |
+| 2027-01-02 | Inflación anual cierra en 7.46%: transporte y alimentos impulsaron las alzas | ALTA / Economía y fiscal / NEUTRO | BAJA / Economía y fiscal / NEGATIVO | 0.86 / 1.00 / 0.75 |
 | 2027-01-02 | EE. UU. e Israel lanzan nuevo ataque contra Irán, que anuncia respuesta "contundente y de… | ALTA / Mundo / NEUTRO | MEDIA / Mundo / NEUTRO | 0.70 / 1.00 / 0.53 |
 | 2027-01-02 | Un representante de Mojtaba Jameneí en Consejo de Seguridad iraní muere en ataques de EE.… | ALTA / Mundo / NEUTRO | BAJA / Mundo / NEUTRO | 0.55 / 1.00 / 1.00 |
 | 2027-01-02 | Israelíes amanecen en los refugios, nueve meses después de la última ofensiva contra Irán | BAJA / Mundo / NEUTRO | NINGUNA / Mundo / NEUTRO | 0.58 / 1.00 / 1.00 |
@@ -69,6 +72,3 @@ Relevancia (filas: producción; columnas: sombra)
 | 2027-01-01 | Dengue: ¿qué aspectos evaluar para mejorar la infraestructura de abastecimiento de agua? | BAJA / Economía y fiscal / NEUTRO | BAJA / Energía / NEUTRO | 0.77 / 0.57 / 1.00 |
 | 2027-01-01 | El Niño amenaza la agroexportación de palta peruana en 2027, según Moody’s | MEDIA / Minería y metales / NEGATIVO | MEDIA / Economía y fiscal / NEGATIVO | 0.68 / 0.99 / 0.96 |
 | 2027-01-01 | Oleajes anómalos en la costa peruana irán hasta el 3 de enero, advierte la Marina de Guer… | BAJA / Energía / NEUTRO | NINGUNA / Mundo / NEUTRO | 0.87 / 0.98 / 0.97 |
-| 2027-01-01 | Israel mata a 19 gazatíes en el primer día de 2027, el máximo desde la llegada de Gadi Ei… | BAJA / Mundo / NEUTRO | NINGUNA / Mundo / NEUTRO | 0.98 / 1.00 / 1.00 |
-| 2027-01-01 | Minem amplía medidas excepcionales para evitar desabastecimiento de combustibles | ALTA / Energía / NEUTRO | BAJA / Energía / NEUTRO | 0.70 / 0.99 / 0.92 |
-| 2027-01-01 | Perú recibió la visita de unos 3,4 millones turistas internacionales en 2026: 500 mil fue… | MEDIA / Economía y fiscal / POSITIVO | BAJA / Economía y fiscal / POSITIVO | 0.96 / 0.88 / 0.92 |
